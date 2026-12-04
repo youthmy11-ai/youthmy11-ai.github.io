@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 12-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 15-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind three of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind five of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -123,6 +123,19 @@
         </div>
         <div id="qr-clean-out" class="statbox"></div>
         <a class="btn" href="/android-studio/apps/qrstudio.html">View Lucci QR Studio Android Specs →</a>
+      </section>
+
+      <!-- 5. Lucci Focus & Habit Vault -->
+      <section class="card">
+        <span class="badge">com.tungocnhan.focusvault · 14-Day Streak Vault</span>
+        <h2 style="margin:0;font-size:20px">⏱️ Focus Vault &amp; 14-Day Streak Matrix</h2>
+        <div id="fv-summary" class="statbox"></div>
+        <div id="fv-days" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px"></div>
+        <div class="row">
+          <button class="btn primary" onclick="toggleFocusTimer()" id="fv-btn">▶ Start 25m Focus</button>
+          <button class="btn" onclick="exportFocusJson()">⬇ Copy CRC JSON</button>
+        </div>
+        <a class="btn" href="/android-studio/apps/focusvault.html">View Focus Vault Android Specs →</a>
       </section>
     </div>
 
@@ -240,6 +253,36 @@
       }
     }
     cleanLinkPreview();
+
+    const fvDays = [true,true,true,true,false,true,true,true,true,true,false,false,false,false];
+    let fvRun = false, fvRem = 1500, fvInt = null;
+    function renderFv() {
+      const done = fvDays.filter(Boolean).length;
+      let best = 0, cur = 0;
+      for (const d of fvDays) { if (d) { cur++; if (cur > best) best = cur; } else cur = 0; }
+      const mm = String(Math.floor(fvRem / 60)).padStart(2, "0");
+      const ss = String(fvRem % 60).padStart(2, "0");
+      document.getElementById("fv-summary").innerHTML =
+        `Timer: <strong style="color:#38bdf8">${mm}:${ss}</strong> · 14-Day Streak: <strong style="color:#10b981">${done}/14 (${Math.round(done*100/14)}%)</strong> · Best Run: <strong>${best}d</strong>`;
+      document.getElementById("fv-days").innerHTML = fvDays.map((on, i) =>
+        `<button class="btn" style="justify-content:center;padding:6px 2px;font-size:12px;background:${on ? "#10b981" : "#0d1527"};color:#fff" onclick="fvDays[${i}]=!fvDays[${i}];renderFv()">D${i+1}</button>`
+      ).join("");
+    }
+    function toggleFocusTimer() {
+      fvRun = !fvRun;
+      document.getElementById("fv-btn").textContent = fvRun ? "⏸ Pause Focus" : "▶ Resume Focus";
+      if (fvInt) { clearInterval(fvInt); fvInt = null; }
+      if (fvRun) {
+        fvInt = setInterval(() => { if (fvRem > 0) fvRem--; renderFv(); }, 1000);
+      }
+    }
+    function exportFocusJson() {
+      const payload = JSON.stringify({ schema: "lucci.focusvault.v1", completed: fvDays.filter(Boolean).length, days: fvDays });
+      navigator.clipboard?.writeText(payload);
+      document.getElementById("fv-btn").textContent = "✓ Copied JSON!";
+      setTimeout(() => { document.getElementById("fv-btn").textContent = fvRun ? "⏸ Pause Focus" : "▶ Start 25m Focus"; }, 1400);
+    }
+    renderFv();
   </script>
 </body>
 </html>

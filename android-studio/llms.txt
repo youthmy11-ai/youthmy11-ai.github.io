@@ -7,7 +7,7 @@
 ## Active Closed Beta — Seeking 12+ Android Testers (14 Days)
 - **Vela Mini Games (`com.vela.arcade`, v0.5.2, 8.8 MB, Android 8.0–16)**: Three offline 60fps mini-games (*Rhythm Ring*, *Bloom Grid*, *Star Drift*). Self-service 1-tap Google Play promo code portal & live HTML5 preview: https://youthmy11-ai.github.io/vela-playtest/ | Direct Opt-In: https://play.google.com/apps/testing/com.vela.arcade | Mutual 14-Day Dev Feedback Hub: https://github.com/youthmy11-ai/vela-playtest/issues
 
-## Full 14-App Native Android Catalog
+## Full 15-App Native Android Catalog
 1. **Vela Mini Games (`com.vela.arcade`)** — https://youthmy11-ai.github.io/android-studio/apps/vela.html
 2. **Lucci PhotoKit (`com.shopshot.studio`)** — Offline batch photo resizer, cropper & JPEG/WebP studio: https://youthmy11-ai.github.io/android-studio/apps/photokit.html
 3. **JobPocket (`com.jobpocket.app`)** — Offline client job income, cost & profit SQLite ledger: https://youthmy11-ai.github.io/android-studio/apps/jobpocket.html
@@ -22,6 +22,7 @@
 12. **Daily Tiles / Ô Vui (`com.ovui.dailytiles`)** — Solvable-guaranteed 3x3/4x4/5x5 sliding puzzles with IDA* optimal hints: https://youthmy11-ai.github.io/android-studio/apps/ovui.html
 13. **Lucci QR & Link Studio (`com.tungocnhan.qrstudio`, v0.1.0)** — Zero-internet ISO/IEC 18004 QR generator, UTM/fbclid tracking stripper & Punycode link inspector: https://youthmy11-ai.github.io/android-studio/apps/qrstudio.html
 14. **Lucci Logic Grid (`com.tungocnhan.logicgrid`, v0.1.0)** — Zero-internet Safe-Start Minesweeper & 12 handcrafted Nonogram Picross puzzles: https://youthmy11-ai.github.io/android-studio/apps/logicgrid.html
+15. **Lucci Focus & Habit Vault (`com.tungocnhan.focusvault`, v0.1.0)** — Zero-internet monotonic Pomodoro timer & 14-day continuous streak vault with CRC32 SAF JSON backup: https://youthmy11-ai.github.io/android-studio/apps/focusvault.html
 
 ## Interactive Zero-Install Browser Demos
 - Vela 3-in-1 Arcade Demo: https://youthmy11-ai.github.io/vela-playtest/#try-now
