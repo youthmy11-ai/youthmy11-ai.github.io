@@ -3,51 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KnotPop &amp; Prism Logic — Interactive Browser Puzzle Lab · Lucci Digital Studio</title>
-  <meta name="description" content="Play interactive browser prototypes of KnotPop Ribbon Untangle and Prism Mirror Beam Garden by Lucci Digital Studio.">
+  <title>KnotPop, Prism &amp; Logic Grid — Interactive Browser Puzzle Lab · Lucci Digital Studio</title>
+  <meta name="description" content="Play 4 interactive browser puzzle prototypes — KnotPop Untangle, Prism Mirror Beam, Safe-Start Minesweeper, and Nonogram Picross — by Lucci Digital Studio.">
   <style>
     :root { --bg:#0f0c20; --card:#1b1536; --ink:#f6f4ff; --muted:#b8b0d8; --accent:#8b6dff; --mint:#3fe0b5; --border:#332a60; }
     * { box-sizing:border-box; }
     body { margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--ink); }
-    .wrap { max-width:980px; margin:0 auto; padding:26px 20px 60px; }
+    .wrap { max-width:1020px; margin:0 auto; padding:26px 20px 60px; }
     header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--border); }
     header a { color:var(--mint); text-decoration:none; font-weight:700; font-size:14px; }
-    .panel { margin-top:26px; display:grid; grid-template-columns:1fr 400px; gap:28px; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:24px; padding:28px; }
+    .panel { margin-top:26px; display:grid; grid-template-columns:1fr 410px; gap:28px; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:24px; padding:28px; }
     h1 { margin:8px 0 12px; font-size:clamp(26px,4vw,36px); line-height:1.15; }
     p { margin:0 0 16px; color:var(--muted); font-size:15px; }
-    .tabs { display:flex; gap:10px; margin:16px 0; flex-wrap:wrap; }
-    .tabs button { padding:10px 16px; border-radius:10px; border:1px solid var(--border); background:#251d49; color:#fff; font-weight:700; cursor:pointer; }
+    .tabs { display:flex; gap:8px; margin:16px 0; flex-wrap:wrap; }
+    .tabs button { padding:9px 14px; border-radius:10px; border:1px solid var(--border); background:#251d49; color:#fff; font-weight:700; cursor:pointer; font-size:13px; }
     .tabs button.active { background:var(--accent); border-color:#b19dff; }
     .cta { display:inline-block; margin-top:10px; padding:13px 20px; border-radius:12px; background:linear-gradient(135deg,#7c5cff,#5637e6); color:#fff; text-decoration:none; font-weight:700; font-size:14px; }
     .stage { background:#120e28; border:1px solid var(--border); border-radius:18px; padding:14px; text-align:center; }
-    canvas { width:100%; max-width:368px; height:auto; border-radius:12px; touch-action:none; cursor:pointer; display:block; margin:0 auto; }
+    canvas { width:100%; max-width:372px; height:auto; border-radius:12px; touch-action:none; cursor:pointer; display:block; margin:0 auto; }
     .status { margin-top:10px; font-size:13px; color:var(--mint); font-weight:700; min-height:22px; }
+    .subbar { display:flex; justify-content:center; gap:8px; margin-top:8px; }
+    .subbar button { padding:6px 12px; border-radius:8px; border:1px solid var(--border); background:#1d163c; color:#e2dcff; font-size:12px; font-weight:700; cursor:pointer; }
     @media (max-width:820px) { .panel { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <a href="/android-studio/">← Back to Lucci Digital Studio (11 Apps)</a>
+      <a href="/android-studio/">← Back to Lucci Digital Studio (14 Apps)</a>
       <a href="/vela-playtest/">🚀 Join Vela 14-Day Google Play Beta →</a>
     </header>
 
     <section class="panel">
       <div>
-        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab</span>
-        <h1>KnotPop &amp; Prism Logic Preview</h1>
-        <p>Try two of our upcoming Android puzzle releases directly in your browser. Both native Android App Bundles (v0.3.0) are signed, 16 KB page-size aligned, and run 100% offline.</p>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 4 Modes</span>
+        <h1>KnotPop, Prism &amp; Logic Grid Preview</h1>
+        <p>Test four of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
         <div class="tabs">
           <button type="button" id="btn-knot" class="active">1. KnotPop Untangle</button>
           <button type="button" id="btn-prism">2. Prism Mirror Beam</button>
-          <button type="button" id="btn-reset" style="background:transparent;color:var(--mint)">↻ New Puzzle</button>
+          <button type="button" id="btn-mines">3. Safe-Start Mines</button>
+          <button type="button" id="btn-nono">4. Nonogram 5×5</button>
         </div>
         <p id="mode-desc">Drag the glowing charms onto different pins until zero ribbons cross each other!</p>
-        <a class="cta" href="/vela-playtest/">🎮 Also Try Vela Mini Games + Get Free Google Play Pass</a>
+        <a class="cta" href="/vela-playtest/">🎮 Also Try Vela Mini Games + Claim 1-Tap Google Play Pass</a>
       </div>
 
       <div class="stage">
         <canvas id="lab-canvas" width="360" height="360" aria-label="Puzzle canvas"></canvas>
+        <div class="subbar">
+          <button type="button" id="btn-flag" style="display:none">⛏ Mode: Dig</button>
+          <button type="button" id="btn-reset">↻ New / Next Puzzle</button>
+        </div>
         <div class="status" id="lab-status">Crossings remaining: checking...</div>
       </div>
     </section>
@@ -61,16 +68,18 @@
     const descEl = document.getElementById('mode-desc');
     const btnKnot = document.getElementById('btn-knot');
     const btnPrism = document.getElementById('btn-prism');
+    const btnMines = document.getElementById('btn-mines');
+    const btnNono = document.getElementById('btn-nono');
+    const btnFlag = document.getElementById('btn-flag');
     const btnReset = document.getElementById('btn-reset');
 
     let mode = 'knot';
     let dragging = -1;
 
-    // KnotPop: 6 nodes connected in a cycle + chord, placed to guarantee initial crossings
+    // 1. KnotPop
     let nodes = [];
     const edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,3],[1,4]];
     const charmColors = ['#ff65a3','#3fe0b5','#7c6cff','#ffc24b','#5cc8ff','#ff8552'];
-
     function initKnot() {
       const order = [0, 3, 1, 4, 2, 5];
       nodes = order.map((idx, i) => {
@@ -78,10 +87,7 @@
         return { x: 180 + Math.cos(ang) * 122, y: 180 + Math.sin(ang) * 122, c: charmColors[idx] };
       });
     }
-
-    function ccw(A, B, C) {
-      return (C.y - A.y) * (B.x - A.x) > (B.y - A.y) * (C.x - A.x);
-    }
+    function ccw(A, B, C) { return (C.y - A.y) * (B.x - A.x) > (B.y - A.y) * (C.x - A.x); }
     function segCross(e1, e2) {
       if (e1[0] === e2[0] || e1[0] === e2[1] || e1[1] === e2[0] || e1[1] === e2[1]) return false;
       const A = nodes[e1[0]], B = nodes[e1[1]], C = nodes[e2[0]], D = nodes[e2[1]];
@@ -89,28 +95,24 @@
     }
     function countCrossings() {
       let c = 0;
-      for (let i = 0; i < edges.length; i++) {
-        for (let j = i + 1; j < edges.length; j++) {
+      for (let i = 0; i < edges.length; i++)
+        for (let j = i + 1; j < edges.length; j++)
           if (segCross(edges[i], edges[j])) c++;
-        }
-      }
       return c;
     }
 
-    // Prism Beam Garden: 5x5 grid, laser enters from (0,2) heading East, hit crystal target!
-    let mirrors = []; // 0 = empty, 1 = '/' mirror, 2 = '\' mirror, 3 = target crystal
+    // 2. Prism Beam Garden
+    let mirrors = [];
     let prismSolved = false;
     function initPrism() {
       mirrors = Array.from({ length: 25 }, () => 0);
-      // Pre-place rotatable mirrors so rotating them guides beam from (col=0,row=2) -> (col=4,row=0)
-      mirrors[2 * 5 + 1] = 2; // user taps to flip between / (1) and \ (2)
+      mirrors[2 * 5 + 1] = 2;
       mirrors[0 * 5 + 1] = 2;
       mirrors[0 * 5 + 3] = 1;
       mirrors[3 * 5 + 3] = 2;
-      mirrors[3 * 5 + 4] = 3; // Target crystal at (col=4, row=3)
+      mirrors[3 * 5 + 4] = 3;
       prismSolved = false;
     }
-
     function traceBeam() {
       let c = -1, r = 2, dc = 1, dr = 0;
       const pts = [{ x: 18, y: 30 + 2 * 60 + 30 }];
@@ -124,15 +126,93 @@
         pts.push({ x: 30 + c * 60 + 30, y: 30 + r * 60 + 30 });
         const cell = mirrors[r * 5 + c];
         if (cell === 3) { prismSolved = true; break; }
-        if (cell === 1) { // '/' mirror: (1,0)->(0,-1), (-1,0)->(0,1), (0,1)->(-1,0), (0,-1)->(1,0)
-          const ndc = -dr, ndr = -dc;
-          dc = ndc; dr = ndr;
-        } else if (cell === 2) { // '\' mirror: (1,0)->(0,1), (-1,0)->(0,-1), (0,1)->(1,0), (0,-1)->(-1,0)
-          const ndc = dr, ndr = dc;
-          dc = ndc; dr = ndr;
-        }
+        if (cell === 1) { const ndc = -dr, ndr = -dc; dc = ndc; dr = ndr; }
+        else if (cell === 2) { const ndc = dr, ndr = dc; dc = ndc; dr = ndr; }
       }
       return pts;
+    }
+
+    // 3. Lucci Logic Grid — Safe-Start Minesweeper (6x6, 6 mines)
+    const MSIZE = 6, MMINES = 6;
+    let mGenerated = false, mLost = false, mWon = false, flagMode = false;
+    let mGrid = [], mRev = [], mFlg = [];
+    function initMines() {
+      mGenerated = false; mLost = false; mWon = false;
+      mGrid = Array.from({ length: 36 }, () => 0);
+      mRev = Array.from({ length: 36 }, () => false);
+      mFlg = Array.from({ length: 36 }, () => false);
+    }
+    function placeMinesSafe(sr, sc) {
+      let placed = 0;
+      while (placed < MMINES) {
+        const idx = Math.floor(Math.random() * 36);
+        const r = Math.floor(idx / MSIZE), c = idx % MSIZE;
+        if (Math.abs(r - sr) <= 1 && Math.abs(c - sc) <= 1) continue;
+        if (mGrid[idx] === -1) continue;
+        mGrid[idx] = -1;
+        placed++;
+      }
+      for (let r = 0; r < MSIZE; r++) {
+        for (let c = 0; c < MSIZE; c++) {
+          if (mGrid[r * MSIZE + c] === -1) continue;
+          let cnt = 0;
+          for (let dr = -1; dr <= 1; dr++)
+            for (let dc = -1; dc <= 1; dc++) {
+              const nr = r + dr, nc = c + dc;
+              if (nr >= 0 && nr < MSIZE && nc >= 0 && nc < MSIZE && mGrid[nr * MSIZE + nc] === -1) cnt++;
+            }
+          mGrid[r * MSIZE + c] = cnt;
+        }
+      }
+      mGenerated = true;
+    }
+    function floodReveal(r, c) {
+      if (r < 0 || r >= MSIZE || c < 0 || c >= MSIZE) return;
+      const idx = r * MSIZE + c;
+      if (mRev[idx] || mFlg[idx]) return;
+      mRev[idx] = true;
+      if (mGrid[idx] === 0) {
+        for (let dr = -1; dr <= 1; dr++)
+          for (let dc = -1; dc <= 1; dc++)
+            if (dr || dc) floodReveal(r + dr, c + dc);
+      }
+    }
+    function digMines(r, c) {
+      if (mLost || mWon) return;
+      const idx = r * MSIZE + c;
+      if (flagMode) {
+        if (!mRev[idx]) mFlg[idx] = !mFlg[idx];
+        return;
+      }
+      if (mFlg[idx]) return;
+      if (!mGenerated) placeMinesSafe(r, c);
+      if (mGrid[idx] === -1) {
+        mRev[idx] = true; mLost = true;
+        for (let i = 0; i < 36; i++) if (mGrid[i] === -1) mRev[i] = true;
+        return;
+      }
+      floodReveal(r, c);
+      let safeRev = 0;
+      for (let i = 0; i < 36; i++) if (mRev[i] && mGrid[i] !== -1) safeRev++;
+      if (safeRev === 36 - MMINES) mWon = true;
+    }
+
+    // 4. Lucci Logic Grid — Nonogram 5x5
+    const NONO_STAGES = [
+      { name: 'Crown', rows: ['1 1 1','1 1 1','5','5','3'], cols: ['3','4','5','4','3'], pat: [1,0,1,0,1, 1,0,1,0,1, 1,1,1,1,1, 1,1,1,1,1, 0,1,1,1,0] },
+      { name: 'Heart', rows: ['2 2','5','5','3','1'], cols: ['3','4','4','4','3'], pat: [1,1,0,1,1, 1,1,1,1,1, 1,1,1,1,1, 0,1,1,1,0, 0,0,1,0,0] },
+      { name: 'Rocket', rows: ['1','3','3','5','1 1'], cols: ['1','4','4','4','1'], pat: [0,0,1,0,0, 0,1,1,1,0, 0,1,1,1,0, 1,1,1,1,1, 0,1,0,1,0] }
+    ];
+    let nonoIdx = 0;
+    let nonoBoard = Array.from({ length: 25 }, () => 0); // 0 empty, 1 fill, 2 X
+    function initNono(next = false) {
+      if (next) nonoIdx = (nonoIdx + 1) % NONO_STAGES.length;
+      nonoBoard = Array.from({ length: 25 }, () => 0);
+    }
+    function nonoSolved() {
+      const pat = NONO_STAGES[nonoIdx].pat;
+      for (let i = 0; i < 25; i++) if ((nonoBoard[i] === 1 ? 1 : 0) !== pat[i]) return false;
+      return true;
     }
 
     function getPos(e) {
@@ -146,14 +226,22 @@
       const p = getPos(e);
       if (mode === 'knot') {
         dragging = nodes.findIndex(n => Math.hypot(n.x - p.x, n.y - p.y) < 26);
-      } else {
-        const col = Math.floor((p.x - 30) / 60);
-        const row = Math.floor((p.y - 30) / 60);
+      } else if (mode === 'prism') {
+        const col = Math.floor((p.x - 30) / 60), row = Math.floor((p.y - 30) / 60);
         if (col >= 0 && col < 5 && row >= 0 && row < 5) {
           const idx = row * 5 + col;
           if (mirrors[idx] === 1) mirrors[idx] = 2;
           else if (mirrors[idx] === 2) mirrors[idx] = 1;
           else if (mirrors[idx] === 0) mirrors[idx] = 1;
+        }
+      } else if (mode === 'mines') {
+        const col = Math.floor((p.x - 24) / 52), row = Math.floor((p.y - 24) / 52);
+        if (col >= 0 && col < MSIZE && row >= 0 && row < MSIZE) digMines(row, col);
+      } else if (mode === 'nono') {
+        const col = Math.floor((p.x - 80) / 50), row = Math.floor((p.y - 80) / 50);
+        if (col >= 0 && col < 5 && row >= 0 && row < 5) {
+          const idx = row * 5 + col;
+          nonoBoard[idx] = (nonoBoard[idx] + 1) % 3;
         }
       }
       draw();
@@ -176,9 +264,7 @@
         const crossCount = countCrossings();
         edges.forEach((e, idx) => {
           let crossed = false;
-          for (let j = 0; j < edges.length; j++) {
-            if (idx !== j && segCross(e, edges[j])) { crossed = true; break; }
-          }
+          for (let j = 0; j < edges.length; j++) if (idx !== j && segCross(e, edges[j])) { crossed = true; break; }
           ctx.lineWidth = 5;
           ctx.strokeStyle = crossed ? '#ff5978' : '#3fe0b5';
           ctx.beginPath();
@@ -188,72 +274,103 @@
         });
         nodes.forEach(n => {
           ctx.fillStyle = n.c;
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, 17, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = '#ffffff';
-          ctx.stroke();
+          ctx.beginPath(); ctx.arc(n.x, n.y, 17, 0, Math.PI * 2); ctx.fill();
+          ctx.lineWidth = 3; ctx.strokeStyle = '#ffffff'; ctx.stroke();
         });
-        statusEl.textContent = crossCount === 0
-          ? '🎉 Untangled! Zero crossings — KnotPop solved!'
-          : `Ribbon crossings remaining: ${crossCount}`;
-      } else {
+        statusEl.textContent = crossCount === 0 ? '🎉 Untangled! Zero crossings — KnotPop solved!' : `Ribbon crossings remaining: ${crossCount}`;
+      } else if (mode === 'prism') {
         for (let r = 0; r < 5; r++) {
           for (let c = 0; c < 5; c++) {
             const x = 30 + c * 60, y = 30 + r * 60;
-            ctx.strokeStyle = '#2d2457';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(x + 2, y + 2, 56, 56);
+            ctx.strokeStyle = '#2d2457'; ctx.lineWidth = 2; ctx.strokeRect(x + 2, y + 2, 56, 56);
             const cell = mirrors[r * 5 + c];
             if (cell === 1 || cell === 2) {
-              ctx.strokeStyle = '#a992ff';
-              ctx.lineWidth = 5;
-              ctx.beginPath();
+              ctx.strokeStyle = '#a992ff'; ctx.lineWidth = 5; ctx.beginPath();
               if (cell === 1) { ctx.moveTo(x + 14, y + 46); ctx.lineTo(x + 46, y + 14); }
               else { ctx.moveTo(x + 14, y + 14); ctx.lineTo(x + 46, y + 46); }
               ctx.stroke();
             } else if (cell === 3) {
-              ctx.fillStyle = '#ffd257';
-              ctx.beginPath();
-              ctx.arc(x + 30, y + 30, 14, 0, Math.PI * 2);
-              ctx.fill();
+              ctx.fillStyle = '#ffd257'; ctx.beginPath(); ctx.arc(x + 30, y + 30, 14, 0, Math.PI * 2); ctx.fill();
             }
           }
         }
         const pts = traceBeam();
-        ctx.strokeStyle = prismSolved ? '#3fe0b5' : '#5ce1ff';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
+        ctx.strokeStyle = prismSolved ? '#3fe0b5' : '#5ce1ff'; ctx.lineWidth = 4; ctx.beginPath();
         pts.forEach((pt, i) => { if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
         ctx.stroke();
-        statusEl.textContent = prismSolved
-          ? '✨ Crystal Illuminated! Beam Garden stage cleared!'
-          : 'Tap any tile or purple mirror (/ or \\) to guide the cyan beam into the gold crystal!';
+        statusEl.textContent = prismSolved ? '✨ Crystal Illuminated! Beam Garden stage cleared!' : 'Tap any tile or mirror (/ or \\) to steer the cyan laser into the gold crystal!';
+      } else if (mode === 'mines') {
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = 'bold 18px system-ui';
+        for (let r = 0; r < MSIZE; r++) {
+          for (let c = 0; c < MSIZE; c++) {
+            const idx = r * MSIZE + c;
+            const x = 24 + c * 52, y = 24 + r * 52;
+            if (mRev[idx]) {
+              ctx.fillStyle = mGrid[idx] === -1 ? '#ef4444' : '#1e193d';
+              ctx.fillRect(x + 2, y + 2, 48, 48);
+              if (mGrid[idx] === -1) { ctx.fillStyle = '#fff'; ctx.fillText('💥', x + 26, y + 26); }
+              else if (mGrid[idx] > 0) {
+                ctx.fillStyle = ['#3fe0b5','#5cc8ff','#ffc24b','#ff65a3'][Math.min(3, mGrid[idx] - 1)];
+                ctx.fillText(String(mGrid[idx]), x + 26, y + 26);
+              }
+            } else {
+              ctx.fillStyle = '#312763';
+              ctx.fillRect(x + 2, y + 2, 48, 48);
+              if (mFlg[idx]) { ctx.fillStyle = '#fff'; ctx.fillText('🚩', x + 26, y + 26); }
+            }
+          }
+        }
+        statusEl.textContent = mWon ? '🎉 Safe-Start Minefield Cleared!' : (mLost ? '💥 Mine triggered! Click New Puzzle to retry.' : 'First tap guaranteed 3×3 safe! Clear all 30 safe tiles.');
+      } else if (mode === 'nono') {
+        const stg = NONO_STAGES[nonoIdx];
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = 'bold 13px system-ui';
+        ctx.fillStyle = '#b8b0d8';
+        for (let c = 0; c < 5; c++) ctx.fillText(stg.cols[c], 80 + c * 50 + 25, 52);
+        ctx.textAlign = 'right';
+        for (let r = 0; r < 5; r++) ctx.fillText(stg.rows[r], 70, 80 + r * 50 + 25);
+        ctx.textAlign = 'center';
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            const idx = r * 5 + c, x = 80 + c * 50, y = 80 + r * 50;
+            const v = nonoBoard[idx];
+            ctx.fillStyle = v === 1 ? '#3fe0b5' : '#261e4d';
+            ctx.fillRect(x + 2, y + 2, 46, 46);
+            if (v === 2) { ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 18px system-ui'; ctx.fillText('×', x + 25, y + 25); }
+          }
+        }
+        statusEl.textContent = nonoSolved() ? `🎉 Solved Nonogram "${stg.name}"! Click Next Puzzle for more.` : `Stage: ${stg.name} — Tap cells to cycle Fill / Mark × / Empty.`;
       }
     }
 
-    btnKnot.addEventListener('click', () => {
-      mode = 'knot';
-      btnKnot.classList.add('active');
-      btnPrism.classList.remove('active');
-      descEl.textContent = 'Drag the glowing charms until zero ribbons cross each other!';
+    function setTab(nextMode, desc) {
+      mode = nextMode;
+      [btnKnot, btnPrism, btnMines, btnNono].forEach(b => b.classList.remove('active'));
+      if (nextMode === 'knot') btnKnot.classList.add('active');
+      if (nextMode === 'prism') btnPrism.classList.add('active');
+      if (nextMode === 'mines') btnMines.classList.add('active');
+      if (nextMode === 'nono') btnNono.classList.add('active');
+      btnFlag.style.display = nextMode === 'mines' ? 'inline-block' : 'none';
+      descEl.textContent = desc;
       draw();
-    });
-    btnPrism.addEventListener('click', () => {
-      mode = 'prism';
-      btnPrism.classList.add('active');
-      btnKnot.classList.remove('active');
-      descEl.textContent = 'Tap tiles to place or flip mirrors (/ and \\) and steer the laser into the golden crystal!';
-      draw();
+    }
+
+    btnKnot.addEventListener('click', () => setTab('knot', 'Drag the glowing charms until zero ribbons cross each other!'));
+    btnPrism.addEventListener('click', () => setTab('prism', 'Tap tiles to place or flip mirrors (/ and \\) and steer the laser into the golden crystal!'));
+    btnMines.addEventListener('click', () => setTab('mines', 'Lucci Logic Grid preview: Your first tap always opens a guaranteed 3×3 safe zone!'));
+    btnNono.addEventListener('click', () => setTab('nono', 'Lucci Logic Grid preview: Use row & column number clues to paint the hidden pixel icon!'));
+    btnFlag.addEventListener('click', () => {
+      flagMode = !flagMode;
+      btnFlag.textContent = flagMode ? '🚩 Mode: Flag' : '⛏ Mode: Dig';
     });
     btnReset.addEventListener('click', () => {
-      if (mode === 'knot') initKnot(); else initPrism();
+      if (mode === 'knot') initKnot();
+      else if (mode === 'prism') initPrism();
+      else if (mode === 'mines') initMines();
+      else initNono(true);
       draw();
     });
 
-    initKnot();
-    initPrism();
+    initKnot(); initPrism(); initMines(); initNono(false);
     draw();
   })();
   </script>
