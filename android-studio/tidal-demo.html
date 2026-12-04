@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidal Logistics — systems preview</title>
+<style>
+:root{color-scheme:light;--ink:#153c42;--muted:#58797c;--sea:#157f89;--paper:#f6f4e9;--accent:#df9154}
+*{box-sizing:border-box}body{margin:0;background:#e5eeeb;color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible{outline:3px solid #e79542;outline-offset:3px}button:disabled{opacity:.48;cursor:default}header{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:26px 34px}.brand{display:flex;gap:12px;align-items:center}.mark{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--ink);color:#89ddd0;font-size:30px}h1{font-size:22px;line-height:1.1;margin:0}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}.credit{text-align:right;font-size:11px;color:var(--muted)}main{max-width:1320px;margin:0 auto;padding:0 34px 30px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}.play{min-width:0}.contract{background:var(--paper);border-radius:20px 20px 0 0;padding:20px 24px;display:flex;align-items:center;justify-content:space-between}.contract h2{margin:4px 0 0;font-size:20px}.goal{font-size:26px;font-weight:750;letter-spacing:-1px}.goal small{font-size:12px;font-weight:500;color:var(--muted)}.scene{position:relative;overflow:hidden;background:#0c7381;aspect-ratio:1.75;min-height:330px}canvas{display:block;width:100%;height:100%}.scene-note{position:absolute;left:20px;top:16px;padding:7px 12px;background:#f8fbecdc;color:var(--ink);border-radius:30px;font-size:12px}.timeline{background:var(--paper);padding:16px 24px;border-radius:0 0 20px 20px}.forecast{display:flex;gap:3px;height:23px}.phase{flex:1;position:relative;border-radius:3px;background:#cfe5df}.phase.high{background:#227f8b}.phase.low{background:#d9b887}.phase.flow:after{content:'';position:absolute;bottom:3px;left:35%;width:30%;height:6px;border-radius:2px;background:#ffd269}.phase.current{outline:3px solid #d97138;outline-offset:2px;z-index:1}.legend{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.stat{padding:13px 17px;border-radius:14px;background:#f9fcf6}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{font-size:20px}.actions{display:flex;gap:10px;flex-wrap:wrap}.primary{background:var(--ink);border:0;color:white;padding:12px 22px;border-radius:12px;font-weight:650}.secondary{background:#f8fcf6;border:1px solid #c2d4ce;padding:11px 18px;border-radius:12px;color:var(--ink)}aside{background:var(--paper);padding:24px;border-radius:20px;align-self:start}aside h2{font-size:18px;margin:3px 0 14px}.tool{width:100%;display:flex;text-align:left;align-items:center;gap:12px;background:#fffdf5;border:1px solid #d5dfd5;border-radius:13px;margin-bottom:9px;padding:12px}.tool .glyph{font-size:25px;width:30px;text-align:center}.tool strong{display:block;font-size:13px}.tool small{display:block;font-size:11px;color:var(--muted)}.tool .cost{margin-left:auto;font-size:13px;font-weight:700}.tool[aria-pressed=true]{border-color:#388c73;background:#ddf0df;opacity:1}.tool[aria-pressed=true] .cost{font-size:11px}.hint{font-size:12px;color:var(--muted);margin:14px 0}.examples{border-top:1px solid #d6dfd6;padding-top:17px;margin-top:20px}.examples button{display:block;background:none;border:0;color:var(--sea);font-size:12px;text-align:left;padding:7px 0;text-decoration:underline;text-underline-offset:4px}.feedback{min-height:55px;padding:15px 0 0;font-size:13px}.result{font-weight:650;color:#0d6f50}.meta{font-size:11px;color:var(--muted);margin-top:18px}.recovery{display:none;background:#fff0d7;border:1px solid #e1b273;border-radius:12px;padding:15px;margin:0 34px 20px}.recovery.active{display:block}footer{max-width:1320px;margin:auto;padding:0 34px 26px;font-size:11px;color:var(--muted)}@media(max-width:960px){main{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tool{margin:0}.tool-heading,.hint,.examples,.meta{grid-column:1/-1}.examples button{display:inline-block;margin-right:18px}.scene{min-height:290px}header{padding:20px}.credit{max-width:110px}main{padding:0 16px 24px}.contract{padding:18px}.stats{gap:6px}.stat{padding:11px;font-size:12px}.stat b{font-size:18px}footer{padding:0 16px 20px}}@media(max-width:620px){.brand{min-width:0;gap:8px}.brand>div:last-child{min-width:0}.credit{flex:0 0 90px;font-size:10px}.scene{aspect-ratio:1.15;min-height:0}.scene-note{font-size:11px;left:12px;top:10px}.contract h2{font-size:17px}.goal{font-size:23px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="brand"><div class="mark" aria-hidden="true">≈</div><div><div class="eyebrow">Island workshop / design prototype</div><h1>Tidal Logistics</h1></div></div><div class="credit">Developed by<br><strong>Từ Ngọc Nhân</strong></div></header>
+<div id="recovery" class="recovery" role="alert"></div>
+<main><section class="play" aria-label="Contract board"><div class="contract"><div><div class="eyebrow">Contract 01 · Two islands</div><h2>A harbor before nightfall</h2></div><div class="goal"><span id="delivered">0</span><small> / 24 crates</small></div></div>
+<div class="scene"><canvas id="board" aria-label="Workshop on the west island, harbor on the east island, ferry and causeway across tidal water"></canvas><div class="scene-note" id="scene-note">Build a route, then send the first crates.</div></div>
+<div class="timeline"><div class="forecast" id="forecast" aria-label="24-tick tide forecast"></div><div class="legend"><span>■ High water · ▰ Low water</span><span>Gold marks: current produces power</span></div></div>
+<div class="stats"><div class="stat"><span>Build budget</span><b id="budget">28</b></div><div class="stat"><span>Stored energy</span><b id="energy">0</b></div><div class="stat"><span>Waiting crates</span><b id="stock">0 / 2</b></div><div class="stat"><span>Time remaining</span><b id="time">72</b></div></div>
+<div class="actions"><button class="primary" id="start">Run workshop</button><button class="secondary" id="pause" disabled>Pause</button><button class="secondary" id="step" disabled>One tide tick</button><button class="secondary" id="reset">New design</button></div><div class="feedback" id="feedback" role="status" aria-live="polite">First, choose how your crates cross the channel.</div>
+</section><aside aria-label="Build tools"><div class="tool-heading"><div class="eyebrow">Tools with tradeoffs</div><h2>Make it work your way.</h2></div>
+<button class="tool" data-tool="ferry" aria-pressed="false"><span class="glyph" aria-hidden="true">⛵</span><span><strong>Ferry</strong><small>2 crates · high water</small></span><span class="cost">8</span></button>
+<button class="tool" data-tool="causeway" aria-pressed="false"><span class="glyph" aria-hidden="true">▦</span><span><strong>Causeway</strong><small>1 crate · low water</small></span><span class="cost">12</span></button>
+<button class="tool" data-tool="buffer" aria-pressed="false"><span class="glyph" aria-hidden="true">▣</span><span><strong>Buffer store</strong><small>Keep up to 14 crates</small></span><span class="cost">6</span></button>
+<button class="tool" data-tool="capacitor" aria-pressed="false"><span class="glyph" aria-hidden="true">ϟ</span><span><strong>Energy bank</strong><small>Store up to 20 energy</small></span><span class="cost">10</span></button>
+<button class="tool" data-tool="burst" aria-pressed="false"><span class="glyph" aria-hidden="true">⚙</span><span><strong>Fast workshop</strong><small>2 crates / tick · more power</small></span><span class="cost">8</span></button>
+<p class="hint">The tide opens routes. The current powers machines. They follow different windows: plan around both.</p>
+<div class="examples"><div class="eyebrow">Explore three approaches</div><button data-demo="steady">Energy bank + ferry</button><button data-demo="burst">Fast workshop + buffer + ferry</button><button data-demo="low">Buffer + low-water causeway</button></div>
+<div class="meta"><label>Simulation speed <select id="speed"><option value="900">1×</option><option value="180">5×</option><option value="45">20×</option></select></label><br><label><input type="checkbox" id="motion"> Reduce motion</label><br><span id="saved">No saved run yet.</span></div>
+</aside></main><footer>Playable systems preview · Original Canvas artwork · Campaign, touch placement, final art, audio and Android build are still in development.</footer>
+<script type="module">
+// Original deterministic reference model. It is not a finished game or engine.
+const CONTRACT = Object.freeze({id:'two-islands-v1',version:1,budget:28,raw:60,target:24,deadline:72,cycle:24});
+const TOOLS = Object.freeze({buffer:{cost:6},capacitor:{cost:10},burst:{cost:8},ferry:{cost:8},causeway:{cost:12}});
+const clone = value => JSON.parse(JSON.stringify(value));
+const integer = (x,min,max) => Number.isSafeInteger(x)&&x>=min&&x<=max;
+function tide(tick) {
+  const p=tick%CONTRACT.cycle;
+  return {phase:p,level:p<9||p>=20?'high':p>=10&&p<19?'low':'turning',power:p<6||(p>=12&&p<18)?6:0};
+}
+function newState(){
+  return {version:1,contract:CONTRACT.id,tick:0,budget:CONTRACT.budget,raw:CONTRACT.raw,finished:0,delivered:0,
+    produced:0,energy:0,energyMade:0,energyUsed:0,energySpilled:0,tools:[],trips:[],nextTrip:1,
+    routeAvailable:{ferry:0,causeway:0},status:'building',seen:{},commands:[],metrics:{idleNoPower:0,idleFull:0,peakStock:0,departures:0},events:[]};
+}
+function assertState(s){
+  if(s.version!==1||s.contract!==CONTRACT.id)throw Error('Unsupported save');
+  for(const k of ['tick','budget','raw','finished','delivered','produced','energy','energyMade','energyUsed','energySpilled','nextTrip'])
+    if(!integer(s[k],0,100000))throw Error('Invalid state '+k);
+  if(s.tick>CONTRACT.deadline||s.budget>CONTRACT.budget||s.tools.length>Object.keys(TOOLS).length||new Set(s.tools).size!==s.tools.length||s.tools.some(x=>!Object.hasOwn(TOOLS,x)))throw Error('Invalid tools/budget');
+  const spent=s.tools.reduce((a,x)=>a+TOOLS[x].cost,0);
+  if(s.budget!==CONTRACT.budget-spent)throw Error('Budget conservation');
+  if(s.energy>(s.tools.includes('capacitor')?20:0))throw Error('Energy capacity');
+  if(s.energyMade!==s.energyUsed+s.energySpilled+s.energy)throw Error('Energy conservation');
+  if(s.finished>(s.tools.includes('buffer')?14:2))throw Error('Buffer capacity');
+  if(!['building','running','won','failed'].includes(s.status)||s.trips.length>4||s.commands.length>200)throw Error('State limit/status');
+  let travelling=0; const tripIds=new Set();
+  for(const t of s.trips){
+    if(!integer(t.id,1,s.nextTrip-1)||tripIds.has(t.id)||!['ferry','causeway'].includes(t.route)||!s.tools.includes(t.route)||!integer(t.amount,1,2)||!integer(t.arrives,s.tick+1,CONTRACT.deadline+10))throw Error('Invalid transit');
+    tripIds.add(t.id);travelling+=t.amount;
+  }
+  if(s.raw+s.finished+s.delivered+travelling!==CONTRACT.raw)throw Error('Material conservation');
+  if(s.produced!==CONTRACT.raw-s.raw)throw Error('Production accounting');
+  for(const route of ['ferry','causeway'])if(!integer(s.routeAvailable[route],0,CONTRACT.deadline+10))throw Error('Invalid route availability');
+  if(s.status==='won'&&s.delivered<CONTRACT.target)throw Error('Invalid win');
+  if(s.status==='failed'&&s.tick!==CONTRACT.deadline)throw Error('Invalid failure');
+  return true;
+}
+const event=(s,type,extra={})=>{s.events.push({tick:s.tick,type,...extra});s.events=s.events.slice(-8);};
+function command(input,cmd){
+  assertState(input);
+  if(!cmd||typeof cmd!=='object'||Array.isArray(cmd)||typeof cmd.id!=='string'||!/^[-A-Za-z0-9_]{1,64}$/.test(cmd.id)||!integer(cmd.at,0,CONTRACT.deadline))return {state:input,ok:false,error:'Invalid command time/id'};
+  const body=JSON.stringify(cmd);
+  if(Object.hasOwn(input.seen,cmd.id))return input.seen[cmd.id]===body?{state:input,ok:true,replayed:true}:{state:input,ok:false,error:'Command id conflict'};
+  if(cmd.at!==input.tick)return {state:input,ok:false,error:'Invalid command time'};
+  const expected=cmd.type==='build'?['at','id','tool','type']:['at','id','type'];
+  if(Object.keys(cmd).sort().join(',')!==expected.sort().join(','))return {state:input,ok:false,error:'Unsupported command fields'};
+  if(input.commands.length>=200||['won','failed'].includes(input.status))return {state:input,ok:false,error:'Run is closed'};
+  const s=clone(input);
+  if(cmd.type==='build'){
+    if(!Object.hasOwn(TOOLS,cmd.tool)||s.tools.includes(cmd.tool))return {state:input,ok:false,error:'Unknown/already built tool'};
+    if(s.budget<TOOLS[cmd.tool].cost)return {state:input,ok:false,error:'Not enough budget'};
+    s.budget-=TOOLS[cmd.tool].cost;s.tools.push(cmd.tool);s.tools.sort();event(s,'built',{tool:cmd.tool});
+  }else if(cmd.type==='start'){
+    if(s.status!=='building'||!s.tools.some(x=>['ferry','causeway'].includes(x)))return {state:input,ok:false,error:'Build a delivery route first'};
+    s.status='running';event(s,'started');
+  }else return {state:input,ok:false,error:'Unknown command'};
+  Object.defineProperty(s.seen,cmd.id,{value:body,enumerable:true,writable:true,configurable:true});
+  s.commands.push(clone(cmd));assertState(s);
+  return {state:s,ok:true,replayed:false};
+}
+function step(input){
+  assertState(input);if(input.status!=='running')return input;
+  const s=clone(input),forecast=tide(s.tick),cap=s.tools.includes('buffer')?14:2;
+  // Stable phase order: arrivals -> power -> production -> departures -> time.
+  // Departures consume inventory exactly once; in-flight packets own their material.
+  const due=s.trips.filter(t=>t.arrives<=s.tick+1).sort((a,b)=>a.id-b.id);
+  s.trips=s.trips.filter(t=>t.arrives>s.tick+1);
+  for(const t of due){s.delivered+=t.amount;event(s,'arrived',{route:t.route,amount:t.amount});}
+  let available=forecast.power+s.energy;s.energyMade+=forecast.power;
+  const rate=s.tools.includes('burst')?2:1;
+  let made=0;
+  for(let i=0;i<rate;i++){
+    if(s.raw===0)break;
+    if(s.finished>=cap){s.metrics.idleFull++;break;}
+    if(available<2){s.metrics.idleNoPower++;break;}
+    available-=2;s.energyUsed+=2;s.raw--;s.finished++;s.produced++;made++;
+  }
+  if(made)event(s,'produced',{amount:made});
+  s.energy=Math.min(available,s.tools.includes('capacitor')?20:0);s.energySpilled+=available-s.energy;
+  s.metrics.peakStock=Math.max(s.metrics.peakStock,s.finished);
+  // Alphabetical arbitration is explicit, stable and independent of build order.
+  for(const route of ['causeway','ferry']){
+    if(!s.tools.includes(route)||s.routeAvailable[route]>s.tick||s.finished===0)continue;
+    if((route==='ferry'&&forecast.level!=='high')||(route==='causeway'&&forecast.level!=='low'))continue;
+    const amount=Math.min(s.finished,route==='ferry'?2:1),duration=route==='ferry'?2:3;
+    s.finished-=amount;s.trips.push({id:s.nextTrip++,route,amount,arrives:s.tick+duration});
+    s.routeAvailable[route]=s.tick+(route==='ferry'?3:1);s.metrics.departures++;event(s,'departed',{route,amount});
+  }
+  s.tick++;
+  if(s.delivered>=CONTRACT.target){s.status='won';event(s,'won');}
+  else if(s.tick>=CONTRACT.deadline){s.status='failed';event(s,'deadline');}
+  assertState(s);return s;
+}
+function advance(state,count){
+  if(!integer(count,0,10000))throw Error('Invalid tick count');
+  for(let i=0;i<count&&state.status==='running';i++)state=step(state);
+  return state;
+}
+function replay(log,toTick=CONTRACT.deadline){
+  if(!Array.isArray(log)||log.length>200||!integer(toTick,0,CONTRACT.deadline))throw Error('Invalid replay');
+  let s=newState(),last=0;
+  for(const cmd of log){
+    if(!integer(cmd.at,last,toTick))throw Error('Replay command ordering');
+    if(cmd.at>s.tick){s=advance(s,cmd.at-s.tick);if(s.tick!==cmd.at)throw Error('Command beyond end');}
+    const result=command(s,cmd);if(!result.ok)throw Error(result.error);s=result.state;last=cmd.at;
+  }
+  return advance(s,Math.max(0,toTick-s.tick));
+}
+const DEMOS=Object.freeze({
+  steady:{label:'Store energy',tools:['capacitor','ferry'],description:'Bank energy while the current flows; keep producing as the ferry window opens.'},
+  burst:{label:'Batch & buffer',tools:['buffer','burst','ferry'],description:'Make more during the current, then queue packets for the high-water ferry.'},
+  low:{label:'Low-water route',tools:['buffer','causeway'],description:'Store packets and send them along the exposed causeway at low water.'}
+});
+function demoLog(name){
+  if(!Object.hasOwn(DEMOS,name))throw Error('Unknown demo');
+  return [...DEMOS[name].tools.map((tool,i)=>({id:name+'-'+i,at:0,type:'build',tool})),{id:name+'-start',at:0,type:'start'}];
+}
+
+const $=id=>document.getElementById(id),board=$('board'),ctx=board.getContext('2d');
+let state=newState(),paused=true,blocked=false,lastTick=performance.now(),saving=Promise.resolve(),id=0;
+const key='tidal-logistics-proof-v1',previous=key+'-previous';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;$('motion').checked=reduced;
+const checksum=async value=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value))))].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function decode(value){const data=JSON.parse(value);if(data.format!==1||await checksum(data.state)!==data.sha256)throw Error('Save checksum failed');assertState(data.state);if(JSON.stringify(replay(data.state.commands,data.state.tick))!==JSON.stringify(data.state))throw Error('Replay does not match saved run');return data.state;}
+function persist(){const snapshot=JSON.parse(JSON.stringify(state));saving=saving.then(async()=>{
+  if(blocked)return;
+  const old=localStorage.getItem(key);if(old){await decode(old);localStorage.setItem(previous,old);}
+  localStorage.setItem(key,JSON.stringify({format:1,sha256:await checksum(snapshot),state:snapshot}));$('saved').textContent='Saved at tide tick '+snapshot.tick+'.';
+}).catch(e=>{paused=true;blocked=true;$('recovery').classList.add('active');$('recovery').textContent='Save paused: '+e.message+'. Your existing data has been kept. Use New design to archive it and begin a separate run.';update();});}
+async function load(){
+  const primary=localStorage.getItem(key),backup=localStorage.getItem(previous);if(!primary&&!backup)return;
+  for(const [text,isBackup] of [[primary,false],[backup,true]]){
+    if(!text)continue;try{state=await decode(text);paused=true;if(isBackup){localStorage.setItem(key,text);$('feedback').textContent='Recovered the previous checkpoint. The damaged copy is kept in an archive.';if(primary)localStorage.setItem(key+'-damaged-'+Date.now(),primary);}
+      $('saved').textContent='Restored at tide tick '+state.tick+'. Press Resume to continue.';
+      if(!isBackup)$('feedback').textContent='Restored your design. Resume the workshop or advance one tide tick.';
+      return;}catch{}
+  }
+  blocked=true;$('recovery').classList.add('active');$('recovery').textContent='Both save copies need review. They have been preserved. New design archives them before starting a separate run.';
+}
+function update(){
+  $('budget').textContent=state.budget;$('energy').textContent=state.energy;$('stock').textContent=state.finished+' / '+(state.tools.includes('buffer')?14:2);$('time').textContent=CONTRACT.deadline-state.tick;$('delivered').textContent=state.delivered;
+  const running=state.status==='running';$('start').disabled=blocked||state.status!=='building'||!state.tools.some(x=>['ferry','causeway'].includes(x));$('pause').disabled=blocked||!running;$('pause').textContent=paused?'Resume':'Pause';$('step').disabled=blocked||!running||!paused;
+  for(const b of document.querySelectorAll('[data-tool]')){const built=state.tools.includes(b.dataset.tool);b.setAttribute('aria-pressed',String(built));b.disabled=blocked||built||state.budget<TOOLS[b.dataset.tool].cost||['won','failed'].includes(state.status);b.querySelector('.cost').textContent=built?'Built':TOOLS[b.dataset.tool].cost;}
+  document.querySelectorAll('.phase').forEach((e,i)=>e.classList.toggle('current',i===state.tick%24));
+  const t=tide(state.tick);$('scene-note').textContent=state.status==='building'?'Build a route, then send the first crates.':t.level.charAt(0).toUpperCase()+t.level.slice(1)+' water · '+(t.power?'Current flowing':'Current resting');
+  if(state.status==='won'){$('feedback').className='feedback result';$('feedback').textContent='Delivered! '+state.delivered+' crates in '+state.tick+' ticks. Build cost '+(CONTRACT.budget-state.budget)+' / '+CONTRACT.budget+'. Try a different design.';paused=true;}
+  else if(state.status==='failed'){$('feedback').className='feedback';$('feedback').textContent='The delivery window closed at '+state.delivered+' / '+CONTRACT.target+'. Try a buffer or energy bank, or switch the route.';paused=true;}
+}
+function send(type,tool){const cmd={id:'ui-'+Date.now()+'-'+id++,at:state.tick,type,...(tool?{tool}:{})};const result=command(state,cmd);if(result.ok){state=result.state;persist();$('feedback').textContent=tool?'Built '+document.querySelector('[data-tool="'+tool+'"]').querySelector('strong').textContent+'.':'Your workshop is running.';}else $('feedback').textContent=result.error;update();}
+function archive(){const data={primary:localStorage.getItem(key),previous:localStorage.getItem(previous)};if(data.primary||data.previous)localStorage.setItem(key+'-archive-'+Date.now(),JSON.stringify(data));}
+function reset(){try{archive();localStorage.removeItem(key);localStorage.removeItem(previous);state=newState();paused=true;blocked=false;$('recovery').classList.remove('active');$('feedback').className='feedback';$('feedback').textContent='First, choose how your crates cross the channel.';persist();update();}catch(e){$('feedback').textContent='Could not archive the old run: '+e.message;}}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>send('build',b.dataset.tool));
+$('start').onclick=()=>{send('start');if(state.status==='running'){paused=false;lastTick=performance.now();update();}};
+$('pause').onclick=()=>{paused=!paused;lastTick=performance.now();persist();update();};
+$('step').onclick=()=>{state=step(state);persist();update();};$('reset').onclick=reset;
+document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>{reset();if(blocked)return;state=replay(demoLog(b.dataset.demo),0);paused=true;$('feedback').textContent=DEMOS[b.dataset.demo].description;persist();update();});
+for(let i=0;i<24;i++){const t=tide(i),e=document.createElement('div');e.className='phase '+t.level+(t.power?' flow':'');e.title='Tick '+i+': '+t.level+' water, power '+t.power;$('forecast').append(e);}
+function roundRect(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
+function text(str,x,y,size=14,color='#18494d',align='center'){ctx.font='600 '+size+'px system-ui';ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(str,x,y);}
+function island(x,y,w,h){ctx.save();ctx.shadowColor='#013e5677';ctx.shadowBlur=22;ctx.shadowOffsetY=16;roundRect(x,y+15,w,h,48,'#765e3d');ctx.shadowColor='transparent';roundRect(x-5,y+2,w+10,h,48,'#dbbd88');roundRect(x+6,y-5,w-12,h-4,40,'#b7d69f');ctx.restore();}
+function crate(x,y,size=13){roundRect(x-size/2,y-size/2,size,size,2,'#de9657','#7b5935');ctx.strokeStyle='#ffca83';ctx.beginPath();ctx.moveTo(x-size*.35,y);ctx.lineTo(x+size*.35,y);ctx.moveTo(x,y-size*.35);ctx.lineTo(x,y+size*.35);ctx.stroke();}
+function mobileScene(now,t){
+  const sea=ctx.createLinearGradient(0,0,390,340);sea.addColorStop(0,'#16949a');sea.addColorStop(1,'#145874');ctx.fillStyle=sea;ctx.fillRect(0,0,390,340);
+  ctx.strokeStyle='#b5ffff20';ctx.lineWidth=2;for(let y=25;y<340;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.bezierCurveTo(80,y-10,230,y+12,390,y);ctx.stroke();}
+  island(21,87,147,147);island(237,107,133,149);
+  roundRect(62,119,63,49,10,'#397b77');roundRect(56,109,75,17,5,'#f0d38c');
+  text('WORKSHOP',96,100,14);text('Raw '+state.raw,96,215,14);
+  roundRect(273,142,66,61,8,'#e4c58a');roundRect(267,131,78,16,5,'#cc7550');roundRect(294,167,23,35,3,'#477470');
+  text('HARBOR',303,123,14);text(state.delivered+' / '+CONTRACT.target,306,231,19);
+  roundRect(158,166,18,13,2,'#8c6b43');roundRect(231,179,18,13,2,'#8c6b43');
+  for(let i=0;i<Math.min(state.finished,6);i++)crate(136+(i%2)*13,169-Math.floor(i/2)*13,11);
+  if(state.tools.includes('capacitor')){roundRect(40,171,20,31,4,'#264f56');roundRect(43,198-state.energy*1.1,14,state.energy*1.1,2,'#ffd26e');}
+  if(state.tools.includes('buffer'))roundRect(114,186,29,23,5,'#b87b4c');
+  if(state.tools.includes('ferry')){ctx.setLineDash([3,5]);ctx.lineWidth=2;ctx.strokeStyle='#d6fae9';ctx.beginPath();ctx.moveTo(176,174);ctx.lineTo(231,185);ctx.stroke();ctx.setLineDash([]);text(t.level==='high'?'FERRY OPEN':'WAITING',203,159,12,'#f5f7dd');}
+  if(state.tools.includes('causeway')){ctx.setLineDash([7,4]);ctx.lineWidth=9;ctx.strokeStyle=t.level==='low'?'#dac38b':'#86bcb47a';ctx.beginPath();ctx.moveTo(161,223);ctx.bezierCurveTo(199,283,243,291,257,244);ctx.stroke();ctx.setLineDash([]);text(t.level==='low'?'CAUSEWAY OPEN':'SUBMERGED',208,306,13,'#f1f7df');}
+  for(const trip of state.trips){const duration=trip.route==='ferry'?2:3,p=Math.max(0,Math.min(1,(state.tick-trip.arrives+duration)/duration));const x=trip.route==='ferry'?176+55*p:164+93*p,y=trip.route==='ferry'?175+10*p:224+Math.sin(p*Math.PI)*50+20*p;
+    roundRect(x-9,y-6,18,12,4,'#f1d5a3');crate(x,y-4,8);}
+  if(state.status==='won'){roundRect(60,44,270,34,12,'#e7f0c9');text('DELIVERY COMPLETE',195,67,16,'#285d47');}
+}
+function render(now){
+  const width=board.clientWidth,height=board.clientHeight,dpr=Math.min(devicePixelRatio||1,2);if(board.width!==Math.round(width*dpr)||board.height!==Math.round(height*dpr)){board.width=Math.round(width*dpr);board.height=Math.round(height*dpr);}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const t=tide(state.tick),still=$('motion').checked,anim=still?0:now/1000;
+  if(width<620){ctx.scale(width/390,height/340);mobileScene(now,t);requestAnimationFrame(render);return;}
+  ctx.scale(width/900,height/510);
+  const sea=ctx.createLinearGradient(0,0,900,510);sea.addColorStop(0,'#16949a');sea.addColorStop(1,'#145874');ctx.fillStyle=sea;ctx.fillRect(0,0,900,510);
+  ctx.strokeStyle='#b5ffff20';ctx.lineWidth=2;for(let y=60;y<530;y+=42){ctx.beginPath();for(let x=-40;x<940;x+=12){const yy=y+Math.sin(x/68+anim*.4+y)*6;x===-40?ctx.moveTo(x,yy):ctx.lineTo(x,yy);}ctx.stroke();}
+  island(70,145,305,230);island(645,166,190,196);
+  // Belt inside the workshop island: visible packets correspond to stock.
+  roundRect(147,259,185,32,10,'#5d6e65');for(let x=160;x<330;x+=16){ctx.strokeStyle='#91a092';ctx.beginPath();ctx.moveTo(x,264);ctx.lineTo(x,286);ctx.stroke();}
+  roundRect(115,230,66,77,9,'#ac794b');roundRect(106,216,83,27,7,'#e3be78');crate(144,249,22);text('RAW',148,330,13);text(String(state.raw),148,349,16);
+  roundRect(209,185,100,82,12,'#387b77');roundRect(214,166,90,30,9,'#f1da9b');roundRect(275,156,15,35,3,'#835b43');
+  ctx.save();ctx.translate(257,226);ctx.rotate(t.power&&!paused&&!still?anim:0);ctx.fillStyle='#d8a86b';for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(-3,-25,6,12);}ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);ctx.fill();ctx.fillStyle='#2c4e50';ctx.beginPath();ctx.arc(0,0,7,0,Math.PI*2);ctx.fill();ctx.restore();
+  text(state.tools.includes('burst')?'FAST WORKSHOP':'WORKSHOP',261,149,13,'#173c3e');
+  roundRect(333,265,56,28,3,'#8c6b43');roundRect(641,265,36,28,3,'#8c6b43');
+  for(let i=0;i<Math.min(state.finished,14);i++)crate(326+(i%3)*17,247-Math.floor(i/3)*16,13);
+  if(state.tools.includes('buffer')){roundRect(284,320,72,52,7,'#b97c49');roundRect(280,312,80,16,4,'#f0ce89');text('BUFFER',321,392,12,'#edf7e5');}
+  if(state.tools.includes('capacitor')){roundRect(195,320,38,54,7,'#335c5e');roundRect(199,325,30,44,4,'#86d9bc');roundRect(200,368-state.energy*1.9,28,state.energy*1.9,3,'#ffd16e');text('ENERGY',214,392,12,'#edf7e5');}
+  roundRect(696,207,92,90,11,'#e5c58b');roundRect(687,194,110,27,8,'#cc7550');roundRect(722,249,39,48,4,'#537772');text('HARBOR',743,326,13);text(state.delivered+' / '+CONTRACT.target,743,347,18);
+  if(state.tools.includes('causeway')){ctx.setLineDash([11,6]);ctx.lineWidth=18;ctx.strokeStyle=t.level==='low'?'#d5bf87':'#80beb877';ctx.beginPath();ctx.moveTo(376,348);ctx.quadraticCurveTo(491,413,652,340);ctx.stroke();ctx.setLineDash([]);text(t.level==='low'?'CAUSEWAY OPEN':'CAUSEWAY SUBMERGED',499,435,12,'#edf7e5');}
+  if(state.tools.includes('ferry')){ctx.setLineDash([4,7]);ctx.lineWidth=2;ctx.strokeStyle='#baf2e48a';ctx.beginPath();ctx.moveTo(389,277);ctx.lineTo(641,277);ctx.stroke();ctx.setLineDash([]);text(t.level==='high'?'FERRY OPEN':'FERRY WAITING',508,241,12,'#edf7e5');}
+  for(const trip of state.trips){const duration=trip.route==='ferry'?2:3,p=Math.max(0,Math.min(1,(state.tick-(trip.arrives-duration))/duration));const x=389+(641-389)*p,y=trip.route==='ferry'?282:352+Math.sin(p*Math.PI)*38;
+    if(trip.route==='ferry'){ctx.beginPath();ctx.moveTo(x-24,y-6);ctx.lineTo(x+24,y-6);ctx.lineTo(x+16,y+12);ctx.lineTo(x-16,y+12);ctx.closePath();ctx.fillStyle='#f4dfab';ctx.fill();roundRect(x-13,y-26,26,23,4,'#d77950');crate(x,y-9,12);}else{roundRect(x-13,y-8,26,16,4,'#f0d59b');crate(x,y-6,11);}}
+  text('CURRENT',63,442,11,'#bce7d9');for(let i=0;i<3;i++){roundRect(46+i*15,451,9,7+i*5,2,t.power?'#ffd273':'#589cab');}
+  if(state.status==='won'){roundRect(298,57,310,57,18,'#edf5cf');text('DELIVERY COMPLETE',453,93,21,'#245d46');}
+  requestAnimationFrame(render);
+}
+function clock(now){if(!paused&&!blocked&&state.status==='running'&&!document.hidden){const delay=Number($('speed').value);if(now-lastTick>=delay){state=step(state);lastTick=now;persist();update();}}else lastTick=now;requestAnimationFrame(clock);}
+await load();update();requestAnimationFrame(render);requestAnimationFrame(clock);
+
+</script></body></html>
