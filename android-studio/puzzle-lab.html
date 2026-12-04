@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KnotPop &amp; Prism Logic — Interactive Browser Puzzle Lab · Lucci Digital Studio</title>
+  <meta name="description" content="Play interactive browser prototypes of KnotPop Ribbon Untangle and Prism Mirror Beam Garden by Lucci Digital Studio.">
+  <style>
+    :root { --bg:#0f0c20; --card:#1b1536; --ink:#f6f4ff; --muted:#b8b0d8; --accent:#8b6dff; --mint:#3fe0b5; --border:#332a60; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:980px; margin:0 auto; padding:26px 20px 60px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+    header a { color:var(--mint); text-decoration:none; font-weight:700; font-size:14px; }
+    .panel { margin-top:26px; display:grid; grid-template-columns:1fr 400px; gap:28px; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:24px; padding:28px; }
+    h1 { margin:8px 0 12px; font-size:clamp(26px,4vw,36px); line-height:1.15; }
+    p { margin:0 0 16px; color:var(--muted); font-size:15px; }
+    .tabs { display:flex; gap:10px; margin:16px 0; flex-wrap:wrap; }
+    .tabs button { padding:10px 16px; border-radius:10px; border:1px solid var(--border); background:#251d49; color:#fff; font-weight:700; cursor:pointer; }
+    .tabs button.active { background:var(--accent); border-color:#b19dff; }
+    .cta { display:inline-block; margin-top:10px; padding:13px 20px; border-radius:12px; background:linear-gradient(135deg,#7c5cff,#5637e6); color:#fff; text-decoration:none; font-weight:700; font-size:14px; }
+    .stage { background:#120e28; border:1px solid var(--border); border-radius:18px; padding:14px; text-align:center; }
+    canvas { width:100%; max-width:368px; height:auto; border-radius:12px; touch-action:none; cursor:pointer; display:block; margin:0 auto; }
+    .status { margin-top:10px; font-size:13px; color:var(--mint); font-weight:700; min-height:22px; }
+    @media (max-width:820px) { .panel { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="/android-studio/">← Back to Lucci Digital Studio (11 Apps)</a>
+      <a href="/vela-playtest/">🚀 Join Vela 14-Day Google Play Beta →</a>
+    </header>
+
+    <section class="panel">
+      <div>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab</span>
+        <h1>KnotPop &amp; Prism Logic Preview</h1>
+        <p>Try two of our upcoming Android puzzle releases directly in your browser. Both native Android App Bundles (v0.3.0) are signed, 16 KB page-size aligned, and run 100% offline.</p>
+        <div class="tabs">
+          <button type="button" id="btn-knot" class="active">1. KnotPop Untangle</button>
+          <button type="button" id="btn-prism">2. Prism Mirror Beam</button>
+          <button type="button" id="btn-reset" style="background:transparent;color:var(--mint)">↻ New Puzzle</button>
+        </div>
+        <p id="mode-desc">Drag the glowing charms onto different pins until zero ribbons cross each other!</p>
+        <a class="cta" href="/vela-playtest/">🎮 Also Try Vela Mini Games + Get Free Google Play Pass</a>
+      </div>
+
+      <div class="stage">
+        <canvas id="lab-canvas" width="360" height="360" aria-label="Puzzle canvas"></canvas>
+        <div class="status" id="lab-status">Crossings remaining: checking...</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+  (() => {
+    const canvas = document.getElementById('lab-canvas');
+    const ctx = canvas.getContext('2d');
+    const statusEl = document.getElementById('lab-status');
+    const descEl = document.getElementById('mode-desc');
+    const btnKnot = document.getElementById('btn-knot');
+    const btnPrism = document.getElementById('btn-prism');
+    const btnReset = document.getElementById('btn-reset');
+
+    let mode = 'knot';
+    let dragging = -1;
+
+    // KnotPop: 6 nodes connected in a cycle + chord, placed to guarantee initial crossings
+    let nodes = [];
+    const edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,3],[1,4]];
+    const charmColors = ['#ff65a3','#3fe0b5','#7c6cff','#ffc24b','#5cc8ff','#ff8552'];
+
+    function initKnot() {
+      const order = [0, 3, 1, 4, 2, 5];
+      nodes = order.map((idx, i) => {
+        const ang = (i / 6) * Math.PI * 2 + (Math.random() * 0.25);
+        return { x: 180 + Math.cos(ang) * 122, y: 180 + Math.sin(ang) * 122, c: charmColors[idx] };
+      });
+    }
+
+    function ccw(A, B, C) {
+      return (C.y - A.y) * (B.x - A.x) > (B.y - A.y) * (C.x - A.x);
+    }
+    function segCross(e1, e2) {
+      if (e1[0] === e2[0] || e1[0] === e2[1] || e1[1] === e2[0] || e1[1] === e2[1]) return false;
+      const A = nodes[e1[0]], B = nodes[e1[1]], C = nodes[e2[0]], D = nodes[e2[1]];
+      return (ccw(A,C,D) !== ccw(B,C,D)) && (ccw(A,B,C) !== ccw(A,B,D));
+    }
+    function countCrossings() {
+      let c = 0;
+      for (let i = 0; i < edges.length; i++) {
+        for (let j = i + 1; j < edges.length; j++) {
+          if (segCross(edges[i], edges[j])) c++;
+        }
+      }
+      return c;
+    }
+
+    // Prism Beam Garden: 5x5 grid, laser enters from (0,2) heading East, hit crystal target!
+    let mirrors = []; // 0 = empty, 1 = '/' mirror, 2 = '\' mirror, 3 = target crystal
+    let prismSolved = false;
+    function initPrism() {
+      mirrors = Array.from({ length: 25 }, () => 0);
+      // Pre-place rotatable mirrors so rotating them guides beam from (col=0,row=2) -> (col=4,row=0)
+      mirrors[2 * 5 + 1] = 2; // user taps to flip between / (1) and \ (2)
+      mirrors[0 * 5 + 1] = 2;
+      mirrors[0 * 5 + 3] = 1;
+      mirrors[3 * 5 + 3] = 2;
+      mirrors[3 * 5 + 4] = 3; // Target crystal at (col=4, row=3)
+      prismSolved = false;
+    }
+
+    function traceBeam() {
+      let c = -1, r = 2, dc = 1, dr = 0;
+      const pts = [{ x: 18, y: 30 + 2 * 60 + 30 }];
+      prismSolved = false;
+      for (let step = 0; step < 32; step++) {
+        c += dc; r += dr;
+        if (c < 0 || c >= 5 || r < 0 || r >= 5) {
+          pts.push({ x: 30 + c * 60 + 30, y: 30 + r * 60 + 30 });
+          break;
+        }
+        pts.push({ x: 30 + c * 60 + 30, y: 30 + r * 60 + 30 });
+        const cell = mirrors[r * 5 + c];
+        if (cell === 3) { prismSolved = true; break; }
+        if (cell === 1) { // '/' mirror: (1,0)->(0,-1), (-1,0)->(0,1), (0,1)->(-1,0), (0,-1)->(1,0)
+          const ndc = -dr, ndr = -dc;
+          dc = ndc; dr = ndr;
+        } else if (cell === 2) { // '\' mirror: (1,0)->(0,1), (-1,0)->(0,-1), (0,1)->(1,0), (0,-1)->(-1,0)
+          const ndc = dr, ndr = dc;
+          dc = ndc; dr = ndr;
+        }
+      }
+      return pts;
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (cx - rect.left) * (360 / rect.width), y: (cy - rect.top) * (360 / rect.height) };
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      const p = getPos(e);
+      if (mode === 'knot') {
+        dragging = nodes.findIndex(n => Math.hypot(n.x - p.x, n.y - p.y) < 26);
+      } else {
+        const col = Math.floor((p.x - 30) / 60);
+        const row = Math.floor((p.y - 30) / 60);
+        if (col >= 0 && col < 5 && row >= 0 && row < 5) {
+          const idx = row * 5 + col;
+          if (mirrors[idx] === 1) mirrors[idx] = 2;
+          else if (mirrors[idx] === 2) mirrors[idx] = 1;
+          else if (mirrors[idx] === 0) mirrors[idx] = 1;
+        }
+      }
+      draw();
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (mode !== 'knot' || dragging < 0) return;
+      const p = getPos(e);
+      nodes[dragging].x = Math.max(28, Math.min(332, p.x));
+      nodes[dragging].y = Math.max(28, Math.min(332, p.y));
+      draw();
+    });
+    window.addEventListener('pointerup', () => { dragging = -1; });
+
+    function draw() {
+      ctx.fillStyle = '#140f2d';
+      ctx.fillRect(0, 0, 360, 360);
+
+      if (mode === 'knot') {
+        const crossCount = countCrossings();
+        edges.forEach((e, idx) => {
+          let crossed = false;
+          for (let j = 0; j < edges.length; j++) {
+            if (idx !== j && segCross(e, edges[j])) { crossed = true; break; }
+          }
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = crossed ? '#ff5978' : '#3fe0b5';
+          ctx.beginPath();
+          ctx.moveTo(nodes[e[0]].x, nodes[e[0]].y);
+          ctx.lineTo(nodes[e[1]].x, nodes[e[1]].y);
+          ctx.stroke();
+        });
+        nodes.forEach(n => {
+          ctx.fillStyle = n.c;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, 17, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        });
+        statusEl.textContent = crossCount === 0
+          ? '🎉 Untangled! Zero crossings — KnotPop solved!'
+          : `Ribbon crossings remaining: ${crossCount}`;
+      } else {
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            const x = 30 + c * 60, y = 30 + r * 60;
+            ctx.strokeStyle = '#2d2457';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x + 2, y + 2, 56, 56);
+            const cell = mirrors[r * 5 + c];
+            if (cell === 1 || cell === 2) {
+              ctx.strokeStyle = '#a992ff';
+              ctx.lineWidth = 5;
+              ctx.beginPath();
+              if (cell === 1) { ctx.moveTo(x + 14, y + 46); ctx.lineTo(x + 46, y + 14); }
+              else { ctx.moveTo(x + 14, y + 14); ctx.lineTo(x + 46, y + 46); }
+              ctx.stroke();
+            } else if (cell === 3) {
+              ctx.fillStyle = '#ffd257';
+              ctx.beginPath();
+              ctx.arc(x + 30, y + 30, 14, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+        const pts = traceBeam();
+        ctx.strokeStyle = prismSolved ? '#3fe0b5' : '#5ce1ff';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        pts.forEach((pt, i) => { if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+        ctx.stroke();
+        statusEl.textContent = prismSolved
+          ? '✨ Crystal Illuminated! Beam Garden stage cleared!'
+          : 'Tap any tile or purple mirror (/ or \\) to guide the cyan beam into the gold crystal!';
+      }
+    }
+
+    btnKnot.addEventListener('click', () => {
+      mode = 'knot';
+      btnKnot.classList.add('active');
+      btnPrism.classList.remove('active');
+      descEl.textContent = 'Drag the glowing charms until zero ribbons cross each other!';
+      draw();
+    });
+    btnPrism.addEventListener('click', () => {
+      mode = 'prism';
+      btnPrism.classList.add('active');
+      btnKnot.classList.remove('active');
+      descEl.textContent = 'Tap tiles to place or flip mirrors (/ and \\) and steer the laser into the golden crystal!';
+      draw();
+    });
+    btnReset.addEventListener('click', () => {
+      if (mode === 'knot') initKnot(); else initPrism();
+      draw();
+    });
+
+    initKnot();
+    initPrism();
+    draw();
+  })();
+  </script>
+</body>
+</html>
