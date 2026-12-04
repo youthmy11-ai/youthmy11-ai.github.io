@@ -112,6 +112,18 @@
         <div id="tc-tap-out" class="statbox">Tap the pad above 3+ times to log average input delta & jitter.</div>
         <a class="btn" href="/android-studio/apps/tamchuan.html">View TamChuan Android App Specs →</a>
       </section>
+
+      <!-- 4. Lucci QR & Link Studio -->
+      <section class="card">
+        <span class="badge">com.tungocnhan.qrstudio · Zero-Internet Link Cleaner</span>
+        <h2 style="margin:0;font-size:20px">🔗 Lucci Tracking-Link Sanitizer</h2>
+        <div>
+          <label for="qr-url">Paste Dirty URL (with utm_*, fbclid, gclid, si...)</label>
+          <input id="qr-url" value="https://play.google.com/store/apps/details?id=com.vela.arcade&utm_source=reddit&fbclid=IwAR998877&hl=en" oninput="cleanLinkPreview()" />
+        </div>
+        <div id="qr-clean-out" class="statbox"></div>
+        <a class="btn" href="/android-studio/apps/qrstudio.html">View Lucci QR Studio Android Specs →</a>
+      </section>
     </div>
 
     <div class="cta-banner">
@@ -202,6 +214,32 @@
           `Samples: <strong>${diffs.length}</strong> · Avg Interval: <strong>${avg.toFixed(1)} ms</strong> · Fastest Delta: <strong style="color:#10b981">${min.toFixed(1)} ms</strong>`;
       }
     }
+
+    function cleanLinkPreview() {
+      const raw = (document.getElementById("qr-url").value || "").trim();
+      const box = document.getElementById("qr-clean-out");
+      try {
+        const u = new URL(raw);
+        const badSet = new Set(["fbclid","gclid","dclid","msclkid","ttclid","twclid","igshid","mc_cid","mc_eid","spm","si"]);
+        let removed = 0;
+        for (const k of Array.from(u.searchParams.keys())) {
+          if (k.toLowerCase().startsWith("utm_") || badSet.has(k.toLowerCase())) {
+            u.searchParams.delete(k);
+            removed++;
+          }
+        }
+        const warns = [];
+        if (u.protocol === "http:") warns.push("⚠ Unencrypted HTTP");
+        if (u.hostname.includes("xn--")) warns.push("⚠ Punycode xn-- host");
+        if (u.username) warns.push("⚠ Contains @ userinfo");
+        box.innerHTML =
+          `<div>Stripped: <strong style="color:#10b981">${removed} tracking parameter(s)</strong> ${warns.length ? "· <span style='color:#f59e0b'>" + warns.join(", ") + "</span>" : "· <span style='color:#38bdf8'>✓ Safe HTTPS Host</span>"}</div>` +
+          `<div style="margin-top:6px;word-break:break-all;font-family:monospace;font-size:12px;color:#cbd5e1">${u.toString()}</div>`;
+      } catch (_) {
+        box.innerHTML = `<span style="color:#94a3b8">Enter a full http:// or https:// URL above to inspect &amp; strip trackers offline.</span>`;
+      }
+    }
+    cleanLinkPreview();
   </script>
 </body>
 </html>
