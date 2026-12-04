@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Utility Lab — Daylarder, JobPocket & TamChuan Browser Preview | Lucci Digital Studio</title>
+  <meta name="description" content="Try interactive browser previews of Lucci Digital Studio's offline-first Android utilities: Daylarder Pantry Expiry Tracker, JobPocket Shift & Income Ledger, and TamChuan Display Hz & Touch Latency Bench." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/android-studio/utility-lab.html" />
+  <style>
+    :root { --bg: #0b1120; --card: #131c31; --line: #233252; --txt: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --ok: #10b981; --warn: #f59e0b; --danger: #ef4444; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--txt); line-height: 1.55; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 64px; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); color: var(--txt); background: #17233d; cursor: pointer; font-size: 14px; }
+    .btn.primary { background: linear-gradient(135deg, #6366f1, #0ea5e9); border-color: transparent; color: #fff; }
+    h1 { font-size: clamp(24px, 3.6vw, 36px); margin: 0 0 8px; }
+    .sub { color: var(--muted); max-width: 780px; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .badge { display: inline-block; font-size: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(56,189,248,.14); color: var(--accent); font-weight: 600; width: fit-content; }
+    label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--line); background: #0d1527; color: var(--txt); font-size: 14px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .list { display: flex; flex-direction: column; gap: 8px; max-height: 210px; overflow-y: auto; }
+    .item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 8px; background: #0d1527; border: 1px solid #1e2d4a; font-size: 13px; }
+    .statbox { padding: 12px; border-radius: 10px; background: #0d1527; border: 1px solid #1e2d4a; font-size: 14px; }
+    .cta-banner { margin-top: 32px; padding: 22px; border-radius: 16px; background: linear-gradient(135deg, rgba(99,102,241,.18), rgba(16,185,129,.16)); border: 1px solid rgba(56,189,248,.35); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .tap-pad { height: 120px; border-radius: 12px; border: 2px dashed var(--accent); display: flex; align-items: center; justify-content: center; text-align: center; user-select: none; cursor: pointer; background: rgba(56,189,248,.06); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="/android-studio/">← Back to 12-App Studio Hub</a>
+        <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
+        <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
+      </div>
+      <a class="btn primary" href="https://youthmy11-ai.github.io/vela-playtest/">🚀 Join Vela 14-Day Playtest (1-Tap Pass)</a>
+    </div>
+
+    <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
+    <p class="sub">Test the core offline workflows behind three of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+
+    <div class="grid">
+      <!-- 1. Daylarder Pantry -->
+      <section class="card">
+        <span class="badge">com.tungocnhan.daylarder · Pantry & Expiry</span>
+        <h2 style="margin:0;font-size:20px">🥫 Daylarder Expiry & Restock Planner</h2>
+        <div class="row">
+          <div>
+            <label for="dl-name">Pantry Item</label>
+            <input id="dl-name" value="Oat Milk Cartons" />
+          </div>
+          <div>
+            <label for="dl-days">Expires In (Days)</label>
+            <input id="dl-days" type="number" value="5" min="-30" max="730" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="dl-qty">Current Qty</label>
+            <input id="dl-qty" type="number" value="2" min="0" max="99" />
+          </div>
+          <div>
+            <label for="dl-min">Restock Threshold</label>
+            <input id="dl-min" type="number" value="3" min="1" max="50" />
+          </div>
+        </div>
+        <button class="btn primary" onclick="addPantryItem()">+ Add Item to Local Pantry</button>
+        <div id="dl-list" class="list"></div>
+        <a class="btn" href="/android-studio/apps/daylarder.html">View Daylarder Android App Specs →</a>
+      </section>
+
+      <!-- 2. JobPocket Shift & Income -->
+      <section class="card">
+        <span class="badge">com.jobpocket.app · Freelance & Shift Ledger</span>
+        <h2 style="margin:0;font-size:20px">💼 JobPocket Shift & Net Take-Home</h2>
+        <div class="row">
+          <div>
+            <label for="jp-hours">Hours Worked</label>
+            <input id="jp-hours" type="number" step="0.5" value="38.5" oninput="calcJobPocket()" />
+          </div>
+          <div>
+            <label for="jp-rate">Hourly Rate ($)</label>
+            <input id="jp-rate" type="number" step="0.5" value="24" oninput="calcJobPocket()" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="jp-exp">Direct Expenses ($)</label>
+            <input id="jp-exp" type="number" step="1" value="42" oninput="calcJobPocket()" />
+          </div>
+          <div>
+            <label for="jp-tax">Estimated Tax Reserve (%)</label>
+            <input id="jp-tax" type="number" step="1" value="18" oninput="calcJobPocket()" />
+          </div>
+        </div>
+        <div id="jp-result" class="statbox"></div>
+        <a class="btn" href="/android-studio/apps/jobpocket.html">View JobPocket Android App Specs →</a>
+      </section>
+
+      <!-- 3. TamChuan Display & Touch -->
+      <section class="card">
+        <span class="badge">com.tungocnhan.tamchuan · Display & Touch Logbook</span>
+        <h2 style="margin:0;font-size:20px">📐 TamChuan Display Hz & Tap Cadence</h2>
+        <div id="tc-specs" class="statbox">Measuring live display frame pacing...</div>
+        <div class="tap-pad" id="tc-pad" onpointerdown="recordTap(event)">
+          Tap / Click Rapidly Here<br/>to Measure Input Interval (ms)
+        </div>
+        <div id="tc-tap-out" class="statbox">Tap the pad above 3+ times to log average input delta & jitter.</div>
+        <a class="btn" href="/android-studio/apps/tamchuan.html">View TamChuan Android App Specs →</a>
+      </section>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <strong style="font-size:18px;display:block;margin-bottom:4px">🎮 Help Us Unlock Google Play Production for Vela Mini Games!</strong>
+        <span style="color:var(--muted);font-size:14px">Grab an instant 1-tap Google Play invite code (zero email form) and play Rhythm Ring, Bloom Grid & Star Drift offline.</span>
+      </div>
+      <a class="btn primary" href="https://youthmy11-ai.github.io/vela-playtest/">Claim Free 1-Tap Google Play Pass →</a>
+    </div>
+  </div>
+
+  <script>
+    const pantry = [
+      { name: "Greek Yogurt", days: 2, qty: 1, min: 2 },
+      { name: "Roasted Coffee Beans", days: 19, qty: 2, min: 1 },
+      { name: "Brown Rice (2kg)", days: 120, qty: 1, min: 2 }
+    ];
+    function renderPantry() {
+      const box = document.getElementById("dl-list");
+      box.innerHTML = pantry.map((it, idx) => {
+        const badgeColor = it.days <= 3 ? "#ef4444" : (it.days <= 7 ? "#f59e0b" : "#10b981");
+        const restock = it.qty < it.min ? " · 🛒 Restock" : "";
+        return `<div class="item">
+          <div><strong>${it.name}</strong><div style="color:#94a3b8;font-size:12px">Qty: ${it.qty} (Target ${it.min})${restock}</div></div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="color:${badgeColor};font-weight:700">${it.days}d</span>
+            <button class="btn" style="padding:4px 8px;font-size:12px" onclick="useOne(${idx})">-1</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+    function addPantryItem() {
+      const name = document.getElementById("dl-name").value.trim() || "Pantry Staple";
+      const days = parseInt(document.getElementById("dl-days").value || "7", 10);
+      const qty = parseInt(document.getElementById("dl-qty").value || "1", 10);
+      const min = parseInt(document.getElementById("dl-min").value || "2", 10);
+      pantry.unshift({ name, days, qty, min });
+      renderPantry();
+    }
+    function useOne(i) {
+      pantry[i].qty = Math.max(0, pantry[i].qty - 1);
+      renderPantry();
+    }
+    renderPantry();
+
+    function calcJobPocket() {
+      const h = parseFloat(document.getElementById("jp-hours").value || "0");
+      const r = parseFloat(document.getElementById("jp-rate").value || "0");
+      const e = parseFloat(document.getElementById("jp-exp").value || "0");
+      const t = parseFloat(document.getElementById("jp-tax").value || "0");
+      const gross = h * r;
+      const taxable = Math.max(0, gross - e);
+      const tax = taxable * (t / 100);
+      const net = taxable - tax;
+      const eff = h > 0 ? (net / h) : 0;
+      document.getElementById("jp-result").innerHTML =
+        `<div>Gross Revenue: <strong>$${gross.toFixed(2)}</strong> · Expenses: <strong>-$${e.toFixed(2)}</strong></div>` +
+        `<div>Tax Reserve (${t}%): <strong style="color:#f59e0b">-$${tax.toFixed(2)}</strong></div>` +
+        `<div style="margin-top:6px;font-size:16px">Net Take-Home: <strong style="color:#10b981">$${net.toFixed(2)}</strong> <span style="color:#94a3b8;font-size:13px">($${eff.toFixed(2)}/hr real)</span></div>`;
+    }
+    calcJobPocket();
+
+    let frames = 0, startTs = performance.now();
+    function measureHz(now) {
+      frames++;
+      if (now - startTs >= 1000) {
+        const hz = Math.round((frames * 1000) / (now - startTs));
+        document.getElementById("tc-specs").innerHTML =
+          `Screen: <strong>${window.screen.width}×${window.screen.height}</strong> (${window.devicePixelRatio || 1}x DPR) · Estimated Refresh: <strong style="color:#38bdf8">${hz} Hz</strong>`;
+        frames = 0; startTs = now;
+      }
+      requestAnimationFrame(measureHz);
+    }
+    requestAnimationFrame(measureHz);
+
+    const taps = [];
+    function recordTap(ev) {
+      ev.preventDefault();
+      const t = performance.now();
+      taps.push(t);
+      if (taps.length > 10) taps.shift();
+      if (taps.length >= 2) {
+        const diffs = [];
+        for (let i = 1; i < taps.length; i++) diffs.push(taps[i] - taps[i - 1]);
+        const avg = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+        const min = Math.min(...diffs);
+        document.getElementById("tc-tap-out").innerHTML =
+          `Samples: <strong>${diffs.length}</strong> · Avg Interval: <strong>${avg.toFixed(1)} ms</strong> · Fastest Delta: <strong style="color:#10b981">${min.toFixed(1)} ms</strong>`;
+      }
+    }
+  </script>
+</body>
+</html>
