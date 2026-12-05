@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 30-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 31-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind fifteen of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind sixteen of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -272,6 +272,19 @@
         </div>
         <div id="jwt-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
         <a class="btn" href="/android-studio/apps/jwtinspector.html">View JWT Inspector Android Specs →</a>
+      </section>
+
+      <!-- 16. Lucci Morse & NATO Signal Vault -->
+      <section class="card" id="morsevault">
+        <span class="badge">com.tungocnhan.morsevault · ITU-R Morse &amp; 700 Hz CW</span>
+        <h2 style="margin:0;font-size:20px">📡 Morse ↔ Text, NATO Phonetics &amp; CW Audio</h2>
+        <div>
+          <label for="mv-in">Text or Morse (e.g. SOS VELA 12 or ... --- ...)</label>
+          <input id="mv-in" value="SOS VELA 12" oninput="evalMorseLab()" />
+        </div>
+        <button class="btn primary" onclick="playMorseCwWeb()">🔊 Play 700 Hz CW Tone</button>
+        <div id="mv-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
+        <a class="btn" href="/android-studio/apps/morsevault.html">View Morse Vault Android Specs →</a>
       </section>
     </div>
 
@@ -695,6 +708,49 @@
       }
     }
     evalJwtLab();
+
+    const MORSE_TBL = {A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..",0:"-----",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----."};
+    const NATO_TBL = {A:"Alfa",B:"Bravo",C:"Charlie",D:"Delta",E:"Echo",F:"Foxtrot",G:"Golf",H:"Hotel",I:"India",J:"Juliett",K:"Kilo",L:"Lima",M:"Mike",N:"November",O:"Oscar",P:"Papa",Q:"Quebec",R:"Romeo",S:"Sierra",T:"Tango",U:"Uniform",V:"Victor",W:"Whiskey",X:"X-ray",Y:"Yankee",Z:"Zulu",0:"Zero",1:"One",2:"Two",3:"Three",4:"Four",5:"Five",6:"Six",7:"Seven",8:"Eight",9:"Nine"};
+    const REV_MORSE = Object.fromEntries(Object.entries(MORSE_TBL).map(([k,v]) => [v,k]));
+    function evalMorseLab() {
+      const raw = (document.getElementById("mv-in").value || "").trim();
+      const box = document.getElementById("mv-out");
+      if (/^[.\-\/\s]+$/.test(raw) && raw.length > 0) {
+        const dec = raw.split(/\s*\/\s*|\s{3,}/).map(w => w.trim().split(/\s+/).map(t => REV_MORSE[t] || "?").join("")).join(" ");
+        box.style.color = "#10b981";
+        box.textContent = `Decoded: ${dec}\nNATO: ${dec.split("").map(c => c === " " ? "·" : (NATO_TBL[c] || "")).filter(Boolean).join(" ")}`;
+      } else {
+        const up = raw.toUpperCase();
+        const m = up.split(/\s+/).filter(Boolean).map(w => w.split("").map(c => MORSE_TBL[c] || "").filter(Boolean).join(" ")).join(" / ");
+        const n = up.split("").map(c => c === " " ? "·" : (NATO_TBL[c] || "")).filter(Boolean).join(" ");
+        box.style.color = "#10b981";
+        box.textContent = `Morse: ${m}\nNATO: ${n}`;
+      }
+    }
+    function playMorseCwWeb() {
+      const raw = (document.getElementById("mv-in").value || "").trim();
+      const m = /^[.\-\/\s]+$/.test(raw) ? raw : raw.toUpperCase().split(/\s+/).filter(Boolean).map(w => w.split("").map(c => MORSE_TBL[c] || "").filter(Boolean).join(" ")).join(" / ");
+      if (!bmCtx) bmCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (bmCtx.state === "suspended") bmCtx.resume();
+      let t = bmCtx.currentTime + 0.03;
+      const dit = 0.075;
+      for (const ch of m.slice(0, 80)) {
+        if (ch === "." || ch === "-") {
+          const dur = ch === "." ? dit : dit * 3;
+          const osc = bmCtx.createOscillator(), g = bmCtx.createGain();
+          osc.frequency.value = 700;
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.22, t + 0.006);
+          g.gain.setValueAtTime(0.22, t + dur - 0.006);
+          g.gain.linearRampToValueAtTime(0.001, t + dur);
+          osc.connect(g); g.connect(bmCtx.destination);
+          osc.start(t); osc.stop(t + dur);
+          t += dur + dit;
+        } else if (ch === " ") t += dit * 2;
+        else if (ch === "/") t += dit * 4;
+      }
+    }
+    evalMorseLab();
   </script>
 </body>
 </html>
