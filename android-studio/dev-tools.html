@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Google Play 16 KB ELF, AAB Manifest &amp; 12-Tester Open-Source Tools | Lucci Digital Studio</title>
+  <meta name="description" content="Zero-dependency open-source Python CLI tools and browser trackers for Google Play 16 KB ELF page-size preflight, AAB binary AndroidManifest & Privacy Policy auditing, and 12-tester 14-day closed testing.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/android-studio/dev-tools.html">
+  <style>
+    :root { --bg:#0b1120; --card:#131c31; --line:#233252; --txt:#e2e8f0; --muted:#94a3b8; --mint:#34d399; --accent:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--txt); }
+    .wrap { max-width:980px; margin:0 auto; padding:32px 20px 68px; }
+    nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding-bottom:18px; border-bottom:1px solid var(--line); margin-bottom:28px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:700; font-size:14px; border:1px solid var(--line); background:#17233d; color:var(--txt); }
+    .btn.primary { background:linear-gradient(135deg,#6366f1,#0ea5e9); border-color:transparent; color:#fff; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px; margin-bottom:18px; }
+    pre { background:#090e1a; border:1px solid #1e293b; border-radius:10px; padding:14px; overflow-x:auto; color:#a7f3d0; font-size:13px; }
+    code { background:#1e293b; padding:2px 6px; border-radius:6px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="/android-studio/">← 27-App Studio Hub</a>
+        <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
+        <a class="btn" href="/android-studio/utility-lab.html">🛠️ 14-Tool Utility Lab</a>
+      </div>
+      <a class="btn primary" href="/vela-playtest/">🚀 Swap 14-Day Playtesting (Vela 1-Tap Pass)</a>
+    </nav>
+
+    <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>27 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
+      <p style="color:var(--muted)">Scans every 64-bit <code>.so</code> shared library inside an <code>.aab</code> or <code>.apk</code> to verify <code>PT_LOAD p_align &gt;= 16384</code> (<code>0x4000</code>) for Google Play's Android 15/16 requirement, plus Unicode character checks for Play Console store listings.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_16kb_play_preflight.py
+python3 android_16kb_play_preflight.py --bundle app-release.aab --listing play-console-ready.json</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">2. <code>play_aab_manifest_privacy_auditor.py</code> — Binary Manifest <code>applicationId</code> &amp; HTTPS Policy Auditor</h2>
+      <p style="color:var(--muted)">Inspects compiled protobuf <code>base/manifest/AndroidManifest.xml</code>, verifies <code>META-INF/*.RSA</code> upload-key signatures, and fetches your live HTTPS Privacy Policy URL to confirm exact <code>package_id</code> and developer support email presence before Console upload.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/play_aab_manifest_privacy_auditor.py
+python3 play_aab_manifest_privacy_auditor.py app-release.aab com.example.app https://example.com/privacy/</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">3. <code>play_promo_codes_to_1tap_html.py</code> — Frictionless 1-Tap Closed Testing Invite Generator</h2>
+      <p style="color:var(--muted)">Converts a Google Play Console Promo-Code CSV into a self-service static HTML portal using pre-filled <code>https://play.google.com/redeem?code=...</code> deep links—bypassing Google Group email collection friction during 12-tester recruitment.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/play_promo_codes_to_1tap_html.py
+python3 play_promo_codes_to_1tap_html.py promo_codes.csv com.example.app "My Indie App" -o playtest.html</pre>
+    </section>
+
+    <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">
+      <h2 style="margin:0 0 8px">🤝 Recruiting Your Own 12 Android Testers for 14 Days?</h2>
+      <p style="color:var(--muted);margin:0 0 16px">Install our 8.8 MB offline 3-in-1 arcade bundle <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>) via 1-Tap Promo Pass, then open a Mutual Testing Issue on GitHub—we check hourly and keep mutual closed-test apps installed across all 14+ days!</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn primary" href="/vela-playtest/">Claim 1-Tap Vela Google Play Pass →</a>
+        <a class="btn" href="https://github.com/youthmy11-ai/vela-playtest/issues/new">Open Mutual 14-Day Swap Issue →</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

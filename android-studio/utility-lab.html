@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 26-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 27-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind twelve of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind fourteen of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -232,6 +232,34 @@
         </div>
         <div id="sn-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
         <a class="btn" href="/android-studio/apps/subnetlab.html">View Subnet Lab Android Specs →</a>
+      </section>
+
+      <!-- 13. Lucci Beat Metronome -->
+      <section class="card" id="beatstudio">
+        <span class="badge">com.tungocnhan.beatstudio · 44.1 kHz PCM &amp; Tap-Tempo</span>
+        <h2 style="margin:0;font-size:20px">🥁 Studio PCM Metronome &amp; Median Tap-Tempo</h2>
+        <div class="row">
+          <div><label for="bm-bpm">Tempo (30–240 BPM)</label><input id="bm-bpm" type="number" value="120" min="30" max="240" /></div>
+          <div><label for="bm-meter">Meter</label><select id="bm-meter"><option value="4">4/4</option><option value="3">3/4</option><option value="5">5/4</option><option value="6">6/8</option></select></div>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="bm-toggle" onclick="toggleMetronome()">▶ Start PCM Click</button>
+          <button class="btn" onclick="tapMetronome()">👆 Tap Tempo</button>
+        </div>
+        <div id="bm-out" class="statbox" style="font-size:13px">Ready · Synthesizes pure 1000 Hz / 660 Hz sine-decay PCM clicks</div>
+        <a class="btn" href="/android-studio/apps/beatstudio.html">View Beat Metronome Android Specs →</a>
+      </section>
+
+      <!-- 14. Lucci Base & Bitwise Studio -->
+      <section class="card" id="bitwisestudio">
+        <span class="badge">com.tungocnhan.bitwisestudio · HEX / Endian / IEEE-754</span>
+        <h2 style="margin:0;font-size:20px">🔢 64-Bit Base, Endian Swap &amp; Float32 Bits</h2>
+        <div>
+          <label for="bw-in">Literal (0x3F800000, 0xDEADBEEF, 0b1010_1100, or decimal)</label>
+          <input id="bw-in" value="0x3F800000" oninput="evalBitwiseLab()" />
+        </div>
+        <div id="bw-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
+        <a class="btn" href="/android-studio/apps/bitwisestudio.html">View Bitwise Studio Android Specs →</a>
       </section>
     </div>
 
@@ -548,6 +576,84 @@
       }
     }
     evalSubnetLab();
+
+    let bmTimer = null, bmBeat = 0, bmCtx = null, bmTaps = [];
+    function playPcmClick(accent) {
+      if (!bmCtx) bmCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (bmCtx.state === "suspended") bmCtx.resume();
+      const osc = bmCtx.createOscillator(), gain = bmCtx.createGain();
+      osc.frequency.value = accent ? 1046.5 : 659.25;
+      gain.gain.setValueAtTime(0.28, bmCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, bmCtx.currentTime + 0.045);
+      osc.connect(gain); gain.connect(bmCtx.destination);
+      osc.start(); osc.stop(bmCtx.currentTime + 0.05);
+    }
+    function toggleMetronome() {
+      const btn = document.getElementById("bm-toggle"), out = document.getElementById("bm-out");
+      if (bmTimer) {
+        clearInterval(bmTimer); bmTimer = null;
+        btn.textContent = "▶ Start PCM Click";
+        out.textContent = "Paused";
+        return;
+      }
+      const bpm = Math.min(240, Math.max(30, parseInt(document.getElementById("bm-bpm").value || "120", 10)));
+      const meter = parseInt(document.getElementById("bm-meter").value || "4", 10);
+      bmBeat = 0;
+      const tick = () => {
+        const isDown = (bmBeat % meter) === 0;
+        playPcmClick(isDown);
+        out.innerHTML = `Beat <strong>${(bmBeat % meter) + 1} / ${meter}</strong> at <strong>${bpm} BPM</strong> (${Math.round(60000 / bpm)} ms/beat)`;
+        bmBeat++;
+      };
+      tick();
+      bmTimer = setInterval(tick, 60000 / bpm);
+      btn.textContent = "⏹ Stop Click";
+    }
+    function tapMetronome() {
+      const now = performance.now();
+      if (bmTaps.length && now - bmTaps[bmTaps.length - 1] > 2500) bmTaps = [];
+      bmTaps.push(now);
+      if (bmTaps.length > 6) bmTaps.shift();
+      if (bmTaps.length >= 2) {
+        const ivs = [];
+        for (let i = 1; i < bmTaps.length; i++) ivs.push(bmTaps[i] - bmTaps[i - 1]);
+        ivs.sort((a, b) => a - b);
+        const med = ivs[Math.floor(ivs.length / 2)];
+        const bpm = Math.min(240, Math.max(30, Math.round(60000 / med)));
+        document.getElementById("bm-bpm").value = bpm;
+        document.getElementById("bm-out").innerHTML = `Median Tap-Tempo: <strong style="color:#10b981">${bpm} BPM</strong> (${Math.round(med)} ms)`;
+        if (bmTimer) { toggleMetronome(); toggleMetronome(); }
+      }
+    }
+
+    function evalBitwiseLab() {
+      const box = document.getElementById("bw-out");
+      try {
+        let s = (document.getElementById("bw-in").value || "").trim().replace(/[_ ]/g, "");
+        if (!s) throw new Error("Empty literal");
+        let n = BigInt(s);
+        const u64 = BigInt.asUintN(64, n);
+        const u32 = Number(BigInt.asUintN(32, u64));
+        const i32 = u32 | 0;
+        const swapped = (((u32 & 0xFF) << 24) | ((u32 & 0xFF00) << 8) | ((u32 >>> 8) & 0xFF00) | ((u32 >>> 24) & 0xFF)) >>> 0;
+        const bin = u32.toString(2).padStart(32, "0").replace(/(.{4})/g, "$1 ").trim();
+        const buf = new ArrayBuffer(4);
+        const dv = new DataView(buf);
+        dv.setUint32(0, u32, false);
+        const f32 = dv.getFloat32(0, false);
+        const sign = (u32 >>> 31) & 1, exp = (u32 >>> 23) & 0xFF, mant = u32 & 0x7FFFFF;
+        box.style.color = "#10b981";
+        box.textContent =
+          `HEX: 0x${u64.toString(16).toUpperCase()} · DEC: ${u64.toString(10)} (i32: ${i32})\n` +
+          `BIN32: ${bin}\n` +
+          `Endian Swap32: 0x${swapped.toString(16).toUpperCase().padStart(8, "0")}\n` +
+          `IEEE-754 float32: ${f32} (sign=${sign}, exp=${exp} [${exp - 127}], mant=0x${mant.toString(16).toUpperCase().padStart(6, "0")})`;
+      } catch (e) {
+        box.style.color = "#ef4444";
+        box.textContent = "✗ " + e.message;
+      }
+    }
+    evalBitwiseLab();
   </script>
 </body>
 </html>
