@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 32-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 34-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind seventeen of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind eighteen of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -297,6 +297,25 @@
         </div>
         <div id="tv-out" class="statbox" style="font-family:monospace;font-size:13px;white-space:pre-wrap"></div>
         <a class="btn" href="/android-studio/apps/totpvault.html">View TOTP Vault Android Specs →</a>
+      </section>
+
+      <!-- 18. Lucci UUIDv7, SemVer & Chmod -->
+      <section class="card" id="devvault">
+        <span class="badge">com.tungocnhan.devvault · UUIDv7 · chmod · SemVer</span>
+        <h2 style="margin:0;font-size:20px">🧬 RFC 9562 UUIDv7, POSIX chmod &amp; SemVer Lab</h2>
+        <div class="row">
+          <div>
+            <label for="dv-oct">POSIX Octal (e.g. 4755)</label>
+            <input id="dv-oct" value="4755" oninput="evalDevVaultLab()" />
+          </div>
+          <div>
+            <label for="dv-sv">SemVer Pair (A vs B)</label>
+            <input id="dv-sv" value="1.10.0-rc.1 vs 1.10.0" oninput="evalDevVaultLab()" />
+          </div>
+        </div>
+        <button class="btn primary" onclick="genWebUuidV7()">⚡ Mint Fresh RFC 9562 UUIDv7</button>
+        <div id="dv-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
+        <a class="btn" href="/android-studio/apps/devvault.html">View DevVault Android Specs →</a>
       </section>
     </div>
 
@@ -796,6 +815,41 @@
     }
     evalTotpLab();
     setInterval(evalTotpLab, 5000);
+
+    let lastWebUuid7 = "";
+    function genWebUuidV7() {
+      const ts = BigInt(Date.now());
+      const r = new Uint8Array(10);
+      crypto.getRandomValues(r);
+      const b = new Uint8Array(16);
+      for (let i = 0; i < 6; i++) b[i] = Number((ts >> BigInt((5 - i) * 8)) & 0xFFn);
+      b[6] = 0x70 | (r[0] & 0x0F); b[7] = r[1];
+      b[8] = 0x80 | (r[2] & 0x3F);
+      for (let i = 0; i < 7; i++) b[9 + i] = r[3 + i];
+      const h = Array.from(b).map(x => x.toString(16).padStart(2, "0")).join("");
+      lastWebUuid7 = `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20,32)}`;
+      evalDevVaultLab();
+    }
+    function evalDevVaultLab() {
+      if (!lastWebUuid7) return genWebUuidV7();
+      const box = document.getElementById("dv-out");
+      try {
+        let oct = (document.getElementById("dv-oct").value || "").trim();
+        if (oct.length === 3) oct = "0" + oct;
+        if (!/^[0-7]{4}$/.test(oct)) throw new Error("Octal expects 3 or 4 digits (0-7)");
+        const [sp, u, g, o] = oct.split("").map(Number);
+        const tri = (bits, s, lo, hi) => ((bits&4)?"r":"-") + ((bits&2)?"w":"-") + (s ? ((bits&1)?lo:hi) : ((bits&1)?"x":"-"));
+        const sym = "-" + tri(u, sp&4, "s", "S") + tri(g, sp&2, "s", "S") + tri(o, sp&1, "t", "T");
+        const ms = parseInt(lastWebUuid7.replace(/-/g, "").slice(0, 12), 16);
+        const [sa, sb] = (document.getElementById("dv-sv").value || "1.0.0 vs 1.0.0").split(/\s+vs\s+/i);
+        box.style.color = "#10b981";
+        box.textContent = `UUIDv7 : ${lastWebUuid7}\nUTC    : ${new Date(ms).toISOString()}\nchmod  : ${oct} → ${sym} · SemVer: ${(sa||"").trim()} vs ${(sb||"").trim()}`;
+      } catch (e) {
+        box.style.color = "#ef4444";
+        box.textContent = "✗ " + e.message;
+      }
+    }
+    genWebUuidV7();
   </script>
 </body>
 </html>
