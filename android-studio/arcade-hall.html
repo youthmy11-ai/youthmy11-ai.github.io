@@ -28,14 +28,14 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="/android-studio/">← Lucci Digital Studio (38 Android Apps)</a>
+      <a href="/android-studio/">← Lucci Digital Studio (39 Android Apps)</a>
       <a href="/vela-playtest/">🚀 Claim Free 1-Tap Vela Google Play Pass →</a>
     </header>
     <section class="panel">
       <div>
         <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Studio Arcade Hall</span>
-        <h1>Daily Tiles · Merry Motion · Glimpollen · Reflex · Orbit · Brick Synth</h1>
-        <p>Sample six native Android games from our 38-app portfolio right in your browser—zero install, zero tracking.</p>
+        <h1>Daily Tiles · Merry · Glimpollen · Reflex · Orbit · Brick Synth · Simon Melody</h1>
+        <p>Sample seven native Android games from our 39-app portfolio right in your browser—zero install, zero tracking.</p>
         <div class="tabs">
           <button type="button" data-hall="tiles" class="active">1. Daily Tiles (15-Puzzle)</button>
           <button type="button" data-hall="merry">2. Merry Paddle Rally</button>
@@ -43,6 +43,7 @@
           <button type="button" data-hall="reflex">4. Chimp Reflex Matrix</button>
           <button type="button" data-hall="orbit">5. Orbit Gravity Golf</button>
           <button type="button" data-hall="synth">6. Brick Synth Combo</button>
+          <button type="button" data-hall="simon">7. Simon Melody Memory</button>
         </div>
         <p id="hall-desc">Tap any tile adjacent to the empty slot to slide numbers 1–15 into order!</p>
         <a class="cta" href="/vela-playtest/">🎮 Join Vela Mini Games 14-Day Android Playtest</a>
@@ -60,7 +61,7 @@
     const stEl = document.getElementById('hall-status');
     const descEl = document.getElementById('hall-desc');
     const btns = document.querySelectorAll('[data-hall]');
-    let mode = location.hash === '#glimpollen' ? 'glim' : (location.hash === '#reflexmatrix' ? 'reflex' : (location.hash === '#orbitgolf' ? 'orbit' : (location.hash === '#bricksynth' ? 'synth' : 'tiles')));
+    let mode = location.hash === '#glimpollen' ? 'glim' : (location.hash === '#reflexmatrix' ? 'reflex' : (location.hash === '#orbitgolf' ? 'orbit' : (location.hash === '#bricksynth' ? 'synth' : (location.hash === '#simonsynth' ? 'simon' : 'tiles'))));
 
     // 1. Daily Tiles solvable 15-puzzle
     let board = [], moves = 0;
@@ -154,6 +155,51 @@
       bsCombo = 0; bsScore = 0;
     }
 
+    // 7. Simon Melody Memory
+    const SM_HZ = [440.0, 554.37, 659.25, 880.0];
+    const SM_BASE = ['#065f46', '#075985', '#92400e', '#9f1239'];
+    const SM_GLOW = ['#34d399', '#38bdf8', '#fbbf24', '#fb7185'];
+    const SM_NAMES = ['A4', 'C#5', 'E5', 'A5'];
+    let smSeq = [], smRound = 1, smCursor = 0, smScore = 0, smTokens = 1, smPlaying = false, smLit = -1, smTimers = [];
+    function clearSmTimers() { smTimers.forEach(clearTimeout); smTimers = []; smLit = -1; }
+    function playSimonTone(pad, durSec) {
+      try {
+        if (!bsAudio) bsAudio = new (window.AudioContext || window.webkitAudioContext)();
+        if (bsAudio.state === 'suspended') bsAudio.resume();
+        const o1 = bsAudio.createOscillator(), o2 = bsAudio.createOscillator(), g = bsAudio.createGain(), t = bsAudio.currentTime;
+        o1.frequency.value = SM_HZ[pad]; o2.frequency.value = SM_HZ[pad] * 2;
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.15, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, t + durSec);
+        o1.connect(g); o2.connect(g); g.connect(bsAudio.destination);
+        o1.start(t); o2.start(t); o1.stop(t + durSec); o2.stop(t + durSec);
+      } catch (_) {}
+    }
+    function runSimonPlayback() {
+      clearSmTimers();
+      smPlaying = true; smCursor = 0;
+      const stepMs = Math.max(220, 540 - smRound * 20);
+      const flashMs = Math.max(130, stepMs - 80);
+      stEl.textContent = `🎶 Round ${smRound} · Listen (${smRound} notes)...`;
+      for (let i = 0; i < smRound; i++) {
+        const p = smSeq[i];
+        smTimers.push(setTimeout(() => {
+          smLit = p; playSimonTone(p, flashMs / 1000);
+          smTimers.push(setTimeout(() => { if (smLit === p) smLit = -1; }, flashMs));
+        }, 320 + i * stepMs));
+      }
+      smTimers.push(setTimeout(() => {
+        smPlaying = false;
+        stEl.textContent = `Round ${smRound} · Score: ${smScore} · Repeat 1/${smRound} (Replay: ${smTokens})`;
+      }, 350 + smRound * stepMs));
+    }
+    function initSimon() {
+      clearSmTimers();
+      smSeq = Array.from({ length: 48 }, () => Math.floor(Math.random() * 4));
+      smRound = 1; smCursor = 0; smScore = 0; smTokens = 1;
+      runSimonPlayback();
+    }
+
     function selectMode(m) {
       mode = m;
       btns.forEach(b => b.classList.toggle('active', b.getAttribute('data-hall') === m));
@@ -178,10 +224,14 @@
         initOrbit();
         descEl.textContent = 'Tap anywhere in space to launch the golden probe around the planet into the emerald Warp Gate!';
         stEl.textContent = 'Hole ' + orbitHole + ' · Strokes: 0';
-      } else {
+      } else if (m === 'synth') {
+        clearSmTimers();
         initSynth();
         descEl.textContent = 'Steer ±60° paddle spin to shatter gold 2-HP armored bricks and trigger pentatonic synth combo chimes!';
         stEl.textContent = 'Score: 0 · Combo: 1x';
+      } else {
+        initSimon();
+        descEl.textContent = 'Listen to the A-major harmonic sequence (A4, C#5, E5, A5) and tap the glowing pads in order—tap center hub to spend a Replay token!';
       }
     }
     btns.forEach(b => b.addEventListener('click', () => selectMode(b.getAttribute('data-hall'))));
@@ -247,6 +297,33 @@
         stEl.textContent = `Hole ${orbitHole} · Strokes: ${orbitStrokes}`;
       } else if (mode === 'synth') {
         bsPad = Math.max(44, Math.min(316, p.x));
+      } else if (mode === 'simon') {
+        if (smPlaying) return;
+        if (Math.hypot(p.x - 180, p.y - 180) <= 38) {
+          if (smTokens > 0) { smTokens--; runSimonPlayback(); }
+          return;
+        }
+        const col = p.x < 180 ? 0 : 1, row = p.y < 180 ? 0 : 1;
+        const pad = row * 2 + col;
+        smLit = pad; playSimonTone(pad, 0.17);
+        setTimeout(() => { if (smLit === pad) smLit = -1; }, 165);
+        if (pad === smSeq[smCursor]) {
+          smCursor++;
+          if (smCursor >= smRound) {
+            smScore += smRound * 15;
+            if (smRound % 5 === 0) smTokens = Math.min(2, smTokens + 1);
+            smRound = Math.min(48, smRound + 1);
+            smPlaying = true;
+            stEl.textContent = `✨ Melody cleared! Next: Round ${smRound} (Score: ${smScore})`;
+            smTimers.push(setTimeout(runSimonPlayback, 600));
+          } else {
+            stEl.textContent = `Round ${smRound} · Score: ${smScore} · Next ${smCursor + 1}/${smRound}`;
+          }
+        } else {
+          smPlaying = true;
+          stEl.textContent = `✗ Missed at step ${smCursor + 1}! Restarting Round 1...`;
+          smTimers.push(setTimeout(initSimon, 950));
+        }
       }
     });
     canvas.addEventListener('pointermove', e => {
@@ -390,6 +467,25 @@
         });
         ctx.fillStyle = '#38bdf8'; ctx.fillRect(bsPad - 42, 328, 84, 11);
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(bsBall.x, bsBall.y, 7, 0, Math.PI * 2); ctx.fill();
+      } else if (mode === 'simon') {
+        for (let i = 0; i < 4; i++) {
+          const r = Math.floor(i / 2), c = i % 2;
+          const x = 22 + c * 164, y = 22 + r * 164;
+          ctx.fillStyle = smLit === i ? SM_GLOW[i] : SM_BASE[i];
+          ctx.fillRect(x, y, 152, 152);
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 20px system-ui,sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(SM_NAMES[i], x + 76, y + 83);
+        }
+        ctx.fillStyle = '#140f2d';
+        ctx.beginPath(); ctx.arc(180, 180, 42, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = smTokens > 0 ? '#3fe0b5' : '#4b3f72'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(180, 180, 38, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = smTokens > 0 ? '#3fe0b5' : '#8b80b5';
+        ctx.font = 'bold 12px system-ui,sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`Replay (${smTokens})`, 180, 184);
       }
       requestAnimationFrame(frame);
     }
