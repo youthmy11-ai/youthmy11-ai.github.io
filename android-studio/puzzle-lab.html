@@ -30,15 +30,15 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="/android-studio/">← Back to Lucci Digital Studio (39 Apps)</a>
+      <a href="/android-studio/">← Back to Lucci Digital Studio (40 Apps)</a>
       <a href="/vela-playtest/">🚀 Join Vela 14-Day Google Play Beta →</a>
     </header>
 
     <section class="panel">
       <div>
-        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 8 Modes</span>
-        <h1>KnotPop, Prism, Logic Grid, Sudoku, 8-Queens, 2048 &amp; Hanoi</h1>
-        <p>Test eight of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 9 Modes</span>
+        <h1>KnotPop, Prism, Logic Grid, Sudoku, 8-Queens, 2048, Hanoi &amp; Gomoku AI</h1>
+        <p>Test nine of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
         <div class="tabs">
           <button type="button" id="btn-knot" class="active">1. KnotPop Untangle</button>
           <button type="button" id="btn-prism">2. Prism Mirror Beam</button>
@@ -48,6 +48,7 @@
           <button type="button" id="btn-chess">6. 8-Queens Chess</button>
           <button type="button" id="btn-merge">7. 2048 Merge Vault</button>
           <button type="button" id="btn-hanoi">8. Tower of Hanoi</button>
+          <button type="button" id="btn-gomoku">9. Gomoku 5-in-a-Row</button>
         </div>
         <p id="mode-desc">Drag the glowing charms onto different pins until zero ribbons cross each other!</p>
         <a class="cta" href="/vela-playtest/">🎮 Also Try Vela Mini Games + Claim 1-Tap Google Play Pass</a>
@@ -78,6 +79,7 @@
     const btnChess = document.getElementById('btn-chess');
     const btnMerge = document.getElementById('btn-merge');
     const btnHanoi = document.getElementById('btn-hanoi');
+    const btnGomoku = document.getElementById('btn-gomoku');
     const btnFlag = document.getElementById('btn-flag');
     const btnReset = document.getElementById('btn-reset');
 
@@ -312,6 +314,50 @@
     function initHanoi() { hnState = [0, 0, 0, 0]; hnSel = -1; hnMoves = 0; }
     function hnTop(peg) { for (let d = 0; d < 4; d++) if (hnState[d] === peg) return d; return -1; }
 
+    // 9. Gomoku 5-in-a-Row (11x11 vs Tactical AI)
+    const GSIZE = 11, GDIRS = [[0,1],[1,0],[1,1],[1,-1]];
+    let gmBoard = Array(121).fill(0), gmWin = 0, gmLastAi = -1;
+    function initGomoku() { gmBoard = Array(121).fill(0); gmWin = 0; gmLastAi = -1; }
+    function gmIn(r, c) { return r >= 0 && r < GSIZE && c >= 0 && c < GSIZE; }
+    function gmCheckWin() {
+      for (let r = 0; r < GSIZE; r++)
+        for (let c = 0; c < GSIZE; c++) {
+          const p = gmBoard[r * GSIZE + c]; if (!p) continue;
+          for (const [dr, dc] of GDIRS) {
+            let k = 1, nr = r + dr, nc = c + dc;
+            while (gmIn(nr, nc) && gmBoard[nr * GSIZE + nc] === p) { if (++k >= 5) return p; nr += dr; nc += dc; }
+          }
+        }
+      return 0;
+    }
+    function gmEvalStone(r, c, st) {
+      let tot = 0;
+      for (const [dr, dc] of GDIRS) {
+        let cnt = 1, open = 0, nr = r + dr, nc = c + dc;
+        while (gmIn(nr, nc) && gmBoard[nr * GSIZE + nc] === st) { cnt++; nr += dr; nc += dc; }
+        if (gmIn(nr, nc) && !gmBoard[nr * GSIZE + nc]) open++;
+        nr = r - dr; nc = c - dc;
+        while (gmIn(nr, nc) && gmBoard[nr * GSIZE + nc] === st) { cnt++; nr -= dr; nc -= dc; }
+        if (gmIn(nr, nc) && !gmBoard[nr * GSIZE + nc]) open++;
+        if (cnt >= 5) tot += 100000;
+        else if (cnt === 4) tot += open === 2 ? 16000 : (open === 1 ? 4500 : 0);
+        else if (cnt === 3) tot += open === 2 ? 2200 : (open === 1 ? 380 : 0);
+        else if (cnt === 2) tot += open === 2 ? 240 : (open === 1 ? 45 : 0);
+      }
+      return tot;
+    }
+    function gmBestAi() {
+      let best = -1, bestSc = -1e9;
+      for (let r = 0; r < GSIZE; r++)
+        for (let c = 0; c < GSIZE; c++) {
+          const idx = r * GSIZE + c; if (gmBoard[idx]) continue;
+          const atk = gmEvalStone(r, c, 2), def = gmEvalStone(r, c, 1);
+          const sc = (atk >= 100000 ? 1e6 + atk : (def >= 100000 ? 5e5 + def : atk * 11 + def * 10)) + (22 - Math.abs(r - 5) - Math.abs(c - 5));
+          if (sc > bestSc) { bestSc = sc; best = idx; }
+        }
+      return best;
+    }
+
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
       const cx = e.touches ? e.touches[0].clientX : e.clientX;
@@ -363,6 +409,17 @@
           const tf = hnTop(hnSel), tt = hnTop(peg);
           if (tf >= 0 && (tt < 0 || tf < tt)) { hnState[tf] = peg; hnMoves++; }
           hnSel = -1;
+        }
+      } else if (mode === 'gomoku') {
+        if (gmWin) { initGomoku(); draw(); return; }
+        const c = Math.round((p.x - 30) / 30), r = Math.round((p.y - 30) / 30);
+        if (gmIn(r, c) && !gmBoard[r * GSIZE + c]) {
+          gmBoard[r * GSIZE + c] = 1;
+          gmWin = gmCheckWin();
+          if (!gmWin) {
+            const ai = gmBestAi();
+            if (ai >= 0) { gmBoard[ai] = 2; gmLastAi = ai; gmWin = gmCheckWin(); }
+          }
         }
       }
       draw();
@@ -521,12 +578,28 @@
         }
         const won = hnState.every(x => x === 2);
         statusEl.textContent = won ? `🎉 Solved on Peg C in ${hnMoves} moves (Optimal: 15)!` : `Moves: ${hnMoves} / 15 optimal · ${hnSel >= 0 ? 'Tap destination peg!' : 'Tap a peg to lift top disc'}`;
+      } else if (mode === 'gomoku') {
+        ctx.strokeStyle = '#3b316e'; ctx.lineWidth = 1.8;
+        for (let i = 0; i < GSIZE; i++) {
+          const pos = 30 + i * 30;
+          ctx.beginPath(); ctx.moveTo(30, pos); ctx.lineTo(330, pos); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(pos, 30); ctx.lineTo(pos, 330); ctx.stroke();
+        }
+        for (let r = 0; r < GSIZE; r++)
+          for (let c = 0; c < GSIZE; c++) {
+            const idx = r * GSIZE + c, v = gmBoard[idx]; if (!v) continue;
+            const cx = 30 + c * 30, cy = 30 + r * 30;
+            ctx.fillStyle = v === 1 ? '#38bdf8' : '#fbbf24';
+            ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.fill();
+            if (idx === gmLastAi) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, 3.5, 0, Math.PI * 2); ctx.fill(); }
+          }
+        statusEl.textContent = gmWin === 1 ? '🏆 You connected 5! Tap board to play again.' : (gmWin === 2 ? '🤖 Tactical AI connected 5! Tap board for a rematch.' : 'Your turn (Cyan) vs 4-Axis Tactical AI (Gold) — connect 5 in a row!');
       }
     }
 
     function setTab(nextMode, desc) {
       mode = nextMode;
-      [btnKnot, btnPrism, btnMines, btnNono, btnSudoku, btnChess, btnMerge, btnHanoi].forEach(b => b.classList.remove('active'));
+      [btnKnot, btnPrism, btnMines, btnNono, btnSudoku, btnChess, btnMerge, btnHanoi, btnGomoku].forEach(b => b.classList.remove('active'));
       if (nextMode === 'knot') btnKnot.classList.add('active');
       if (nextMode === 'prism') btnPrism.classList.add('active');
       if (nextMode === 'mines') btnMines.classList.add('active');
@@ -535,6 +608,7 @@
       if (nextMode === 'chess') btnChess.classList.add('active');
       if (nextMode === 'merge') btnMerge.classList.add('active');
       if (nextMode === 'hanoi') btnHanoi.classList.add('active');
+      if (nextMode === 'gomoku') btnGomoku.classList.add('active');
       btnFlag.style.display = nextMode === 'mines' ? 'inline-block' : 'none';
       descEl.textContent = desc;
       draw();
@@ -548,6 +622,7 @@
     btnChess.addEventListener('click', () => setTab('chess', 'Lucci Chess Knight & Queens preview: Place 8 Queens on the 8×8 board so zero queens share a row, column, or diagonal!'));
     btnMerge.addEventListener('click', () => setTab('merge', 'Lucci 2048 & Merge Vault preview: Tap Top/Bottom/Left/Right edge of the board (or press Arrow keys) to fuse matching powers of two!'));
     btnHanoi.addEventListener('click', () => setTab('hanoi', 'Lucci Hanoi Vault preview: Move all 4 discs from Peg A to Peg C without placing a larger disc onto a smaller disc (optimal: 15 moves)!'));
+    btnGomoku.addEventListener('click', () => setTab('gomoku', 'Lucci Gomoku & Five-in-a-Row preview: Tap intersections on the 11×11 grid to connect 5 cyan stones before the 4-axis Tactical AI connects 5 gold stones!'));
     btnFlag.addEventListener('click', () => {
       flagMode = !flagMode;
       btnFlag.textContent = flagMode ? '🚩 Mode: Flag' : '⛏ Mode: Dig';
@@ -560,15 +635,17 @@
       else if (mode === 'sudoku') initSudoku();
       else if (mode === 'chess') initChess();
       else if (mode === 'merge') initMerge();
-      else initHanoi();
+      else if (mode === 'hanoi') initHanoi();
+      else initGomoku();
       draw();
     });
 
-    initKnot(); initPrism(); initMines(); initNono(false); initSudoku(); initChess(); initMerge(); initHanoi();
+    initKnot(); initPrism(); initMines(); initNono(false); initSudoku(); initChess(); initMerge(); initHanoi(); initGomoku();
     if (location.hash === '#sudoku') setTab('sudoku', 'Lucci Sudoku Vault preview: Fill numbers 1–6 in every row, column, and 2×3 block!');
     else if (location.hash === '#chess') setTab('chess', 'Lucci Chess Knight & Queens preview: Place 8 Queens on the 8×8 board so zero queens share a row, column, or diagonal!');
     else if (location.hash === '#mergelab') setTab('merge', 'Lucci 2048 & Merge Vault preview: Tap Top/Bottom/Left/Right edge of the board (or press Arrow keys) to fuse matching powers of two!');
     else if (location.hash === '#hanoi') setTab('hanoi', 'Lucci Hanoi Vault preview: Move all 4 discs from Peg A to Peg C in 15 optimal moves!');
+    else if (location.hash === '#gomoku') setTab('gomoku', 'Lucci Gomoku & Five-in-a-Row preview: Connect 5 cyan stones in a row against our 4-axis Tactical AI!');
     else draw();
   })();
   </script>
