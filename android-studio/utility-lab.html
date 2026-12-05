@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 20-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 21-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind seven of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind eight of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -167,6 +167,22 @@
         <div id="nv-stats" class="statbox"></div>
         <div id="nv-html" class="statbox" style="font-size:13px"></div>
         <a class="btn" href="/android-studio/apps/notevault.html">View Note Vault Android Specs →</a>
+      </section>
+
+      <!-- 8. Lucci Cipher & Checksum Lab -->
+      <section class="card" id="cipherlab">
+        <span class="badge">com.tungocnhan.cipherlab · WebCrypto SHA-256 &amp; CSPRNG</span>
+        <h2 style="margin:0;font-size:20px">🔐 SHA-256 Verifier &amp; CSPRNG Key Lab</h2>
+        <div>
+          <label for="cl-in">Text / Bundle Tag to Hash (SHA-256 &amp; Base64URL)</label>
+          <input id="cl-in" value="com.vela.arcade:v0.5.2-16kb" oninput="updateCipherLab()" />
+        </div>
+        <div id="cl-hash" class="statbox" style="font-family:monospace;font-size:12px;word-break:break-all"></div>
+        <div class="row">
+          <button class="btn primary" onclick="genCipherKey()">🎲 New 24-Char CSPRNG Key</button>
+          <a class="btn" href="/android-studio/apps/cipherlab.html">Android Specs →</a>
+        </div>
+        <div id="cl-sec" class="statbox" style="font-family:monospace;font-size:12px;color:#10b981"></div>
       </section>
     </div>
 
@@ -352,6 +368,24 @@
       document.getElementById("nv-html").innerHTML = out;
     }
     renderNoteVault();
+
+    async function updateCipherLab() {
+      const val = document.getElementById("cl-in").value || "";
+      const enc = new TextEncoder().encode(val);
+      const buf = await crypto.subtle.digest("SHA-256", enc);
+      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      const b64u = btoa(unescape(encodeURIComponent(val))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+      document.getElementById("cl-hash").innerHTML = `<div style="color:#38bdf8">SHA-256: ${hex}</div><div style="margin-top:4px;color:#94a3b8">Base64URL: ${b64u}</div>`;
+    }
+    function genCipherKey() {
+      const alpha = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*-_";
+      const arr = new Uint32Array(24);
+      crypto.getRandomValues(arr);
+      const key = Array.from(arr, x => alpha[x % alpha.length]).join("");
+      document.getElementById("cl-sec").textContent = key + " (~145.6 bits CSPRNG)";
+    }
+    updateCipherLab();
+    genCipherKey();
   </script>
 </body>
 </html>
