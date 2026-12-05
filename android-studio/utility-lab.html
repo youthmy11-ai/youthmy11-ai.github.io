@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 23-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 25-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind ten of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind eleven of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -208,6 +208,18 @@
         </div>
         <div id="uv-out" class="statbox" style="font-size:13px"></div>
         <a class="btn" href="/android-studio/apps/unitvault.html">View Unit Vault Android Specs →</a>
+      </section>
+
+      <!-- 11. Lucci Cron & Timezone Vault -->
+      <section class="card" id="cronvault">
+        <span class="badge">com.tungocnhan.cronvault · POSIX 5-Field Cron</span>
+        <h2 style="margin:0;font-size:20px">⏰ 5-Field Cron &amp; Multi-Zone Simulator</h2>
+        <div>
+          <label for="cv-expr">5-Field Cron Expression (min hour dom month dow)</label>
+          <input id="cv-expr" value="*/15 9-17 * * 1-5" oninput="evalCronLab()" />
+        </div>
+        <div id="cv-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
+        <a class="btn" href="/android-studio/apps/cronvault.html">View Cron Vault Android Specs →</a>
       </section>
     </div>
 
@@ -436,6 +448,47 @@
     }
     evalJsonLab();
     evalUnitLab();
+
+    function parseCronFld(tok, mn, mx) {
+      const ok = Array(mx + 1).fill(false);
+      for (const p of tok.split(",")) {
+        const [rng, stp] = p.split("/");
+        const step = stp ? parseInt(stp, 10) : 1;
+        if (!step || step < 1) throw new Error("Invalid step");
+        let lo = mn, hi = mx;
+        if (rng !== "*") {
+          if (rng.includes("-")) { [lo, hi] = rng.split("-").map(Number); }
+          else { lo = parseInt(rng, 10); hi = stp ? mx : lo; }
+        }
+        if (isNaN(lo) || isNaN(hi) || lo < mn || hi > mx || lo > hi) throw new Error("Out of range: " + p);
+        for (let v = lo; v <= hi; v += step) ok[v] = true;
+      }
+      return ok;
+    }
+    function evalCronLab() {
+      const box = document.getElementById("cv-out");
+      try {
+        const f = (document.getElementById("cv-expr").value || "").trim().split(/\s+/);
+        if (f.length !== 5) throw new Error("Enter 5 fields (min hour dom mon dow)");
+        const mins = parseCronFld(f[0], 0, 59), hrs = parseCronFld(f[1], 0, 23), doms = parseCronFld(f[2], 1, 31), mons = parseCronFld(f[3], 1, 12), dows = parseCronFld(f[4], 0, 7);
+        if (dows[7]) dows[0] = true;
+        let t = Math.floor(Date.now() / 60000) * 60000 + 60000;
+        const out = [];
+        for (let i = 0; i < 60000 && out.length < 3; i++, t += 60000) {
+          const d = new Date(t);
+          if (mons[d.getUTCMonth()+1] && doms[d.getUTCDate()] && dows[d.getUTCDay()] && hrs[d.getUTCHours()] && mins[d.getUTCMinutes()]) {
+            const vn = new Date(t + 7 * 3600000).toISOString().slice(0, 16).replace("T", " ");
+            out.push(`UTC ${d.toISOString().slice(0, 16).replace("T", " ")} · GMT+7 ${vn}`);
+          }
+        }
+        box.style.color = "#10b981";
+        box.textContent = "Next 3 Triggers:\n" + out.join("\n");
+      } catch (e) {
+        box.style.color = "#ef4444";
+        box.textContent = "✗ " + e.message;
+      }
+    }
+    evalCronLab();
   </script>
 </body>
 </html>

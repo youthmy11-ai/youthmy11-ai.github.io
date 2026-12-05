@@ -30,20 +30,21 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="/android-studio/">← Back to Lucci Digital Studio (14 Apps)</a>
+      <a href="/android-studio/">← Back to Lucci Digital Studio (25 Apps)</a>
       <a href="/vela-playtest/">🚀 Join Vela 14-Day Google Play Beta →</a>
     </header>
 
     <section class="panel">
       <div>
-        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 4 Modes</span>
-        <h1>KnotPop, Prism &amp; Logic Grid Preview</h1>
-        <p>Test four of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 5 Modes</span>
+        <h1>KnotPop, Prism, Logic Grid &amp; Sudoku Preview</h1>
+        <p>Test five of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
         <div class="tabs">
           <button type="button" id="btn-knot" class="active">1. KnotPop Untangle</button>
           <button type="button" id="btn-prism">2. Prism Mirror Beam</button>
           <button type="button" id="btn-mines">3. Safe-Start Mines</button>
           <button type="button" id="btn-nono">4. Nonogram 5×5</button>
+          <button type="button" id="btn-sudoku">5. Mini-Sudoku 6×6</button>
         </div>
         <p id="mode-desc">Drag the glowing charms onto different pins until zero ribbons cross each other!</p>
         <a class="cta" href="/vela-playtest/">🎮 Also Try Vela Mini Games + Claim 1-Tap Google Play Pass</a>
@@ -70,6 +71,7 @@
     const btnPrism = document.getElementById('btn-prism');
     const btnMines = document.getElementById('btn-mines');
     const btnNono = document.getElementById('btn-nono');
+    const btnSudoku = document.getElementById('btn-sudoku');
     const btnFlag = document.getElementById('btn-flag');
     const btnReset = document.getElementById('btn-reset');
 
@@ -215,6 +217,38 @@
       return true;
     }
 
+    // 5. Lucci Sudoku Vault — 6x6 Mini-Sudoku (2x3 blocks)
+    const SUDOKU_GIVENS = [
+      1,0,3, 0,5,0,
+      0,5,0, 1,0,3,
+      2,0,1, 0,3,0,
+      0,3,0, 2,0,1,
+      3,0,2, 0,1,0,
+      0,1,0, 3,0,2
+    ];
+    let sdkBoard = SUDOKU_GIVENS.slice();
+    function initSudoku() { sdkBoard = SUDOKU_GIVENS.slice(); }
+    function sdkValidAt(r, c, val) {
+      if (!val) return true;
+      for (let k = 0; k < 6; k++) {
+        if (k !== c && sdkBoard[r * 6 + k] === val) return false;
+        if (k !== r && sdkBoard[k * 6 + c] === val) return false;
+      }
+      const r0 = Math.floor(r / 2) * 2, c0 = Math.floor(c / 3) * 3;
+      for (let rr = r0; rr < r0 + 2; rr++)
+        for (let cc = c0; cc < c0 + 3; cc++)
+          if ((rr !== r || cc !== c) && sdkBoard[rr * 6 + cc] === val) return false;
+      return true;
+    }
+    function sdkSolved() {
+      for (let r = 0; r < 6; r++)
+        for (let c = 0; c < 6; c++) {
+          const v = sdkBoard[r * 6 + c];
+          if (!v || !sdkValidAt(r, c, v)) return false;
+        }
+      return true;
+    }
+
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
       const cx = e.touches ? e.touches[0].clientX : e.clientX;
@@ -242,6 +276,12 @@
         if (col >= 0 && col < 5 && row >= 0 && row < 5) {
           const idx = row * 5 + col;
           nonoBoard[idx] = (nonoBoard[idx] + 1) % 3;
+        }
+      } else if (mode === 'sudoku') {
+        const col = Math.floor((p.x - 24) / 52), row = Math.floor((p.y - 24) / 52);
+        if (col >= 0 && col < 6 && row >= 0 && row < 6) {
+          const idx = row * 6 + col;
+          if (SUDOKU_GIVENS[idx] === 0) sdkBoard[idx] = (sdkBoard[idx] + 1) % 7;
         }
       }
       draw();
@@ -339,16 +379,30 @@
           }
         }
         statusEl.textContent = nonoSolved() ? `🎉 Solved Nonogram "${stg.name}"! Click Next Puzzle for more.` : `Stage: ${stg.name} — Tap cells to cycle Fill / Mark × / Empty.`;
+      } else if (mode === 'sudoku') {
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = 'bold 20px system-ui';
+        for (let r = 0; r < 6; r++) {
+          for (let c = 0; c < 6; c++) {
+            const idx = r * 6 + c, x = 24 + c * 52, y = 24 + r * 52;
+            const v = sdkBoard[idx], fixed = SUDOKU_GIVENS[idx] !== 0;
+            const ok = sdkValidAt(r, c, v);
+            ctx.fillStyle = fixed ? '#1e293b' : (!ok ? '#dc2626' : (v ? '#4f46e5' : '#261e4d'));
+            ctx.fillRect(x + (c === 3 ? 4 : 2), y + ((r === 2 || r === 4) ? 4 : 2), 46, 46);
+            if (v) { ctx.fillStyle = '#ffffff'; ctx.fillText(String(v), x + 26, y + 26); }
+          }
+        }
+        statusEl.textContent = sdkSolved() ? '🎉 Mini-Sudoku 6×6 Solved Cleanly!' : 'Tap empty purple tiles to cycle 1–6 (every row, col & 2×3 block)!';
       }
     }
 
     function setTab(nextMode, desc) {
       mode = nextMode;
-      [btnKnot, btnPrism, btnMines, btnNono].forEach(b => b.classList.remove('active'));
+      [btnKnot, btnPrism, btnMines, btnNono, btnSudoku].forEach(b => b.classList.remove('active'));
       if (nextMode === 'knot') btnKnot.classList.add('active');
       if (nextMode === 'prism') btnPrism.classList.add('active');
       if (nextMode === 'mines') btnMines.classList.add('active');
       if (nextMode === 'nono') btnNono.classList.add('active');
+      if (nextMode === 'sudoku') btnSudoku.classList.add('active');
       btnFlag.style.display = nextMode === 'mines' ? 'inline-block' : 'none';
       descEl.textContent = desc;
       draw();
@@ -358,6 +412,7 @@
     btnPrism.addEventListener('click', () => setTab('prism', 'Tap tiles to place or flip mirrors (/ and \\) and steer the laser into the golden crystal!'));
     btnMines.addEventListener('click', () => setTab('mines', 'Lucci Logic Grid preview: Your first tap always opens a guaranteed 3×3 safe zone!'));
     btnNono.addEventListener('click', () => setTab('nono', 'Lucci Logic Grid preview: Use row & column number clues to paint the hidden pixel icon!'));
+    btnSudoku.addEventListener('click', () => setTab('sudoku', 'Lucci Sudoku Vault preview: Fill numbers 1–6 in every row, column, and 2×3 block!'));
     btnFlag.addEventListener('click', () => {
       flagMode = !flagMode;
       btnFlag.textContent = flagMode ? '🚩 Mode: Flag' : '⛏ Mode: Dig';
@@ -366,12 +421,14 @@
       if (mode === 'knot') initKnot();
       else if (mode === 'prism') initPrism();
       else if (mode === 'mines') initMines();
-      else initNono(true);
+      else if (mode === 'nono') initNono(true);
+      else initSudoku();
       draw();
     });
 
-    initKnot(); initPrism(); initMines(); initNono(false);
-    draw();
+    initKnot(); initPrism(); initMines(); initNono(false); initSudoku();
+    if (location.hash === '#sudoku') setTab('sudoku', 'Lucci Sudoku Vault preview: Fill numbers 1–6 in every row, column, and 2×3 block!');
+    else draw();
   })();
   </script>
 </body>
