@@ -30,15 +30,15 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="/android-studio/">← Back to Lucci Digital Studio (40 Apps)</a>
+      <a href="/android-studio/">← Back to Lucci Digital Studio (41 Apps)</a>
       <a href="/vela-playtest/">🚀 Join Vela 14-Day Google Play Beta →</a>
     </header>
 
     <section class="panel">
       <div>
-        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 9 Modes</span>
-        <h1>KnotPop, Prism, Logic Grid, Sudoku, 8-Queens, 2048, Hanoi &amp; Gomoku AI</h1>
-        <p>Test nine of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 10 Modes</span>
+        <h1>KnotPop, Prism, Logic Grid, Sudoku, 8-Queens, 2048, Hanoi, Gomoku &amp; Sokoban</h1>
+        <p>Test ten of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
         <div class="tabs">
           <button type="button" id="btn-knot" class="active">1. KnotPop Untangle</button>
           <button type="button" id="btn-prism">2. Prism Mirror Beam</button>
@@ -49,6 +49,7 @@
           <button type="button" id="btn-merge">7. 2048 Merge Vault</button>
           <button type="button" id="btn-hanoi">8. Tower of Hanoi</button>
           <button type="button" id="btn-gomoku">9. Gomoku 5-in-a-Row</button>
+          <button type="button" id="btn-sokoban">10. Sokoban Crate Push</button>
         </div>
         <p id="mode-desc">Drag the glowing charms onto different pins until zero ribbons cross each other!</p>
         <a class="cta" href="/vela-playtest/">🎮 Also Try Vela Mini Games + Claim 1-Tap Google Play Pass</a>
@@ -80,6 +81,7 @@
     const btnMerge = document.getElementById('btn-merge');
     const btnHanoi = document.getElementById('btn-hanoi');
     const btnGomoku = document.getElementById('btn-gomoku');
+    const btnSokoban = document.getElementById('btn-sokoban');
     const btnFlag = document.getElementById('btn-flag');
     const btnReset = document.getElementById('btn-reset');
 
@@ -304,9 +306,10 @@
       if (mgBoard.join(',') !== old) mgSpawn();
     }
     window.addEventListener('keydown', e => {
-      if (mode !== 'merge') return;
       const map = { ArrowLeft: 0, ArrowUp: 1, ArrowRight: 2, ArrowDown: 3 };
-      if (map[e.key] !== undefined) { e.preventDefault(); mgSlideDir(map[e.key]); draw(); }
+      if (mode === 'merge' && map[e.key] !== undefined) { e.preventDefault(); mgSlideDir(map[e.key]); draw(); }
+      const skMap = { ArrowUp: [-1,0], ArrowDown: [1,0], ArrowLeft: [0,-1], ArrowRight: [0,1] };
+      if (mode === 'sokoban' && skMap[e.key]) { e.preventDefault(); skStep(skMap[e.key][0], skMap[e.key][1]); draw(); }
     });
 
     // 8. Tower of Hanoi (4 discs -> 15 optimal moves)
@@ -356,6 +359,40 @@
           if (sc > bestSc) { bestSc = sc; best = idx; }
         }
       return best;
+    }
+
+    // 10. Sokoban Crate Push (7x7 Warehouse)
+    const SK_LEVELS = [
+      ["#######","# .   #","# # $ #","# $ @ #","#   . #","#     #","#######"],
+      ["#######","#  .  #","#  $  #","#.$@$.#","#  $  #","#  .  #","#######"],
+      ["#######","#..   #","#     #","# $$  #","#  #  #","#  @  #","#######"]
+    ];
+    let skIdx = 0, skTiles = [], skCrates = [], skPlayer = 0, skMoves = 0;
+    function initSokoban(next = false) {
+      if (next) skIdx = (skIdx + 1) % SK_LEVELS.length;
+      skTiles = Array(49).fill(0); skCrates = Array(49).fill(false); skMoves = 0;
+      const rows = SK_LEVELS[skIdx];
+      for (let r = 0; r < 7; r++)
+        for (let c = 0; c < 7; c++) {
+          const i = r * 7 + c, ch = rows[r][c];
+          if (ch === '#') skTiles[i] = 1;
+          else if (ch === '.') skTiles[i] = 2;
+          else if (ch === '$') skCrates[i] = true;
+          else if (ch === '@') skPlayer = i;
+        }
+    }
+    function skStep(dr, dc) {
+      const pr = Math.floor(skPlayer / 7), pc = skPlayer % 7;
+      const nr = pr + dr, nc = pc + dc;
+      if (nr < 0 || nr >= 7 || nc < 0 || nc >= 7) return;
+      const ni = nr * 7 + nc;
+      if (skTiles[ni] === 1) return;
+      if (skCrates[ni]) {
+        const br = nr + dr, bc = nc + dc, bi = br * 7 + bc;
+        if (br < 0 || br >= 7 || bc < 0 || bc >= 7 || skTiles[bi] === 1 || skCrates[bi]) return;
+        skCrates[ni] = false; skCrates[bi] = true;
+      }
+      skPlayer = ni; skMoves++;
     }
 
     function getPos(e) {
@@ -421,6 +458,12 @@
             if (ai >= 0) { gmBoard[ai] = 2; gmLastAi = ai; gmWin = gmCheckWin(); }
           }
         }
+      } else if (mode === 'sokoban') {
+        const pr = Math.floor(skPlayer / 7), pc = skPlayer % 7;
+        const px = 22.5 + pc * 45 + 22.5, py = 22.5 + pr * 45 + 22.5;
+        const dx = p.x - px, dy = p.y - py;
+        if (Math.abs(dx) > Math.abs(dy)) skStep(0, dx < 0 ? -1 : 1);
+        else skStep(dy < 0 ? -1 : 1, 0);
       }
       draw();
     });
@@ -594,12 +637,28 @@
             if (idx === gmLastAi) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, 3.5, 0, Math.PI * 2); ctx.fill(); }
           }
         statusEl.textContent = gmWin === 1 ? '🏆 You connected 5! Tap board to play again.' : (gmWin === 2 ? '🤖 Tactical AI connected 5! Tap board for a rematch.' : 'Your turn (Cyan) vs 4-Axis Tactical AI (Gold) — connect 5 in a row!');
+      } else if (mode === 'sokoban') {
+        let won = true;
+        for (let r = 0; r < 7; r++)
+          for (let c = 0; c < 7; c++) {
+            const i = r * 7 + c, x = 22.5 + c * 45, y = 22.5 + r * 45;
+            ctx.fillStyle = skTiles[i] === 1 ? '#334155' : '#1c153b';
+            ctx.fillRect(x + 2, y + 2, 41, 41);
+            if (skTiles[i] === 2) { ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(x + 22.5, y + 22.5, 7, 0, Math.PI * 2); ctx.fill(); }
+            if (skCrates[i]) {
+              if (skTiles[i] !== 2) won = false;
+              ctx.fillStyle = skTiles[i] === 2 ? '#34d399' : '#f59e0b';
+              ctx.fillRect(x + 7, y + 7, 31, 31);
+            }
+            if (skPlayer === i) { ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x + 22.5, y + 22.5, 13, 0, Math.PI * 2); ctx.fill(); }
+          }
+        statusEl.textContent = won ? `🏆 Warehouse ${skIdx + 1} Cleared in ${skMoves} moves! Click Next Puzzle.` : `Warehouse ${skIdx + 1}/3 · Moves: ${skMoves} (Tap relative to worker or use Arrow keys)`;
       }
     }
 
     function setTab(nextMode, desc) {
       mode = nextMode;
-      [btnKnot, btnPrism, btnMines, btnNono, btnSudoku, btnChess, btnMerge, btnHanoi, btnGomoku].forEach(b => b.classList.remove('active'));
+      [btnKnot, btnPrism, btnMines, btnNono, btnSudoku, btnChess, btnMerge, btnHanoi, btnGomoku, btnSokoban].forEach(b => b.classList.remove('active'));
       if (nextMode === 'knot') btnKnot.classList.add('active');
       if (nextMode === 'prism') btnPrism.classList.add('active');
       if (nextMode === 'mines') btnMines.classList.add('active');
@@ -609,6 +668,7 @@
       if (nextMode === 'merge') btnMerge.classList.add('active');
       if (nextMode === 'hanoi') btnHanoi.classList.add('active');
       if (nextMode === 'gomoku') btnGomoku.classList.add('active');
+      if (nextMode === 'sokoban') btnSokoban.classList.add('active');
       btnFlag.style.display = nextMode === 'mines' ? 'inline-block' : 'none';
       descEl.textContent = desc;
       draw();
@@ -623,6 +683,7 @@
     btnMerge.addEventListener('click', () => setTab('merge', 'Lucci 2048 & Merge Vault preview: Tap Top/Bottom/Left/Right edge of the board (or press Arrow keys) to fuse matching powers of two!'));
     btnHanoi.addEventListener('click', () => setTab('hanoi', 'Lucci Hanoi Vault preview: Move all 4 discs from Peg A to Peg C without placing a larger disc onto a smaller disc (optimal: 15 moves)!'));
     btnGomoku.addEventListener('click', () => setTab('gomoku', 'Lucci Gomoku & Five-in-a-Row preview: Tap intersections on the 11×11 grid to connect 5 cyan stones before the 4-axis Tactical AI connects 5 gold stones!'));
+    btnSokoban.addEventListener('click', () => setTab('sokoban', 'Lucci Sokoban & Crate Vault preview: Tap Up/Down/Left/Right of the cyan worker (or press Arrow keys) to push every golden crate onto an emerald dock!'));
     btnFlag.addEventListener('click', () => {
       flagMode = !flagMode;
       btnFlag.textContent = flagMode ? '🚩 Mode: Flag' : '⛏ Mode: Dig';
@@ -636,16 +697,18 @@
       else if (mode === 'chess') initChess();
       else if (mode === 'merge') initMerge();
       else if (mode === 'hanoi') initHanoi();
-      else initGomoku();
+      else if (mode === 'gomoku') initGomoku();
+      else initSokoban(true);
       draw();
     });
 
-    initKnot(); initPrism(); initMines(); initNono(false); initSudoku(); initChess(); initMerge(); initHanoi(); initGomoku();
+    initKnot(); initPrism(); initMines(); initNono(false); initSudoku(); initChess(); initMerge(); initHanoi(); initGomoku(); initSokoban(false);
     if (location.hash === '#sudoku') setTab('sudoku', 'Lucci Sudoku Vault preview: Fill numbers 1–6 in every row, column, and 2×3 block!');
     else if (location.hash === '#chess') setTab('chess', 'Lucci Chess Knight & Queens preview: Place 8 Queens on the 8×8 board so zero queens share a row, column, or diagonal!');
     else if (location.hash === '#mergelab') setTab('merge', 'Lucci 2048 & Merge Vault preview: Tap Top/Bottom/Left/Right edge of the board (or press Arrow keys) to fuse matching powers of two!');
     else if (location.hash === '#hanoi') setTab('hanoi', 'Lucci Hanoi Vault preview: Move all 4 discs from Peg A to Peg C in 15 optimal moves!');
     else if (location.hash === '#gomoku') setTab('gomoku', 'Lucci Gomoku & Five-in-a-Row preview: Connect 5 cyan stones in a row against our 4-axis Tactical AI!');
+    else if (location.hash === '#sokoban') setTab('sokoban', 'Lucci Sokoban & Crate Vault preview: Push every golden crate onto an emerald dock without trapping crates in corners!');
     else draw();
   })();
   </script>
