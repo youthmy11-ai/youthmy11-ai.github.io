@@ -28,20 +28,21 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="/android-studio/">← Lucci Digital Studio (34 Android Apps)</a>
+      <a href="/android-studio/">← Lucci Digital Studio (35 Android Apps)</a>
       <a href="/vela-playtest/">🚀 Claim Free 1-Tap Vela Google Play Pass →</a>
     </header>
     <section class="panel">
       <div>
         <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Studio Arcade Hall</span>
-        <h1>Daily Tiles · Merry Motion · Glimpollen · Reflex · Orbit Golf</h1>
-        <p>Sample five native Android games from our 34-app portfolio right in your browser—zero install, zero tracking.</p>
+        <h1>Daily Tiles · Merry Motion · Glimpollen · Reflex · Orbit · Brick Synth</h1>
+        <p>Sample six native Android games from our 35-app portfolio right in your browser—zero install, zero tracking.</p>
         <div class="tabs">
           <button type="button" data-hall="tiles" class="active">1. Daily Tiles (15-Puzzle)</button>
           <button type="button" data-hall="merry">2. Merry Paddle Rally</button>
           <button type="button" data-hall="glim">3. Glimpollen Flight</button>
           <button type="button" data-hall="reflex">4. Chimp Reflex Matrix</button>
           <button type="button" data-hall="orbit">5. Orbit Gravity Golf</button>
+          <button type="button" data-hall="synth">6. Brick Synth Combo</button>
         </div>
         <p id="hall-desc">Tap any tile adjacent to the empty slot to slide numbers 1–15 into order!</p>
         <a class="cta" href="/vela-playtest/">🎮 Join Vela Mini Games 14-Day Android Playtest</a>
@@ -59,7 +60,7 @@
     const stEl = document.getElementById('hall-status');
     const descEl = document.getElementById('hall-desc');
     const btns = document.querySelectorAll('[data-hall]');
-    let mode = location.hash === '#glimpollen' ? 'glim' : (location.hash === '#reflexmatrix' ? 'reflex' : (location.hash === '#orbitgolf' ? 'orbit' : 'tiles'));
+    let mode = location.hash === '#glimpollen' ? 'glim' : (location.hash === '#reflexmatrix' ? 'reflex' : (location.hash === '#orbitgolf' ? 'orbit' : (location.hash === '#bricksynth' ? 'synth' : 'tiles')));
 
     // 1. Daily Tiles solvable 15-puzzle
     let board = [], moves = 0;
@@ -129,6 +130,30 @@
       planet.y = 165 + ((orbitHole * 19) % 40);
     }
 
+    // 6. Brick Synth Combo
+    let bsPad = 180, bsBall = { x: 180, y: 260, vx: 2.8, vy: -4.1 }, bsBricks = [], bsCombo = 0, bsScore = 0, bsAudio = null;
+    const BS_NOTES = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+    function playSynthChime(step) {
+      try {
+        if (!bsAudio) bsAudio = new (window.AudioContext || window.webkitAudioContext)();
+        if (bsAudio.state === 'suspended') bsAudio.resume();
+        const o = bsAudio.createOscillator(), g = bsAudio.createGain(), t = bsAudio.currentTime;
+        o.frequency.value = BS_NOTES[step % BS_NOTES.length];
+        g.gain.setValueAtTime(0.14, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+        o.connect(g); g.connect(bsAudio.destination);
+        o.start(t); o.stop(t + 0.09);
+      } catch (_) {}
+    }
+    function initSynth() {
+      bsBricks = [];
+      for (let r = 0; r < 5; r++)
+        for (let c = 0; c < 6; c++)
+          bsBricks.push({ x: 24 + c * 52, y: 34 + r * 24, hp: r < 2 ? 2 : 1, c: ['#ec4899','#8b5cf6','#06b6d4','#10b981','#f59e0b'][r] });
+      bsBall = { x: 180, y: 265, vx: 2.8, vy: -4.1 };
+      bsCombo = 0; bsScore = 0;
+    }
+
     function selectMode(m) {
       mode = m;
       btns.forEach(b => b.classList.toggle('active', b.getAttribute('data-hall') === m));
@@ -148,11 +173,15 @@
         initReflex();
         descEl.textContent = 'Memorize positions 1..' + chimpSpan + '! Once you tap 1, remaining numbers mask—tap them in ascending order!';
         stEl.textContent = 'Span ' + chimpSpan + ' · Next: 1';
-      } else {
+      } else if (m === 'orbit') {
         orbitStrokes = 0;
         initOrbit();
         descEl.textContent = 'Tap anywhere in space to launch the golden probe around the planet into the emerald Warp Gate!';
         stEl.textContent = 'Hole ' + orbitHole + ' · Strokes: 0';
+      } else {
+        initSynth();
+        descEl.textContent = 'Steer ±60° paddle spin to shatter gold 2-HP armored bricks and trigger pentatonic synth combo chimes!';
+        stEl.textContent = 'Score: 0 · Combo: 1x';
       }
     }
     btns.forEach(b => b.addEventListener('click', () => selectMode(b.getAttribute('data-hall'))));
@@ -216,10 +245,13 @@
         probe.flying = true;
         orbitStrokes++;
         stEl.textContent = `Hole ${orbitHole} · Strokes: ${orbitStrokes}`;
+      } else if (mode === 'synth') {
+        bsPad = Math.max(44, Math.min(316, p.x));
       }
     });
     canvas.addEventListener('pointermove', e => {
       if (mode === 'merry') padX = Math.max(42, Math.min(318, pos(e).x));
+      if (mode === 'synth') bsPad = Math.max(44, Math.min(316, pos(e).x));
     });
 
     function frame() {
@@ -334,6 +366,30 @@
         ctx.beginPath(); ctx.arc(warp.x, warp.y, warp.r, 0, Math.PI * 2); ctx.stroke();
         ctx.fillStyle = '#fbbf24';
         ctx.beginPath(); ctx.arc(probe.x, probe.y, 7, 0, Math.PI * 2); ctx.fill();
+      } else if (mode === 'synth') {
+        bsBall.x += bsBall.vx; bsBall.y += bsBall.vy;
+        if (bsBall.x < 10 || bsBall.x > 350) bsBall.vx *= -1;
+        if (bsBall.y < 10) bsBall.vy = Math.abs(bsBall.vy);
+        if (bsBall.vy > 0 && bsBall.y > 320 && bsBall.y < 338 && Math.abs(bsBall.x - bsPad) < 46) {
+          const ang = Math.max(-1, Math.min(1, (bsBall.x - bsPad) / 42)) * (Math.PI / 3);
+          const spd = Math.hypot(bsBall.vx, bsBall.vy);
+          bsBall.vx = spd * Math.sin(ang); bsBall.vy = -Math.abs(spd * Math.cos(ang));
+          bsCombo = 0;
+        }
+        if (bsBall.y > 365) initSynth();
+        bsBricks.forEach(b => {
+          if (b.hp <= 0) return;
+          if (bsBall.x > b.x && bsBall.x < b.x + 48 && bsBall.y > b.y && bsBall.y < b.y + 18) {
+            b.hp--; bsBall.vy *= -1; bsCombo++;
+            bsScore += (b.hp === 0 ? 25 : 10) * Math.min(8, bsCombo);
+            playSynthChime(bsCombo - 1);
+            stEl.textContent = bsBricks.every(x => x.hp <= 0) ? `🎹 Synth Stage Cleared! Score: ${bsScore}` : `Score: ${bsScore} · Combo: ${Math.min(8, bsCombo)}x`;
+          }
+          ctx.fillStyle = b.hp >= 2 ? '#fbbf24' : b.c;
+          ctx.fillRect(b.x, b.y, 48, 18);
+        });
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(bsPad - 42, 328, 84, 11);
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(bsBall.x, bsBall.y, 7, 0, Math.PI * 2); ctx.fill();
       }
       requestAnimationFrame(frame);
     }
