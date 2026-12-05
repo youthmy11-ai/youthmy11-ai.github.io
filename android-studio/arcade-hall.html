@@ -28,18 +28,19 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="/android-studio/">← Lucci Digital Studio (12 Android Apps)</a>
+      <a href="/android-studio/">← Lucci Digital Studio (20 Android Apps)</a>
       <a href="/vela-playtest/">🚀 Claim Free 1-Tap Vela Google Play Pass →</a>
     </header>
     <section class="panel">
       <div>
         <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Studio Arcade Hall</span>
-        <h1>Daily Tiles · Merry Motion · Glimpollen</h1>
-        <p>Sample three more native Android games from our 12-app portfolio right in your browser—zero install, zero tracking.</p>
+        <h1>Daily Tiles · Merry Motion · Glimpollen · Reflex Matrix</h1>
+        <p>Sample four native Android games from our 20-app portfolio right in your browser—zero install, zero tracking.</p>
         <div class="tabs">
           <button type="button" data-hall="tiles" class="active">1. Daily Tiles (15-Puzzle)</button>
           <button type="button" data-hall="merry">2. Merry Paddle Rally</button>
           <button type="button" data-hall="glim">3. Glimpollen Flight</button>
+          <button type="button" data-hall="reflex">4. Chimp Reflex Matrix</button>
         </div>
         <p id="hall-desc">Tap any tile adjacent to the empty slot to slide numbers 1–15 into order!</p>
         <a class="cta" href="/vela-playtest/">🎮 Join Vela Mini Games 14-Day Android Playtest</a>
@@ -57,7 +58,7 @@
     const stEl = document.getElementById('hall-status');
     const descEl = document.getElementById('hall-desc');
     const btns = document.querySelectorAll('[data-hall]');
-    let mode = location.hash === '#glimpollen' ? 'glim' : 'tiles';
+    let mode = location.hash === '#glimpollen' ? 'glim' : (location.hash === '#reflexmatrix' ? 'reflex' : 'tiles');
 
     // 1. Daily Tiles solvable 15-puzzle
     let board = [], moves = 0;
@@ -104,6 +105,20 @@
       }));
     }
 
+    // 4. Chimp Reflex Matrix
+    let chimpCells = [], chimpSpan = 4, chimpNext = 1, chimpMasked = false;
+    function initReflex() {
+      chimpCells = Array(16).fill(0);
+      const idxs = Array.from({ length: 16 }, (_, i) => i);
+      for (let i = 15; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+      }
+      for (let n = 1; n <= chimpSpan; n++) chimpCells[idxs[n - 1]] = n;
+      chimpNext = 1;
+      chimpMasked = false;
+    }
+
     function selectMode(m) {
       mode = m;
       btns.forEach(b => b.classList.toggle('active', b.getAttribute('data-hall') === m));
@@ -115,10 +130,14 @@
         initMerry();
         descEl.textContent = 'Move your finger or mouse to bounce the orb and clear all colorful bricks!';
         stEl.textContent = 'Score: 0';
-      } else {
+      } else if (m === 'glim') {
         initGlim();
-        descEl.textContent = 'Tap anywhere in the garden toimpulse-glide the bee from blossom to blossom!';
+        descEl.textContent = 'Tap anywhere in the garden to impulse-glide the bee from blossom to blossom!';
         stEl.textContent = 'Nectar gathered: 0 / 5';
+      } else {
+        initReflex();
+        descEl.textContent = 'Memorize positions 1..' + chimpSpan + '! Once you tap 1, remaining numbers mask—tap them in ascending order!';
+        stEl.textContent = 'Span ' + chimpSpan + ' · Next: 1';
       }
     }
     btns.forEach(b => b.addEventListener('click', () => selectMode(b.getAttribute('data-hall'))));
@@ -146,11 +165,33 @@
         }
       } else if (mode === 'merry') {
         padX = Math.max(42, Math.min(318, p.x));
-      } else {
+      } else if (mode === 'glim') {
         const dx = p.x - bee.x, dy = p.y - bee.y;
         const d = Math.max(1, Math.hypot(dx, dy));
         bee.vx = (dx / d) * 4.5;
         bee.vy = (dy / d) * 4.5;
+      } else if (mode === 'reflex') {
+        const c = Math.floor((p.x - 20) / 80), r = Math.floor((p.y - 20) / 80);
+        if (c < 0 || c >= 4 || r < 0 || r >= 4) return;
+        const idx = r * 4 + c, num = chimpCells[idx];
+        if (!num) return;
+        if (num === chimpNext) {
+          chimpCells[idx] = 0;
+          if (chimpNext === 1 && chimpSpan > 1) chimpMasked = true;
+          chimpNext++;
+          if (chimpNext > chimpSpan) {
+            chimpSpan = Math.min(9, chimpSpan + 1);
+            stEl.textContent = '🎉 Cleared! Advancing to Span ' + chimpSpan + '...';
+            setTimeout(() => { initReflex(); stEl.textContent = 'Span ' + chimpSpan + ' · Next: 1'; }, 700);
+          } else {
+            stEl.textContent = 'Span ' + chimpSpan + ' · Next: ' + chimpNext;
+          }
+        } else {
+          chimpSpan = Math.max(4, chimpSpan - 1);
+          stEl.textContent = '✗ Wrong order! Resetting Span ' + chimpSpan + '...';
+          chimpMasked = false;
+          setTimeout(() => { initReflex(); stEl.textContent = 'Span ' + chimpSpan + ' · Next: 1'; }, 800);
+        }
       }
     });
     canvas.addEventListener('pointermove', e => {
@@ -200,7 +241,7 @@
         ctx.fillRect(padX - 40, 330, 80, 11);
         ctx.fillStyle = '#ffffff';
         ctx.beginPath(); ctx.arc(ball.x, ball.y, 8, 0, Math.PI * 2); ctx.fill();
-      } else {
+      } else if (mode === 'glim') {
         bee.x += bee.vx; bee.y += bee.vy;
         bee.vx *= 0.985; bee.vy = bee.vy * 0.985 + 0.05;
         bee.x = Math.max(16, Math.min(344, bee.x));
@@ -224,6 +265,26 @@
         });
         ctx.fillStyle = '#ffd24c';
         ctx.beginPath(); ctx.arc(bee.x, bee.y, 11, 0, Math.PI * 2); ctx.fill();
+      } else if (mode === 'reflex') {
+        for (let i = 0; i < 16; i++) {
+          const r = Math.floor(i / 4), c = i % 4;
+          const x = 20 + c * 80, y = 20 + r * 80;
+          const num = chimpCells[i];
+          if (!num) {
+            ctx.fillStyle = '#1c153b';
+            ctx.fillRect(x + 4, y + 4, 72, 72);
+          } else if (chimpMasked) {
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(x + 4, y + 4, 72, 72);
+          } else {
+            ctx.fillStyle = '#6366f1';
+            ctx.fillRect(x + 4, y + 4, 72, 72);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 26px system-ui,sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(String(num), x + 40, y + 48);
+          }
+        }
       }
       requestAnimationFrame(frame);
     }

@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 17-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 20-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind six of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind seven of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -155,6 +155,18 @@
         <div id="wc-preview" class="statbox" style="text-align:center;font-weight:700">16sp Accessible UI Button Preview</div>
         <div id="wc-out" class="statbox"></div>
         <a class="btn" href="/android-studio/apps/contraststudio.html">View Contrast Studio Android Specs →</a>
+      </section>
+
+      <!-- 7. Lucci Markdown & Note Vault -->
+      <section class="card" id="notevault">
+        <span class="badge">com.tungocnhan.notevault · Zero-Cloud Markdown</span>
+        <h2 style="margin:0;font-size:20px">📝 Offline Markdown &amp; SAF Note Vault</h2>
+        <textarea id="nv-md" rows="4" style="width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:#0d1527;color:var(--txt);font-family:monospace;font-size:13px" oninput="renderNoteVault()"># Release Notes v0.1.0
+- **100% Offline** Markdown compiler
+- Instant `SAF` export to `.md` &amp; `.html`</textarea>
+        <div id="nv-stats" class="statbox"></div>
+        <div id="nv-html" class="statbox" style="font-size:13px"></div>
+        <a class="btn" href="/android-studio/apps/notevault.html">View Note Vault Android Specs →</a>
       </section>
     </div>
 
@@ -323,6 +335,23 @@
       document.getElementById("wc-out").innerHTML = `Contrast: <strong style="color:${col}">${ratio.toFixed(2)} : 1</strong> · <span>${grade}</span>`;
     }
     calcWcag();
+
+    function escNv(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    function fmtNv(s) { return escNv(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code style='background:#1e293b;padding:1px 5px;border-radius:4px'>$1</code>"); }
+    function renderNoteVault() {
+      const raw = document.getElementById("nv-md").value || "";
+      const words = raw.trim() ? raw.trim().split(/\s+/).length : 0;
+      const mins = words ? Math.max(1, Math.ceil(words / 200)) : 0;
+      document.getElementById("nv-stats").innerHTML = `Words: <strong>${words}</strong> · Chars: <strong>${raw.length}</strong> · Read Time: <strong style="color:#10b981">${mins} min</strong> · XSS-Safe ✓`;
+      const out = raw.split(/\r?\n/).filter(l => l.trim()).map(l => {
+        const t = l.trim();
+        if (t.startsWith("# ")) return `<div style="font-weight:800;font-size:16px;color:#fff">${fmtNv(t.slice(2))}</div>`;
+        if (t.startsWith("- ") || t.startsWith("* ")) return `<div style="padding-left:10px">• ${fmtNv(t.slice(2))}</div>`;
+        return `<div>${fmtNv(t)}</div>`;
+      }).join("");
+      document.getElementById("nv-html").innerHTML = out;
+    }
+    renderNoteVault();
   </script>
 </body>
 </html>
