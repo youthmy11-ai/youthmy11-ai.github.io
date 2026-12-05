@@ -7,7 +7,7 @@
 ## Active Closed Beta — Seeking 12+ Android Testers (14 Days)
 - **Vela Mini Games (`com.vela.arcade`, v0.5.2, 8.8 MB, Android 8.0–16)**: Three offline 60fps mini-games (*Rhythm Ring*, *Bloom Grid*, *Star Drift*). Self-service 1-tap Google Play promo code portal & live HTML5 preview: https://youthmy11-ai.github.io/vela-playtest/ | Direct Opt-In: https://play.google.com/apps/testing/com.vela.arcade | Mutual 14-Day Dev Feedback Hub: https://github.com/youthmy11-ai/vela-playtest/issues
 
-## Full 31-App Native Android Catalog
+## Full 32-App Native Android Catalog
 1. **Vela Mini Games (`com.vela.arcade`)** — https://youthmy11-ai.github.io/android-studio/apps/vela.html
 2. **Lucci PhotoKit (`com.shopshot.studio`)** — Offline batch photo resizer, cropper & JPEG/WebP studio: https://youthmy11-ai.github.io/android-studio/apps/photokit.html
 3. **JobPocket (`com.jobpocket.app`)** — Offline client job income, cost & profit SQLite ledger: https://youthmy11-ai.github.io/android-studio/apps/jobpocket.html
@@ -39,11 +39,12 @@
 29. **Lucci Orbit & Gravity Golf (`com.tungocnhan.orbitgolf`, v0.1.0)** — Zero-permission 60fps Newtonian orbital slingshot physics golf across 12 galaxy holes: https://youthmy11-ai.github.io/android-studio/apps/orbitgolf.html
 30. **Lucci Chess Knight & Queens (`com.tungocnhan.chesspuzzle`, v0.1.0)** — Zero-permission 8-Queens non-attacking puzzle & 64-square Hamiltonian Knight's Tour board game: https://youthmy11-ai.github.io/android-studio/apps/chesspuzzle.html
 31. **Lucci Morse & NATO Signal Vault (`com.tungocnhan.morsevault`, v0.1.0)** — Zero-permission ITU-R M.1677-1 Morse encoder/decoder, ICAO NATO phonetics & 700 Hz CW PCM audio generator: https://youthmy11-ai.github.io/android-studio/apps/morsevault.html
+32. **Lucci TOTP & 2FA Vault (`com.tungocnhan.totpvault`, v0.1.0)** — Zero-permission air-gapped RFC 6238 TOTP 2FA authenticator & Base32 verifier: https://youthmy11-ai.github.io/android-studio/apps/totpvault.html
 
 ## Interactive Zero-Install Browser Demos
 - Vela 3-in-1 Arcade Demo: https://youthmy11-ai.github.io/vela-playtest/#try-now
 - Arcade Hall (5 Games — Daily Tiles 15-Puzzle, Merry Paddle Rally, Glimpollen, Chimp Reflex Matrix & Orbit Gravity Golf): https://youthmy11-ai.github.io/android-studio/arcade-hall.html
 - Puzzle Lab (6 Modes — KnotPop, Prism Mirror Beam, Safe-Start Minesweeper, Nonogram, Mini-Sudoku & 8-Queens Chess): https://youthmy11-ai.github.io/android-studio/puzzle-lab.html
-- Offline Utility Lab (16 Client-Side Tools — Daylarder, JobPocket, TamChuan, QR Sanitizer, Focus Vault, WCAG Contrast, Markdown Vault, SHA-256 Cipher Lab, JSON Studio, Unit Vault, Cron Simulator, IPv4 CIDR Subnet Lab, PCM Beat Metronome, 64-Bit Bitwise/IEEE-754 Studio, Offline JWT/PKCE Inspector & Morse/NATO CW Player): https://youthmy11-ai.github.io/android-studio/utility-lab.html
+- Offline Utility Lab (17 Client-Side Tools — Daylarder, JobPocket, TamChuan, QR Sanitizer, Focus Vault, WCAG Contrast, Markdown Vault, SHA-256 Cipher Lab, JSON Studio, Unit Vault, Cron Simulator, IPv4 CIDR Subnet Lab, PCM Beat Metronome, 64-Bit Bitwise/IEEE-754 Studio, Offline JWT/PKCE Inspector, Morse/NATO CW Player & Air-Gapped TOTP Verifier): https://youthmy11-ai.github.io/android-studio/utility-lab.html
 - Free Open-Source Google Play Console Preflight CLI Suite (16 KB ELF, Binary Manifest Auditor & 1-Tap Promo HTML Generator): https://youthmy11-ai.github.io/android-studio/dev-tools.html
 - Tidal Coastal Strategy Simulator: https://youthmy11-ai.github.io/android-studio/tidal-demo.html

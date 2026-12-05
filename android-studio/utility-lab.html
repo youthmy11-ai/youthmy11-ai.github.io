@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 31-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 32-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind sixteen of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind seventeen of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -285,6 +285,18 @@
         <button class="btn primary" onclick="playMorseCwWeb()">🔊 Play 700 Hz CW Tone</button>
         <div id="mv-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
         <a class="btn" href="/android-studio/apps/morsevault.html">View Morse Vault Android Specs →</a>
+      </section>
+
+      <!-- 17. Lucci TOTP & 2FA Vault -->
+      <section class="card" id="totpvault">
+        <span class="badge">com.tungocnhan.totpvault · RFC 6238 TOTP 2FA</span>
+        <h2 style="margin:0;font-size:20px">🔑 Air-Gapped RFC 6238 TOTP Verifier</h2>
+        <div>
+          <label for="tv-sec">Base32 Secret (computed 100% via local WebCrypto HMAC-SHA1)</label>
+          <input id="tv-sec" value="JBSWY3DPEHPK3PXP" oninput="evalTotpLab()" />
+        </div>
+        <div id="tv-out" class="statbox" style="font-family:monospace;font-size:13px;white-space:pre-wrap"></div>
+        <a class="btn" href="/android-studio/apps/totpvault.html">View TOTP Vault Android Specs →</a>
       </section>
     </div>
 
@@ -751,6 +763,39 @@
       }
     }
     evalMorseLab();
+
+    async function evalTotpLab() {
+      const box = document.getElementById("tv-out");
+      try {
+        const clean = (document.getElementById("tv-sec").value || "").trim().toUpperCase().replace(/[\s\-=]/g, "");
+        if (!clean) throw new Error("Empty Base32 secret");
+        const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+        let bits = 0, val = 0;
+        const bytes = [];
+        for (const ch of clean) {
+          const idx = alpha.indexOf(ch);
+          if (idx < 0) throw new Error("Invalid Base32 char: " + ch);
+          val = (val << 5) | idx; bits += 5;
+          if (bits >= 8) { bits -= 8; bytes.push((val >>> bits) & 0xFF); }
+        }
+        const now = Math.floor(Date.now() / 1000), rem = 30 - (now % 30);
+        const ctr = Math.floor(now / 30);
+        const msg = new Uint8Array(8);
+        new DataView(msg.buffer).setUint32(4, ctr, false);
+        const key = await crypto.subtle.importKey("raw", new Uint8Array(bytes), { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+        const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, msg));
+        const off = sig[sig.length - 1] & 0x0F;
+        const bin = ((sig[off] & 0x7F) << 24) | (sig[off+1] << 16) | (sig[off+2] << 8) | sig[off+3];
+        const code = String(bin % 1000000).padStart(6, "0");
+        box.style.color = "#10b981";
+        box.textContent = `Code: ${code.slice(0,3)} ${code.slice(3)} · Valid for ${rem}s\nHMAC-SHA1 · 30s RFC 6238 Window`;
+      } catch (e) {
+        box.style.color = "#ef4444";
+        box.textContent = "✗ " + e.message;
+      }
+    }
+    evalTotpLab();
+    setInterval(evalTotpLab, 5000);
   </script>
 </body>
 </html>
