@@ -28,19 +28,20 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="/android-studio/">← Lucci Digital Studio (20 Android Apps)</a>
+      <a href="/android-studio/">← Lucci Digital Studio (29 Android Apps)</a>
       <a href="/vela-playtest/">🚀 Claim Free 1-Tap Vela Google Play Pass →</a>
     </header>
     <section class="panel">
       <div>
         <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Studio Arcade Hall</span>
-        <h1>Daily Tiles · Merry Motion · Glimpollen · Reflex Matrix</h1>
-        <p>Sample four native Android games from our 20-app portfolio right in your browser—zero install, zero tracking.</p>
+        <h1>Daily Tiles · Merry Motion · Glimpollen · Reflex · Orbit Golf</h1>
+        <p>Sample five native Android games from our 29-app portfolio right in your browser—zero install, zero tracking.</p>
         <div class="tabs">
           <button type="button" data-hall="tiles" class="active">1. Daily Tiles (15-Puzzle)</button>
           <button type="button" data-hall="merry">2. Merry Paddle Rally</button>
           <button type="button" data-hall="glim">3. Glimpollen Flight</button>
           <button type="button" data-hall="reflex">4. Chimp Reflex Matrix</button>
+          <button type="button" data-hall="orbit">5. Orbit Gravity Golf</button>
         </div>
         <p id="hall-desc">Tap any tile adjacent to the empty slot to slide numbers 1–15 into order!</p>
         <a class="cta" href="/vela-playtest/">🎮 Join Vela Mini Games 14-Day Android Playtest</a>
@@ -58,7 +59,7 @@
     const stEl = document.getElementById('hall-status');
     const descEl = document.getElementById('hall-desc');
     const btns = document.querySelectorAll('[data-hall]');
-    let mode = location.hash === '#glimpollen' ? 'glim' : (location.hash === '#reflexmatrix' ? 'reflex' : 'tiles');
+    let mode = location.hash === '#glimpollen' ? 'glim' : (location.hash === '#reflexmatrix' ? 'reflex' : (location.hash === '#orbitgolf' ? 'orbit' : 'tiles'));
 
     // 1. Daily Tiles solvable 15-puzzle
     let board = [], moves = 0;
@@ -119,6 +120,15 @@
       chimpMasked = false;
     }
 
+    // 5. Orbit Gravity Golf
+    let probe = { x: 75, y: 295, vx: 0, vy: 0, flying: false }, orbitHole = 1, orbitStrokes = 0;
+    const planet = { x: 180, y: 180, r: 28, gm: 1400 }, warp = { x: 285, y: 68, r: 20 };
+    function initOrbit() {
+      probe = { x: 75, y: 295, vx: 0, vy: 0, flying: false };
+      planet.x = 165 + ((orbitHole * 23) % 45);
+      planet.y = 165 + ((orbitHole * 19) % 40);
+    }
+
     function selectMode(m) {
       mode = m;
       btns.forEach(b => b.classList.toggle('active', b.getAttribute('data-hall') === m));
@@ -134,10 +144,15 @@
         initGlim();
         descEl.textContent = 'Tap anywhere in the garden to impulse-glide the bee from blossom to blossom!';
         stEl.textContent = 'Nectar gathered: 0 / 5';
-      } else {
+      } else if (m === 'reflex') {
         initReflex();
         descEl.textContent = 'Memorize positions 1..' + chimpSpan + '! Once you tap 1, remaining numbers mask—tap them in ascending order!';
         stEl.textContent = 'Span ' + chimpSpan + ' · Next: 1';
+      } else {
+        orbitStrokes = 0;
+        initOrbit();
+        descEl.textContent = 'Tap anywhere in space to launch the golden probe around the planet into the emerald Warp Gate!';
+        stEl.textContent = 'Hole ' + orbitHole + ' · Strokes: 0';
       }
     }
     btns.forEach(b => b.addEventListener('click', () => selectMode(b.getAttribute('data-hall'))));
@@ -192,6 +207,15 @@
           chimpMasked = false;
           setTimeout(() => { initReflex(); stEl.textContent = 'Span ' + chimpSpan + ' · Next: 1'; }, 800);
         }
+      } else if (mode === 'orbit' && !probe.flying) {
+        const dx = p.x - probe.x, dy = p.y - probe.y;
+        const d = Math.max(1, Math.hypot(dx, dy));
+        const spd = Math.min(6.4, Math.max(2.8, d * 0.032));
+        probe.vx = (dx / d) * spd;
+        probe.vy = (dy / d) * spd;
+        probe.flying = true;
+        orbitStrokes++;
+        stEl.textContent = `Hole ${orbitHole} · Strokes: ${orbitStrokes}`;
       }
     });
     canvas.addEventListener('pointermove', e => {
@@ -285,6 +309,31 @@
             ctx.fillText(String(num), x + 40, y + 48);
           }
         }
+      } else if (mode === 'orbit') {
+        if (probe.flying) {
+          const dx = planet.x - probe.x, dy = planet.y - probe.y;
+          const r2 = Math.max(400, dx * dx + dy * dy), r = Math.hypot(dx, dy);
+          probe.vx += (planet.gm / r2) * (dx / r);
+          probe.vy += (planet.gm / r2) * (dy / r);
+          probe.x += probe.vx; probe.y += probe.vy;
+          if (r <= planet.r + 7 || probe.x < -30 || probe.x > 390 || probe.y < -30 || probe.y > 390) {
+            stEl.textContent = `💥 Gravity crash! Try another launch angle (Strokes: ${orbitStrokes})`;
+            initOrbit();
+          } else if (Math.hypot(warp.x - probe.x, warp.y - probe.y) <= warp.r + 6) {
+            probe.flying = false;
+            stEl.textContent = `🌌 Hole ${orbitHole} cleared in ${orbitStrokes} stroke(s)! Next galaxy...`;
+            orbitHole++; orbitStrokes = 0;
+            setTimeout(initOrbit, 850);
+          }
+        }
+        ctx.strokeStyle = 'rgba(99,102,241,0.3)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(planet.x, planet.y, planet.r * 2, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#6366f1';
+        ctx.beginPath(); ctx.arc(planet.x, planet.y, planet.r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.arc(warp.x, warp.y, warp.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(probe.x, probe.y, 7, 0, Math.PI * 2); ctx.fill();
       }
       requestAnimationFrame(frame);
     }
