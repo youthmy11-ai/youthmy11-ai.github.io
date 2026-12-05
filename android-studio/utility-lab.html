@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 27-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 28-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind fourteen of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind fifteen of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -260,6 +260,18 @@
         </div>
         <div id="bw-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
         <a class="btn" href="/android-studio/apps/bitwisestudio.html">View Bitwise Studio Android Specs →</a>
+      </section>
+
+      <!-- 15. Lucci JWT & PKCE Inspector -->
+      <section class="card" id="jwtinspector">
+        <span class="badge">com.tungocnhan.jwtinspector · RFC 7519 JWT &amp; PKCE S256</span>
+        <h2 style="margin:0;font-size:20px">🔐 Offline JWT Decoder &amp; alg=none Guard</h2>
+        <div>
+          <label for="jwt-in">JWT or Bearer Token (decoded 100% in browser memory)</label>
+          <input id="jwt-in" value="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJsdWNjaS1kZXYiLCJzY29wZSI6InBsYXl0ZXN0OjE0ZCIsImV4cCI6MTk5OTk5OTk5OX0.dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk" oninput="evalJwtLab()" />
+        </div>
+        <div id="jwt-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
+        <a class="btn" href="/android-studio/apps/jwtinspector.html">View JWT Inspector Android Specs →</a>
       </section>
     </div>
 
@@ -654,6 +666,35 @@
       }
     }
     evalBitwiseLab();
+
+    function b64uDec(seg) {
+      let s = seg.replace(/-/g, "+").replace(/_/g, "/");
+      while (s.length % 4) s += "=";
+      return atob(s);
+    }
+    function evalJwtLab() {
+      const box = document.getElementById("jwt-out");
+      try {
+        let t = (document.getElementById("jwt-in").value || "").trim().replace(/^Bearer\s+/i, "");
+        const p = t.split(".");
+        if (p.length !== 3) throw new Error("Expected 3 JWT segments (header.payload.signature)");
+        const h = JSON.parse(b64uDec(p[0]));
+        const pl = JSON.parse(b64uDec(p[1]));
+        const alg = String(h.alg || "UNKNOWN");
+        const bad = alg.toLowerCase() === "none" || !p[2];
+        const now = Math.floor(Date.now() / 1000);
+        const expTxt = typeof pl.exp === "number" ? (pl.exp >= now ? `VALID (${Math.round((pl.exp - now)/60)}m left)` : `EXPIRED (${now - pl.exp}s ago)`) : "No exp claim";
+        box.style.color = bad ? "#ef4444" : "#10b981";
+        box.textContent =
+          `Security: ${bad ? "CRITICAL (alg=none / unsigned!)" : "OK (" + alg + ")"} · ${expTxt}\n` +
+          `Header: ${JSON.stringify(h)}\n` +
+          `Payload: ${JSON.stringify(pl)}`;
+      } catch (e) {
+        box.style.color = "#ef4444";
+        box.textContent = "✗ " + e.message;
+      }
+    }
+    evalJwtLab();
   </script>
 </body>
 </html>
