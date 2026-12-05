@@ -30,15 +30,15 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="/android-studio/">← Back to Lucci Digital Studio (41 Apps)</a>
+      <a href="/android-studio/">← Back to Lucci Digital Studio (43 Apps)</a>
       <a href="/vela-playtest/">🚀 Join Vela 14-Day Google Play Beta →</a>
     </header>
 
     <section class="panel">
       <div>
-        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 10 Modes</span>
-        <h1>KnotPop, Prism, Logic Grid, Sudoku, 8-Queens, 2048, Hanoi, Gomoku &amp; Sokoban</h1>
-        <p>Test ten of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 11 Modes</span>
+        <h1>KnotPop, Prism, Logic Grid, Sudoku, 8-Queens, 2048, Hanoi, Gomoku, Sokoban &amp; Lights-Out</h1>
+        <p>Test eleven of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
         <div class="tabs">
           <button type="button" id="btn-knot" class="active">1. KnotPop Untangle</button>
           <button type="button" id="btn-prism">2. Prism Mirror Beam</button>
@@ -50,6 +50,7 @@
           <button type="button" id="btn-hanoi">8. Tower of Hanoi</button>
           <button type="button" id="btn-gomoku">9. Gomoku 5-in-a-Row</button>
           <button type="button" id="btn-sokoban">10. Sokoban Crate Push</button>
+          <button type="button" id="btn-lights">11. Lights-Out 5×5</button>
         </div>
         <p id="mode-desc">Drag the glowing charms onto different pins until zero ribbons cross each other!</p>
         <a class="cta" href="/vela-playtest/">🎮 Also Try Vela Mini Games + Claim 1-Tap Google Play Pass</a>
@@ -82,6 +83,7 @@
     const btnHanoi = document.getElementById('btn-hanoi');
     const btnGomoku = document.getElementById('btn-gomoku');
     const btnSokoban = document.getElementById('btn-sokoban');
+    const btnLights = document.getElementById('btn-lights');
     const btnFlag = document.getElementById('btn-flag');
     const btnReset = document.getElementById('btn-reset');
 
@@ -395,6 +397,23 @@
       skPlayer = ni; skMoves++;
     }
 
+    // 11. Lights-Out 5x5 (GF(2) Solvable Cross-Toggle)
+    let loMask = 0, loMoves = 0;
+    function loCross(idx) {
+      const r = Math.floor(idx / 5), c = idx % 5;
+      let m = 1 << idx;
+      if (r > 0) m |= 1 << ((r - 1) * 5 + c);
+      if (r < 4) m |= 1 << ((r + 1) * 5 + c);
+      if (c > 0) m |= 1 << (r * 5 + c - 1);
+      if (c < 4) m |= 1 << (r * 5 + c + 1);
+      return m;
+    }
+    function initLights() {
+      loMask = 0; loMoves = 0;
+      for (let k = 0; k < 7; k++) loMask ^= loCross(Math.floor(Math.random() * 25));
+      if (!loMask) loMask = loCross(12);
+    }
+
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
       const cx = e.touches ? e.touches[0].clientX : e.clientX;
@@ -464,6 +483,10 @@
         const dx = p.x - px, dy = p.y - py;
         if (Math.abs(dx) > Math.abs(dy)) skStep(0, dx < 0 ? -1 : 1);
         else skStep(dy < 0 ? -1 : 1, 0);
+      } else if (mode === 'lights') {
+        if (!loMask) { initLights(); draw(); return; }
+        const c = Math.floor((p.x - 30) / 60), r = Math.floor((p.y - 30) / 60);
+        if (c >= 0 && c < 5 && r >= 0 && r < 5) { loMask ^= loCross(r * 5 + c); loMoves++; }
       }
       draw();
     });
@@ -653,12 +676,23 @@
             if (skPlayer === i) { ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x + 22.5, y + 22.5, 13, 0, Math.PI * 2); ctx.fill(); }
           }
         statusEl.textContent = won ? `🏆 Warehouse ${skIdx + 1} Cleared in ${skMoves} moves! Click Next Puzzle.` : `Warehouse ${skIdx + 1}/3 · Moves: ${skMoves} (Tap relative to worker or use Arrow keys)`;
+      } else if (mode === 'lights') {
+        let litCnt = 0;
+        for (let r = 0; r < 5; r++)
+          for (let c = 0; c < 5; c++) {
+            const idx = r * 5 + c, lit = (loMask & (1 << idx)) !== 0;
+            if (lit) litCnt++;
+            const x = 30 + c * 60, y = 30 + r * 60;
+            ctx.fillStyle = lit ? '#fbbf24' : '#1e193d';
+            ctx.fillRect(x + 3, y + 3, 54, 54);
+          }
+        statusEl.textContent = litCnt === 0 ? `🏆 All 25 Lights Extinguished in ${loMoves} taps! Tap grid for new matrix.` : `Lit Tiles: ${litCnt} / 25 · Taps: ${loMoves}`;
       }
     }
 
     function setTab(nextMode, desc) {
       mode = nextMode;
-      [btnKnot, btnPrism, btnMines, btnNono, btnSudoku, btnChess, btnMerge, btnHanoi, btnGomoku, btnSokoban].forEach(b => b.classList.remove('active'));
+      [btnKnot, btnPrism, btnMines, btnNono, btnSudoku, btnChess, btnMerge, btnHanoi, btnGomoku, btnSokoban, btnLights].forEach(b => b.classList.remove('active'));
       if (nextMode === 'knot') btnKnot.classList.add('active');
       if (nextMode === 'prism') btnPrism.classList.add('active');
       if (nextMode === 'mines') btnMines.classList.add('active');
@@ -669,6 +703,7 @@
       if (nextMode === 'hanoi') btnHanoi.classList.add('active');
       if (nextMode === 'gomoku') btnGomoku.classList.add('active');
       if (nextMode === 'sokoban') btnSokoban.classList.add('active');
+      if (nextMode === 'lights') btnLights.classList.add('active');
       btnFlag.style.display = nextMode === 'mines' ? 'inline-block' : 'none';
       descEl.textContent = desc;
       draw();
@@ -684,6 +719,7 @@
     btnHanoi.addEventListener('click', () => setTab('hanoi', 'Lucci Hanoi Vault preview: Move all 4 discs from Peg A to Peg C without placing a larger disc onto a smaller disc (optimal: 15 moves)!'));
     btnGomoku.addEventListener('click', () => setTab('gomoku', 'Lucci Gomoku & Five-in-a-Row preview: Tap intersections on the 11×11 grid to connect 5 cyan stones before the 4-axis Tactical AI connects 5 gold stones!'));
     btnSokoban.addEventListener('click', () => setTab('sokoban', 'Lucci Sokoban & Crate Vault preview: Tap Up/Down/Left/Right of the cyan worker (or press Arrow keys) to push every golden crate onto an emerald dock!'));
+    btnLights.addEventListener('click', () => setTab('lights', 'Lucci Lights-Out & GF(2) Lab preview: Tap any tile to flip a 5-cell cross until all 25 golden lights are extinguished!'));
     btnFlag.addEventListener('click', () => {
       flagMode = !flagMode;
       btnFlag.textContent = flagMode ? '🚩 Mode: Flag' : '⛏ Mode: Dig';
@@ -698,17 +734,19 @@
       else if (mode === 'merge') initMerge();
       else if (mode === 'hanoi') initHanoi();
       else if (mode === 'gomoku') initGomoku();
-      else initSokoban(true);
+      else if (mode === 'sokoban') initSokoban(true);
+      else initLights();
       draw();
     });
 
-    initKnot(); initPrism(); initMines(); initNono(false); initSudoku(); initChess(); initMerge(); initHanoi(); initGomoku(); initSokoban(false);
+    initKnot(); initPrism(); initMines(); initNono(false); initSudoku(); initChess(); initMerge(); initHanoi(); initGomoku(); initSokoban(false); initLights();
     if (location.hash === '#sudoku') setTab('sudoku', 'Lucci Sudoku Vault preview: Fill numbers 1–6 in every row, column, and 2×3 block!');
     else if (location.hash === '#chess') setTab('chess', 'Lucci Chess Knight & Queens preview: Place 8 Queens on the 8×8 board so zero queens share a row, column, or diagonal!');
     else if (location.hash === '#mergelab') setTab('merge', 'Lucci 2048 & Merge Vault preview: Tap Top/Bottom/Left/Right edge of the board (or press Arrow keys) to fuse matching powers of two!');
     else if (location.hash === '#hanoi') setTab('hanoi', 'Lucci Hanoi Vault preview: Move all 4 discs from Peg A to Peg C in 15 optimal moves!');
     else if (location.hash === '#gomoku') setTab('gomoku', 'Lucci Gomoku & Five-in-a-Row preview: Connect 5 cyan stones in a row against our 4-axis Tactical AI!');
     else if (location.hash === '#sokoban') setTab('sokoban', 'Lucci Sokoban & Crate Vault preview: Push every golden crate onto an emerald dock without trapping crates in corners!');
+    else if (location.hash === '#lightsout') setTab('lights', 'Lucci Lights-Out & GF(2) Lab preview: Flip 5-cell crosses until all 25 lights are extinguished!');
     else draw();
   })();
   </script>

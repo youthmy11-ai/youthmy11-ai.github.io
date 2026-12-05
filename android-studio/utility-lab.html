@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 41-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 43-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind twenty of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind twenty-one of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -352,6 +352,28 @@
         <button class="btn primary" onclick="playWebToneLab()">🔊 Play 450ms Anti-Pop Reference Tone</button>
         <div id="tl-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
         <a class="btn" href="/android-studio/apps/tonelab.html">View Tone Studio Android Specs →</a>
+      </section>
+
+      <!-- 21. HTTP, MIME & cURL Lab -->
+      <section class="card" id="httpvault">
+        <span class="badge">com.tungocnhan.httpvault · RFC 9110 &amp; cURL → OkHttp</span>
+        <h2 style="margin:0;font-size:20px">🌐 HTTP Status &amp; Air-Gapped cURL → OkHttp</h2>
+        <div class="row">
+          <div>
+            <label for="hv-code">HTTP Status</label>
+            <input id="hv-code" type="number" value="429" oninput="evalHttpLab()" />
+          </div>
+          <div>
+            <label for="hv-ext">File / Extension</label>
+            <input id="hv-ext" value="bundle.aab" oninput="evalHttpLab()" />
+          </div>
+        </div>
+        <div>
+          <label for="hv-curl">POSIX cURL Command (100% Client-Side)</label>
+          <input id="hv-curl" value="curl https://api.example.com/v1/sync -H 'Authorization: Bearer dev_tok' -d '{&quot;ok&quot;:true}'" oninput="evalHttpLab()" />
+        </div>
+        <div id="hv-out" class="statbox" style="font-family:monospace;font-size:11.5px;white-space:pre-wrap"></div>
+        <a class="btn" href="/android-studio/apps/httpvault.html">View HTTP &amp; cURL Lab Android Specs →</a>
       </section>
     </div>
 
@@ -945,6 +967,42 @@
       osc.start(t); osc.stop(t + 0.45);
     }
     evalToneLab();
+
+    const HV_STATUS = {
+      200: ["OK", false, "Cacheable response; honor ETag / Cache-Control."],
+      201: ["Created", false, "Inspect Location header for created resource URI."],
+      204: ["No Content", false, "0-byte body; guard JSON parser against empty stream."],
+      304: ["Not Modified", false, "Serve cached OkHttp / Room response."],
+      400: ["Bad Request", false, "Fix malformed client payload; do NOT auto-retry."],
+      401: ["Unauthorized", false, "Refresh Bearer token via OkHttp Authenticator once."],
+      403: ["Forbidden", false, "Insufficient scope or WAF block; do NOT auto-retry."],
+      404: ["Not Found", false, "Check endpoint path & Retrofit baseUrl trailing slash."],
+      422: ["Unprocessable Content", false, "Semantic validation error; show field errors."],
+      429: ["Too Many Requests", true, "Honor Retry-After with exponential + jitter backoff."],
+      500: ["Internal Server Error", true, "Retry idempotent calls only with capped backoff."],
+      502: ["Bad Gateway", true, "Transient upstream error; safe for backoff retry."],
+      503: ["Service Unavailable", true, "Honor Retry-After + exponential backoff."],
+      504: ["Gateway Timeout", true, "Edge timeout; retry idempotent requests."]
+    };
+    const HV_MIME = { aab:"application/x-authorware-bin (Android App Bundle)", apk:"application/vnd.android.package-archive", json:"application/json", webmanifest:"application/manifest+json", wasm:"application/wasm", webp:"image/webp", ics:"text/calendar", sqlite3:"application/vnd.sqlite3" };
+    function evalHttpLab() {
+      const box = document.getElementById("hv-out");
+      const code = parseInt(document.getElementById("hv-code").value || "200", 10);
+      const ext = (document.getElementById("hv-ext").value || "").trim().split(".").pop().toLowerCase();
+      const raw = document.getElementById("hv-curl").value || "";
+      const st = HV_STATUS[code] || ["Custom / Unlisted", false, "Consult RFC 9110."];
+      const urlM = raw.match(/https?:\/\/[^\s'"]+/);
+      const bodyM = raw.match(/(?:-d|--data(?:-raw)?)\s+['"]([^'"]+)['"]/);
+      const hdrs = [...raw.matchAll(/(?:-H|--header)\s+['"]([^:'"]+):\s*([^'"]+)['"]/g)];
+      const methM = raw.match(/(?:-X|--request)\s+([A-Za-z]+)/);
+      const meth = methM ? methM[1].toUpperCase() : (bodyM ? "POST" : "GET");
+      let ok = `Request.Builder().url("${urlM ? urlM[0] : "https://example.com"}")`;
+      hdrs.forEach(m => { ok += `\n  .addHeader("${m[1].trim()}", "${m[2].trim()}")`; });
+      ok += meth === "GET" && !bodyM ? `\n  .get().build();` : `\n  .method("${meth}", ${bodyM ? "body" : "null"}).build();`;
+      box.style.color = "#10b981";
+      box.textContent = `HTTP ${code} ${st[0]} · Retry-Safe: ${st[1]}\n${st[2]}\nMIME (.${ext}) : ${HV_MIME[ext] || "application/octet-stream"}\n\n${ok}`;
+    }
+    evalHttpLab();
   </script>
 </body>
 </html>
