@@ -7,7 +7,7 @@
 ## Active Closed Beta — Seeking 12+ Android Testers (14 Days)
 - **Vela Mini Games (`com.vela.arcade`, v0.5.2, 8.8 MB, Android 8.0–16)**: Three offline 60fps mini-games (*Rhythm Ring*, *Bloom Grid*, *Star Drift*). Self-service 1-tap Google Play promo code portal & live HTML5 preview: https://youthmy11-ai.github.io/vela-playtest/ | Direct Opt-In: https://play.google.com/apps/testing/com.vela.arcade | Mutual 14-Day Dev Feedback Hub: https://github.com/youthmy11-ai/vela-playtest/issues
 
-## Full 21-App Native Android Catalog
+## Full 23-App Native Android Catalog
 1. **Vela Mini Games (`com.vela.arcade`)** — https://youthmy11-ai.github.io/android-studio/apps/vela.html
 2. **Lucci PhotoKit (`com.shopshot.studio`)** — Offline batch photo resizer, cropper & JPEG/WebP studio: https://youthmy11-ai.github.io/android-studio/apps/photokit.html
 3. **JobPocket (`com.jobpocket.app`)** — Offline client job income, cost & profit SQLite ledger: https://youthmy11-ai.github.io/android-studio/apps/jobpocket.html
@@ -29,10 +29,12 @@
 19. **Lucci Reflex & Memory Matrix (`com.tungocnhan.reflexmatrix`, v0.1.0)** — Zero-permission 4×4 Chimp spatial sequence memory (Span 4–9) & millisecond visual reaction bench: https://youthmy11-ai.github.io/android-studio/apps/reflexmatrix.html
 20. **Lucci Markdown & Note Vault (`com.tungocnhan.notevault`, v0.1.0)** — Zero-internet offline Markdown note editor with XSS-safe HTML preview & SAF .md/.html export: https://youthmy11-ai.github.io/android-studio/apps/notevault.html
 21. **Lucci Cipher & Checksum Lab (`com.tungocnhan.cipherlab`, v0.1.0)** — Zero-internet SHA-256/SHA-512/CRC32 SAF file verifier, Base64URL codec & CSPRNG key generator: https://youthmy11-ai.github.io/android-studio/apps/cipherlab.html
+22. **Lucci JSON & Regex Studio (`com.tungocnhan.jsonstudio`, v0.1.0)** — Zero-internet recursive JSON validator, 2-space pretty-printer, minifier & Java Regex match bench: https://youthmy11-ai.github.io/android-studio/apps/jsonstudio.html
+23. **Lucci Unit & Aspect Vault (`com.tungocnhan.unitvault`, v0.1.0)** — Zero-permission Android dp↔px converter, GCD aspect-ratio simplifier & 16 KB page boundary rounder: https://youthmy11-ai.github.io/android-studio/apps/unitvault.html
 
 ## Interactive Zero-Install Browser Demos
 - Vela 3-in-1 Arcade Demo: https://youthmy11-ai.github.io/vela-playtest/#try-now
 - Arcade Hall (Daily Tiles 15-Puzzle, Merry Paddle Rally, Glimpollen, Chimp Reflex Matrix): https://youthmy11-ai.github.io/android-studio/arcade-hall.html
 - Puzzle Lab (KnotPop, Prism Mirror Beam, Safe-Start Minesweeper & Nonogram): https://youthmy11-ai.github.io/android-studio/puzzle-lab.html
-- Offline Utility Lab (Daylarder, JobPocket, TamChuan, QR Sanitizer, Focus Vault, WCAG Contrast, Markdown Vault & SHA-256 Cipher Lab): https://youthmy11-ai.github.io/android-studio/utility-lab.html
+- Offline Utility Lab (10 Client-Side Tools — Daylarder, JobPocket, TamChuan, QR Sanitizer, Focus Vault, WCAG Contrast, Markdown Vault, SHA-256 Cipher Lab, JSON Studio & Unit Vault): https://youthmy11-ai.github.io/android-studio/utility-lab.html
 - Tidal Coastal Strategy Simulator: https://youthmy11-ai.github.io/android-studio/tidal-demo.html

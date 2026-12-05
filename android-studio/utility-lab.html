@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 21-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 23-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind eight of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind ten of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -183,6 +183,31 @@
           <a class="btn" href="/android-studio/apps/cipherlab.html">Android Specs →</a>
         </div>
         <div id="cl-sec" class="statbox" style="font-family:monospace;font-size:12px;color:#10b981"></div>
+      </section>
+
+      <!-- 9. Lucci JSON & Regex Studio -->
+      <section class="card" id="jsonstudio">
+        <span class="badge">com.tungocnhan.jsonstudio · Offline JSON &amp; Regex</span>
+        <h2 style="margin:0;font-size:20px">🧩 JSON Formatter &amp; Regex Bench</h2>
+        <textarea id="js-in" rows="3" style="width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:#0d1527;color:var(--txt);font-family:monospace;font-size:12px" oninput="evalJsonLab()">{"studio":"Lucci Digital","apps":23,"16kb":true}</textarea>
+        <div id="js-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
+        <a class="btn" href="/android-studio/apps/jsonstudio.html">View JSON Studio Android Specs →</a>
+      </section>
+
+      <!-- 10. Lucci Unit & Aspect Vault -->
+      <section class="card" id="unitvault">
+        <span class="badge">com.tungocnhan.unitvault · dp↔px &amp; 16KB Page Math</span>
+        <h2 style="margin:0;font-size:20px">📐 Android dp↔px, GCD Ratio &amp; 16KB Rounder</h2>
+        <div class="row">
+          <div><label for="uv-dp">Android Size (dp)</label><input id="uv-dp" value="48" oninput="evalUnitLab()" /></div>
+          <div><label for="uv-dpi">Density (dpi)</label><input id="uv-dpi" value="480" oninput="evalUnitLab()" /></div>
+        </div>
+        <div class="row">
+          <div><label for="uv-w">Width (px)</label><input id="uv-w" value="1080" oninput="evalUnitLab()" /></div>
+          <div><label for="uv-h">Height (px)</label><input id="uv-h" value="1920" oninput="evalUnitLab()" /></div>
+        </div>
+        <div id="uv-out" class="statbox" style="font-size:13px"></div>
+        <a class="btn" href="/android-studio/apps/unitvault.html">View Unit Vault Android Specs →</a>
       </section>
     </div>
 
@@ -386,6 +411,31 @@
     }
     updateCipherLab();
     genCipherKey();
+
+    function evalJsonLab() {
+      const box = document.getElementById("js-out");
+      try {
+        const obj = JSON.parse(document.getElementById("js-in").value || "");
+        const pretty = JSON.stringify(obj, null, 2);
+        box.style.color = "#10b981";
+        box.textContent = "✓ Valid JSON (" + Object.keys(obj).length + " root keys):\n" + pretty;
+      } catch (e) {
+        box.style.color = "#ef4444";
+        box.textContent = "✗ " + e.message;
+      }
+    }
+    function gcdUv(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a || 1; }
+    function evalUnitLab() {
+      const dpv = parseFloat(document.getElementById("uv-dp").value || "0");
+      const dpi = Math.max(80, parseInt(document.getElementById("uv-dpi").value || "160", 10));
+      const w = Math.max(1, parseInt(document.getElementById("uv-w").value || "1080", 10));
+      const h = Math.max(1, parseInt(document.getElementById("uv-h").value || "1920", 10));
+      const g = gcdUv(w, h);
+      const px = Math.round(dpv * (dpi / 160) * 100) / 100;
+      document.getElementById("uv-out").innerHTML = `<strong>${dpv} dp</strong> @ ${dpi} dpi = <strong style="color:#38bdf8">${px} px</strong> · Ratio: <strong style="color:#10b981">${w/g}:${h/g}</strong>`;
+    }
+    evalJsonLab();
+    evalUnitLab();
   </script>
 </body>
 </html>
