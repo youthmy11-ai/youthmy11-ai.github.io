@@ -23,15 +23,15 @@
   <div class="wrap">
     <nav>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← 37-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← 38-App Studio Hub</a>
         <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
-        <a class="btn" href="/android-studio/utility-lab.html">🛠️ 19-Tool Utility Lab</a>
+        <a class="btn" href="/android-studio/utility-lab.html">🛠️ 20-Tool Utility Lab</a>
       </div>
       <a class="btn primary" href="/vela-playtest/">🚀 Swap 14-Day Playtesting (Vela 1-Tap Pass)</a>
     </nav>
 
     <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
-    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>37 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>38 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
 
     <section class="card">
       <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
@@ -80,6 +80,13 @@ python3 uuidv7_semver_chmod_cli.py --self-test</pre>
       <p style="color:var(--muted)">Infers clean <code>INTEGER</code>, <code>REAL</code>, and <code>TEXT</code> column types plus safe <code>CREATE TABLE</code> SQLite/Room DDL from messy RFC 4180 CSV files with quoted commas and escaped quotes.</p>
       <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/csv_rfc4180_to_sqlite_ddl.py
 python3 csv_rfc4180_to_sqlite_ddl.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">8. <code>wav_pcm_test_tone_generator.py</code> — 16-Bit RIFF <code>.wav</code> Tone Generator &amp; Pitch Analyzer</h2>
+      <p style="color:var(--muted)">Synthesizes click-free 44.1 kHz 16-bit RIFF <code>.wav</code> audio test files (Sine, Triangle, Square, Saw) with raised-cosine envelopes and A4=440 Hz MIDI/cent pitch analysis.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/wav_pcm_test_tone_generator.py
+python3 wav_pcm_test_tone_generator.py --self-test</pre>
     </section>
 
     <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">

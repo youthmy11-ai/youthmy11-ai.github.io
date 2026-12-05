@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 37-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 38-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind nineteen of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind twenty of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -328,6 +328,30 @@
         </div>
         <div id="cs-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
         <a class="btn" href="/android-studio/apps/csvstudio.html">View CSV Studio Android Specs →</a>
+      </section>
+
+      <!-- 20. Lucci Tone & Frequency Studio -->
+      <section class="card" id="tonelab">
+        <span class="badge">com.tungocnhan.tonelab · 44.1 kHz Tone &amp; Pitch</span>
+        <h2 style="margin:0;font-size:20px">🎛️ A4=440Hz Pitch, Wavelength &amp; Tone Synth</h2>
+        <div class="row">
+          <div>
+            <label for="tl-hz">Frequency (Hz)</label>
+            <input id="tl-hz" type="number" step="0.1" value="440" oninput="evalToneLab()" />
+          </div>
+          <div>
+            <label for="tl-wave">Waveform</label>
+            <select id="tl-wave" onchange="evalToneLab()">
+              <option value="sine">Sine (Pure)</option>
+              <option value="triangle">Triangle</option>
+              <option value="square">Square</option>
+              <option value="sawtooth">Sawtooth</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn primary" onclick="playWebToneLab()">🔊 Play 450ms Anti-Pop Reference Tone</button>
+        <div id="tl-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
+        <a class="btn" href="/android-studio/apps/tonelab.html">View Tone Studio Android Specs →</a>
       </section>
     </div>
 
@@ -893,6 +917,34 @@
       }
     }
     evalCsvLab();
+
+    const TL_NOTES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+    function evalToneLab() {
+      const box = document.getElementById("tl-out");
+      const hz = parseFloat(document.getElementById("tl-hz").value || "440");
+      if (!(hz > 0)) { box.textContent = "Enter Hz > 0"; return; }
+      const exactM = 69 + 12 * Math.log2(hz / 440);
+      const midi = Math.round(exactM);
+      const cents = ((exactM - midi) * 100).toFixed(1);
+      const note = TL_NOTES[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1);
+      box.style.color = "#10b981";
+      box.textContent = `Nearest Note : ${note} (MIDI ${midi}) · Detune: ${cents >= 0 ? "+" : ""}${cents} cents\nWavelength   : ${(343 / hz).toFixed(3)} m (at 343 m/s)`;
+    }
+    function playWebToneLab() {
+      const hz = Math.max(20, Math.min(16000, parseFloat(document.getElementById("tl-hz").value || "440")));
+      const wf = document.getElementById("tl-wave").value || "sine";
+      if (!bmCtx) bmCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (bmCtx.state === "suspended") bmCtx.resume();
+      const osc = bmCtx.createOscillator(), g = bmCtx.createGain(), t = bmCtx.currentTime;
+      osc.type = wf; osc.frequency.value = hz;
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.18, t + 0.015);
+      g.gain.setValueAtTime(0.18, t + 0.42);
+      g.gain.linearRampToValueAtTime(0.001, t + 0.45);
+      osc.connect(g); g.connect(bmCtx.destination);
+      osc.start(t); osc.stop(t + 0.45);
+    }
+    evalToneLab();
   </script>
 </body>
 </html>
