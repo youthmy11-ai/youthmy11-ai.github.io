@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 15-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 17-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind five of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind six of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -136,6 +136,25 @@
           <button class="btn" onclick="exportFocusJson()">⬇ Copy CRC JSON</button>
         </div>
         <a class="btn" href="/android-studio/apps/focusvault.html">View Focus Vault Android Specs →</a>
+      </section>
+
+      <!-- 6. Lucci Contrast Studio -->
+      <section class="card">
+        <span class="badge">com.tungocnhan.contraststudio · W3C WCAG 2.1</span>
+        <h2 style="margin:0;font-size:20px">🎨 WCAG 2.1 Contrast &amp; AA Auto-Fixer</h2>
+        <div class="row">
+          <div>
+            <label for="wc-fg">Text Hex</label>
+            <input id="wc-fg" value="#38BDF8" oninput="calcWcag()" />
+          </div>
+          <div>
+            <label for="wc-bg">Surface Hex</label>
+            <input id="wc-bg" value="#0F172A" oninput="calcWcag()" />
+          </div>
+        </div>
+        <div id="wc-preview" class="statbox" style="text-align:center;font-weight:700">16sp Accessible UI Button Preview</div>
+        <div id="wc-out" class="statbox"></div>
+        <a class="btn" href="/android-studio/apps/contraststudio.html">View Contrast Studio Android Specs →</a>
       </section>
     </div>
 
@@ -283,6 +302,27 @@
       setTimeout(() => { document.getElementById("fv-btn").textContent = fvRun ? "⏸ Pause Focus" : "▶ Start 25m Focus"; }, 1400);
     }
     renderFv();
+
+    function srgbLin(v) { const s = v / 255; return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); }
+    function hexLum(h) {
+      let s = h.replace("#","").trim();
+      if (s.length === 3) s = s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
+      if (!/^[0-9a-fA-F]{6}$/.test(s)) return null;
+      const n = parseInt(s, 16);
+      return { hex: "#" + s.toUpperCase(), lum: 0.2126*srgbLin((n>>16)&255) + 0.7152*srgbLin((n>>8)&255) + 0.0722*srgbLin(n&255) };
+    }
+    function calcWcag() {
+      const f = hexLum(document.getElementById("wc-fg").value || "");
+      const b = hexLum(document.getElementById("wc-bg").value || "");
+      if (!f || !b) return;
+      const pv = document.getElementById("wc-preview");
+      pv.style.color = f.hex; pv.style.background = b.hex;
+      const ratio = (Math.max(f.lum, b.lum) + 0.05) / (Math.min(f.lum, b.lum) + 0.05);
+      const grade = ratio >= 7 ? "AAA Normal & Large ✓" : (ratio >= 4.5 ? "AA Normal & AAA Large ✓" : (ratio >= 3 ? "AA Large Only ⚠" : "Fails WCAG AA ✗"));
+      const col = ratio >= 4.5 ? "#10b981" : (ratio >= 3 ? "#f59e0b" : "#ef4444");
+      document.getElementById("wc-out").innerHTML = `Contrast: <strong style="color:${col}">${ratio.toFixed(2)} : 1</strong> · <span>${grade}</span>`;
+    }
+    calcWcag();
   </script>
 </body>
 </html>
