@@ -30,15 +30,15 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="/android-studio/">← Back to Lucci Digital Studio (36 Apps)</a>
+      <a href="/android-studio/">← Back to Lucci Digital Studio (37 Apps)</a>
       <a href="/vela-playtest/">🚀 Join Vela 14-Day Google Play Beta →</a>
     </header>
 
     <section class="panel">
       <div>
-        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 7 Modes</span>
-        <h1>KnotPop, Prism, Logic Grid, Sudoku, 8-Queens &amp; 2048</h1>
-        <p>Test seven of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 8 Modes</span>
+        <h1>KnotPop, Prism, Logic Grid, Sudoku, 8-Queens, 2048 &amp; Hanoi</h1>
+        <p>Test eight of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
         <div class="tabs">
           <button type="button" id="btn-knot" class="active">1. KnotPop Untangle</button>
           <button type="button" id="btn-prism">2. Prism Mirror Beam</button>
@@ -47,6 +47,7 @@
           <button type="button" id="btn-sudoku">5. Mini-Sudoku 6×6</button>
           <button type="button" id="btn-chess">6. 8-Queens Chess</button>
           <button type="button" id="btn-merge">7. 2048 Merge Vault</button>
+          <button type="button" id="btn-hanoi">8. Tower of Hanoi</button>
         </div>
         <p id="mode-desc">Drag the glowing charms onto different pins until zero ribbons cross each other!</p>
         <a class="cta" href="/vela-playtest/">🎮 Also Try Vela Mini Games + Claim 1-Tap Google Play Pass</a>
@@ -76,6 +77,7 @@
     const btnSudoku = document.getElementById('btn-sudoku');
     const btnChess = document.getElementById('btn-chess');
     const btnMerge = document.getElementById('btn-merge');
+    const btnHanoi = document.getElementById('btn-hanoi');
     const btnFlag = document.getElementById('btn-flag');
     const btnReset = document.getElementById('btn-reset');
 
@@ -305,6 +307,11 @@
       if (map[e.key] !== undefined) { e.preventDefault(); mgSlideDir(map[e.key]); draw(); }
     });
 
+    // 8. Tower of Hanoi (4 discs -> 15 optimal moves)
+    let hnState = [0, 0, 0, 0], hnSel = -1, hnMoves = 0;
+    function initHanoi() { hnState = [0, 0, 0, 0]; hnSel = -1; hnMoves = 0; }
+    function hnTop(peg) { for (let d = 0; d < 4; d++) if (hnState[d] === peg) return d; return -1; }
+
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
       const cx = e.touches ? e.touches[0].clientX : e.clientX;
@@ -348,6 +355,15 @@
         const dx = p.x - 180, dy = p.y - 180;
         const dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 0 : 2) : (dy < 0 ? 1 : 3);
         mgSlideDir(dir);
+      } else if (mode === 'hanoi') {
+        const peg = Math.min(2, Math.max(0, Math.floor(p.x / 120)));
+        if (hnSel < 0) { if (hnTop(peg) >= 0) hnSel = peg; }
+        else if (hnSel === peg) hnSel = -1;
+        else {
+          const tf = hnTop(hnSel), tt = hnTop(peg);
+          if (tf >= 0 && (tt < 0 || tf < tt)) { hnState[tf] = peg; hnMoves++; }
+          hnSel = -1;
+        }
       }
       draw();
     });
@@ -486,12 +502,31 @@
           }
         }
         statusEl.textContent = mx >= 2048 ? `🏆 2048 Reached! Score: ${mgScore}` : `Score: ${mgScore} · Max Tile: ${mx} (Tap Top/Bottom/Left/Right edge or use Arrow keys)`;
+      } else if (mode === 'hanoi') {
+        ctx.fillStyle = '#332a60'; ctx.fillRect(20, 295, 320, 12);
+        const dCols = ['#3fe0b5','#38bdf8','#818cf8','#f472b6'];
+        for (let peg = 0; peg < 3; peg++) {
+          const cx = 60 + peg * 120;
+          ctx.fillStyle = hnSel === peg ? '#fbbf24' : '#64748b';
+          ctx.fillRect(cx - 5, 95, 10, 200);
+          ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText('Peg ' + String.fromCharCode(65 + peg), cx, 328);
+          let slot = 0;
+          for (let d = 3; d >= 0; d--) {
+            if (hnState[d] !== peg) continue;
+            const dw = 42 + d * 18, top = 295 - (slot + 1) * 28;
+            ctx.fillStyle = dCols[d]; ctx.fillRect(cx - dw / 2, top, dw, 24);
+            slot++;
+          }
+        }
+        const won = hnState.every(x => x === 2);
+        statusEl.textContent = won ? `🎉 Solved on Peg C in ${hnMoves} moves (Optimal: 15)!` : `Moves: ${hnMoves} / 15 optimal · ${hnSel >= 0 ? 'Tap destination peg!' : 'Tap a peg to lift top disc'}`;
       }
     }
 
     function setTab(nextMode, desc) {
       mode = nextMode;
-      [btnKnot, btnPrism, btnMines, btnNono, btnSudoku, btnChess, btnMerge].forEach(b => b.classList.remove('active'));
+      [btnKnot, btnPrism, btnMines, btnNono, btnSudoku, btnChess, btnMerge, btnHanoi].forEach(b => b.classList.remove('active'));
       if (nextMode === 'knot') btnKnot.classList.add('active');
       if (nextMode === 'prism') btnPrism.classList.add('active');
       if (nextMode === 'mines') btnMines.classList.add('active');
@@ -499,6 +534,7 @@
       if (nextMode === 'sudoku') btnSudoku.classList.add('active');
       if (nextMode === 'chess') btnChess.classList.add('active');
       if (nextMode === 'merge') btnMerge.classList.add('active');
+      if (nextMode === 'hanoi') btnHanoi.classList.add('active');
       btnFlag.style.display = nextMode === 'mines' ? 'inline-block' : 'none';
       descEl.textContent = desc;
       draw();
@@ -511,6 +547,7 @@
     btnSudoku.addEventListener('click', () => setTab('sudoku', 'Lucci Sudoku Vault preview: Fill numbers 1–6 in every row, column, and 2×3 block!'));
     btnChess.addEventListener('click', () => setTab('chess', 'Lucci Chess Knight & Queens preview: Place 8 Queens on the 8×8 board so zero queens share a row, column, or diagonal!'));
     btnMerge.addEventListener('click', () => setTab('merge', 'Lucci 2048 & Merge Vault preview: Tap Top/Bottom/Left/Right edge of the board (or press Arrow keys) to fuse matching powers of two!'));
+    btnHanoi.addEventListener('click', () => setTab('hanoi', 'Lucci Hanoi Vault preview: Move all 4 discs from Peg A to Peg C without placing a larger disc onto a smaller disc (optimal: 15 moves)!'));
     btnFlag.addEventListener('click', () => {
       flagMode = !flagMode;
       btnFlag.textContent = flagMode ? '🚩 Mode: Flag' : '⛏ Mode: Dig';
@@ -522,14 +559,16 @@
       else if (mode === 'nono') initNono(true);
       else if (mode === 'sudoku') initSudoku();
       else if (mode === 'chess') initChess();
-      else initMerge();
+      else if (mode === 'merge') initMerge();
+      else initHanoi();
       draw();
     });
 
-    initKnot(); initPrism(); initMines(); initNono(false); initSudoku(); initChess(); initMerge();
+    initKnot(); initPrism(); initMines(); initNono(false); initSudoku(); initChess(); initMerge(); initHanoi();
     if (location.hash === '#sudoku') setTab('sudoku', 'Lucci Sudoku Vault preview: Fill numbers 1–6 in every row, column, and 2×3 block!');
     else if (location.hash === '#chess') setTab('chess', 'Lucci Chess Knight & Queens preview: Place 8 Queens on the 8×8 board so zero queens share a row, column, or diagonal!');
     else if (location.hash === '#mergelab') setTab('merge', 'Lucci 2048 & Merge Vault preview: Tap Top/Bottom/Left/Right edge of the board (or press Arrow keys) to fuse matching powers of two!');
+    else if (location.hash === '#hanoi') setTab('hanoi', 'Lucci Hanoi Vault preview: Move all 4 discs from Peg A to Peg C in 15 optimal moves!');
     else draw();
   })();
   </script>
