@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 35-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 36-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind eighteen of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind nineteen of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -316,6 +316,18 @@
         <button class="btn primary" onclick="genWebUuidV7()">⚡ Mint Fresh RFC 9562 UUIDv7</button>
         <div id="dv-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
         <a class="btn" href="/android-studio/apps/devvault.html">View DevVault Android Specs →</a>
+      </section>
+
+      <!-- 19. Lucci CSV & SQLite DDL Studio -->
+      <section class="card" id="csvstudio">
+        <span class="badge">com.tungocnhan.csvstudio · RFC 4180 CSV → SQLite</span>
+        <h2 style="margin:0;font-size:20px">📊 RFC 4180 CSV → SQLite DDL Inferencer</h2>
+        <div>
+          <label for="cs-in">CSV Sample (header + rows, supports quoted commas)</label>
+          <input id="cs-in" value='Code,App,Days,Score | "VELA,01",Vela,14,4.95 | VELA02,Prism,15,5.0' oninput="evalCsvLab()" />
+        </div>
+        <div id="cs-out" class="statbox" style="font-family:monospace;font-size:12px;white-space:pre-wrap"></div>
+        <a class="btn" href="/android-studio/apps/csvstudio.html">View CSV Studio Android Specs →</a>
       </section>
     </div>
 
@@ -850,6 +862,37 @@
       }
     }
     genWebUuidV7();
+
+    function evalCsvLab() {
+      const box = document.getElementById("cs-out");
+      try {
+        const lines = (document.getElementById("cs-in").value || "").split(/\s*\|\s*|\r?\n/).filter(Boolean);
+        const parseLine = s => {
+          const out = []; let cur = "", q = false;
+          for (let i = 0; i < s.length; i++) {
+            const c = s[i];
+            if (q) { if (c === '"' && s[i+1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+            else { if (c === '"') q = true; else if (c === ',') { out.push(cur); cur = ""; } else cur += c; }
+          }
+          out.push(cur); return out;
+        };
+        const rows = lines.map(parseLine);
+        if (!rows.length) throw new Error("Empty CSV");
+        const hdr = rows[0], data = rows.slice(1);
+        const cols = hdr.map((h, idx) => {
+          const id = (h.trim().toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "")) || ("col_" + (idx + 1));
+          const vals = data.map(r => (r[idx] || "").trim()).filter(Boolean);
+          const tp = !vals.length ? "TEXT" : (vals.every(v => /^-?\d+$/.test(v)) ? "INTEGER" : (vals.every(v => !isNaN(Number(v))) ? "REAL" : "TEXT"));
+          return `  "${id}" ${tp} NOT NULL`;
+        });
+        box.style.color = "#10b981";
+        box.textContent = `CREATE TABLE IF NOT EXISTS "imported_csv" (\n  "id" INTEGER PRIMARY KEY AUTOINCREMENT,\n${cols.join(",\n")}\n);`;
+      } catch (e) {
+        box.style.color = "#ef4444";
+        box.textContent = "✗ " + e.message;
+      }
+    }
+    evalCsvLab();
   </script>
 </body>
 </html>
