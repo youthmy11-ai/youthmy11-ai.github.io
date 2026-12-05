@@ -30,21 +30,22 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="/android-studio/">← Back to Lucci Digital Studio (25 Apps)</a>
+      <a href="/android-studio/">← Back to Lucci Digital Studio (30 Apps)</a>
       <a href="/vela-playtest/">🚀 Join Vela 14-Day Google Play Beta →</a>
     </header>
 
     <section class="panel">
       <div>
-        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 5 Modes</span>
-        <h1>KnotPop, Prism, Logic Grid &amp; Sudoku Preview</h1>
-        <p>Test five of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 6 Modes</span>
+        <h1>KnotPop, Prism, Logic Grid, Sudoku &amp; 8-Queens</h1>
+        <p>Test six of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
         <div class="tabs">
           <button type="button" id="btn-knot" class="active">1. KnotPop Untangle</button>
           <button type="button" id="btn-prism">2. Prism Mirror Beam</button>
           <button type="button" id="btn-mines">3. Safe-Start Mines</button>
           <button type="button" id="btn-nono">4. Nonogram 5×5</button>
           <button type="button" id="btn-sudoku">5. Mini-Sudoku 6×6</button>
+          <button type="button" id="btn-chess">6. 8-Queens Chess</button>
         </div>
         <p id="mode-desc">Drag the glowing charms onto different pins until zero ribbons cross each other!</p>
         <a class="cta" href="/vela-playtest/">🎮 Also Try Vela Mini Games + Claim 1-Tap Google Play Pass</a>
@@ -72,6 +73,7 @@
     const btnMines = document.getElementById('btn-mines');
     const btnNono = document.getElementById('btn-nono');
     const btnSudoku = document.getElementById('btn-sudoku');
+    const btnChess = document.getElementById('btn-chess');
     const btnFlag = document.getElementById('btn-flag');
     const btnReset = document.getElementById('btn-reset');
 
@@ -249,6 +251,20 @@
       return true;
     }
 
+    // 6. 8-Queens Chess
+    let queens = Array(64).fill(false);
+    function initChess() { queens = Array(64).fill(false); }
+    function queenConflict(r, c) {
+      for (let k = 0; k < 8; k++) {
+        if (k !== c && queens[r * 8 + k]) return true;
+        if (k !== r && queens[k * 8 + c]) return true;
+      }
+      for (let rr = 0; rr < 8; rr++)
+        for (let cc = 0; cc < 8; cc++)
+          if ((rr !== r || cc !== c) && queens[rr * 8 + cc] && Math.abs(rr - r) === Math.abs(cc - c)) return true;
+      return false;
+    }
+
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
       const cx = e.touches ? e.touches[0].clientX : e.clientX;
@@ -282,6 +298,11 @@
         if (col >= 0 && col < 6 && row >= 0 && row < 6) {
           const idx = row * 6 + col;
           if (SUDOKU_GIVENS[idx] === 0) sdkBoard[idx] = (sdkBoard[idx] + 1) % 7;
+        }
+      } else if (mode === 'chess') {
+        const col = Math.floor((p.x - 20) / 40), row = Math.floor((p.y - 20) / 40);
+        if (col >= 0 && col < 8 && row >= 0 && row < 8) {
+          queens[row * 8 + col] = !queens[row * 8 + col];
         }
       }
       draw();
@@ -392,17 +413,33 @@
           }
         }
         statusEl.textContent = sdkSolved() ? '🎉 Mini-Sudoku 6×6 Solved Cleanly!' : 'Tap empty purple tiles to cycle 1–6 (every row, col & 2×3 block)!';
+      } else if (mode === 'chess') {
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = 'bold 22px system-ui';
+        let qCnt = 0, badCnt = 0;
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const x = 20 + c * 40, y = 20 + r * 40, has = queens[r * 8 + c];
+            const bad = has && queenConflict(r, c);
+            if (has) qCnt++;
+            if (bad) badCnt++;
+            ctx.fillStyle = has ? (bad ? '#dc2626' : '#4f46e5') : (((r + c) & 1) ? '#1e293b' : '#334155');
+            ctx.fillRect(x + 1, y + 1, 38, 38);
+            if (has) { ctx.fillStyle = '#fbbf24'; ctx.fillText('♛', x + 20, y + 21); }
+          }
+        }
+        statusEl.textContent = (qCnt === 8 && badCnt === 0) ? '👑 Brilliant! 8 Non-Attacking Queens Solved!' : `Queens placed: ${qCnt} / 8 · Conflicts: ${badCnt}`;
       }
     }
 
     function setTab(nextMode, desc) {
       mode = nextMode;
-      [btnKnot, btnPrism, btnMines, btnNono, btnSudoku].forEach(b => b.classList.remove('active'));
+      [btnKnot, btnPrism, btnMines, btnNono, btnSudoku, btnChess].forEach(b => b.classList.remove('active'));
       if (nextMode === 'knot') btnKnot.classList.add('active');
       if (nextMode === 'prism') btnPrism.classList.add('active');
       if (nextMode === 'mines') btnMines.classList.add('active');
       if (nextMode === 'nono') btnNono.classList.add('active');
       if (nextMode === 'sudoku') btnSudoku.classList.add('active');
+      if (nextMode === 'chess') btnChess.classList.add('active');
       btnFlag.style.display = nextMode === 'mines' ? 'inline-block' : 'none';
       descEl.textContent = desc;
       draw();
@@ -413,6 +450,7 @@
     btnMines.addEventListener('click', () => setTab('mines', 'Lucci Logic Grid preview: Your first tap always opens a guaranteed 3×3 safe zone!'));
     btnNono.addEventListener('click', () => setTab('nono', 'Lucci Logic Grid preview: Use row & column number clues to paint the hidden pixel icon!'));
     btnSudoku.addEventListener('click', () => setTab('sudoku', 'Lucci Sudoku Vault preview: Fill numbers 1–6 in every row, column, and 2×3 block!'));
+    btnChess.addEventListener('click', () => setTab('chess', 'Lucci Chess Knight & Queens preview: Place 8 Queens on the 8×8 board so zero queens share a row, column, or diagonal!'));
     btnFlag.addEventListener('click', () => {
       flagMode = !flagMode;
       btnFlag.textContent = flagMode ? '🚩 Mode: Flag' : '⛏ Mode: Dig';
@@ -422,12 +460,14 @@
       else if (mode === 'prism') initPrism();
       else if (mode === 'mines') initMines();
       else if (mode === 'nono') initNono(true);
-      else initSudoku();
+      else if (mode === 'sudoku') initSudoku();
+      else initChess();
       draw();
     });
 
-    initKnot(); initPrism(); initMines(); initNono(false); initSudoku();
+    initKnot(); initPrism(); initMines(); initNono(false); initSudoku(); initChess();
     if (location.hash === '#sudoku') setTab('sudoku', 'Lucci Sudoku Vault preview: Fill numbers 1–6 in every row, column, and 2×3 block!');
+    else if (location.hash === '#chess') setTab('chess', 'Lucci Chess Knight & Queens preview: Place 8 Queens on the 8×8 board so zero queens share a row, column, or diagonal!');
     else draw();
   })();
   </script>
