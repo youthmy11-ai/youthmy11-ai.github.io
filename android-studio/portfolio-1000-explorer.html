@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#7c5cff">
+  <title>Lucci Portfolio Explorer — Search 240+ Offline Android Apps, MIT Python CLIs &amp; Play Console Labs</title>
+  <meta name="description" content="Instant zero-latency search across 240+ 16 KB ELF-aligned offline Android games &amp; utilities, 150+ MIT zero-dependency Google Play Python CLIs, and 30+ browser DevSecOps tools by Lucci Digital Studio.">
+  <style>
+    :root { --bg:#0b0918; --panel:#15112c; --card:#1c1738; --ink:#f6f4ff; --muted:#b5add4; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --border:#31285c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 18% 0%,#251a52 0%,var(--bg) 58%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1220px; margin:0 auto; padding:0 20px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:20px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:19px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.13em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:14px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .vela-ribbon { margin:22px 0; padding:18px 22px; border-radius:18px; background:linear-gradient(135deg,#271b56,#162a3a); border:1px solid rgba(63,224,181,.45); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+    .vela-ribbon strong { color:var(--mint); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 16px; border-radius:11px; font-weight:700; font-size:13px; text-decoration:none; cursor:pointer; border:1px solid transparent; transition:transform .12s ease; }
+    .btn:hover { transform:translateY(-1px); }
+    .btn-primary { background:linear-gradient(135deg,#7c5cff,#5a3ce8); color:#fff; }
+    .btn-mint { background:rgba(63,224,181,.15); border-color:rgba(63,224,181,.45); color:var(--mint); }
+    .btn-ghost { background:rgba(255,255,255,.06); border-color:var(--border); color:var(--ink); }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:18px 0 24px; }
+    .stat-card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:16px 18px; }
+    .stat-num { font-size:30px; font-weight:800; color:var(--mint); line-height:1.1; }
+    .stat-lbl { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-top:4px; }
+    .controls { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; margin-bottom:20px; display:flex; flex-direction:column; gap:14px; }
+    .search-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .search-input { flex:1; min-width:240px; padding:12px 16px; border-radius:12px; border:1px solid var(--border); background:#0f0c22; color:#fff; font-size:15px; outline:none; }
+    .search-input:focus { border-color:var(--mint); }
+    .tabs, .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .tab, .chip { padding:7px 13px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; background:rgba(255,255,255,.05); border:1px solid var(--border); color:var(--muted); }
+    .tab.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .chip.active { background:rgba(63,224,181,.18); border-color:var(--mint); color:var(--mint); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:14px; padding-bottom:44px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+    .badge-row { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:11px; font-weight:700; }
+    .b-idx { color:var(--amber); }
+    .b-cat { padding:2px 8px; border-radius:999px; background:rgba(139,109,255,.18); color:#d8ccff; }
+    .card h3 { margin:2px 0; font-size:17px; line-height:1.3; }
+    .pkg { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12px; color:var(--mint); word-break:break-all; }
+    .meta { font-size:12.5px; color:var(--muted); }
+    .codebox { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:11.5px; background:#0d0a1d; border:1px solid var(--border); border-radius:10px; padding:9px 11px; color:#dcd5ff; overflow-x:auto; }
+    .links { display:flex; flex-wrap:wrap; gap:10px; font-size:12.5px; font-weight:700; padding-top:8px; border-top:1px solid rgba(255,255,255,.07); }
+    .links a, .links button { color:var(--mint); text-decoration:none; background:none; border:none; padding:0; font:inherit; cursor:pointer; }
+    footer { border-top:1px solid var(--border); padding:24px 0 40px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="40" height="40" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Live Portfolio &amp; Open-Source CLI Explorer</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Closed Beta</a>
+        <a href="/android-studio/">🏛️ Studio Home</a>
+        <a href="./mutual-swap-directory.html">🤝 14-Day Mutual Swap</a>
+        <a href="./tester-retention-board.html">📊 14-Day Cohort Board</a>
+        <a href="./production-access-composer.html">📝 Production Composer</a>
+        <a href="./cli-playground.html">⚡ CLI Playground</a>
+        <a href="/privacy/">🔒 Privacy Hub</a>
+      </nav>
+    </header>
+
+    <section class="vela-ribbon">
+      <div>
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--amber);font-weight:800">Active 14-Day Closed Testing · Mutual Dev Swap Welcome</div>
+        <div style="font-size:17px;font-weight:800;margin:3px 0">Help test <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code> · 8.8 MB offline 3-in-1 arcade) &amp; we test yours back all 14+ days!</div>
+        <div style="font-size:13px;color:var(--muted)">Zero Google Group email wait — grab a 1-Tap pre-filled Google Play Promo Code or open a GitHub Mutual Swap Issue.</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn btn-primary" href="/vela-playtest/">🎟️ Claim 1-Tap Google Play Pass</a>
+        <a class="btn btn-mint" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml">🤝 Open 14-Day Swap Issue</a>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card"><div class="stat-num" id="st-apps">236+</div><div class="stat-lbl">Signed 16 KB Android Apps</div></div>
+      <div class="stat-card"><div class="stat-num" id="st-clis">145+</div><div class="stat-lbl">Zero-Dep MIT Python CLIs</div></div>
+      <div class="stat-card"><div class="stat-num" id="st-studios">34+</div><div class="stat-lbl">Browser DevSecOps Labs</div></div>
+      <div class="stat-card"><div class="stat-num">100%</div><div class="stat-lbl">16 KB ELF &amp; HTTPS Privacy</div></div>
+    </section>
+
+    <section class="controls">
+      <div class="tabs" id="mode-tabs">
+        <button class="tab active" data-mode="apps">📱 Android Apps &amp; Games</button>
+        <button class="tab" data-mode="clis">🧰 MIT Python CLIs (Copy 1-Liner)</button>
+        <button class="tab" data-mode="studios">🌐 Interactive Browser Labs</button>
+      </div>
+      <div class="search-row">
+        <input id="q" class="search-input" type="search" placeholder="Search by app title, package ID (e.g. com.vela.arcade), 16KB, ANR, SBOM, Sudoku, 60fps... (Press / to focus)">
+        <button class="btn btn-ghost" id="btn-reset" type="button">Reset Filter</button>
+      </div>
+      <div class="chips" id="cat-chips">
+        <button class="chip active" data-cat="all">All Categories</button>
+        <button class="chip" data-cat="arcade">🕹️ 60fps Arcade</button>
+        <button class="chip" data-cat="board">♟️ Board &amp; Logic AI</button>
+        <button class="chip" data-cat="play">🚀 Play Console &amp; Android 16</button>
+        <button class="chip" data-cat="sec">🛡️ Security / SBOM / Crypto</button>
+        <button class="chip" data-cat="milestone">👑 Milestone Editions</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted)" id="result-summary">Loading live studio catalog…</div>
+    </section>
+
+    <main id="results-grid" class="grid"></main>
+
+    <footer>
+      <div>© 2026 Lucci Digital Studio · Developer ID <code>5331928599908285954</code> · <a href="/app-ads.txt">app-ads.txt</a></div>
+      <div><a href="/vela-playtest/">Vela Closed Beta</a> · <a href="/android-studio/">Android Studio Hub</a> · <a href="/privacy/">Privacy Policies</a></div>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    let DATA = { apps: [], clis: [], studios: [], updated_at: "" };
+    let mode = "apps";
+    let cat = "all";
+
+    const grid = document.getElementById("results-grid");
+    const qInput = document.getElementById("q");
+    const summary = document.getElementById("result-summary");
+
+    function classifyApp(a) {
+      const s = `${a.slug} ${a.name} ${a.package_id} ${a.notes}`.toLowerCase();
+      if (/century|millennium|citadel|sovereign|jubilee|monument|crown|titan|olympiad|galaxy144|diamond156/.test(s)) return "milestone";
+      if (/60|arcade|drift|pong|lander|brick|pulse|glide|bounce|pinball|orbit|vela|merry|glimpollen/.test(s)) return "arcade";
+      if (/chess|sudoku|gomoku|reversi|mancala|sokoban|checkers|shogi|xiangqi|halma|tafl|tablut|hex|nim|puzzle|knotpop|prism|ovui|mini|vault/.test(s) && !/jwt|totp|pem|dns|csp|dex|apksig/.test(s)) return "board";
+      if (/sbom|sarif|masvs|crypto|cipher|jwt|totp|pem|dns|csp|secret|integrity|keystore/.test(s)) return "sec";
+      return "play";
+    }
+
+    function esc(str) {
+      return String(str || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function render() {
+      const q = qInput.value.trim().toLowerCase();
+      document.getElementById("cat-chips").style.display = mode === "apps" ? "flex" : "none";
+
+      if (mode === "apps") {
+        const filtered = DATA.apps.filter((a) => {
+          if (cat !== "all" && a._cat !== cat) return false;
+          if (!q) return true;
+          return a._hay.includes(q);
+        });
+        summary.textContent = `Showing ${filtered.length} of ${DATA.apps.length} signed 16 KB Android apps ${DATA.updated_at ? "(Last synced: " + DATA.updated_at + ")" : ""}`;
+        const slice = filtered.slice(0, 180);
+        grid.innerHTML = slice.map((a) => `
+          <article class="card">
+            <div>
+              <div class="badge-row">
+                <span class="b-idx">#${a.idx} · ${esc(a.version)}</span>
+                <span class="b-cat">${esc(a._cat.toUpperCase())} · ${a.size_mb} MB</span>
+              </div>
+              <h3>${esc(a.name)}</h3>
+              <div class="pkg">${esc(a.package_id)}</div>
+              <p class="meta" style="margin:8px 0 0">${esc(a.notes || "Native offline-first Android release, 16 KB ELF aligned & DPAPI upload-signed.")}</p>
+            </div>
+            <div class="links">
+              <a href="${esc(a.privacy_url)}">🔒 Privacy Policy</a>
+              ${a.slug === "vela" ? '<a href="/vela-playtest/">🎮 1-Tap Beta Invite</a>' : `<a href="${esc(a.app_url || a.privacy_url)}">📄 App Spec</a>`}
+              <span style="color:var(--muted);font-weight:500">SHA: ${esc(a.sha16)}…</span>
+            </div>
+          </article>
+        `).join("");
+      } else if (mode === "clis") {
+        const filtered = DATA.clis.filter((name) => !q || name.toLowerCase().includes(q));
+        summary.textContent = `Showing ${filtered.length} of ${DATA.clis.length} zero-dependency MIT Python CLIs (Python 3.9+, --self-test verified)`;
+        grid.innerHTML = filtered.slice(0, 200).map((name, i) => {
+          const cmd = `curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/${name} && python3 ${name} --self-test`;
+          return `
+            <article class="card">
+              <div>
+                <div class="badge-row"><span class="b-idx">CLI #${i + 1}</span><span class="b-cat">MIT · ZERO-DEP</span></div>
+                <h3 style="word-break:break-word">${esc(name)}</h3>
+                <div class="codebox">${esc(cmd)}</div>
+              </div>
+              <div class="links">
+                <button type="button" data-copy="${esc(cmd)}">📋 Copy 1-Liner</button>
+                <a href="https://github.com/youthmy11-ai/vela-playtest/blob/main/tools/${encodeURIComponent(name)}" target="_blank" rel="noopener">🐙 View Source</a>
+              </div>
+            </article>
+          `;
+        }).join("");
+      } else {
+        const filtered = DATA.studios.filter((f) => !q || f.toLowerCase().includes(q));
+        summary.textContent = `Showing ${filtered.length} interactive client-side browser DevTools & playable HTML5 demos`;
+        grid.innerHTML = filtered.map((f, i) => {
+          const nice = f.replace(/\.html$/, "").replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+          return `
+            <article class="card">
+              <div>
+                <div class="badge-row"><span class="b-idx">WEB LAB #${i + 1}</span><span class="b-cat">100% IN-BROWSER</span></div>
+                <h3>${esc(nice)}</h3>
+                <div class="pkg">/android-studio/${esc(f)}</div>
+              </div>
+              <div class="links">
+                <a href="./${encodeURIComponent(f)}">🚀 Launch Interactive Studio →</a>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+    }
+
+    document.getElementById("mode-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+      btn.classList.add("active");
+      mode = btn.dataset.mode;
+      render();
+    });
+
+    document.getElementById("cat-chips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      cat = btn.dataset.cat;
+      render();
+    });
+
+    qInput.addEventListener("input", render);
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      qInput.value = "";
+      cat = "all";
+      document.querySelectorAll(".chip").forEach((c, idx) => c.classList.toggle("active", idx === 0));
+      render();
+    });
+
+    grid.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-copy]");
+      if (!btn) return;
+      navigator.clipboard?.writeText(btn.dataset.copy).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      }).catch(() => {});
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== qInput) {
+        e.preventDefault();
+        qInput.focus();
+      }
+    });
+
+    fetch("./portfolio-catalog.json", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        DATA = d;
+        DATA.apps.forEach((a) => {
+          a._cat = classifyApp(a);
+          a._hay = `${a.idx} ${a.slug} ${a.name} ${a.package_id} ${a.version} ${a.notes}`.toLowerCase();
+        });
+        document.getElementById("st-apps").textContent = String(DATA.apps_total || DATA.apps.length);
+        document.getElementById("st-clis").textContent = String(DATA.clis_total || DATA.clis.length);
+        document.getElementById("st-studios").textContent = String(DATA.web_studios_total || DATA.studios.length);
+        render();
+      })
+      .catch(() => {
+        summary.textContent = "Catalog syncing — visit /android-studio/ for the full live list.";
+      });
+  })();
+  </script>
+</body>
+</html>
