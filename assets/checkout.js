@@ -153,6 +153,18 @@ export const PRODUCTS = Object.freeze({
     deliveryHint:
       "Unlocks QrCampaign Pro 500-row CSV vector QR campaign batch exports immediately.",
   },
+  DV: {
+    sku: "DV",
+    name: "DataVault & CSV-to-SQLite Query Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline CSV-to-SQLite 1,000,000-row importer, SQLite/Postgres/MySQL typed schema builder & PII staging masker.",
+    launchUrl: "datavault.html",
+    repoUrl: "https://youthmy11-ai.github.io/datavault.html",
+    deliveryHint:
+      "Unlocks DataVault Web Pro (10,000 rows) + 1,000,000-row Desktop SQLite WAL Importer immediately.",
+  },
   BUNDLE: {
     sku: "BUNDLE",
     name: "All-Access Creator & Freelancer Bundle",
@@ -169,9 +181,9 @@ export const PRODUCTS = Object.freeze({
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 

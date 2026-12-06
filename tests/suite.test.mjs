@@ -219,6 +219,12 @@ import {
   buildWifiQrPayload,
   isQrCampaignPro,
 } from "../assets/qrcampaign.js";
+import {
+  convertCsvToTypedSql,
+  isDataVaultPro,
+  maskPiiCell,
+  parseCsvMatrix,
+} from "../assets/datavault.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -1257,6 +1263,8 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html", url: "https://youthmy11-ai.github.io/stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html", category: "DeveloperApplication" },
     { file: "qrcampaign.html", url: "https://youthmy11-ai.github.io/qrcampaign.html", category: "BusinessApplication" },
     { file: "utm-campaign-qr-code-vcard-wifi-generator-guide.html", url: "https://youthmy11-ai.github.io/utm-campaign-qr-code-vcard-wifi-generator-guide.html", category: "BusinessApplication" },
+    { file: "datavault.html", url: "https://youthmy11-ai.github.io/datavault.html", category: "DeveloperApplication" },
+    { file: "csv-json-to-sql-schema-sqlite-converter-guide.html", url: "https://youthmy11-ai.github.io/csv-json-to-sql-schema-sqlite-converter-guide.html", category: "DeveloperApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3662,6 +3670,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "llms-txt-json-ld-ai-search-seo-auditor-guide.html",
     "stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html",
     "utm-campaign-qr-code-vcard-wifi-generator-guide.html",
+    "csv-json-to-sql-schema-sqlite-converter-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3670,7 +3679,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 13, "index.html #technical-guides must display exactly 13 guide cards");
+  assert.equal(railCards.length, 14, "index.html #technical-guides must display exactly 14 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4312,4 +4321,31 @@ test("QrCampaign Web App #17 strips PII from GA4 UTMs, renders permanent SVG QR 
   assert.equal(validateLicenseKeyFormat(qcKey), true);
   assert.equal(isQrCampaignPro(qcKey), true);
   assert.equal(isQrCampaignPro(""), false);
+});
+
+test("DataVault Web App #18 parses RFC-4180 CSV, infers SQLite/Postgres/MySQL types, masks PII, and validates DV Pro keys", () => {
+  const csvSample = 'Order ID,Customer Email,Amount\n101,"alice@acme.io",49.95\n102,"bob@beta.dev",120\n';
+  const parsed = parseCsvMatrix(csvSample);
+  assert.equal(parsed.rows.length, 2);
+  assert.equal(maskPiiCell("alice@acme.io"), "a***@acme.io");
+
+  const dvKey = generateLicenseKey("DV", "datavault-order-1");
+  assert.equal(validateLicenseKeyFormat(dvKey), true);
+  assert.equal(isDataVaultPro(dvKey), true);
+  assert.equal(isDataVaultPro(""), false);
+
+  const sqlRes = convertCsvToTypedSql(csvSample, {
+    tableName: "Orders 2026",
+    dialect: "postgres",
+    redactPii: true,
+    licenseKey: dvKey,
+  });
+  assert.equal(sqlRes.isPro, true);
+  assert.equal(sqlRes.tableName, "orders_2026");
+  assert.deepEqual(
+    sqlRes.columns.map((c) => c.sqlType),
+    ["INTEGER", "TEXT", "REAL"]
+  );
+  assert.match(sqlRes.sql, /DOUBLE PRECISION/);
+  assert.match(sqlRes.sql, /a\*\*\*@acme\.io/);
 });

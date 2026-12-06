@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DataVault CSV-to-SQLite &amp; Typed SQL Schema Studio — Offline Postgres, MySQL &amp; SQLite Converter</title>
+  <meta name="description" content="Convert CSV files into typed SQLite, PostgreSQL, or MySQL CREATE TABLE + INSERT scripts locally in browser with automatic INTEGER/REAL/TEXT inference and PII masking.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/datavault.html">
+  <meta property="og:title" content="DataVault CSV-to-SQLite & Typed SQL Schema Studio">
+  <meta property="og:description" content="Infer SQL column types, mask customer PII, and generate SQLite/Postgres/MySQL dumps 100% locally.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/datavault.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DataVault & CSV-to-SQLite Query Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/datavault.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>DataVault</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="csv-json-to-sql-schema-sqlite-converter-guide.html">CSV-to-SQL Guide</a>
+        <a href="json2sheet.html">JSON2Sheet</a>
+        <a href="downloads/DataVault-Studio-v1.0.0.zip">Desktop SQLite ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #18 · TYPED SQLITE / POSTGRES / MYSQL GENERATOR + PII SHIELD</span>
+          <h1>DataVault &amp; CSV-to-SQLite Query Studio</h1>
+          <p>Turn scraped WebLead CSVs or SaaS exports into clean, type-inferred <code>CREATE TABLE</code> + <code>INSERT INTO</code> SQL scripts with 1-click customer email &amp; API key masking.</p>
+        </div>
+        <a href="downloads/DataVault-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">1M-Row Desktop SQLite App (Free ZIP) ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:20px;align-items:start;">
+        <div class="cb-panel">
+          <h3>1. Paste CSV &amp; Configure SQL Dialect</h3>
+          <div class="cb-grid-2" style="margin-top:8px;">
+            <label class="fs-field">
+              <span class="fs-field-label">SQL Table Name</span>
+              <input id="dvTable" type="text" class="fs-input" value="b2b_leads_2026">
+            </label>
+            <label class="fs-field">
+              <span class="fs-field-label">SQL Dialect</span>
+              <select id="dvDialect" class="fs-select">
+                <option value="sqlite">SQLite 3</option>
+                <option value="postgres">PostgreSQL</option>
+                <option value="mysql">MySQL / MariaDB</option>
+              </select>
+            </label>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;">
+            <input id="dvMask" type="checkbox" checked> Mask customer email &amp; secret PII before generating SQL
+          </label>
+          <label class="fs-field" style="margin-top:10px;">
+            <span class="fs-field-label">Raw CSV Input</span>
+            <textarea id="dvCsv" class="fs-input" rows="7" style="font-family:monospace;">id,company,contact_email,opportunity_score,mrr_usd
+1,Apex Cloud,founder@apexcloud.io,92,4850.50
+2,Northstar AI,cto@northstar.dev,88,12400.00
+3,Vela Labs,team@velalabs.org,79,2150.00</textarea>
+          </label>
+          <div class="fs-card-actions" style="margin-top:12px;">
+            <button type="button" id="dvRunBtn" class="fs-btn fs-btn-primary">Infer Types &amp; Generate SQL</button>
+            <button type="button" id="dvDownloadBtn" class="fs-btn fs-btn-secondary">Download .SQL</button>
+          </div>
+        </div>
+
+        <div class="cb-panel">
+          <h3>2. Inferred Column Schema &amp; SQL Output</h3>
+          <div id="dvMeta" class="fs-badge fs-badge-accent" style="margin:8px 0;">READY · 100% LOCAL MEMORY</div>
+          <pre id="dvSqlOut" style="background:#0b1222;padding:14px;border-radius:10px;overflow:auto;max-height:330px;font-size:12px;"></pre>
+          <div class="fs-card-actions" style="margin-top:12px;">
+            <a href="downloads/DataVault-Studio-v1.0.0.zip" class="fs-btn fs-btn-sm fs-btn-secondary">Download 1M-Row Desktop SQLite Importer ↓</a>
+            <a href="index.html#pricing" class="fs-btn fs-btn-sm fs-btn-primary">Unlock Pro ($15 / $35) →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { convertCsvToTypedSql } from "./assets/datavault.js";
+
+    const tblEl = document.getElementById("dvTable");
+    const dlEl = document.getElementById("dvDialect");
+    const maskEl = document.getElementById("dvMask");
+    const csvEl = document.getElementById("dvCsv");
+    const metaEl = document.getElementById("dvMeta");
+    const outEl = document.getElementById("dvSqlOut");
+    let latestSql = "";
+
+    function run() {
+      try {
+        const res = convertCsvToTypedSql(csvEl.value, {
+          tableName: tblEl.value,
+          dialect: dlEl.value,
+          redactPii: maskEl.checked,
+          licenseKey: localStorage.getItem("forgesuite_pro_key") || "",
+        });
+        latestSql = res.sql;
+        metaEl.textContent = `${res.columns.length} COLUMNS INFERRED · ${res.exportedRows}/${res.totalRows} ROWS (${res.dialect.toUpperCase()})`;
+        outEl.textContent = res.sql;
+      } catch (err) {
+        metaEl.textContent = `ERROR · ${err.message || err}`;
+      }
+    }
+
+    document.getElementById("dvRunBtn").addEventListener("click", run);
+    document.getElementById("dvDownloadBtn").addEventListener("click", () => {
+      if (!latestSql) return;
+      const blob = new Blob([latestSql], { type: "application/sql" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${tblEl.value || "dataset"}.sql`;
+      a.click();
+    });
+    run();
+  </script>
+</body>
+</html>
