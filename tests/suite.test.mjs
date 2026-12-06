@@ -454,6 +454,14 @@ import {
   auditIamPolicyBrowser,
   isIamGuardPro,
 } from "../assets/iamguard.js";
+import {
+  auditUploadCodeBrowser,
+  isUploadGuardPro,
+} from "../assets/uploadguard.js";
+import {
+  auditCsrfCodeBrowser,
+  isCsrfGuardPro,
+} from "../assets/csrfguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1559,6 +1567,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "websocket-socketio-cswsh-origin-maxpayload-security-guide.html", url: "https://youthmy11-ai.github.io/websocket-socketio-cswsh-origin-maxpayload-security-guide.html", category: "SecurityApplication" },
     { file: "iamguard.html", url: "https://youthmy11-ai.github.io/iamguard.html", category: "SecurityApplication" },
     { file: "aws-iam-github-oidc-sub-claim-passrole-security-guide.html", url: "https://youthmy11-ai.github.io/aws-iam-github-oidc-sub-claim-passrole-security-guide.html", category: "SecurityApplication" },
+    { file: "uploadguard.html", url: "https://youthmy11-ai.github.io/uploadguard.html", category: "SecurityApplication" },
+    { file: "file-upload-polyglot-svg-xss-path-traversal-s3-security-guide.html", url: "https://youthmy11-ai.github.io/file-upload-polyglot-svg-xss-path-traversal-s3-security-guide.html", category: "SecurityApplication" },
+    { file: "csrfguard.html", url: "https://youthmy11-ai.github.io/csrfguard.html", category: "SecurityApplication" },
+    { file: "cookie-samesite-server-actions-allowedorigins-host-prefix-csrf-guide.html", url: "https://youthmy11-ai.github.io/cookie-samesite-server-actions-allowedorigins-host-prefix-csrf-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -4013,6 +4025,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "npm-pypi-postinstall-dependency-confusion-supply-chain-guide.html",
     "websocket-socketio-cswsh-origin-maxpayload-security-guide.html",
     "aws-iam-github-oidc-sub-claim-passrole-security-guide.html",
+    "file-upload-polyglot-svg-xss-path-traversal-s3-security-guide.html",
+    "cookie-samesite-server-actions-allowedorigins-host-prefix-csrf-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4021,7 +4035,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 68, "index.html #technical-guides must display exactly 68 guide cards");
+  assert.equal(railCards.length, 70, "index.html #technical-guides must display exactly 70 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5328,9 +5342,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 64);
-  assert.equal(roi.standaloneUsd, 964);
-  assert.equal(roi.instantBundleSavingsUsd, 929);
+  assert.equal(roi.suites, 66);
+  assert.equal(roi.standaloneUsd, 994);
+  assert.equal(roi.instantBundleSavingsUsd, 959);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -5843,4 +5857,42 @@ test("IamGuard Web App #71 blocks GitHub OIDC trust policies missing :sub repo c
   assert.equal(validateLicenseKeyFormat(imKey), true);
   assert.equal(isIamGuardPro(imKey), true);
   assert.equal(isIamGuardPro(""), false);
+});
+
+test("UploadGuard Web App #72 blocks originalname path traversal, MIME spoofing, inline image/svg+xml Stored XSS & missing fileSize caps, and validates UP Pro keys", () => {
+  const bad = auditUploadCodeBrowser(
+    'const upload = multer();\nif (!req.file.mimetype.startsWith("image/")) return;\nconst d = path.join("/uploads", req.file.originalname);\n// allow image/svg+xml'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "UP_CLIENT_FILENAME_PATH_TRAVERSAL"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "UP_MIME_HEADER_TRUST_WITHOUT_MAGIC_BYTES"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "UP_SVG_HTML_INLINE_STORED_XSS"));
+
+  const good = auditUploadCodeBrowser(bad.hardenedUpload);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const upKey = generateLicenseKey("UP", "uploadguard-order-1");
+  assert.equal(validateLicenseKeyFormat(upKey), true);
+  assert.equal(isUploadGuardPro(upKey), true);
+  assert.equal(isUploadGuardPro(""), false);
+});
+
+test("CsrfGuard Web App #73 (Landmark 70th SEO Guide) blocks SameSite=None CSRF, wildcard *.vercel.app Server Actions & GET mutations, and validates CS Pro keys", () => {
+  const bad = auditCsrfCodeBrowser(
+    'export const c = { serverActions: { allowedOrigins: ["*.vercel.app"] } };\nres.cookie("sid", t, { sameSite: "none", httpOnly: false });\napp.get("/api/account/delete", fn);'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "CS_SAMESITE_NONE_WITHOUT_ORIGIN_OR_CSRF_TOKEN"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CS_WILDCARD_SERVER_ACTIONS_ALLOWED_ORIGINS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CS_STATE_MUTATING_GET_ROUTE"));
+
+  const good = auditCsrfCodeBrowser(bad.hardenedCsrf);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const csKey = generateLicenseKey("CS", "csrfguard-order-1");
+  assert.equal(validateLicenseKeyFormat(csKey), true);
+  assert.equal(isCsrfGuardPro(csKey), true);
+  assert.equal(isCsrfGuardPro(""), false);
 });

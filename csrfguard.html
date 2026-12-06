@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CsrfGuard &amp; Cookie SameSite, Server-Actions Origin &amp; __Host- Prefix Studio</title>
+  <meta name="description" content="Audit Express, Next.js Server Actions, FastAPI &amp; Django cookie/session code 100% locally in RAM to block SameSite=None CSRF, wildcard allowedOrigins (*.vercel.app), state-mutating GET routes &amp; missing __Host- prefixes.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/csrfguard.html">
+  <meta property="og:title" content="CsrfGuard & Cookie SameSite, Server-Actions Origin & __Host- Studio">
+  <meta property="og:description" content="Audit session cookies & CSRF guards 100% offline in RAM to prevent SameSite=None, Server-Actions & GET CSRF.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/csrfguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CsrfGuard & Cookie SameSite, Server-Actions Origin & __Host- Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/csrfguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>CsrfGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="cookie-samesite-server-actions-allowedorigins-host-prefix-csrf-guide.html">Cookie &amp; CSRF Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/CsrfGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #73 · SAMESITE · NEXT.JS SERVER ACTIONS · __HOST- COOKIE GUARD</span>
+          <h1>CsrfGuard &amp; Session Cookie Security Studio</h1>
+          <p>Paste Express, Next.js <code>serverActions</code>, FastAPI or Django session code in local RAM to block <code>SameSite=None</code> CSRF, wildcard <code>*.vercel.app</code> origins, state-mutating <code>GET</code> routes &amp; cookie tossing.</p>
+        </div>
+        <a href="downloads/CsrfGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste Session Cookie / Server-Actions Config</h3>
+          <textarea id="csInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">export const nextConfig = {
+  experimental: {
+    serverActions: { allowedOrigins: ["*.vercel.app", "*.acme.io"] },
+  },
+};
+
+res.cookie("session_id", token, { sameSite: "none", httpOnly: false, secure: false });
+
+app.get("/api/account/delete", async (req, res) => {
+  await deleteTenantAccount(req.user.id);
+  res.json({ deleted: true });
+});</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Cookie &amp; CSRF Audit &amp; <code>__Host-</code> Blueprint</h3>
+              <span id="csBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="csRunBtn" class="fs-btn fs-btn-primary">Audit Cookie / CSRF</button>
+              <button type="button" id="csCopyBtn" class="fs-btn fs-btn-secondary">Copy Hardened Auth</button>
+            </div>
+          </div>
+          <pre id="csOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditCsrfCodeBrowser } from "./assets/csrfguard.js";
+
+    const inEl = document.getElementById("csInput");
+    const badgeEl = document.getElementById("csBadge");
+    const outEl = document.getElementById("csOut");
+    let latest = null;
+
+    function run() {
+      latest = auditCsrfCodeBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] __Host-session prefix, SameSite=Strict, exact allowedOrigins & POST Origin check!";
+      outEl.textContent = `${list}\n\n${latest.hardenedCsrf}`;
+    }
+
+    document.getElementById("csRunBtn").addEventListener("click", run);
+    document.getElementById("csCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedCsrf);
+      badgeEl.textContent = "COPIED HARDENED CSRF!";
+    });
+    run();
+  </script>
+</body>
+</html>

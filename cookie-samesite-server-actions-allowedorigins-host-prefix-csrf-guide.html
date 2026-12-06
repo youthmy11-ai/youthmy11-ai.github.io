@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookie SameSite, Next.js Server-Actions allowedOrigins &amp; __Host- Prefix CSRF Guide (2026) — CsrfGuard</title>
+  <meta name="description" content="Harden Express, Next.js Server Actions, FastAPI &amp; Django session cookies against SameSite=None CSRF, wildcard *.vercel.app allowedOrigins, state-mutating GET routes &amp; subdomain cookie tossing.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/cookie-samesite-server-actions-allowedorigins-host-prefix-csrf-guide.html">
+  <meta property="og:title" content="Cookie SameSite, Server-Actions allowedOrigins & __Host- CSRF Guide">
+  <meta property="og:description" content="Audit session cookies & CSRF defenses 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/cookie-samesite-server-actions-allowedorigins-host-prefix-csrf-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CsrfGuard & Cookie SameSite, Server-Actions Origin & __Host- Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/cookie-samesite-server-actions-allowedorigins-host-prefix-csrf-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Why SameSite=Lax Alone Fails Against GET Mutations, Subdomain Cookie Tossing & Wildcard Server-Actions allowedOrigins",
+        "url": "https://youthmy11-ai.github.io/cookie-samesite-server-actions-allowedorigins-host-prefix-csrf-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is setting serverActions.allowedOrigins: ['*.vercel.app'] dangerous in Next.js?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every Vercel customer shares the *.vercel.app public suffix. Allowing *.vercel.app lets an attacker host a site on evil.vercel.app and forge authenticated Next.js Server Action POST requests against your users."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>CsrfGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="csrfguard.html">Open CsrfGuard Web →</a>
+        <a href="downloads/CsrfGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">LANDMARK 70TH GUIDE · SAMESITE · SERVER ACTIONS · __HOST- COOKIE</span>
+      <h1 style="margin-top:10px;">Hardening Session Cookies &amp; Next.js Server Actions Against Modern Cross-Site Mutation Bypasses</h1>
+      <p class="fs-lead">Enforce `__Host-session` prefixes (`Secure`, `HttpOnly`, `SameSite=Strict`, `Path=/`), pin `serverActions.allowedOrigins` to exact domains, and verify `Origin` on every non-GET mutation.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Session &amp; CSRF Guardrails Enforced by CsrfGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>`__Host-` Prefix + `HttpOnly` + `Secure`</strong>: Blocks sibling-subdomain cookie tossing and XSS cookie exfiltration.</li>
+          <li><strong>Pinned `serverActions.allowedOrigins`</strong>: Eliminates `*.vercel.app` multi-tenant Server Action CSRF.</li>
+          <li><strong>Zero State-Mutating `GET` Endpoints</strong>: Prevents top-level navigation bypasses of `SameSite=Lax`.</li>
+          <li><strong>Explicit `Origin` Header Verification</strong>: Rejects cross-site `POST/PUT/DELETE` mutations before controller execution.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="csrfguard.html" class="fs-btn fs-btn-primary">Audit Cookie / CSRF Code in Browser →</a>
+          <a href="downloads/CsrfGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
