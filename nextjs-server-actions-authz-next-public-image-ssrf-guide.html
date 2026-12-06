@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next.js &amp; React 19 Server Actions AuthZ, NEXT_PUBLIC &amp; Image SSRF Guide (2026) — NextGuard</title>
+  <meta name="description" content="Secure Next.js App Router &amp; React 19 Server Actions: enforce Data Access Layer verifySession() checks, prevent NEXT_PUBLIC_* secret leaks, validate FormData with Zod, and lock images.remotePatterns.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/nextjs-server-actions-authz-next-public-image-ssrf-guide.html">
+  <meta property="og:title" content="Next.js & React 19 Server Actions AuthZ, NEXT_PUBLIC & Image SSRF Guide">
+  <meta property="og:description" content="Audit Next.js Server Actions & next.config 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/nextjs-server-actions-authz-next-public-image-ssrf-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NextGuard & Next.js / React 19 Server-Actions AuthZ, NEXT_PUBLIC & Image-SSRF Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/nextjs-server-actions-authz-next-public-image-ssrf-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Securing Next.js App Router: DAL AuthZ Inside 'use server', server-only & Pinned /_next/image Hosts",
+        "url": "https://youthmy11-ai.github.io/nextjs-server-actions-authz-next-public-image-ssrf-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why isn't layout.tsx or page.tsx authentication enough to protect a 'use server' function?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every exported 'use server' function compiles to a directly callable HTTP POST endpoint identified by Next-Action ID; attackers can invoke it with curl even if the UI page hides the form, so verifySession() must execute inside each action."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>NextGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="nextguard.html">Open NextGuard Web →</a>
+        <a href="downloads/NextGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #102 · NEXT.JS APP ROUTER · REACT 19 SERVER ACTIONS</span>
+      <h1 style="margin-top:10px;">Hardening React 19 `"use server"` Endpoints, `NEXT_PUBLIC_` Vars &amp; `/_next/image`</h1>
+      <p class="fs-lead">Enforce Data Access Layer `verifySession()` + Zod `.strict()` inside every Server Action, guard server secrets with `"server-only"`, and pin `images.remotePatterns`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 App-Router Guardrails Enforced by NextGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>DAL Session Auth Inside `"use server"`</strong>: Flags unauthenticated Server Action exports.</li>
+          <li><strong>Client Bundle Secret Blocker</strong>: Catches `NEXT_PUBLIC_*` Stripe/Supabase/DB private keys.</li>
+          <li><strong>Pinned `/_next/image` Origins</strong>: Blocks `hostname: "**"` SSRF &amp; resize-bomb amplification.</li>
+          <li><strong>Strict `FormData` Schemas</strong>: Requires Zod `.parse()` before ORM writes.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="nextguard.html" class="fs-btn fs-btn-primary">Audit Server Actions in Browser →</a>
+          <a href="downloads/NextGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

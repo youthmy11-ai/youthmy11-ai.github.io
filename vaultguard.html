@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VaultGuard &amp; HashiCorp Vault, Secrets Manager &amp; ExternalSecrets Studio</title>
+  <meta name="description" content="Audit HashiCorp Vault HCL policies &amp; Kubernetes ExternalSecrets YAML 100% locally in RAM to block tls_disable=1, wildcard secret/* sudo policies, static hvs. tokens &amp; unscoped ClusterSecretStores.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/vaultguard.html">
+  <meta property="og:title" content="VaultGuard & HashiCorp Vault, Secrets Manager & ExternalSecrets Studio">
+  <meta property="og:description" content="Audit HashiCorp Vault HCL & ExternalSecrets 100% offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/vaultguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VaultGuard & HashiCorp Vault, Secrets Manager & ExternalSecrets Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/vaultguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>VaultGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All 107 Tools</a>
+        <a href="hashicorp-vault-hcl-policy-externalsecrets-rotation-guide.html">Vault &amp; Secrets Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/VaultGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #104 · HASHICORP VAULT · EXTERNALSECRETS · WORKLOAD IDENTITY</span>
+          <h1>VaultGuard &amp; Vault HCL / ExternalSecrets Studio</h1>
+          <p>Paste HashiCorp Vault <code>.hcl</code> policies, listener configs, or Kubernetes <code>ExternalSecret</code> manifests in local RAM to block <code>tls_disable = 1</code>, wildcard <code>secret/*</code> policies &amp; static root tokens.</p>
+        </div>
+        <a href="downloads/VaultGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste Vault HCL / ExternalSecrets YAML</h3>
+          <textarea id="vaInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">listener "tcp" {
+  address     = "0.0.0.0:8200"
+  tls_disable = 1
+}
+
+path "secret/*" {
+  capabilities = ["create", "read", "update", "delete", "list", "sudo"]
+}
+
+VAULT_TOKEN="hvs.CAESIJ9zRootStaticTokenExample123456"
+token_max_ttl = "0"
+kind: ClusterSecretStore</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Secrets Posture Audit &amp; Safe Blueprint</h3>
+              <span id="vaBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="vaRunBtn" class="fs-btn fs-btn-primary">Audit Vault</button>
+              <button type="button" id="vaCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="vaOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditVaultCodeBrowser } from "./assets/vaultguard.js";
+
+    const inEl = document.getElementById("vaInput");
+    const badgeEl = document.getElementById("vaBadge");
+    const outEl = document.getElementById("vaOut");
+    let latest = null;
+
+    function run() {
+      latest = auditVaultCodeBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] Vault TLS 1.3, scoped KVv2 policy & bounded SecretStore verified!";
+      outEl.textContent = `${list}\n\n${latest.hardenedVault}`;
+    }
+
+    document.getElementById("vaRunBtn").addEventListener("click", run);
+    document.getElementById("vaCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedVault);
+      badgeEl.textContent = "COPIED HARDENED VAULT BLUEPRINT!";
+    });
+    run();
+  </script>
+</body>
+</html>

@@ -101,6 +101,46 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://youthmy11-ai.github.io/vaultguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/hashicorp-vault-hcl-policy-externalsecrets-rotation-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/nextguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/nextjs-server-actions-authz-next-public-image-ssrf-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/elasticguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/elasticsearch-opensearch-painless-injection-xpack-oom-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/sbomguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/cyclonedx-slsa-provenance-cosign-eu-cra-attestation-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://youthmy11-ai.github.io/androidguard.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>

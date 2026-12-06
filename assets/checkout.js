@@ -1185,25 +1185,73 @@ export const PRODUCTS = Object.freeze({
     deliveryHint:
       "Unlocks 100-file Serverless SAM/YAML/handler scanning & ephemeral mkdtempSync blueprints immediately.",
   },
+  VA: {
+    sku: "VA",
+    name: "VaultGuard & HashiCorp Vault / Secrets Manager / ExternalSecrets Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline HashiCorp Vault HCL & Kubernetes ExternalSecrets auditor blocking tls_disable=1, wildcard secret/* sudo policies, static hvs. tokens & unscoped ClusterSecretStores.",
+    launchUrl: "vaultguard.html",
+    repoUrl: "https://youthmy11-ai.github.io/vaultguard.html",
+    deliveryHint:
+      "Unlocks 100-file Vault HCL & ExternalSecrets scanning & bounded Workload Identity blueprints immediately.",
+  },
+  NX: {
+    sku: "NX",
+    name: "NextGuard & Next.js / React 19 Server-Actions AuthZ / NEXT_PUBLIC Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline Next.js App Router & React 19 'use server' auditor blocking unauthenticated Server Action POST mutations, NEXT_PUBLIC_* secret leaks & wildcard /_next/image SSRF.",
+    launchUrl: "nextguard.html",
+    repoUrl: "https://youthmy11-ai.github.io/nextguard.html",
+    deliveryHint:
+      "Unlocks 100-file Next.js App Router scanning & DAL verifySession() + server-only blueprints immediately.",
+  },
+  EL: {
+    sku: "EL",
+    name: "ElasticGuard & Elasticsearch / OpenSearch X-Pack / Painless / OOM Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline elasticsearch.yml, opensearch.yml & Search DSL auditor blocking 0.0.0.0:9200 ransomware wipes, Painless script.source injection & max_result_window JVM OOMs.",
+    launchUrl: "elasticguard.html",
+    repoUrl: "https://youthmy11-ai.github.io/elasticguard.html",
+    deliveryHint:
+      "Unlocks 100-file Elastic/OpenSearch scanning & parameterized Painless + PIT blueprints immediately.",
+  },
+  SB: {
+    sku: "SB",
+    name: "SbomGuard & CycloneDX / SLSA v1.0 Provenance / Cosign / EU CRA Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline CycloneDX 1.6 / SPDX 2.3 SBOM, VEX & Sigstore cosign auditor blocking broken MD5/SHA-1 digests, --insecure-ignore-tlog bypasses & unpinned PURLs.",
+    launchUrl: "sbomguard.html",
+    repoUrl: "https://youthmy11-ai.github.io/sbomguard.html",
+    deliveryHint:
+      "Unlocks 100-file SBOM & SLSA v1.0 Provenance scanning & EU CRA / EO 14028 blueprints immediately.",
+  },
   BUNDLE: {
     sku: "BUNDLE",
     name: "All-Access Creator & Freelancer Bundle",
     priceUsd: 35,
-    compareAtUsd: 1444,
-    savingsUsd: 1409,
+    compareAtUsd: 1504,
+    savingsUsd: 1469,
     billing: "Lifetime All-Access",
     tagline:
-      "Unlocks ALL 96 Pro Licenses + 103 Web Apps ($1,444 combined value — Save $1,409!): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard, RegexBench, EnvSync, PiiMask, MockApi, GitAudit, KubeGuard, GraphqlGuard, TerraGuard, CertWatch, GhActionsGuard, CostGuard, SloGuard, A11yGuard, CurlTest, RedisGuard, PgMigrate, NginxGuard, OAuthGuard, KafkaPulse, SshGuard, TypeForge, OtelGuard, McpGuard, CacheGuard, RagGuard, BillingGuard, ParquetGuard, CorsGuard, PasskeyGuard, GrpcGuard, SsrfGuard, QueueGuard, KmsGuard, HelmGuard, SamlGuard, PoolGuard, RlsGuard, EdgeGuard, LlmGuard, DepGuard, WsGuard, IamGuard, UploadGuard, CsrfGuard, NosqlGuard, RateLimitGuard, DeserializeGuard, XxeGuard, SstiGuard, RedirectGuard, CmdGuard, CsvGuard, SqliGuard, AbacGuard, DomGuard, CryptoGuard, RaceGuard, BoplaGuard, PathGuard, DosGuard, ZipGuard, LogGuard, BflaGuard, ApiTrustGuard, TakeoverGuard, MfaGuard, ClickjackGuard, LdapGuard, SmuggleGuard, SmtpGuard, Web3Guard, AndroidGuard, IosGuard, LambdaGuard & CryptoBill Pro.",
+      "Unlocks ALL 100 Commercial Pro Suites + 107 Web Apps ($1,504 combined value — Save $1,469!): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard, RegexBench, EnvSync, PiiMask, MockApi, GitAudit, KubeGuard, GraphqlGuard, TerraGuard, CertWatch, GhActionsGuard, CostGuard, SloGuard, A11yGuard, CurlTest, RedisGuard, PgMigrate, NginxGuard, OAuthGuard, KafkaPulse, SshGuard, TypeForge, OtelGuard, McpGuard, CacheGuard, RagGuard, BillingGuard, ParquetGuard, CorsGuard, PasskeyGuard, GrpcGuard, SsrfGuard, QueueGuard, KmsGuard, HelmGuard, SamlGuard, PoolGuard, RlsGuard, EdgeGuard, LlmGuard, DepGuard, WsGuard, IamGuard, UploadGuard, CsrfGuard, NosqlGuard, RateLimitGuard, DeserializeGuard, XxeGuard, SstiGuard, RedirectGuard, CmdGuard, CsvGuard, SqliGuard, AbacGuard, DomGuard, CryptoGuard, RaceGuard, BoplaGuard, PathGuard, DosGuard, ZipGuard, LogGuard, BflaGuard, ApiTrustGuard, TakeoverGuard, MfaGuard, ClickjackGuard, LdapGuard, SmuggleGuard, SmtpGuard, Web3Guard, AndroidGuard, IosGuard, LambdaGuard, VaultGuard, NextGuard, ElasticGuard, SbomGuard & CryptoBill Pro.",
     launchUrl: "desktop-studios.html",
     repoUrl: "https://github.com/youthmy11-ai",
     deliveryHint:
-      "Instantly unlocks every ForgeSuite Web Pro app AND all 95 Desktop/MV3 Pro Suites ($1,444 combined value — Save $1,409)!",
+      "Instantly unlocks every ForgeSuite Web Pro app AND all 99 Desktop/MV3 Pro Suites (Historic 100 Pro Suites · $1,504 combined value — Save $1,469)!",
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "LS", "LA", "SE", "HG", "CG", "LP", "JA", "DG", "RB", "ES", "PM", "MA", "GA", "KG", "GG", "TG", "CW", "GH", "CF", "SL", "AY", "CT", "RG", "PG", "NG", "OA", "KP", "SH", "TF", "OT", "MG", "CH", "RV", "BG", "PQ", "CR", "PK", "GP", "SF", "QG", "KM", "HM", "SM", "PB", "RL", "EG", "LG", "DP", "WS", "IM", "UP", "CS", "NS", "RT", "DS", "XX", "ST", "RD", "CM", "CV", "SQ", "AB", "DM", "CY", "RC", "BP", "PT", "DO", "ZP", "LF", "BF", "AT", "TK", "MF", "CJ", "LD", "SG", "EM", "WC", "AD", "IO", "FN", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "LS", "LA", "SE", "HG", "CG", "LP", "JA", "DG", "RB", "ES", "PM", "MA", "GA", "KG", "GG", "TG", "CW", "GH", "CF", "SL", "AY", "CT", "RG", "PG", "NG", "OA", "KP", "SH", "TF", "OT", "MG", "CH", "RV", "BG", "PQ", "CR", "PK", "GP", "SF", "QG", "KM", "HM", "SM", "PB", "RL", "EG", "LG", "DP", "WS", "IM", "UP", "CS", "NS", "RT", "DS", "XX", "ST", "RD", "CM", "CV", "SQ", "AB", "DM", "CY", "RC", "BP", "PT", "DO", "ZP", "LF", "BF", "AT", "TK", "MF", "CJ", "LD", "SG", "EM", "WC", "AD", "IO", "FN", "VA", "NX", "EL", "SB", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|LS|LA|SE|HG|CG|LP|JA|DG|RB|ES|PM|MA|GA|KG|GG|TG|CW|GH|CF|SL|AY|CT|RG|PG|NG|OA|KP|SH|TF|OT|MG|CH|RV|BG|PQ|CR|PK|GP|SF|QG|KM|HM|SM|PB|RL|EG|LG|DP|WS|IM|UP|CS|NS|RT|DS|XX|ST|RD|CM|CV|SQ|AB|DM|CY|RC|BP|PT|DO|ZP|LF|BF|AT|TK|MF|CJ|LD|SG|EM|WC|AD|IO|FN|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|LS|LA|SE|HG|CG|LP|JA|DG|RB|ES|PM|MA|GA|KG|GG|TG|CW|GH|CF|SL|AY|CT|RG|PG|NG|OA|KP|SH|TF|OT|MG|CH|RV|BG|PQ|CR|PK|GP|SF|QG|KM|HM|SM|PB|RL|EG|LG|DP|WS|IM|UP|CS|NS|RT|DS|XX|ST|RD|CM|CV|SQ|AB|DM|CY|RC|BP|PT|DO|ZP|LF|BF|AT|TK|MF|CJ|LD|SG|EM|WC|AD|IO|FN|VA|NX|EL|SB|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 

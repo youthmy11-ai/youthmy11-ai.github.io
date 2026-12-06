@@ -582,6 +582,22 @@ import {
   auditLambdaCodeBrowser,
   isLambdaGuardPro,
 } from "../assets/lambdaguard.js";
+import {
+  auditVaultCodeBrowser,
+  isVaultGuardPro,
+} from "../assets/vaultguard.js";
+import {
+  auditNextCodeBrowser,
+  isNextGuardPro,
+} from "../assets/nextguard.js";
+import {
+  auditElasticCodeBrowser,
+  isElasticGuardPro,
+} from "../assets/elasticguard.js";
+import {
+  auditSbomCodeBrowser,
+  isSbomGuardPro,
+} from "../assets/sbomguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1741,6 +1757,14 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "ios-ats-keychain-universal-links-wkwebview-security-guide.html", url: "https://youthmy11-ai.github.io/ios-ats-keychain-universal-links-wkwebview-security-guide.html", category: "SecurityApplication" },
     { file: "lambdaguard.html", url: "https://youthmy11-ai.github.io/lambdaguard.html", category: "DeveloperApplication" },
     { file: "aws-lambda-event-injection-warm-tmp-leak-denial-of-wallet-guide.html", url: "https://youthmy11-ai.github.io/aws-lambda-event-injection-warm-tmp-leak-denial-of-wallet-guide.html", category: "DeveloperApplication" },
+    { file: "vaultguard.html", url: "https://youthmy11-ai.github.io/vaultguard.html", category: "SecurityApplication" },
+    { file: "hashicorp-vault-hcl-policy-externalsecrets-rotation-guide.html", url: "https://youthmy11-ai.github.io/hashicorp-vault-hcl-policy-externalsecrets-rotation-guide.html", category: "SecurityApplication" },
+    { file: "nextguard.html", url: "https://youthmy11-ai.github.io/nextguard.html", category: "SecurityApplication" },
+    { file: "nextjs-server-actions-authz-next-public-image-ssrf-guide.html", url: "https://youthmy11-ai.github.io/nextjs-server-actions-authz-next-public-image-ssrf-guide.html", category: "SecurityApplication" },
+    { file: "elasticguard.html", url: "https://youthmy11-ai.github.io/elasticguard.html", category: "DeveloperApplication" },
+    { file: "elasticsearch-opensearch-painless-injection-xpack-oom-guide.html", url: "https://youthmy11-ai.github.io/elasticsearch-opensearch-painless-injection-xpack-oom-guide.html", category: "DeveloperApplication" },
+    { file: "sbomguard.html", url: "https://youthmy11-ai.github.io/sbomguard.html", category: "SecurityApplication" },
+    { file: "cyclonedx-slsa-provenance-cosign-eu-cra-attestation-guide.html", url: "https://youthmy11-ai.github.io/cyclonedx-slsa-provenance-cosign-eu-cra-attestation-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -4227,6 +4251,10 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "android-manifest-exported-activity-webview-applinks-guide.html",
     "ios-ats-keychain-universal-links-wkwebview-security-guide.html",
     "aws-lambda-event-injection-warm-tmp-leak-denial-of-wallet-guide.html",
+    "hashicorp-vault-hcl-policy-externalsecrets-rotation-guide.html",
+    "nextjs-server-actions-authz-next-public-image-ssrf-guide.html",
+    "elasticsearch-opensearch-painless-injection-xpack-oom-guide.html",
+    "cyclonedx-slsa-provenance-cosign-eu-cra-attestation-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4235,7 +4263,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 100, "index.html #technical-guides must display exactly 100 guide cards");
+  assert.equal(railCards.length, 104, "index.html #technical-guides must display exactly 104 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5542,9 +5570,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 96);
-  assert.equal(roi.standaloneUsd, 1444);
-  assert.equal(roi.instantBundleSavingsUsd, 1409);
+  assert.equal(roi.suites, 100);
+  assert.equal(roi.standaloneUsd, 1504);
+  assert.equal(roi.instantBundleSavingsUsd, 1469);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6682,4 +6710,84 @@ test("LambdaGuard Web App #103 (Historic 100th Technical SEO Guide!, 96 Pro Suit
   assert.equal(validateLicenseKeyFormat(fnKey), true);
   assert.equal(isLambdaGuardPro(fnKey), true);
   assert.equal(isLambdaGuardPro(""), false);
+});
+
+test("VaultGuard Web App #104 blocks tls_disable=1, wildcard secret/* sudo policies, static hvs. tokens & unscoped ClusterSecretStores, and validates VA Pro keys", () => {
+  const bad = auditVaultCodeBrowser(
+    'tls_disable = 1\npath "secret/*" { capabilities = ["sudo"] }\nVAULT_TOKEN="hvs.CAESIJ9zRootStaticTokenExample123456"\ntoken_max_ttl = "0"\nkind: ClusterSecretStore'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "VA_TLS_DISABLED_OR_STATIC_ROOT_VAULT_TOKEN"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "VA_WILDCARD_SECRET_PATH_OR_SUDO_CAPABILITY"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "VA_UNSCOPED_K8S_CLUSTER_SECRET_STORE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "VA_INFINITE_TOKEN_MAX_TTL_NON_EXPIRING_LEASE"));
+
+  const good = auditVaultCodeBrowser(bad.hardenedVault);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const vaKey = generateLicenseKey("VA", "vaultguard-order-1");
+  assert.equal(validateLicenseKeyFormat(vaKey), true);
+  assert.equal(isVaultGuardPro(vaKey), true);
+  assert.equal(isVaultGuardPro(""), false);
+});
+
+test("NextGuard Web App #105 (Landmark 160th Node Test!) blocks unauthenticated 'use server' Server Actions, NEXT_PUBLIC_* secret leaks & wildcard /_next/image SSRF, and validates NX Pro keys", () => {
+  const bad = auditNextCodeBrowser(
+    '"use server";\nconst k = process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY;\nexport async function act(formData) { return formData.get("plan"); }\nexport default { images: { remotePatterns: [{ hostname: "**" }] } };'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "NX_SERVER_ACTION_MISSING_DAL_SESSION_AUTH"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "NX_CLIENT_BUNDLE_NEXT_PUBLIC_SECRET_EXPOSURE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "NX_WILDCARD_IMAGE_REMOTE_PATTERNS_SSRF_DOS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "NX_UNVALIDATED_SERVER_ACTION_FORMDATA"));
+
+  const good = auditNextCodeBrowser(bad.hardenedNext);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const nxKey = generateLicenseKey("NX", "nextguard-order-1");
+  assert.equal(validateLicenseKeyFormat(nxKey), true);
+  assert.equal(isNextGuardPro(nxKey), true);
+  assert.equal(isNextGuardPro(""), false);
+});
+
+test("ElasticGuard Web App #106 (Pro Suite #99!) blocks xpack.security.enabled: false, Painless script.source injection, _all deletes & deep max_result_window OOMs, and validates EL Pro keys", () => {
+  const bad = auditElasticCodeBrowser(
+    'network.host: 0.0.0.0\nxpack.security.enabled: false\naction.destructive_requires_name: false\nindex.max_result_window: 1000000\nconst q = { allow_leading_wildcard: true, script: { source: `doc.x * ${b}` } };'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "EL_XPACK_SECURITY_DISABLED_OR_PUBLIC_9200_BIND"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "EL_PAINLESS_SCRIPT_SOURCE_INTERPOLATION_INJECTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "EL_DESTRUCTIVE_WILDCARD_DELETE_OR_LEADING_GLOB_DOS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "EL_EXCESSIVE_MAX_RESULT_WINDOW_HEAP_OOM"));
+
+  const good = auditElasticCodeBrowser(bad.hardenedElastic);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const elKey = generateLicenseKey("EL", "elasticguard-order-1");
+  assert.equal(validateLicenseKeyFormat(elKey), true);
+  assert.equal(isElasticGuardPro(elKey), true);
+  assert.equal(isElasticGuardPro(""), false);
+});
+
+test("SbomGuard Web App #107 (HISTORIC 100TH COMMERCIAL PRO SUITE!, 62-Engine SARIF v3.5 & Crossing $1,500 Bundle -> $1,504 / Save $1,469) blocks cosign --insecure-ignore-tlog, MD5/SHA-1 SBOM hashes, unpinned PURLs & exploitable VEX, and validates SB Pro keys", () => {
+  const bad = auditSbomCodeBrowser(
+    '{"bomFormat":"CycloneDX","components":[{"purl":"pkg:npm/axios","hashes":[{"alg":"MD5"}]}],"vulnerabilities":[{"analysis":{"state":"exploitable"}}]}\ncosign verify --insecure-ignore-tlog ghcr.io/a/b:latest'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "SB_COSIGN_TRANSPARENCY_LOG_OR_SLSA_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SB_WEAK_MD5_OR_SHA1_COMPONENT_DIGEST"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SB_UNPINNED_PURL_MISSING_EXACT_VERSION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SB_UNMITIGATED_EXPLOITABLE_VEX_ADVISORY"));
+
+  const good = auditSbomCodeBrowser(bad.hardenedSbom);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const sbKey = generateLicenseKey("SB", "sbomguard-order-1");
+  assert.equal(validateLicenseKeyFormat(sbKey), true);
+  assert.equal(isSbomGuardPro(sbKey), true);
+  assert.equal(isSbomGuardPro(""), false);
 });
