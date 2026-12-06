@@ -6,7 +6,7 @@
   <link rel="manifest" href="/android-studio/manifest.webmanifest">
   <meta name="theme-color" content="#7c5cff">
   <title>Lucci Digital Studio — Indie Android Games &amp; Offline Utilities</title>
-  <meta name="description" content="Explore 54 privacy-first offline Android games and utilities by Lucci Digital Studio. Join the free Vela Mini Games Google Play closed beta with 1-tap invite redemption.">
+  <meta name="description" content="Explore 60 privacy-first offline Android games and utilities by Lucci Digital Studio. Join the free Vela Mini Games Google Play closed beta with 1-tap invite redemption.">
   <style>
     :root { --bg:#0e0b1e; --panel:#181331; --card:#1f193d; --ink:#f6f4ff; --muted:#b5add4; --accent:#8b6dff; --mint:#3fe0b5; --border:#32295e; }
     * { box-sizing:border-box; }
@@ -59,7 +59,7 @@
       </a>
       <nav class="nav">
         <a href="/vela-playtest/">Vela Closed Beta</a>
-        <a href="#catalog">54 Apps &amp; Games</a>
+        <a href="#catalog">60 Apps &amp; Games</a>
         <a href="./dev-tools.html">Open-Source CLI Suite</a>
         <a href="./playlaunch-tracker.html">12-Tester Dev Tool</a>
         <a href="./puzzle-lab.html">KnotPop &amp; Prism</a>
@@ -98,8 +98,15 @@
 
     <div class="section-title" id="catalog">
       <div>
-        <h2>54 Native Android Products</h2>
+        <h2>60 Native Android Products (Diamond Milestone)</h2>
         <p>Built, verified on Android 8 (API 26) through Android 16 (API 36), and backed by transparent privacy disclosures.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <input id="studio-search" type="search" placeholder="🔍 Search 60 apps (e.g. SQLite, Chess, QR, PCM...)" aria-label="Search 60 Android apps" style="padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#15102c;color:#fff;min-width:250px;font-size:13px">
+        <button type="button" class="btn-ghost" data-cat="all" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">All (60)</button>
+        <button type="button" class="btn-ghost" data-cat="arcade" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Arcade</button>
+        <button type="button" class="btn-ghost" data-cat="puzzle" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Puzzle &amp; AI</button>
+        <button type="button" class="btn-ghost" data-cat="dev" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Dev &amp; Security</button>
       </div>
     </div>
 
@@ -798,7 +805,105 @@
           <a href="/privacy/dnsvault/">Privacy</a>
         </div>
       </article>
+
+      <article class="card" id="mastermindvault">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">4-Peg × 6-Color Deduction</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Mastermind &amp; Knuth Solver</h3>
+          <p>Crack hidden 4-peg 6-color cipher combinations backed by Donald Knuth's worst-case candidate-pruning solver.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/puzzle-lab.html">▶ Explore 16-Mode Puzzle Lab</a>
+          <a href="./apps/mastermindvault.html">Details</a>
+          <a href="/privacy/mastermindvault/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="yamllinter">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">CI/CD Workflow Guard</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci YAML, Tab &amp; Norway Linter</h3>
+          <p>Audit GitHub Actions, Fastlane, and Docker Compose YAML snippets completely offline before pushing broken pipelines.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/utility-lab.html">▶ Explore Air-Gapped Utility Lab</a>
+          <a href="./apps/yamllinter.html">Details</a>
+          <a href="/privacy/yamllinter/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="glidervault">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">60fps 1-Tap Impulse Flight</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Neon Thrust Glider</h3>
+          <p>Tap to fire crisp upward impulses and thread your glowing cyan glider through procedurally shifting emerald energy gates.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/arcade-hall.html">▶ Play in Studio Arcade Hall</a>
+          <a href="./apps/glidervault.html">Details</a>
+          <a href="/privacy/glidervault/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="dexvault">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Dalvik 112-Byte Header</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci DEX 64K &amp; Bundle Budget Lab</h3>
+          <p>Inspect Dalvik classes.dex method, field, type, and string reference budgets offline against Android's 65,536 single-DEX ceiling.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/dev-tools.html">▶ Get android_dex_64k_method_counter.py CLI</a>
+          <a href="./apps/dexvault.html">Details</a>
+          <a href="/privacy/dexvault/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="nimvault">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">1-3-5-7 Marienbad Heaps</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Marienbad Nim &amp; XOR AI</h3>
+          <p>Challenge an exact mathematical AI across classic 1-3-5-7 Marienbad stone heaps governed by Bouton's binary Nim-Sum theorem.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/puzzle-lab.html">▶ Explore Strategy Puzzle Lab</a>
+          <a href="./apps/nimvault.html">Details</a>
+          <a href="/privacy/nimvault/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="cspvault">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Diamond Milestone #60</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci CSP, CORS &amp; WebView Shield</h3>
+          <p>Audit Content-Security-Policy and CORS headers for Android WebViews, PWAs, and static storefronts completely offline.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/dev-tools.html">▶ Get csp_cors_security_header_auditor.py CLI (#20)</a>
+          <a href="./apps/cspvault.html">Details</a>
+          <a href="/privacy/cspvault/">Privacy</a>
+        </div>
+      </article>
     </section>
+    <script>
+    (()=>{
+      const q = document.getElementById('studio-search');
+      const cards = [...document.querySelectorAll('section.grid article.card')];
+      let cat = 'all';
+      function apply() {
+        const term = (q?.value || '').trim().toLowerCase();
+        cards.forEach(c => {
+          const txt = c.innerText.toLowerCase();
+          const catOk = cat === 'all'
+            || (cat === 'arcade' && /arcade|60fps|flight|lander|snake|glider|drift|synth|golf/.test(txt))
+            || (cat === 'puzzle' && /puzzle|chess|sudoku|gomoku|reversi|connect|mancala|mastermind|nim|sokoban|hanoi|2048|lights/.test(txt))
+            || (cat === 'dev' && /rfc|sqlite|jwt|totp|cidr|bitwise|cron|json|csv|http|env|pem|diff|idn|yaml|dex|csp|12-tester|qr|wcag|cipher/.test(txt));
+          c.style.display = (catOk && (!term || txt.includes(term))) ? '' : 'none';
+        });
+      }
+      q?.addEventListener('input', apply);
+      document.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { cat = b.getAttribute('data-cat'); apply(); }));
+    })();
+    </script>
 
     <section class="swap-banner">
       <div>
