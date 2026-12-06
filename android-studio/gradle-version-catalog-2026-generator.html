@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>Android 16 &amp; 16 KB `libs.versions.toml` Version Catalog Generator | Lucci Digital Studio</title>
+  <meta name="description" content="Generate a conflict-free 2026 Android 16 (targetSdk 36, NDK r28 16 KB ELF, AGP 9.0, Kotlin 2.1, Compose BOM, Room KSP2, Play Billing v8) gradle/libs.versions.toml in 1 click.">
+  <meta property="og:title" content="Android 16 &amp; 16 KB Gradle Version Catalog (`libs.versions.toml`) Builder">
+  <meta property="og:description" content="1-click compatible libs.versions.toml + build.gradle.kts generator for modern 16 KB Android apps.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/gradle-version-catalog-2026-generator.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:22px 0 14px; display:grid; grid-template-columns:1fr 330px; gap:18px; align-items:center; }
+    @media (max-width:920px) { .hero { grid-template-columns:1fr; } }
+    h1 { margin:6px 0 8px; font-size:clamp(24px,3.5vw,34px); line-height:1.18; }
+    .pill { display:inline-block; padding:4px 11px; border-radius:999px; font-size:11.5px; font-weight:800; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    .grid { display:grid; grid-template-columns:380px 1fr; gap:18px; margin:16px 0 32px; align-items:start; }
+    @media (max-width:920px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:10px; }
+    .chk { display:flex; align-items:center; gap:10px; padding:9px 11px; border-radius:10px; background:var(--card); border:1px solid var(--border); cursor:pointer; font-size:13.3px; font-weight:700; }
+    .chk input { accent-color:var(--mint); }
+    pre { margin:0; padding:13px; border-radius:12px; background:#060512; border:1px solid #272052; color:#cdfdf0; font-size:12.2px; overflow-x:auto; line-height:1.52; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:10px 14px; border-radius:11px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Gradle `libs.versions.toml` Builder</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/lucci-flagship-6-in-1-showcase.html">6 Flagships Hub</a>
+        <a href="/android-studio/r8-keep-rules-proguard-generator.html">R8 Surgeon</a>
+        <a href="/android-studio/google-play-data-safety-permissions-diff.html">Data Safety Diff</a>
+        <a href="/android-studio/cli-1000-interactive-explorer.html">1,000+ CLI Explorer</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">📦 AGP 9.0 · KOTLIN 2.1 · NDK r28 (16 KB DEFAULT) · TARGETSDK 36</span>
+        <h1>Android 16 `libs.versions.toml` Version Catalog Builder</h1>
+        <p style="margin:0;color:var(--muted);max-width:680px">Assemble a tested, conflict-free 2026 Gradle Version Catalog (<code>gradle/libs.versions.toml</code>) plus 16 KB page-aligned <code>build.gradle.kts</code> snippet in seconds.</p>
+      </div>
+      <aside class="box" style="background:linear-gradient(135deg,#1d1646,#122938)">
+        <div style="font-weight:800;color:var(--amber);font-size:13px">🤝 Need 12 Testers for 14 Days?</div>
+        <p style="margin:0;font-size:12.8px;color:var(--muted)">Install <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>, 8.8 MB offline) via our 1-Tap Pass &amp; share your link—we test back daily!</p>
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Claim 1-Tap Vela Pass</a>
+      </aside>
+    </section>
+
+    <div class="grid">
+      <section class="box">
+        <h2 style="margin:0;font-size:18px">1. Toggle Jetpack &amp; Play Modules</h2>
+        <label class="chk"><input type="checkbox" value="compose" checked><span>Jetpack Compose BOM + Material 3 + Activity 1.10</span></label>
+        <label class="chk"><input type="checkbox" value="nav" checked><span>Navigation 2.9 Type-Safe + Kotlinx Serialization</span></label>
+        <label class="chk"><input type="checkbox" value="room" checked><span>Room 2.7 SQLite + KSP2 Compiler</span></label>
+        <label class="chk"><input type="checkbox" value="media3"><span>AndroidX Media3 ExoPlayer &amp; Session 1.6</span></label>
+        <label class="chk"><input type="checkbox" value="billing" checked><span>Google Play Billing v8 + Play Integrity Standard</span></label>
+        <label class="chk"><input type="checkbox" value="work"><span>WorkManager 2.10 + Benchmark ProfileInstaller</span></label>
+        <label class="chk"><input type="checkbox" value="ndk16" checked><span>NDK r28 16 KB Page-Aligned Native CMake Block</span></label>
+      </section>
+
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 style="margin:0;font-size:18px">2. Generated `gradle/libs.versions.toml` &amp; `build.gradle.kts`</h2>
+          <button id="copyTomlBtn" class="btn btn-mint" type="button">📋 Copy `libs.versions.toml`</button>
+        </div>
+        <pre id="tomlOut"></pre>
+        <pre id="ktsOut"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Zero Trackers · 100% Client-Side</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const boxes = Array.from(document.querySelectorAll('.chk input'));
+    const tomlEl = document.getElementById('tomlOut');
+    const ktsEl = document.getElementById('ktsOut');
+
+    function render() {
+      const on = new Set(boxes.filter(b => b.checked).map(b => b.value));
+      const v = ['[versions]', 'agp = "9.0.1"', 'kotlin = "2.1.20"', 'coreKtx = "1.16.0"'];
+      const l = ['[libraries]', 'androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }'];
+      const p = ['[plugins]', 'android-application = { id = "com.android.application", version.ref = "agp" }', 'kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }'];
+
+      if (on.has('compose')) {
+        v.push('composeBom = "2026.03.00"', 'activityCompose = "1.10.1"');
+        l.push('androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }');
+        l.push('androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }');
+        l.push('androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }');
+        p.push('kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }');
+      }
+      if (on.has('nav')) {
+        v.push('navigationCompose = "2.9.0"', 'kotlinxSerialization = "1.8.1"');
+        l.push('androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }');
+        l.push('kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }');
+        p.push('kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }');
+      }
+      if (on.has('room')) {
+        v.push('room = "2.7.1"', 'ksp = "2.1.20-2.0.0"');
+        l.push('androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }');
+        l.push('androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }');
+        l.push('androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }');
+        p.push('ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }');
+      }
+      if (on.has('media3')) {
+        v.push('media3 = "1.6.0"');
+        l.push('androidx-media3-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", version.ref = "media3" }');
+        l.push('androidx-media3-session = { group = "androidx.media3", name = "media3-session", version.ref = "media3" }');
+      }
+      if (on.has('billing')) {
+        v.push('billing = "8.0.0"', 'playIntegrity = "1.4.0"');
+        l.push('play-billing-ktx = { group = "com.android.billingclient", name = "billing-ktx", version.ref = "billing" }');
+        l.push('play-integrity = { group = "com.google.android.play", name = "integrity", version.ref = "playIntegrity" }');
+      }
+      if (on.has('work')) {
+        v.push('work = "2.10.1"', 'profileInstaller = "1.4.1"');
+        l.push('androidx-work-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "work" }');
+        l.push('androidx-profileinstaller = { group = "androidx.profileinstaller", name = "profileinstaller", version.ref = "profileInstaller" }');
+      }
+
+      tomlEl.textContent = v.join('\n') + '\n\n' + l.join('\n') + '\n\n' + p.join('\n');
+      ktsEl.textContent = `// app/build.gradle.kts — Android 16 (API 36) + Mandatory 16 KB ELF Page Size\nandroid {\n    compileSdk = 36\n    ndkVersion = "28.0.13004108"\n    defaultConfig {\n        minSdk = 26\n        targetSdk = 36\n${on.has('ndk16') ? '        externalNativeBuild { cmake { arguments += listOf("-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON") } }\n' : ''}    }\n    packaging { jniLibs { useLegacyPackaging = false } }\n}`;
+    }
+
+    boxes.forEach(b => b.addEventListener('change', render));
+    document.getElementById('copyTomlBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(tomlEl.textContent);
+        const b = document.getElementById('copyTomlBtn');
+        b.textContent = '✅ Copied TOML!';
+        setTimeout(() => { b.textContent = '📋 Copy `libs.versions.toml`'; }, 1600);
+      } catch (_) {}
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>

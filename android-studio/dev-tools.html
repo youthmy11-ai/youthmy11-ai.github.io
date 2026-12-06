@@ -23,7 +23,7 @@
   <div class="wrap">
     <nav>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← 466-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← 475-App Studio Hub</a>
         <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
         <a class="btn" href="/android-studio/utility-lab.html">🛠️ 26-Tool Utility Lab</a>
       </div>
@@ -31,7 +31,7 @@
     </nav>
 
     <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
-    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>466 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>475 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
 
     <section class="card">
       <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
@@ -1539,6 +1539,31 @@ python3 android_coroutineworker_retry_infinite_loop_max_attempt_linter.py --self
       <h2 style="margin:0 0 8px">290. <code>lucci_290_cli_background_work_reliability_certifier.py</code> — Android Background Work &amp; Sync Reliability Certifier (#290)</h2>
       <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/lucci_290_cli_background_work_reliability_certifier.py
 python3 lucci_290_cli_background_work_reliability_certifier.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">291. <code>android_layout_hardcoded_left_right_rtl_mirror_linter.py</code> — Android XML/Compose Hardcoded Left/Right RTL Violation Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_layout_hardcoded_left_right_rtl_mirror_linter.py
+python3 android_layout_hardcoded_left_right_rtl_mirror_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">292. <code>android_strings_xml_positional_format_specifier_linter.py</code> — Android strings.xml Non-Positional %s/%d Crash Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_strings_xml_positional_format_specifier_linter.py
+python3 android_strings_xml_positional_format_specifier_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">293. <code>android_numberformat_locale_root_sql_json_comma_bug_linter.py</code> — Java/Kotlin String.format Default-Locale Decimal Comma Bug Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_numberformat_locale_root_sql_json_comma_bug_linter.py
+python3 android_numberformat_locale_root_sql_json_comma_bug_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">294. <code>android_bidiformatter_mixed_ltr_rtl_phone_url_linter.py</code> — Android BidiFormatter Mixed RTL/LTR Phone &amp; URL Garble Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_bidiformatter_mixed_ltr_rtl_phone_url_linter.py
+python3 android_bidiformatter_mixed_ltr_rtl_phone_url_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">295. <code>lucci_295_cli_global_localization_rtl_readiness_certifier.py</code> — Global Play Store Localization &amp; RTL Readiness Certifier (#295)</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/lucci_295_cli_global_localization_rtl_readiness_certifier.py
+python3 lucci_295_cli_global_localization_rtl_readiness_certifier.py --self-test</pre>
     </section>
 
     <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">
