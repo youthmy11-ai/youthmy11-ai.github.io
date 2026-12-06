@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#08071a">
+  <title>Google Play 14-Day Closed Beta 1200x630 Social Banner &amp; Multi-Platform Invite Kit | Lucci Digital Studio</title>
+  <meta name="description" content="Generate downloadable 1200x630 OpenGraph PNG social banners and copy-ready Reddit, Discord, GitHub &amp; Dev.to 14-day closed testing recruitment kits.">
+  <meta property="og:title" content="Google Play 12-Tester 1200x630 Banner & Multi-Channel Invite Studio">
+  <meta property="og:description" content="Zero-watermark 1200x630 PNG social card + multi-channel 14-day closed testing copy kit.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/google-play-closed-testing-optin-qr-flyer-studio.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b5add9; --mint:#3fe0b5; --amber:#ffc861; --border:#31285f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 64%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1160px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:18px; margin:20px 0 36px; align-items:start; }
+    @media (max-width:940px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:11px; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    input { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font:13px system-ui,sans-serif; }
+    canvas { width:100%; border-radius:12px; border:1px solid #352b69; background:#09071a; }
+    pre { margin:0; padding:12px; border-radius:11px; background:#09071a; border:1px solid #282052; color:#8ef7d6; font:12px/1.48 ui-monospace,Consolas,monospace; overflow-x:auto; white-space:pre-wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:9px 13px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:800; font-size:12.5px; cursor:pointer; text-decoration:none; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>14-Day Beta Banner &amp; Invite Studio</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+        <a href="./mutual-swap-directory.html">🤝 Mutual Swap Hub</a>
+        <a href="./google-play-14day-daily-checkin-card.html">📸 Daily Check-In PNG</a>
+        <a href="./lucci-600-sexcentenary-monument.html">🏛️ 600+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="box">
+        <h1 style="margin:0;font-size:21px">1. Customize Your 14-Day Closed Beta Details</h1>
+        <div>
+          <label for="appName">App / Game Name</label>
+          <input id="appName" value="Vela Mini Games">
+        </div>
+        <div>
+          <label for="pkgId">Android Package ID</label>
+          <input id="pkgId" value="com.vela.arcade">
+        </div>
+        <div>
+          <label for="pitch">One-Line Value Pitch</label>
+          <input id="pitch" value="8.8 MB offline 3-in-1 60fps arcade · Zero ads · 16 KB aligned">
+        </div>
+        <div>
+          <label for="grpUrl">Google Group / 1-Tap Promo Pass URL</label>
+          <input id="grpUrl" value="https://youthmy11-ai.github.io/vela-playtest/">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-mint" id="dlPngBtn" type="button">⬇️ Download 1200×630 PNG Card</button>
+          <a class="btn" href="/vela-playtest/">🎟️ Swap Testing With Vela</a>
+        </div>
+      </section>
+
+      <section class="box">
+        <strong style="color:var(--mint)">2A. Live 1200×630 Social Banner Preview (Zero Watermark)</strong>
+        <canvas id="banner" width="1200" height="630"></canvas>
+
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="color:var(--amber)">2B. Copy-Ready Reddit / Discord / GitHub Swap Kit</strong>
+          <button class="btn" id="copyKitBtn" type="button">📋 Copy Invite Kit</button>
+        </div>
+        <pre id="kitOut"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Indie Android 12-Tester Recruitment Toolkit</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const cv = document.getElementById('banner');
+    const ctx = cv.getContext('2d');
+    const nameEl = document.getElementById('appName');
+    const pkgEl = document.getElementById('pkgId');
+    const pitchEl = document.getElementById('pitch');
+    const grpEl = document.getElementById('grpUrl');
+    const kitOut = document.getElementById('kitOut');
+
+    function render() {
+      const name = nameEl.value.trim() || 'My Android App';
+      const pkg = pkgEl.value.trim() || 'com.example.app';
+      const pitch = pitchEl.value.trim() || 'Native Android Beta · Looking for 12 testers × 14 days';
+      const grp = grpEl.value.trim() || 'https://groups.google.com/g/testers-community';
+      const playUrl = `https://play.google.com/apps/testing/${pkg}`;
+
+      const grad = ctx.createLinearGradient(0, 0, 1200, 630);
+      grad.addColorStop(0, '#130e36');
+      grad.addColorStop(0.6, '#1f1654');
+      grad.addColorStop(1, '#092d29');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1200, 630);
+
+      ctx.strokeStyle = 'rgba(63,224,181,0.35)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(36, 36, 1128, 558);
+
+      ctx.fillStyle = '#3fe0b5';
+      ctx.font = '800 26px system-ui, sans-serif';
+      ctx.fillText('● GOOGLE PLAY 14-DAY CLOSED BETA · MUTUAL TEST SWAP', 78, 112);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 68px system-ui, sans-serif';
+      ctx.fillText(name.slice(0, 30), 78, 212);
+
+      ctx.fillStyle = '#ffc861';
+      ctx.font = '700 30px ui-monospace, Consolas, monospace';
+      ctx.fillText(pkg, 78, 268);
+
+      ctx.fillStyle = '#dcd6ff';
+      ctx.font = '600 31px system-ui, sans-serif';
+      ctx.fillText(pitch.slice(0, 66), 78, 344);
+
+      ctx.fillStyle = 'rgba(11,9,32,0.72)';
+      ctx.fillRect(78, 405, 1044, 138);
+      ctx.strokeStyle = '#8b6dff';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(78, 405, 1044, 138);
+
+      ctx.fillStyle = '#3fe0b5';
+      ctx.font = '700 24px ui-monospace, Consolas, monospace';
+      ctx.fillText(`Step 1 (Join / Pass): ${grp.slice(0, 62)}`, 104, 456);
+      ctx.fillStyle = '#f5f3ff';
+      ctx.fillText(`Step 2 (Play Opt-In): ${playUrl.slice(0, 62)}`, 104, 508);
+
+      kitOut.textContent = `[Test for Test] ${name} (${pkg}) — Need 12 testers for 14 consecutive days, will test yours back daily!
+
+• Pitch: ${pitch}
+• Step 1 (Group / 1-Tap Promo Pass): ${grp}
+• Step 2 (Google Play Opt-In): ${playUrl}
+
+Reply with your Google Group + Play testing link and a quick screenshot—installing back on physical Android hardware for all 14+ days!`;
+    }
+
+    [nameEl, pkgEl, pitchEl, grpEl].forEach(el => el.addEventListener('input', render));
+    document.getElementById('dlPngBtn').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = `${(pkgEl.value.trim() || 'playtest')}-14day-banner.png`;
+      a.href = cv.toDataURL('image/png');
+      a.click();
+    });
+    document.getElementById('copyKitBtn').addEventListener('click', (e) => {
+      navigator.clipboard.writeText(kitOut.textContent);
+      e.target.textContent = '✅ Copied Kit!';
+      setTimeout(() => { e.target.textContent = '📋 Copy Invite Kit'; }, 1200);
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>

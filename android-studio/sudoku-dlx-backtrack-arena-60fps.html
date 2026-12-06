@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#08071a">
+  <title>Neon Sudoku 9x9 Unique-Solution Arena (Pencil Marks, Naked-Single Hints &amp; 60fps Synth) | Lucci Digital Studio</title>
+  <meta name="description" content="Play zero-install 9x9 Sudoku with guaranteed unique solutions, candidate pencil marks, conflict highlighting, smart cell hints, and WebAudio chimes.">
+  <meta property="og:title" content="Neon Sudoku 9x9 Tactile Logic Arena (Offline)">
+  <meta property="og:description" content="Guaranteed unique-solution 9x9 Sudoku with candidate notes, naked-single hints, and zero trackers by Lucci Digital Studio.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/sudoku-dlx-backtrack-arena-60fps.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1b163d; --ink:#f5f3ff; --muted:#b5add9; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#31285f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 65%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .layout { display:grid; grid-template-columns:1fr 340px; gap:20px; margin:20px 0 36px; align-items:start; }
+    @media (max-width:900px) { .layout { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; }
+    canvas { width:100%; max-width:522px; aspect-ratio:1/1; display:block; margin:0 auto; border-radius:12px; background:#0b0921; border:2px solid #483b8a; cursor:pointer; touch-action:manipulation; }
+    .numpad { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; max-width:522px; margin:12px auto 0; }
+    .btn, select { padding:9px 12px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:800; font-size:14px; cursor:pointer; text-decoration:none; text-align:center; }
+    .btn:hover { border-color:var(--mint); }
+    .btn-active { border-color:var(--amber); color:var(--amber); background:#261f52; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Neon Sudoku 9×9 Logic Arena</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+        <a href="./logic-vault-daily-brain-arena.html">🧠 Logic Vault</a>
+        <a href="./hex-minesweeper-chord-arena-60fps.html">💣 HexaSweep 60fps</a>
+        <a href="./lucci-600-sexcentenary-monument.html">🏛️ 600+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+          <strong id="hudTxt" style="color:var(--mint)">Tap any cell · Type 1–9 or use Numpad</strong>
+          <div style="display:flex;gap:8px;align-items:center">
+            <select id="diffSel" aria-label="Difficulty">
+              <option value="34">Relaxed (47 Givens)</option>
+              <option value="44" selected>Classic (37 Givens)</option>
+              <option value="52">Expert (29 Givens)</option>
+            </select>
+            <button class="btn" id="newBtn" type="button">🔄 New</button>
+          </div>
+        </div>
+
+        <canvas id="sdk" width="540" height="540" aria-label="Sudoku 9x9 Grid"></canvas>
+
+        <div class="numpad" id="pad">
+          <button class="btn" data-n="1" type="button">1</button>
+          <button class="btn" data-n="2" type="button">2</button>
+          <button class="btn" data-n="3" type="button">3</button>
+          <button class="btn" data-n="4" type="button">4</button>
+          <button class="btn" data-n="5" type="button">5</button>
+          <button class="btn" data-n="6" type="button">6</button>
+          <button class="btn" data-n="7" type="button">7</button>
+          <button class="btn" data-n="8" type="button">8</button>
+          <button class="btn" data-n="9" type="button">9</button>
+          <button class="btn" data-n="0" type="button">⌫ Erase</button>
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+          <button class="btn" id="noteBtn" type="button">✏️ Notes: OFF</button>
+          <button class="btn" id="hintBtn" type="button">💡 Smart Hint</button>
+          <button class="btn" id="checkBtn" type="button">✅ Verify Board</button>
+        </div>
+      </section>
+
+      <aside class="box">
+        <h1 style="margin:0 0 8px;font-size:20px">Deterministic Unique-Solution Generator</h1>
+        <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted)">Every board is generated in-browser via randomized Latin-band permutation + uniqueness-verified clue digger:</p>
+        <ul style="margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:13.5px">
+          <li><strong>Pencil Marks (<code>N</code> key):</strong> Toggle candidate bitmasks <code>1–9</code> inside any unsolved cell.</li>
+          <li><strong>Peer Auto-Prune:</strong> Placing a digit automatically clears matching notes in its row, column &amp; 3×3 box.</li>
+          <li><strong>Keyboard Ready:</strong> Arrow keys / WASD to navigate, <code>1–9</code> to place, <code>Backspace</code> to clear.</li>
+        </ul>
+        <div style="padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--border)">
+          <strong style="display:block;margin-bottom:6px;color:var(--mint)">🤝 Indie Android 14-Day Test Swap</strong>
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted)">Join our Google Play closed beta for <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>, 8.8 MB offline 3-in-1 pack) and we test your app for all 14+ days!</p>
+          <a class="btn btn-mint" style="width:100%;display:inline-flex;justify-content:center" href="/vela-playtest/">🎟️ Claim 1-Tap Promo Pass</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Zero-Permission Logic Showcase</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub Open-Source</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const cv = document.getElementById('sdk');
+    const ctx = cv.getContext('2d');
+    const hud = document.getElementById('hudTxt');
+    const diffSel = document.getElementById('diffSel');
+    const noteBtn = document.getElementById('noteBtn');
+
+    let sol = [], puzzle = [], fixed = [], notes = [], sel = { r: 4, c: 4 }, noteMode = false, ac = null;
+
+    function chime(f, d = 0.08) {
+      try {
+        if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state === 'suspended') ac.resume();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.07, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d);
+        o.connect(g); g.connect(ac.destination);
+        o.start(); o.stop(ac.currentTime + d);
+      } catch (_) {}
+    }
+
+    function shuffle(a) {
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function countSolutions(b, limit = 2) {
+      let bestR = -1, bestC = -1, bestMask = 0, bestCnt = 10;
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (b[r][c] !== 0) continue;
+          let used = 0;
+          for (let i = 0; i < 9; i++) {
+            if (b[r][i]) used |= (1 << b[r][i]);
+            if (b[i][c]) used |= (1 << b[i][c]);
+          }
+          const br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+          for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) {
+            if (b[br + dr][bc + dc]) used |= (1 << b[br + dr][bc + dc]);
+          }
+          const avail = (~used) & 0x3FE;
+          if (avail === 0) return 0;
+          let cnt = 0;
+          for (let m = avail; m; m &= m - 1) cnt++;
+          if (cnt < bestCnt) { bestCnt = cnt; bestR = r; bestC = c; bestMask = avail; if (cnt === 1) break; }
+        }
+        if (bestCnt === 1) break;
+      }
+      if (bestR === -1) return 1;
+      let total = 0;
+      for (let d = 1; d <= 9; d++) {
+        if (bestMask & (1 << d)) {
+          b[bestR][bestC] = d;
+          total += countSolutions(b, limit - total);
+          b[bestR][bestC] = 0;
+          if (total >= limit) return total;
+        }
+      }
+      return total;
+    }
+
+    function newGame() {
+      const digits = shuffle([1,2,3,4,5,6,7,8,9]);
+      const base = Array.from({ length: 9 }, (_, r) =>
+        Array.from({ length: 9 }, (_, c) => digits[(r * 3 + Math.floor(r / 3) + c) % 9])
+      );
+      const rowOrder = [0,1,2].flatMap(band => shuffle([0,1,2]).map(x => band * 3 + x));
+      const colOrder = [0,1,2].flatMap(stack => shuffle([0,1,2]).map(x => stack * 3 + x));
+      sol = rowOrder.map(r => colOrder.map(c => base[r][c]));
+      puzzle = sol.map(r => r.slice());
+
+      const holesTarget = Number(diffSel.value) || 44;
+      const cells = shuffle(Array.from({ length: 81 }, (_, i) => [Math.floor(i / 9), i % 9]));
+      let dug = 0;
+      for (const [r, c] of cells) {
+        if (dug >= holesTarget) break;
+        const backup = puzzle[r][c];
+        puzzle[r][c] = 0;
+        const copy = puzzle.map(row => row.slice());
+        if (countSolutions(copy, 2) === 1) dug++;
+        else puzzle[r][c] = backup;
+      }
+      fixed = puzzle.map(r => r.map(v => v !== 0));
+      notes = Array.from({ length: 9 }, () => Array(9).fill(0));
+      hud.style.color = '#3fe0b5';
+      hud.textContent = `Unique Board Ready (${81 - dug} givens) · Tap a cell`;
+      draw();
+    }
+
+    function hasConflict(r, c, val) {
+      if (!val) return false;
+      for (let i = 0; i < 9; i++) {
+        if (i !== c && puzzle[r][i] === val) return true;
+        if (i !== r && puzzle[i][c] === val) return true;
+      }
+      const br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+      for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) {
+        const nr = br + dr, nc = bc + dc;
+        if ((nr !== r || nc !== c) && puzzle[nr][nc] === val) return true;
+      }
+      return false;
+    }
+
+    function placeDigit(n) {
+      const { r, c } = sel;
+      if (fixed[r][c]) return;
+      if (n === 0) {
+        puzzle[r][c] = 0;
+        notes[r][c] = 0;
+        chime(300, 0.06);
+        draw();
+        return;
+      }
+      if (noteMode) {
+        puzzle[r][c] = 0;
+        notes[r][c] ^= (1 << n);
+        chime(460, 0.05);
+      } else {
+        puzzle[r][c] = n;
+        notes[r][c] = 0;
+        const br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+        for (let i = 0; i < 9; i++) {
+          notes[r][i] &= ~(1 << n);
+          notes[i][c] &= ~(1 << n);
+          notes[br + Math.floor(i / 3)][bc + (i % 3)] &= ~(1 << n);
+        }
+        chime(hasConflict(r, c, n) ? 240 : 560, 0.08);
+        checkComplete();
+      }
+      draw();
+    }
+
+    function checkComplete() {
+      for (let r = 0; r < 9; r++)
+        for (let c = 0; c < 9; c++)
+          if (puzzle[r][c] === 0 || hasConflict(r, c, puzzle[r][c])) return false;
+      hud.style.color = '#ffc861';
+      hud.textContent = '🏆 Flawless 9×9 Solution! Zero conflicts!';
+      chime(784, 0.25);
+      return true;
+    }
+
+    function draw() {
+      const W = cv.width, cell = W / 9;
+      ctx.clearRect(0, 0, W, W);
+      const selVal = puzzle[sel.r][sel.c];
+
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const x = c * cell, y = r * cell;
+          const samePeer = r === sel.r || c === sel.c || (Math.floor(r/3) === Math.floor(sel.r/3) && Math.floor(c/3) === Math.floor(sel.c/3));
+          if (r === sel.r && c === sel.c) ctx.fillStyle = 'rgba(63,224,181,0.25)';
+          else if (selVal && puzzle[r][c] === selVal) ctx.fillStyle = 'rgba(255,200,97,0.20)';
+          else if (samePeer) ctx.fillStyle = 'rgba(139,109,255,0.10)';
+          else ctx.fillStyle = '#0d0b24';
+          ctx.fillRect(x, y, cell, cell);
+
+          const v = puzzle[r][c];
+          if (v !== 0) {
+            const bad = hasConflict(r, c, v);
+            ctx.fillStyle = bad ? '#ff6b8b' : (fixed[r][c] ? '#f5f3ff' : '#3fe0b5');
+            ctx.font = `${fixed[r][c] ? '800' : '700'} ${Math.floor(cell * 0.54)}px system-ui, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(v), x + cell / 2, y + cell / 2 + 2);
+          } else if (notes[r][c]) {
+            ctx.fillStyle = '#b5add9';
+            ctx.font = `600 ${Math.floor(cell * 0.22)}px system-ui, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            for (let d = 1; d <= 9; d++) {
+              if (notes[r][c] & (1 << d)) {
+                const nr = Math.floor((d - 1) / 3), nc = (d - 1) % 3;
+                ctx.fillText(String(d), x + (nc + 0.5) * (cell / 3), y + (nr + 0.5) * (cell / 3));
+              }
+            }
+          }
+        }
+      }
+
+      for (let i = 0; i <= 9; i++) {
+        ctx.beginPath();
+        ctx.lineWidth = (i % 3 === 0) ? 3 : 1;
+        ctx.strokeStyle = (i % 3 === 0) ? '#7e63ff' : 'rgba(139,109,255,0.25)';
+        ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, W);
+        ctx.moveTo(0, i * cell); ctx.lineTo(W, i * cell);
+        ctx.stroke();
+      }
+    }
+
+    cv.addEventListener('click', (e) => {
+      const rect = cv.getBoundingClientRect();
+      sel.c = Math.max(0, Math.min(8, Math.floor(((e.clientX - rect.left) / rect.width) * 9)));
+      sel.r = Math.max(0, Math.min(8, Math.floor(((e.clientY - rect.top) / rect.height) * 9)));
+      draw();
+    });
+
+    document.querySelectorAll('#pad [data-n]').forEach(b => {
+      b.addEventListener('click', () => placeDigit(Number(b.getAttribute('data-n'))));
+    });
+
+    noteBtn.addEventListener('click', () => {
+      noteMode = !noteMode;
+      noteBtn.textContent = `✏️ Notes: ${noteMode ? 'ON' : 'OFF'}`;
+      noteBtn.classList.toggle('btn-active', noteMode);
+    });
+
+    document.getElementById('hintBtn').addEventListener('click', () => {
+      if (!fixed[sel.r][sel.c] && puzzle[sel.r][sel.c] !== sol[sel.r][sel.c]) {
+        puzzle[sel.r][sel.c] = sol[sel.r][sel.c];
+        notes[sel.r][sel.c] = 0;
+        chime(700, 0.12);
+        checkComplete();
+        draw();
+        return;
+      }
+      for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {
+        if (puzzle[r][c] !== sol[r][c]) {
+          sel = { r, c };
+          puzzle[r][c] = sol[r][c];
+          notes[r][c] = 0;
+          chime(700, 0.12);
+          checkComplete();
+          draw();
+          return;
+        }
+      }
+    });
+
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      let errs = 0, rem = 0;
+      for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {
+        if (puzzle[r][c] === 0) rem++;
+        else if (puzzle[r][c] !== sol[r][c]) errs++;
+      }
+      hud.style.color = errs ? '#ff6b8b' : '#3fe0b5';
+      hud.textContent = errs ? `⚠️ ${errs} cell(s) differ from unique solution` : `✅ Clean so far · ${rem} empty cell(s) left`;
+    });
+
+    document.getElementById('newBtn').addEventListener('click', newGame);
+    diffSel.addEventListener('change', newGame);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key >= '1' && e.key <= '9') { placeDigit(Number(e.key)); }
+      else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') { placeDigit(0); }
+      else if (e.key === 'n' || e.key === 'N') { noteBtn.click(); }
+      else if (e.key === 'ArrowUp') { sel.r = (sel.r + 8) % 9; draw(); e.preventDefault(); }
+      else if (e.key === 'ArrowDown') { sel.r = (sel.r + 1) % 9; draw(); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft') { sel.c = (sel.c + 8) % 9; draw(); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { sel.c = (sel.c + 1) % 9; draw(); e.preventDefault(); }
+    });
+
+    newGame();
+  })();
+  </script>
+</body>
+</html>

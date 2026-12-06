@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#08071a">
+  <title>Android 16 Mandatory Edge-to-Edge &amp; Predictive Back Migration Studio (API 36) | Lucci Digital Studio</title>
+  <meta name="description" content="Generate Android 16 (targetSdk 36) mandatory Edge-to-Edge WindowInsets and Predictive Back Kotlin code for Jetpack Compose and AndroidX Views (windowOptOutEdgeToEdgeEnforcement removed).">
+  <meta property="og:title" content="Android 16 Mandatory Edge-to-Edge & Predictive Back Studio">
+  <meta property="og:description" content="Fix overlapped bottom bars & broken back gestures on Android 16 (API 36) in Jetpack Compose & XML Views.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/android-16-predictive-back-edge-to-edge-studio.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b5add9; --mint:#3fe0b5; --amber:#ffc861; --border:#31285f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 64%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1160px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .grid { display:grid; grid-template-columns:.88fr 1.12fr; gap:18px; margin:20px 0 36px; align-items:start; }
+    @media (max-width:940px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    select, input[type="text"] { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font:13px system-ui,sans-serif; }
+    .chk { display:flex; align-items:center; gap:9px; font-size:13px; color:#eae4ff; cursor:pointer; }
+    pre { margin:0; padding:13px; border-radius:12px; background:#09071a; border:1px solid #282052; color:#8ef7d6; font:12.2px/1.48 ui-monospace,Consolas,monospace; overflow-x:auto; white-space:pre; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:9px 14px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Android 16 Edge-to-Edge &amp; Back Studio</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+        <a href="./android-16-migration-cockpit.html">🚀 Android 16 Cockpit</a>
+        <a href="./android-predictive-back-studio.html">🔙 Predictive Back</a>
+        <a href="./lucci-600-sexcentenary-monument.html">🏛️ 600+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="box">
+        <h1 style="margin:0;font-size:21px">1. Configure UI Stack &amp; Inset Strategy (API 36)</h1>
+        <p style="margin:0;font-size:13px;color:var(--muted)">On Android 16 (<code>targetSdk = 36</code>), <code>R.attr.windowOptOutEdgeToEdgeEnforcement</code> is ignored: every Activity draws behind status, navigation &amp; display-cutout bars by default.</p>
+        <div>
+          <label for="uiStack">UI Toolkit</label>
+          <select id="uiStack">
+            <option value="compose" selected>Jetpack Compose (Material 3 + PredictiveBackHandler)</option>
+            <option value="views">AndroidX XML Views (ViewCompat + OnBackPressedCallback)</option>
+          </select>
+        </div>
+        <div>
+          <label for="actCls">Activity Class Name</label>
+          <input id="actCls" type="text" value="MainActivity">
+        </div>
+        <label class="chk"><input id="imeAnim" type="checkbox" checked> Include smooth IME keyboard inset padding (<code>imePadding()</code>)</label>
+        <label class="chk"><input id="cutoutSafe" type="checkbox" checked> Protect landscape camera notch (<code>displayCutout</code> safe drawing)</label>
+        <label class="chk"><input id="predBack" type="checkbox" checked> Animate swipe-back progress (<code>0f..1f</code> scale preview)</label>
+
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Swap 14-Day Closed Testing With Vela Mini Games</a>
+      </section>
+
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="color:var(--mint)">2. Ready-to-Paste Android 16 Kotlin + Manifest</strong>
+          <button class="btn" id="copyBtn" type="button">📋 Copy Code</button>
+        </div>
+        <pre id="codeOut"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Android 16 API 36 Readiness Suite</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const uiEl = document.getElementById('uiStack');
+    const actEl = document.getElementById('actCls');
+    const imeEl = document.getElementById('imeAnim');
+    const cutEl = document.getElementById('cutoutSafe');
+    const backEl = document.getElementById('predBack');
+    const out = document.getElementById('codeOut');
+
+    function render() {
+      const cls = (actEl.value || 'MainActivity').trim();
+      const ime = imeEl.checked;
+      const cut = cutEl.checked;
+      const pb = backEl.checked;
+
+      if (uiEl.value === 'compose') {
+        const insetType = cut ? 'WindowInsets.safeDrawing' : 'WindowInsets.systemBars';
+        const imeMod = ime ? '\n                .imePadding()' : '';
+        const pbBlock = pb ? `
+    var backProgress by remember { mutableFloatStateOf(0f) }
+    PredictiveBackHandler(enabled = hasUnsavedDraft) { progress ->
+        try {
+            progress.collect { event -> backProgress = event.progress }
+            onDiscardConfirmed()
+        } catch (_: CancellationException) {
+            backProgress = 0f
+        }
+    }` : '';
+
+        out.textContent = `<!-- AndroidManifest.xml: enable predictive back animations on Android 13–16 -->
+<application android:enableOnBackInvokedCallback="true" ...>
+
+// ${cls}.kt — Mandatory Android 16 (targetSdk 36) Edge-to-Edge + Predictive Back
+class ${cls} : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        )
+        super.onCreate(savedInstanceState)
+        setContent {
+            ScreenWithSafeInsets(hasUnsavedDraft = true, onDiscardConfirmed = { finish() })
+        }
+    }
+}
+
+@Composable
+fun ScreenWithSafeInsets(hasUnsavedDraft: Boolean, onDiscardConfirmed: () -> Unit) {${pbBlock}
+    Scaffold(
+        contentWindowInsets = ${insetType}
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)${imeMod}${pb ? '\n                .graphicsLayer { val s = 1f - (backProgress * 0.08f); scaleX = s; scaleY = s }' : ''}
+        ) {
+            // Content never collides with 3-button / gesture nav bar or camera cutout on API 36
+        }
+    }
+}`;
+      } else {
+        const maskParts = ['WindowInsetsCompat.Type.systemBars()'];
+        if (cut) maskParts.push('WindowInsetsCompat.Type.displayCutout()');
+        if (ime) maskParts.push('WindowInsetsCompat.Type.ime()');
+
+        out.textContent = `<!-- AndroidManifest.xml -->
+<application android:enableOnBackInvokedCallback="true" ...>
+
+// ${cls}.kt — AndroidX Views Edge-to-Edge + OnBackPressedCallback (API 26–36)
+class ${cls} : AppCompatActivity(R.layout.activity_main) {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+
+        val root = findViewById<View>(R.id.root_container)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { view, windowInsets ->
+            val insets = windowInsets.getInsets(
+                ${maskParts.join(' or\n                ')}
+            )
+            view.updatePadding(
+                left = insets.left,
+                top = insets.top,
+                right = insets.right,
+                bottom = insets.bottom
+            )
+            WindowInsetsCompat.CONSUMED
+        }
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            ${pb ? `override fun handleOnBackProgressed(backEvent: BackEventCompat) {
+                val scale = 1f - (backEvent.progress * 0.08f)
+                root.scaleX = scale
+                root.scaleY = scale
+            }
+            override fun handleOnBackCancelled() {
+                root.animate().scaleX(1f).scaleY(1f).setDuration(150).start()
+            }` : ''}
+            override fun handleOnBackPressed() {
+                isEnabled = false
+                onBackPressedDispatcher.onBackPressed()
+            }
+        })
+    }
+}`;
+      }
+    }
+
+    [uiEl, actEl, imeEl, cutEl, backEl].forEach(el => {
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+    document.getElementById('copyBtn').addEventListener('click', (e) => {
+      navigator.clipboard.writeText(out.textContent);
+      e.target.textContent = '✅ Copied!';
+      setTimeout(() => { e.target.textContent = '📋 Copy Code'; }, 1200);
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>
