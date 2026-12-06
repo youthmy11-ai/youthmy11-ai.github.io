@@ -791,6 +791,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/play-integrity-api36-verdict-simulator.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://youthmy11-ai.github.io/android-studio/android-16kb-aab-readiness-scorecard.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -5521,6 +5526,91 @@
   </url>
   <url>
     <loc>https://youthmy11-ai.github.io/android-studio/apps/ble425suite.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/android-nfc-ndef-hce-lab.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/ponghau4/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/ponghau4.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/ndefparser/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/ndefparser.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/quantumpin60/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/quantumpin60.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/hceapdulab/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/hceapdulab.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/aidrouting/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/aidrouting.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/foregroundnfc/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/foregroundnfc.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/tlvberlab/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/tlvberlab.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/nfc433suite/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/nfc433suite.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

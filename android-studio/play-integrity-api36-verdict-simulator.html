@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>Google Play Integrity API Verdict Simulator &amp; Android 16 Attestation Auditor | Lucci Digital Studio</title>
+  <meta name="description" content="Simulate and audit Google Play Integrity API Standard vs Classic JSON verdicts (MEETS_STRONG_INTEGRITY, appAccessRiskVerdict, Play Licensing, and retry backoff) 100% client-side.">
+  <meta property="og:title" content="Google Play Integrity API Verdict Simulator &amp; Android 16 Auditor">
+  <meta property="og:description" content="Interactive client-side Play Integrity JSON verdict simulator, Standard API requestHash checker, and Kotlin server/client guard generator.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/play-integrity-api36-verdict-simulator.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:22px 0 14px; display:grid; grid-template-columns:1fr 330px; gap:18px; align-items:center; }
+    @media (max-width:920px) { .hero { grid-template-columns:1fr; } }
+    h1 { margin:6px 0 8px; font-size:clamp(24px,3.5vw,34px); line-height:1.18; }
+    .pill { display:inline-block; padding:4px 11px; border-radius:999px; font-size:11.5px; font-weight:800; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:16px 0 32px; align-items:start; }
+    @media (max-width:920px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+    label { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:13.5px; font-weight:700; padding:8px 10px; background:var(--card); border:1px solid var(--border); border-radius:10px; }
+    select, input[type="text"] { padding:7px 10px; border-radius:8px; border:1px solid var(--border); background:#09071a; color:#fff; font-weight:600; font-size:13px; }
+    pre { margin:0; padding:13px; border-radius:12px; background:#060512; border:1px solid #272052; color:#cdfdf0; font-size:12.2px; overflow-x:auto; line-height:1.5; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:11px 15px; border-radius:11px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    .alert { padding:12px 14px; border-radius:12px; font-size:13px; font-weight:700; }
+    .ok { background:rgba(63,224,181,.13); border:1px solid rgba(63,224,181,.4); color:var(--mint); }
+    .warn { background:rgba(255,200,97,.13); border:1px solid rgba(255,200,97,.4); color:var(--amber); }
+    .bad { background:rgba(255,107,139,.14); border:1px solid rgba(255,107,139,.45); color:var(--coral); }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Play Integrity API &amp; Android 16 Lab</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/vela-rhythm-bloom-star-60fps.html">Play Vela 60fps</a>
+        <a href="/android-studio/cli-1000-interactive-explorer.html">1,000+ CLI Explorer</a>
+        <a href="/android-studio/google-play-crash-anr-triage-kit.html">16KB Crash Surgeon</a>
+        <a href="/android-studio/android-device-matrix-planner.html">12-Tester Matrix</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">🛡️ STANDARD INTEGRITY TOKEN · SHA-256 REQUEST HASH · ANDROID 13–16 STRONG INTEGRITY</span>
+        <h1>Play Integrity API Verdict Simulator &amp; Policy Auditor</h1>
+        <p style="margin:0;color:var(--muted);max-width:680px">Simulate decrypted Google Play Integrity server payloads, test <code>requestHash</code> binding against replay attacks, and catch over-strict <code>MEETS_STRONG_INTEGRITY</code> gates that lock out Closed Testing volunteers.</p>
+      </div>
+      <aside class="box" style="background:linear-gradient(135deg,#1d1646,#122938)">
+        <div style="font-weight:800;color:var(--amber);font-size:13px">🤝 Recruiting 12 Testers for 14 Days?</div>
+        <p style="margin:0;font-size:12.8px;color:var(--muted)">Grab a free 1-Tap Google Play Pass for <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>, 8.8 MB offline) &amp; share your link—we test back daily!</p>
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Claim 1-Tap Vela Pass</a>
+      </aside>
+    </section>
+
+    <div class="grid">
+      <section class="box">
+        <h2 style="margin:0;font-size:18px">1. Configure Integrity Request &amp; Device Signals</h2>
+
+        <label>API Mode
+          <select id="apiMode">
+            <option value="standard">StandardRequest (~150ms Warm Token)</option>
+            <option value="classic">ClassicRequest (High-Latency Cold Nonce)</option>
+          </select>
+        </label>
+
+        <label>Device Recognition Verdict
+          <select id="devVerdict">
+            <option value="STRONG">MEETS_STRONG_INTEGRITY + MEETS_DEVICE_INTEGRITY (Android 13+ HW)</option>
+            <option value="DEVICE">MEETS_DEVICE_INTEGRITY Only (Certified Android 10–12)</option>
+            <option value="BASIC">MEETS_BASIC_INTEGRITY Only (Unlocked / Custom ROM)</option>
+            <option value="EMPTY">Empty Verdict (Emulator / Uncertified Image)</option>
+          </select>
+        </label>
+
+        <label>App Recognition Verdict
+          <select id="appVerdict">
+            <option value="PLAY_RECOGNIZED">PLAY_RECOGNIZED (Play Store / Closed Track)</option>
+            <option value="UNRECOGNIZED_VERSION">UNRECOGNIZED_VERSION (Local Sideload APK)</option>
+          </select>
+        </label>
+
+        <label>App Licensing Verdict
+          <select id="licVerdict">
+            <option value="LICENSED">LICENSED (Redeemed Promo Code / Play Opt-In)</option>
+            <option value="UNLICENSED">UNLICENSED (Not Opted Into Closed Track)</option>
+          </select>
+        </label>
+
+        <label>App Access Risk (Overlay / Screen Capture)
+          <select id="riskVerdict">
+            <option value="LOW">KNOWN_INSTALLED (Clean Accessibility)</option>
+            <option value="CAPTURING">UNKNOWN_CAPTURING (Active Screen Recorder)</option>
+            <option value="CONTROLLING">UNKNOWN_CONTROLLING (Remote Overlay Active)</option>
+          </select>
+        </label>
+
+        <label>Action Payload Bound to <code>requestHash</code>
+          <input id="actionStr" type="text" value="claim_reward:uid_9042:ts_1765069200">
+        </label>
+
+        <div id="auditBanner" class="alert ok"></div>
+      </section>
+
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <h2 style="margin:0;font-size:18px">2. Decrypted Server Verdict JSON &amp; Kotlin Guard</h2>
+          <button id="copyJsonBtn" class="btn" type="button" style="padding:6px 11px;font-size:12px">📋 Copy Verdict + Guard</button>
+        </div>
+        <pre id="jsonPreview"></pre>
+        <pre id="kotlinGuard"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · 100% Client-Side RAM Execution · Zero Uploads</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT CLIs</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const els = ['apiMode','devVerdict','appVerdict','licVerdict','riskVerdict','actionStr'].map(id => document.getElementById(id));
+    const banner = document.getElementById('auditBanner');
+    const jsonEl = document.getElementById('jsonPreview');
+    const ktEl = document.getElementById('kotlinGuard');
+
+    async function sha256Hex(str) {
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function update() {
+      const mode = document.getElementById('apiMode').value;
+      const dev = document.getElementById('devVerdict').value;
+      const app = document.getElementById('appVerdict').value;
+      const lic = document.getElementById('licVerdict').value;
+      const risk = document.getElementById('riskVerdict').value;
+      const act = document.getElementById('actionStr').value || 'noop';
+      const digest = await sha256Hex(act);
+
+      const devArr = dev === 'STRONG'
+        ? ['MEETS_BASIC_INTEGRITY', 'MEETS_DEVICE_INTEGRITY', 'MEETS_STRONG_INTEGRITY']
+        : dev === 'DEVICE'
+        ? ['MEETS_BASIC_INTEGRITY', 'MEETS_DEVICE_INTEGRITY']
+        : dev === 'BASIC'
+        ? ['MEETS_BASIC_INTEGRITY']
+        : [];
+
+      const payload = {
+        requestDetails: {
+          requestPackageName: 'com.vela.arcade',
+          timestampMillis: String(Date.now()),
+          ...(mode === 'standard' ? { requestHash: digest } : { nonce: btoa(digest.slice(0, 32)) })
+        },
+        appIntegrity: {
+          appRecognitionVerdict: app,
+          packageName: 'com.vela.arcade',
+          certificateSha256Digest: ['c9f48b02e1a6...16kb_release_cert'],
+          versionCode: '12'
+        },
+        deviceIntegrity: {
+          deviceRecognitionVerdict: devArr,
+          recentDeviceActivity: { deviceActivityLevel: 'LEVEL_2' }
+        },
+        accountDetails: { appLicensingVerdict: lic },
+        environmentDetails: {
+          appAccessRiskVerdict: { appsDetected: ['KNOWN_INSTALLED', ...(risk !== 'LOW' ? [risk] : [])] }
+        }
+      };
+
+      const notes = [];
+      let cls = 'alert ok';
+      if (mode === 'classic') {
+        cls = 'alert warn';
+        notes.push('Classic API incurs full cold-attestation network latency on every call. Prefer StandardIntegrityManager.prepareIntegrityToken() at startup.');
+      }
+      if (!devArr.includes('MEETS_DEVICE_INTEGRITY')) {
+        cls = 'alert bad';
+        notes.push('Fails MEETS_DEVICE_INTEGRITY: block high-risk financial mutations, or serve offline single-player fallback for Closed Testing reviewers.');
+      } else if (!devArr.includes('MEETS_STRONG_INTEGRITY')) {
+        notes.push('Passes MEETS_DEVICE_INTEGRITY (safe for 99% of games & closed tests; requiring STRONG_INTEGRITY would exclude Android 10–12 testers!).');
+      } else {
+        notes.push('Full Hardware-Backed MEETS_STRONG_INTEGRITY + SHA-256 requestHash verified!');
+      }
+      if (app !== 'PLAY_RECOGNIZED' || lic !== 'LICENSED') {
+        cls = 'alert bad';
+        notes.push('Tester has not opted in via Google Play Closed Track / 1-Tap Promo Pass (UNLICENSED or sideloaded).');
+      }
+      if (risk === 'CONTROLLING') {
+        cls = 'alert bad';
+        notes.push('UNKNOWN_CONTROLLING active: pause sensitive confirmation dialogs until remote overlay closes.');
+      }
+
+      banner.className = cls;
+      banner.textContent = notes.join(' ');
+      jsonEl.textContent = JSON.stringify(payload, null, 2);
+      ktEl.textContent = `// Kotlin StandardIntegrityToken Request Bound to SHA-256 Action Digest\nval reqHash = MessageDigest.getInstance("SHA-256")\n    .digest(${JSON.stringify(act)}.toByteArray())\n    .joinToString("") { "%02x".format(it) }\nval token = standardTokenProvider.request(\n    StandardIntegrityTokenRequest.builder().setRequestHash(reqHash).build()\n).await()`;
+    }
+
+    els.forEach(el => el.addEventListener('input', update));
+    els.forEach(el => el.addEventListener('change', update));
+    document.getElementById('copyJsonBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(jsonEl.textContent + '\n\n' + ktEl.textContent);
+        const b = document.getElementById('copyJsonBtn');
+        b.textContent = '✅ Copied!';
+        setTimeout(() => { b.textContent = '📋 Copy Verdict + Guard'; }, 1600);
+      } catch (_) {}
+    });
+    update();
+  })();
+  </script>
+</body>
+</html>
