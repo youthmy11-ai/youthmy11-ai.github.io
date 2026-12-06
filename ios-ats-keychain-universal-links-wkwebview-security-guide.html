@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iOS Info.plist ATS, Keychain &amp; WKWebView Security Guide (2026) — IosGuard</title>
+  <meta name="description" content="Harden iOS Apps against OWASP MASVS vulnerabilities: disable NSAllowsArbitraryLoads, migrate tokens to kSecAttrAccessibleWhenUnlockedThisDeviceOnly Keychain, scope AASA Universal Links, and pin WKScriptMessageHandler origins.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/ios-ats-keychain-universal-links-wkwebview-security-guide.html">
+  <meta property="og:title" content="iOS Info.plist ATS, Keychain & WKWebView Security Guide">
+  <meta property="og:description" content="Audit iOS Info.plist ATS, Keychain & WKWebView bridges 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/ios-ats-keychain-universal-links-wkwebview-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "IosGuard & OWASP MASVS Info.plist ATS, Keychain & Universal-Link Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/ios-ats-keychain-universal-links-wkwebview-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Hardening iOS App Transport Security (ATS), Secure Enclave Keychain & WKWebView Bridges",
+        "url": "https://youthmy11-ai.github.io/ios-ats-keychain-universal-links-wkwebview-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is WKUserContentController.add(_:name:) dangerous without frameInfo.securityOrigin checks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WKScriptMessageHandler exposes window.webkit.messageHandlers.<name>.postMessage to every frame loaded inside the WKWebView, including third-party iframes and redirected pages, unless you guard message.frameInfo.isMainFrame and exact securityOrigin.host."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>IosGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="iosguard.html">Open IosGuard Web →</a>
+        <a href="downloads/IosGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #99 · LANDMARK 95TH PRO SUITE · OWASP MASVS iOS</span>
+      <h1 style="margin-top:10px;">Hardening iOS `Info.plist` ATS, Enclave Keychain &amp; `WKWebView` Bridges</h1>
+      <p class="fs-lead">Eliminate `NSAllowsArbitraryLoads`, replace `UserDefaults` and `kSecAttrAccessibleAlways` with `WhenUnlockedThisDeviceOnly`, scope AASA `components`, and pin `WKScriptMessage.frameInfo.securityOrigin`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 OWASP MASVS Guardrails Enforced by IosGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Strict App Transport Security</strong>: Rejects `NSAllowsArbitraryLoads` and `NSExceptionAllowsInsecureHTTPLoads`.</li>
+          <li><strong>Hardware-Backed Keychain Protection</strong>: Flags tokens stored in `UserDefaults` or `kSecAttrAccessibleAlways`.</li>
+          <li><strong>Scoped Universal Links (AASA)</strong>: Replaces wildcard `"paths": ["*"]` with explicit `components` exclusions.</li>
+          <li><strong>Pinned `WKScriptMessageHandler`</strong>: Enforces `isMainFrame` + `securityOrigin.host` validation on native JS bridges.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="iosguard.html" class="fs-btn fs-btn-primary">Audit iOS Config in Browser →</a>
+          <a href="downloads/IosGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LambdaGuard &amp; Serverless Event-Injection, /tmp Cross-Tenant Leak &amp; DoW Studio</title>
+  <meta name="description" content="Audit AWS Lambda / Cloud Run SAM, Serverless YAML &amp; TypeScript/Python handlers 100% locally in RAM to block S3 event shell injection, warm /tmp cross-tenant leaks &amp; Denial-of-Wallet bill shocks.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/lambdaguard.html">
+  <meta property="og:title" content="LambdaGuard & Serverless Event-Injection, /tmp Cross-Tenant Leak & DoW Studio">
+  <meta property="og:description" content="Audit AWS Lambda & Cloud Run configs/handlers 100% offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/lambdaguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LambdaGuard & Serverless Event-Injection, /tmp Cross-Tenant Leak & DoW Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/lambdaguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>LambdaGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All 103 Tools</a>
+        <a href="aws-lambda-event-injection-warm-tmp-leak-denial-of-wallet-guide.html">Historic #100 Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/LambdaGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #103 · HISTORIC 100TH SEO GUIDE! · SERVERLESS SECOPS &amp; DOW</span>
+          <h1>LambdaGuard &amp; Serverless /tmp Leak &amp; DoW Studio</h1>
+          <p>Paste <code>serverless.yml</code>, AWS SAM <code>template.yaml</code>, or Lambda handlers in local RAM to block S3/SQS event command injection, warm-container <code>/tmp</code> leaks, wildcard IAM roles &amp; Denial-of-Wallet bill shocks.</p>
+        </div>
+        <a href="downloads/LambdaGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste Serverless YAML / Lambda Handler Code</h3>
+          <textarea id="fnInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">provider:
+  name: aws
+  timeout: 900
+  iamRoleStatements:
+    - Effect: Allow
+      Action: "*"
+      Resource: "*"
+
+let currentTenantContext: any = null;
+export const handler = async (event: any) =&gt; {
+  currentTenantContext = event.headers["x-tenant"];
+  const s3Key = event.Records[0].s3.object.key;
+  fs.writeFileSync("/tmp/invoice_cache.json", JSON.stringify(event));
+  execSync(`ffmpeg -i /tmp/${s3Key} /tmp/out.mp4`);
+};</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Serverless Audit &amp; Hardened SAM Blueprint</h3>
+              <span id="fnBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="fnRunBtn" class="fs-btn fs-btn-primary">Audit Serverless</button>
+              <button type="button" id="fnCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="fnOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditLambdaCodeBrowser } from "./assets/lambdaguard.js";
+
+    const inEl = document.getElementById("fnInput");
+    const badgeEl = document.getElementById("fnBadge");
+    const outEl = document.getElementById("fnOut");
+    let latest = null;
+
+    function run() {
+      latest = auditLambdaCodeBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] Ephemeral mkdtempSync, scoped IAM & ReservedConcurrency verified!";
+      outEl.textContent = `${list}\n\n${latest.hardenedLambda}`;
+    }
+
+    document.getElementById("fnRunBtn").addEventListener("click", run);
+    document.getElementById("fnCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedLambda);
+      badgeEl.textContent = "COPIED HARDENED SAM BLUEPRINT!";
+    });
+    run();
+  </script>
+</body>
+</html>

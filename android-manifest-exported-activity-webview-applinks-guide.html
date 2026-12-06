@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android Exported Activity, WebView Bridge &amp; App Links Security Guide (2026) — AndroidGuard</title>
+  <meta name="description" content="Harden Android Apps against OWASP MASVS exploits: lock exported Activities, eliminate addJavascriptInterface &amp; Intent URL hijacks, and enforce android:autoVerify HTTPS App Links.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/android-manifest-exported-activity-webview-applinks-guide.html">
+  <meta property="og:title" content="Android Exported Activity, WebView Bridge & App Links Security Guide">
+  <meta property="og:description" content="Audit AndroidManifest.xml & Kotlin WebViews 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-manifest-exported-activity-webview-applinks-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AndroidGuard & OWASP MASVS AndroidManifest, WebView & Deep-Link Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/android-manifest-exported-activity-webview-applinks-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Preventing Android Intent-Redirect WebView Account Takeovers & Deep-Link Hijacking",
+        "url": "https://youthmy11-ai.github.io/android-manifest-exported-activity-webview-applinks-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why are custom URL schemes (myapp://) vulnerable to OAuth & checkout token theft on Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any malicious APK on the device can register the same custom scheme in its AndroidManifest.xml; only HTTPS App Links with android:autoVerify=\"true\" and /.well-known/assetlinks.json cryptographically bind a domain to your signing certificate."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>AndroidGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="androidguard.html">Open AndroidGuard Web →</a>
+        <a href="downloads/AndroidGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #98 · OWASP MASVS ANDROID · WEBVIEW · APP LINKS</span>
+      <h1 style="margin-top:10px;">Stopping Android Intent-Redirect WebView Hijacks &amp; Unverified Deep Links</h1>
+      <p class="fs-lead">Enforce `android:usesCleartextTraffic="false"`, verify HTTPS host allowlists before `webView.loadUrl()`, and bind all `BROWSABLE` deep links via `android:autoVerify="true"`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 OWASP MASVS Guardrails Enforced by AndroidGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Exported Component &amp; Cleartext Guard</strong>: Flags unguarded `android:exported="true"` Activities and `usesCleartextTraffic="true"`.</li>
+          <li><strong>WebView Bridge &amp; Intent URL Pinning</strong>: Blocks `addJavascriptInterface`, file URL access, and unvalidated `intent.getStringExtra` URLs.</li>
+          <li><strong>Verified HTTPS App Links</strong>: Requires `android:autoVerify="true"` + `https` scheme on `BROWSABLE` intent filters.</li>
+          <li><strong>Release Hardening</strong>: Catches `android:debuggable="true"` and unrestricted `android:allowBackup="true"`.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="androidguard.html" class="fs-btn fs-btn-primary">Audit AndroidManifest in Browser →</a>
+          <a href="downloads/AndroidGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

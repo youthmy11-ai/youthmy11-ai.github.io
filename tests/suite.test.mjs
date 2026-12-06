@@ -570,6 +570,18 @@ import {
   auditWeb3CodeBrowser,
   isWeb3GuardPro,
 } from "../assets/web3guard.js";
+import {
+  auditAndroidCodeBrowser,
+  isAndroidGuardPro,
+} from "../assets/androidguard.js";
+import {
+  auditIosCodeBrowser,
+  isIosGuardPro,
+} from "../assets/iosguard.js";
+import {
+  auditLambdaCodeBrowser,
+  isLambdaGuardPro,
+} from "../assets/lambdaguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1723,6 +1735,12 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "subdomain-takeover-dangling-cname-custom-domain-txt-guide.html", url: "https://youthmy11-ai.github.io/subdomain-takeover-dangling-cname-custom-domain-txt-guide.html", category: "SecurityApplication" },
     { file: "mfaguard.html", url: "https://youthmy11-ai.github.io/mfaguard.html", category: "SecurityApplication" },
     { file: "totp-rfc6238-replay-pre-mfa-session-backup-code-guide.html", url: "https://youthmy11-ai.github.io/totp-rfc6238-replay-pre-mfa-session-backup-code-guide.html", category: "SecurityApplication" },
+    { file: "androidguard.html", url: "https://youthmy11-ai.github.io/androidguard.html", category: "SecurityApplication" },
+    { file: "android-manifest-exported-activity-webview-applinks-guide.html", url: "https://youthmy11-ai.github.io/android-manifest-exported-activity-webview-applinks-guide.html", category: "SecurityApplication" },
+    { file: "iosguard.html", url: "https://youthmy11-ai.github.io/iosguard.html", category: "SecurityApplication" },
+    { file: "ios-ats-keychain-universal-links-wkwebview-security-guide.html", url: "https://youthmy11-ai.github.io/ios-ats-keychain-universal-links-wkwebview-security-guide.html", category: "SecurityApplication" },
+    { file: "lambdaguard.html", url: "https://youthmy11-ai.github.io/lambdaguard.html", category: "DeveloperApplication" },
+    { file: "aws-lambda-event-injection-warm-tmp-leak-denial-of-wallet-guide.html", url: "https://youthmy11-ai.github.io/aws-lambda-event-injection-warm-tmp-leak-denial-of-wallet-guide.html", category: "DeveloperApplication" },
   ];
 
   for (const page of toolPages) {
@@ -4206,6 +4224,9 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "http-request-smuggling-cl-te-h2-desync-rfc9112-guide.html",
     "smtp-header-injection-cwe93-recipient-bomb-reset-link-guide.html",
     "eip-712-signature-replay-ecrecover-zero-siwe-nonce-guide.html",
+    "android-manifest-exported-activity-webview-applinks-guide.html",
+    "ios-ats-keychain-universal-links-wkwebview-security-guide.html",
+    "aws-lambda-event-injection-warm-tmp-leak-denial-of-wallet-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4214,7 +4235,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 97, "index.html #technical-guides must display exactly 97 guide cards");
+  assert.equal(railCards.length, 100, "index.html #technical-guides must display exactly 100 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5521,9 +5542,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 93);
-  assert.equal(roi.standaloneUsd, 1399);
-  assert.equal(roi.instantBundleSavingsUsd, 1364);
+  assert.equal(roi.suites, 96);
+  assert.equal(roi.standaloneUsd, 1444);
+  assert.equal(roi.instantBundleSavingsUsd, 1409);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6601,4 +6622,64 @@ test("Web3Guard Historic Landmark Web App #100! (93 Pro Suites, 55-Engine SARIF 
   assert.equal(validateLicenseKeyFormat(wcKey), true);
   assert.equal(isWeb3GuardPro(wcKey), true);
   assert.equal(isWeb3GuardPro(""), false);
+});
+
+test("AndroidGuard Web App #101 blocks OWASP MASVS exported Activities, addJavascriptInterface bridges & unverified custom-scheme deep links, and validates AD Pro keys", () => {
+  const bad = auditAndroidCodeBrowser(
+    '<application android:allowBackup="true" android:debuggable="true" android:usesCleartextTraffic="true"><activity android:name=".W" android:exported="true"><intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="myapp"/></intent-filter></activity></application>\nwebView.addJavascriptInterface(B(), "A")'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "AD_EXPORTED_COMPONENT_OR_CLEARTEXT_TRAFFIC"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AD_WEBVIEW_JS_BRIDGE_OR_INTENT_URL_INJECTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AD_DEEPLINK_MISSING_AUTOVERIFY_HTTPS_APPLINK"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AD_DEBUGGABLE_OR_ALLOWBACKUP_ENABLED"));
+
+  const good = auditAndroidCodeBrowser(bad.hardenedAndroid);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const adKey = generateLicenseKey("AD", "androidguard-order-1");
+  assert.equal(validateLicenseKeyFormat(adKey), true);
+  assert.equal(isAndroidGuardPro(adKey), true);
+  assert.equal(isAndroidGuardPro(""), false);
+});
+
+test("IosGuard Web App #102 (Landmark 95th Commercial Pro Suite!) blocks NSAllowsArbitraryLoads ATS bypasses, UserDefaults token leaks, wildcard AASA & unpinned WKScriptMessageHandlers, and validates IO Pro keys", () => {
+  const bad = auditIosCodeBrowser(
+    '<key>NSAllowsArbitraryLoads</key><true/>\n{ "paths": ["*"] }\nUserDefaults.standard.set(t, forKey: "auth_token")\nfunc userContentController(_ c: WKUserContentController, didReceive message: WKScriptMessage) {}'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "IO_ATS_ALLOWS_ARBITRARY_CLEARTEXT_LOADS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "IO_INSECURE_KEYCHAIN_OR_USERDEFAULTS_TOKEN_STORAGE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "IO_AASA_UNIVERSAL_LINK_WILDCARD_PATHS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "IO_WKWEBVIEW_SCRIPT_MESSAGE_MISSING_ORIGIN_PIN"));
+
+  const good = auditIosCodeBrowser(bad.hardenedIos);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const ioKey = generateLicenseKey("IO", "iosguard-order-1");
+  assert.equal(validateLicenseKeyFormat(ioKey), true);
+  assert.equal(isIosGuardPro(ioKey), true);
+  assert.equal(isIosGuardPro(""), false);
+});
+
+test("LambdaGuard Web App #103 (Historic 100th Technical SEO Guide!, 96 Pro Suites, 58-Engine SARIF v3.4 & Crossing $1,400 Bundle -> $1,444 / Save $1,409) blocks S3 event shell injection, warm /tmp leaks, wildcard IAM & DoW timeouts, and validates FN Pro keys", () => {
+  const bad = auditLambdaCodeBrowser(
+    'provider:\n  timeout: 900\n  iamRoleStatements:\n    - Effect: Allow\n      Action: "*"\n      Resource: "*"\nlet currentTenant = null;\nfs.writeFileSync("/tmp/c.json", "x");\nexecSync(`ffmpeg -i /tmp/${s3Key} o.mp4`);'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "FN_SERVERLESS_EVENT_COMMAND_INJECTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "FN_WARM_CONTAINER_TMP_OR_GLOBAL_TENANT_LEAK"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "FN_IAM_EXECUTION_ROLE_WILDCARD_ADMIN"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "FN_DENIAL_OF_WALLET_UNBOUNDED_CONCURRENCY_TIMEOUT"));
+
+  const good = auditLambdaCodeBrowser(bad.hardenedLambda);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const fnKey = generateLicenseKey("FN", "lambdaguard-order-1");
+  assert.equal(validateLicenseKeyFormat(fnKey), true);
+  assert.equal(isLambdaGuardPro(fnKey), true);
+  assert.equal(isLambdaGuardPro(""), false);
 });
