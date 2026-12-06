@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GraphQL Query Depth, Alias Batching Brute-Force &amp; DoS Security Guide (2026) — GraphqlGuard</title>
+  <meta name="description" content="Protect Apollo Server, GraphQL Yoga, Hasura, and Strawberry APIs against deep N+1 nesting bombs, alias-batching OTP brute-force, and introspection leaks.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/graphql-query-depth-alias-batching-dos-security-guide.html">
+  <meta property="og:title" content="GraphQL Query Depth, Alias Batching Brute-Force & DoS Security Guide">
+  <meta property="og:description" content="Enforce AST depth caps, alias ceilings, and SHA-256 persisted queries offline.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/graphql-query-depth-alias-batching-dos-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GraphqlGuard & Query Depth, Alias Amplification & Introspection Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/graphql-query-depth-alias-batching-dos-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Hardening Production GraphQL Endpoints: Depth Ceilings, Alias Caps, and SHA-256 Persisted Allowlists",
+        "url": "https://youthmy11-ai.github.io/graphql-query-depth-alias-batching-dos-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do GraphQL aliases bypass HTTP IP rate-limiting?",
+            "acceptedAnswer": {
+              "text": "An attacker sends a single HTTP POST /graphql request containing 500 aliased login or OTP mutations (a1: verifyOtp(...), a2: verifyOtp(...)). Edge WAFs count 1 HTTP request while the GraphQL engine executes 500 authentication checks.",
+              "@type": "Answer"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>GraphqlGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="graphqlguard.html">Open GraphqlGuard Web →</a>
+        <a href="downloads/GraphqlGuard-Studio-v1.0.0.zip">Desktop Allowlist ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">APPSEC &amp; GRAPHQL RELIABILITY PLAYBOOK · OWASP API4:2023</span>
+      <h1 style="margin-top:10px;">Stopping Single-POST GraphQL DoS &amp; Alias Brute-Force</h1>
+      <p class="fs-lead">Audit GraphQL queries locally, generate Apollo/Yoga armor middleware, and compile SHA-256 persisted-query allowlists.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>3 Essential GraphQL Guardrails</h2>
+        <ul class="fs-feature-list">
+          <li><strong>AST Depth Ceiling (`&lt;= 6`)</strong>: Prevents cyclic relationship graphs from exploding database connection pools.</li>
+          <li><strong>Alias Batching Cap (`&lt;= 10`)</strong>: Blocks credential-stuffing and 2FA OTP brute-force inside a single HTTP `200` call.</li>
+          <li><strong>SHA-256 Persisted Allowlists</strong>: Reject arbitrary attacker queries completely in production.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="graphqlguard.html" class="fs-btn fs-btn-primary">Audit GraphQL in Browser →</a>
+          <a href="downloads/GraphqlGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download Persisted-Query CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

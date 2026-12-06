@@ -341,10 +341,10 @@ export function matchesProductFilter(cardText, query = "", category = "all") {
   const cat = String(category || "all").toLowerCase();
   if (cat === "all") return true;
   if (cat === "secops") {
-    return /jwt|csp|hsts|har|secret|envshield|envsync|piimask|gdpr|hipaa|gitaudit|pre-commit|kubeguard|podsecurity|sbom|copyleft|spf|dmarc|redos|regex|hmac|waf|logpulse|docker|ufw/.test(hay);
+    return /jwt|csp|hsts|har|secret|envshield|envsync|piimask|gdpr|hipaa|gitaudit|pre-commit|kubeguard|podsecurity|graphql|terraguard|terraform|iam|sbom|copyleft|spf|dmarc|redos|regex|hmac|waf|logpulse|docker|ufw/.test(hay);
   }
   if (cat === "devops") {
-    return /sql|sqlite|cron|openapi|specdiff|mockapi|msw|playwright|piimask|gitaudit|kubeguard|kubernetes|helm|i18n|locale|docker|compose|logpulse|nginx|mcp|csv|json|envsync|drift/.test(hay);
+    return /sql|sqlite|cron|openapi|specdiff|mockapi|msw|playwright|piimask|gitaudit|kubeguard|kubernetes|helm|graphql|terraguard|terraform|i18n|locale|docker|compose|logpulse|nginx|mcp|csv|json|envsync|drift/.test(hay);
   }
   if (cat === "creator") {
     return /shorts|video|subtitle|caption|voiceover|mediabrief|snappress|exif|qr|utm|playlaunch|android|docuclean|prompt|lead/.test(hay);

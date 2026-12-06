@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terraform Public S3, 0.0.0.0/0 Security Group &amp; IAM Wildcard Scanner Guide (2026) — TerraGuard</title>
+  <meta name="description" content="Audit Terraform .tf and .tfvars templates offline against CIS AWS benchmarks before terraform apply. Stop public S3 buckets, public RDS, and .tfstate secret leaks.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/terraform-s3-public-bucket-iam-wildcard-security-scanner-guide.html">
+  <meta property="og:title" content="Terraform Public S3, 0.0.0.0/0 Security Group & IAM Wildcard Scanner Guide">
+  <meta property="og:description" content="Scan Terraform HCL 100% locally without uploading cloud architecture to third-party SaaS.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/terraform-s3-public-bucket-iam-wildcard-security-scanner-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TerraGuard & AWS / GCP / Azure Terraform IaC Security Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/terraform-s3-public-bucket-iam-wildcard-security-scanner-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Pre-Apply Terraform Security: Preventing Public S3 Leaks, IAM Wildcards, and Plaintext .tfstate Passwords",
+        "url": "https://youthmy11-ai.github.io/terraform-s3-public-bucket-iam-wildcard-security-scanner-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does marking a Terraform variable 'sensitive = true' not protect hardcoded passwords?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "'sensitive = true' only redacts CLI console output; the raw password string is still written in cleartext inside terraform.tfstate."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>TerraGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="terraguard.html">Open TerraGuard Web →</a>
+        <a href="downloads/TerraGuard-Studio-v1.0.0.zip">Desktop 100-Module ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">CLOUD SECOPS &amp; CIS BENCHMARK PLAYBOOK · ZERO AWS KEYS NEEDED</span>
+      <h1 style="margin-top:10px;">Catching Cloud Breaches Before `terraform apply`</h1>
+      <p class="fs-lead">Audit `.tf` and `.tfvars` modules locally in RAM without sharing proprietary cloud topologies.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Critical CIS Misconfigurations Blocked</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Public S3 Buckets</strong>: Enforces `aws_s3_bucket_public_access_block` across all 4 ACL/policy flags.</li>
+          <li><strong>`0.0.0.0/0` SSH, RDP &amp; DB Ingress</strong>: Blocks public internet exposure on ports `22`, `3389`, `5432`, `3306`, and `6379`.</li>
+          <li><strong>IAM `*:*` Wildcards</strong>: Stops full-account privilege escalation from compromised compute roles.</li>
+          <li><strong>Plaintext `.tfstate` Secrets &amp; Public RDS</strong>: Enforces KMS encryption and private DB subnets.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="terraguard.html" class="fs-btn fs-btn-primary">Audit Terraform in Browser →</a>
+          <a href="downloads/TerraGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-Module Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -306,6 +306,15 @@ import {
   buildHardenedK8sSnippetBrowser,
   isKubeGuardPro,
 } from "../assets/kubeguard.js";
+import {
+  auditGraphqlQueryBrowser,
+  isGraphqlGuardPro,
+} from "../assets/graphqlguard.js";
+import {
+  auditTerraformHclBrowser,
+  buildHardenedHclRemediationBrowser,
+  isTerraGuardPro,
+} from "../assets/terraguard.js";
 import { matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -3789,6 +3798,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "openapi-json-mock-server-chaos-latency-cors-guide.html",
     "git-pre-commit-secret-scanner-large-file-hook-guide.html",
     "kubernetes-pod-security-standards-resource-limits-auditor-guide.html",
+    "graphql-query-depth-alias-batching-dos-security-guide.html",
+    "terraform-s3-public-bucket-iam-wildcard-security-scanner-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3797,7 +3808,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 31, "index.html #technical-guides must display exactly 31 guide cards");
+  assert.equal(railCards.length, 33, "index.html #technical-guides must display exactly 33 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4901,4 +4912,43 @@ test("KubeGuard Web App #35 grades Kubernetes Restricted PSS & OOM limits A+ to 
   assert.equal(validateLicenseKeyFormat(kgKey), true);
   assert.equal(isKubeGuardPro(kgKey), true);
   assert.equal(isKubeGuardPro(""), false);
+});
+
+test("GraphqlGuard Web App #36 catches deep nesting bombs, alias batching & cyclic fragments and validates GG Pro keys", () => {
+  const bad = auditGraphqlQueryBrowser(
+    "query Q { __schema { types { name } } a1: m { x } a2: m { x } a3: m { x } a4: m { x } u { f { f { f { f { f { f { id } } } } } } } }\nfragment C on U { ...C }",
+    5,
+    3
+  );
+  assert.equal(bad.blocked, true);
+
+  const safe = auditGraphqlQueryBrowser("query GetUser($id: ID!) { user(id: $id) { id email } }");
+  assert.equal(safe.blocked, false);
+  assert.equal(safe.securityScore, 100);
+
+  const ggKey = generateLicenseKey("GG", "graphqlguard-order-1");
+  assert.equal(validateLicenseKeyFormat(ggKey), true);
+  assert.equal(isGraphqlGuardPro(ggKey), true);
+  assert.equal(isGraphqlGuardPro(""), false);
+});
+
+test("TerraGuard Web App #37 catches public S3 buckets, 0.0.0.0/0 DB SGs, IAM *:* & .tfstate passwords and validates TG Pro keys", () => {
+  const bad = auditTerraformHclBrowser(
+    'resource "aws_s3_bucket" "b" { acl = "public-read" }\n' +
+      'resource "aws_security_group" "s" { from_port = 5432 cidr_blocks = ["0.0.0.0/0"] }\n' +
+      'resource "aws_iam_policy" "p" { policy = "{\\"Action\\": \\"*\\", \\"Resource\\": \\"*\\"}" }\n' +
+      'resource "aws_db_instance" "d" { publicly_accessible = true password = "PlainPassword123" }\n'
+  );
+  assert.equal(bad.grade, "F");
+  const codes = new Set(bad.findings.map((f) => f.code));
+  assert.equal(codes.has("TF_IAM_WILDCARD_ADMIN_POLICY"), true);
+
+  const good = auditTerraformHclBrowser(buildHardenedHclRemediationBrowser());
+  assert.equal(good.securityScore, 100);
+  assert.equal(good.grade, "A+");
+
+  const tgKey = generateLicenseKey("TG", "terraguard-order-1");
+  assert.equal(validateLicenseKeyFormat(tgKey), true);
+  assert.equal(isTerraGuardPro(tgKey), true);
+  assert.equal(isTerraGuardPro(""), false);
 });
