@@ -324,6 +324,15 @@ import {
   auditWorkflowYamlBrowser,
   isGhActionsGuardPro,
 } from "../assets/ghactionsguard.js";
+import {
+  auditCloudFinopsBrowser,
+  buildFinopsRemediationHclBrowser,
+  isCostGuardPro,
+} from "../assets/costguard.js";
+import {
+  compileSloSpecBrowser,
+  isSloGuardPro,
+} from "../assets/sloguard.js";
 import { matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1388,6 +1397,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "x509-pem-tls-certificate-chain-san-caa-auditor-guide.html", url: "https://youthmy11-ai.github.io/x509-pem-tls-certificate-chain-san-caa-auditor-guide.html", category: "SecurityApplication" },
     { file: "ghactionsguard.html", url: "https://youthmy11-ai.github.io/ghactionsguard.html", category: "SecurityApplication" },
     { file: "github-actions-pull-request-target-script-injection-sha-pinning-guide.html", url: "https://youthmy11-ai.github.io/github-actions-pull-request-target-script-injection-sha-pinning-guide.html", category: "SecurityApplication" },
+    { file: "costguard.html", url: "https://youthmy11-ai.github.io/costguard.html", category: "BusinessApplication" },
+    { file: "aws-nat-gateway-s3-vpc-endpoint-cloud-finops-auditor-guide.html", url: "https://youthmy11-ai.github.io/aws-nat-gateway-s3-vpc-endpoint-cloud-finops-auditor-guide.html", category: "BusinessApplication" },
+    { file: "sloguard.html", url: "https://youthmy11-ai.github.io/sloguard.html", category: "DeveloperApplication" },
+    { file: "sre-error-budget-multi-window-burn-rate-prometheus-slo-guide.html", url: "https://youthmy11-ai.github.io/sre-error-budget-multi-window-burn-rate-prometheus-slo-guide.html", category: "DeveloperApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3815,6 +3828,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "terraform-s3-public-bucket-iam-wildcard-security-scanner-guide.html",
     "x509-pem-tls-certificate-chain-san-caa-auditor-guide.html",
     "github-actions-pull-request-target-script-injection-sha-pinning-guide.html",
+    "aws-nat-gateway-s3-vpc-endpoint-cloud-finops-auditor-guide.html",
+    "sre-error-budget-multi-window-burn-rate-prometheus-slo-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3823,7 +3838,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 35, "index.html #technical-guides must display exactly 35 guide cards");
+  assert.equal(railCards.length, 37, "index.html #technical-guides must display exactly 37 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5048,4 +5063,50 @@ test("GhActionsGuard Web App #39 blocks pull_request_target Pwn Requests, shell 
   assert.equal(validateLicenseKeyFormat(ghKey), true);
   assert.equal(isGhActionsGuardPro(ghKey), true);
   assert.equal(isGhActionsGuardPro(""), false);
+});
+
+test("CostGuard Web App #40 calculates NAT Gateway, gp2 & GPU FinOps waste, outputs S3 VPCE HCL, and validates CF Pro keys", () => {
+  const waste = auditCloudFinopsBrowser(
+    'resource "aws_nat_gateway" "n" {}\nresource "aws_ebs_volume" "v" { type = "gp2" }\nresource "aws_instance" "g" { instance_type = "g5.xlarge" }\n'
+  );
+  assert.ok(waste.annualSavingsUsd > 5000);
+  assert.equal(waste.grade, "F");
+
+  const clean = auditCloudFinopsBrowser(buildFinopsRemediationHclBrowser());
+  assert.equal(clean.finopsScore, 100);
+  assert.equal(clean.grade, "A+");
+
+  const cfKey = generateLicenseKey("CF", "costguard-order-1");
+  assert.equal(validateLicenseKeyFormat(cfKey), true);
+  assert.equal(isCostGuardPro(cfKey), true);
+  assert.equal(isCostGuardPro(""), false);
+});
+
+test("SloGuard Web App #41 synthesizes 14.4x / 6x / 1x Prometheus burn-rate rules, checks dependency ceilings, and validates SL Pro keys", () => {
+  const broken = compileSloSpecBrowser({
+    service: "pay-api",
+    target_pct: 99.95,
+    window_days: 30,
+    avg_rps: 100,
+    observed_error_rate_pct: 1.0,
+    serial_dependencies_pct: [99.9, 99.9],
+  });
+  assert.equal(broken.grade, "F");
+  assert.match(broken.prometheusRulesYaml, /PayApiSloFastBurnPage/);
+
+  const good = compileSloSpecBrowser({
+    service: "auth",
+    target_pct: 99.9,
+    window_days: 30,
+    avg_rps: 50,
+    observed_error_rate_pct: 0.01,
+    serial_dependencies_pct: [99.99, 99.99],
+  });
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const slKey = generateLicenseKey("SL", "sloguard-order-1");
+  assert.equal(validateLicenseKeyFormat(slKey), true);
+  assert.equal(isSloGuardPro(slKey), true);
+  assert.equal(isSloGuardPro(""), false);
 });

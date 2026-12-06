@@ -344,13 +344,13 @@ export function matchesProductFilter(cardText, query = "", category = "all") {
     return /jwt|csp|hsts|har|secret|envshield|envsync|piimask|gdpr|hipaa|gitaudit|pre-commit|kubeguard|podsecurity|graphql|terraguard|terraform|certwatch|x\.509|tls|pem|caa|ghactionsguard|pwn-request|supply-chain|iam|sbom|copyleft|spf|dmarc|redos|regex|hmac|waf|logpulse|docker|ufw/.test(hay);
   }
   if (cat === "devops") {
-    return /sql|sqlite|cron|openapi|specdiff|mockapi|msw|playwright|piimask|gitaudit|kubeguard|kubernetes|helm|graphql|terraguard|terraform|certwatch|tls|pem|ghactionsguard|workflows|ci\/cd|i18n|locale|docker|compose|logpulse|nginx|mcp|csv|json|envsync|drift/.test(hay);
+    return /sql|sqlite|cron|openapi|specdiff|mockapi|msw|playwright|piimask|gitaudit|kubeguard|kubernetes|helm|graphql|terraguard|terraform|certwatch|tls|pem|ghactionsguard|workflows|ci\/cd|costguard|finops|nat gateway|sloguard|prometheus|burn-rate|openslo|i18n|locale|docker|compose|logpulse|nginx|mcp|csv|json|envsync|drift/.test(hay);
   }
   if (cat === "creator") {
     return /shorts|video|subtitle|caption|voiceover|mediabrief|snappress|exif|qr|utm|playlaunch|android|docuclean|prompt|lead/.test(hay);
   }
   if (cat === "web3") {
-    return /cryptobill|invoice|wallet|eip-7702|safe|solana|evm|calldata|tokenguard|usdt|usdc|sow|brandguard|tokencost/.test(hay);
+    return /cryptobill|invoice|wallet|eip-7702|safe|solana|evm|calldata|tokenguard|usdt|usdc|sow|brandguard|tokencost|costguard|finops/.test(hay);
   }
   return true;
 }

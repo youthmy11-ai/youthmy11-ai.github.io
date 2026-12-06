@@ -417,25 +417,49 @@ export const PRODUCTS = Object.freeze({
     deliveryHint:
       "Unlocks 100-workflow organization supply-chain scanning & Action Inventory SBOM exports immediately.",
   },
+  CF: {
+    sku: "CF",
+    name: "CostGuard & Cloud FinOps Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline AWS/GCP Cost CSV & Terraform NAT Gateway $0.045/GB tax, gp3, log retention & GPU waste detector.",
+    launchUrl: "costguard.html",
+    repoUrl: "https://youthmy11-ai.github.io/costguard.html",
+    deliveryHint:
+      "Unlocks 100-account FinOps portfolio scanning & drop-in S3 VPC Endpoint / AWS Budget HCL patches immediately.",
+  },
+  SL: {
+    sku: "SL",
+    name: "SloGuard & SRE Burn-Rate Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline Google SRE Multi-Window (14.4x / 6x / 1x) Prometheus alert synthesizer & OpenSLO v1 compiler.",
+    launchUrl: "sloguard.html",
+    repoUrl: "https://youthmy11-ai.github.io/sloguard.html",
+    deliveryHint:
+      "Unlocks 100-service microservice fleet SLO compilation & Prometheus rule-group exports immediately.",
+  },
   BUNDLE: {
     sku: "BUNDLE",
     name: "All-Access Creator & Freelancer Bundle",
     priceUsd: 35,
-    compareAtUsd: 484,
-    savingsUsd: 449,
+    compareAtUsd: 514,
+    savingsUsd: 479,
     billing: "Lifetime All-Access",
     tagline:
-      "Unlocks ALL 32 Pro Licenses + 39 Web Apps ($484 combined value): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard, RegexBench, EnvSync, PiiMask, MockApi, GitAudit, KubeGuard, GraphqlGuard, TerraGuard, CertWatch, GhActionsGuard & CryptoBill Pro.",
+      "Unlocks ALL 34 Pro Licenses + 41 Web Apps ($514 combined value): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard, RegexBench, EnvSync, PiiMask, MockApi, GitAudit, KubeGuard, GraphqlGuard, TerraGuard, CertWatch, GhActionsGuard, CostGuard, SloGuard & CryptoBill Pro.",
     launchUrl: "desktop-studios.html",
     repoUrl: "https://github.com/youthmy11-ai",
     deliveryHint:
-      "Instantly unlocks every ForgeSuite Web Pro app AND all 31 Desktop/MV3 Pro Suites ($484 combined value)!",
+      "Instantly unlocks every ForgeSuite Web Pro app AND all 33 Desktop/MV3 Pro Suites ($514 combined value)!",
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "LS", "LA", "SE", "HG", "CG", "LP", "JA", "DG", "RB", "ES", "PM", "MA", "GA", "KG", "GG", "TG", "CW", "GH", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "LS", "LA", "SE", "HG", "CG", "LP", "JA", "DG", "RB", "ES", "PM", "MA", "GA", "KG", "GG", "TG", "CW", "GH", "CF", "SL", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|LS|LA|SE|HG|CG|LP|JA|DG|RB|ES|PM|MA|GA|KG|GG|TG|CW|GH|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|LS|LA|SE|HG|CG|LP|JA|DG|RB|ES|PM|MA|GA|KG|GG|TG|CW|GH|CF|SL|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 
