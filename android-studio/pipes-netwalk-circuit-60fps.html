@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pipes NetWalk 60fps Circuit Synth Arena — Lucci Digital Studio</title>
+  <meta name="description" content="Play Pipes NetWalk 60fps WebAudio Circuit Arena in your browser. Guaranteed-solvable randomized spanning-tree grids (5x5, 7x7, 9x9), real-time BFS power propagation, and hint solver.">
+  <meta property="og:title" content="Pipes NetWalk 60fps Circuit Synth Arena">
+  <meta property="og:description" content="Rotate cybernetic circuit tiles to power every terminal from the central reactor core. 100% browser-based 60fps puzzle by Lucci Digital Studio.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/pipes-netwalk-circuit-60fps.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Pipes NetWalk 60fps Circuit Synth Arena","genre":"Puzzle","playMode":"SinglePlayer","applicationCategory":"Game","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Lucci Digital Studio"}}</script>
+  <style>
+    :root{--bg:#090d1e;--panel:#121933;--line:#263260;--ink:#eef3ff;--muted:#99a8d8;--cyan:#39f3ff;--purple:#825cff;--gold:#ffd166;--mint:#2be09e}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 20% 0%,#1a224d,#090d1e 60%);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:#8fb8ff;text-decoration:none}a:hover{text-decoration:underline}
+    .wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+    .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+    .links{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:700}
+    .layout{display:grid;grid-template-columns:1fr 310px;gap:20px;align-items:start}
+    .stage{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center;box-shadow:0 18px 42px rgba(0,0,0,.35)}
+    canvas{width:100%;max-width:580px;height:auto;border-radius:14px;background:#080c1b;border:1px solid #283669;cursor:pointer;touch-action:manipulation;display:block;margin:0 auto}
+    .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+    .stat{background:#0c1228;border:1px solid #253263;border-radius:10px;padding:8px}
+    .stat b{display:block;font-size:18px;color:var(--cyan)}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+    .side{display:grid;gap:14px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+    .card h2{margin:0 0 10px;font-size:16px}
+    .btns{display:flex;flex-wrap:wrap;gap:8px}
+    button{padding:9px 12px;border-radius:10px;border:1px solid #35447f;background:#1a244d;color:#eef3ff;font-weight:700;font-size:13px;cursor:pointer}
+    button.pri{background:var(--purple);border-color:#9e82ff}
+    button.act{background:#184a5a;border-color:var(--cyan);color:#fff}
+    button:hover{filter:brightness(1.1)}
+    .cta{display:block;text-align:center;padding:11px 14px;border-radius:11px;background:linear-gradient(135deg,#7050db,#19a97c);color:#fff;font-weight:800;font-size:13px;margin-top:10px}
+    .note{font-size:12px;color:var(--muted);line-height:1.55}
+    @media(max-width:860px){.layout{grid-template-columns:1fr}.hud{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="./index.html" style="font-weight:900;font-size:16px;color:#fff">⚡ Pipes NetWalk 60fps Circuit Arena</a>
+      <nav class="links">
+        <a href="./index.html">🏠 Studio Hub</a>
+        <a href="./breakout-arkanoid-poly-synth-60fps.html">🧱 Breakout 60fps</a>
+        <a href="./lights-out-gf2-gauss-solver-60fps.html">💡 Lights Out GF(2)</a>
+        <a href="./google-play-production-access-questionnaire-studio.html">📋 Play Access Studio</a>
+        <a href="https://youthmy11-ai.github.io/vela-playtest/" style="color:#39f3ff">🚀 Vela 1-Tap Playtest ↗</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <section class="stage">
+        <div class="hud">
+          <div class="stat"><b id="st-powered">0/0</b><span>Powered</span></div>
+          <div class="stat"><b id="st-moves">0</b><span>Rotations</span></div>
+          <div class="stat"><b id="st-time">00:00</b><span>Elapsed</span></div>
+          <div class="stat"><b id="st-status">ONLINE</b><span>Circuit</span></div>
+        </div>
+        <canvas id="cv" width="580" height="580" aria-label="Pipes NetWalk circuit puzzle canvas"></canvas>
+      </section>
+
+      <aside class="side">
+        <div class="card">
+          <h2>Grid Size &amp; Controls</h2>
+          <div class="btns" style="margin-bottom:10px">
+            <button data-sz="5" class="act" type="button">5×5 Sprint</button>
+            <button data-sz="7" type="button">7×7 Classic</button>
+            <button data-sz="9" type="button">9×9 Master</button>
+          </div>
+          <div class="btns">
+            <button id="btn-new" class="pri" type="button">🔄 New Circuit</button>
+            <button id="btn-hint" type="button">💡 Auto-Fix 1 Tile</button>
+            <button id="btn-mute" type="button">🔊 Synth: ON</button>
+          </div>
+          <p class="note" style="margin-top:10px"><strong>Left-click / Tap:</strong> Rotate tile 90° clockwise.<br><strong>Right-click:</strong> Lock/unlock verified tile.<br>Every puzzle is generated from a randomized spanning tree so 100% of boards are guaranteed solvable.</p>
+        </div>
+
+        <div class="card" style="border-color:#533fb3;background:linear-gradient(160deg,#1a1640,#102336)">
+          <h2>🎮 Play Vela Mini Games on Android</h2>
+          <p class="note">Enjoy lightweight 60fps native puzzles? Join our free <strong>14-day Google Play Closed Beta</strong> for <strong>Vela Mini Games</strong> (8.8 MB, 100% offline, zero email required).</p>
+          <a class="cta" href="https://youthmy11-ai.github.io/vela-playtest/" target="_blank" rel="noopener">🚀 Claim 1-Tap Google Play Pass ↗</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+    // Bitmask: 1=Up, 2=Right, 4=Down, 8=Left
+    const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], BIT = [1, 2, 4, 8], OPP = [4, 8, 1, 2];
+    let N = 5, grid = [], solvedMask = [], locked = [], powered = [], animAngle = [];
+    let moves = 0, startTime = Date.now(), won = false, muted = false, audioCtx = null, pulseT = 0;
+
+    function playTone(freq, dur = 0.06, type = "triangle", vol = 0.08) {
+      if (muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function rotCW(m, times = 1) {
+      let r = m;
+      for (let t = 0; t < (times & 3); t++) {
+        r = ((r & 1) << 1) | ((r & 2) << 1) | ((r & 4) << 1) | ((r & 8) >> 3);
+      }
+      return r;
+    }
+
+    function generateBoard(sz) {
+      N = sz;
+      solvedMask = Array.from({ length: N }, () => Array(N).fill(0));
+      const vis = Array.from({ length: N }, () => Array(N).fill(false));
+      const cx = (N >> 1), cy = (N >> 1);
+      vis[cy][cx] = true;
+      const frontier = [[cx, cy]];
+
+      while (frontier.length) {
+        const idx = Math.random() < 0.72 ? frontier.length - 1 : Math.floor(Math.random() * frontier.length);
+        const [x, y] = frontier[idx];
+        const dirs = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+        let carved = false;
+        for (const d of dirs) {
+          const nx = x + DX[d], ny = y + DY[d];
+          if (nx >= 0 && nx < N && ny >= 0 && ny < N && !vis[ny][nx]) {
+            vis[ny][nx] = true;
+            solvedMask[y][x] |= BIT[d];
+            solvedMask[ny][nx] |= OPP[d];
+            frontier.push([nx, ny]);
+            carved = true;
+            break;
+          }
+        }
+        if (!carved) frontier.splice(idx, 1);
+      }
+
+      grid = Array.from({ length: N }, (_, y) => Array.from({ length: N }, (_, x) => {
+        const m = solvedMask[y][x];
+        if (m === 15) return 15;
+        const turns = 1 + Math.floor(Math.random() * 3);
+        return rotCW(m, turns);
+      }));
+      locked = Array.from({ length: N }, () => Array(N).fill(false));
+      animAngle = Array.from({ length: N }, () => Array(N).fill(0));
+      moves = 0; startTime = Date.now(); won = false;
+      recomputePower();
+    }
+
+    function recomputePower() {
+      powered = Array.from({ length: N }, () => Array(N).fill(false));
+      const cx = N >> 1, cy = N >> 1;
+      const q = [[cx, cy]];
+      powered[cy][cx] = true;
+      let cnt = 0;
+      while (q.length) {
+        const [x, y] = q.shift();
+        cnt++;
+        for (let d = 0; d < 4; d++) {
+          if (!(grid[y][x] & BIT[d])) continue;
+          const nx = x + DX[d], ny = y + DY[d];
+          if (nx >= 0 && nx < N && ny >= 0 && ny < N && !powered[ny][nx] && (grid[ny][nx] & OPP[d])) {
+            powered[ny][nx] = true;
+            q.push([nx, ny]);
+          }
+        }
+      }
+      document.getElementById("st-powered").textContent = `${cnt}/${N * N}`;
+      document.getElementById("st-moves").textContent = moves;
+      if (cnt === N * N && !won) {
+        won = true;
+        document.getElementById("st-status").textContent = "SOLVED!";
+        document.getElementById("st-status").style.color = "#2be09e";
+        [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.14, "sine", 0.09), i * 85));
+      } else if (!won) {
+        document.getElementById("st-status").textContent = "ONLINE";
+        document.getElementById("st-status").style.color = "#39f3ff";
+      }
+      return cnt;
+    }
+
+    function cellFromEvent(e) {
+      const rect = cv.getBoundingClientRect();
+      const px = (e.clientX - rect.left) * (cv.width / rect.width);
+      const py = (e.clientY - rect.top) * (cv.height / rect.height);
+      const pad = 14, cell = (cv.width - pad * 2) / N;
+      const x = Math.floor((px - pad) / cell), y = Math.floor((py - pad) / cell);
+      return (x >= 0 && x < N && y >= 0 && y < N) ? [x, y] : null;
+    }
+
+    cv.addEventListener("click", (e) => {
+      if (won) return;
+      const pos = cellFromEvent(e);
+      if (!pos) return;
+      const [x, y] = pos;
+      if (locked[y][x]) return;
+      grid[y][x] = rotCW(grid[y][x], 1);
+      animAngle[y][x] = -Math.PI / 2;
+      moves++;
+      const cnt = recomputePower();
+      playTone(260 + cnt * 8, 0.055, "triangle", 0.07);
+    });
+
+    cv.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      if (won) return;
+      const pos = cellFromEvent(e);
+      if (!pos) return;
+      const [x, y] = pos;
+      locked[y][x] = !locked[y][x];
+      playTone(locked[y][x] ? 640 : 320, 0.04, "sine", 0.05);
+    });
+
+    document.querySelectorAll("[data-sz]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-sz]").forEach((b) => b.classList.remove("act"));
+        btn.classList.add("act");
+        generateBoard(Number(btn.dataset.sz));
+      });
+    });
+
+    document.getElementById("btn-new").addEventListener("click", () => generateBoard(N));
+    document.getElementById("btn-mute").addEventListener("click", (e) => {
+      muted = !muted;
+      e.target.textContent = muted ? "🔇 Synth: OFF" : "🔊 Synth: ON";
+    });
+    document.getElementById("btn-hint").addEventListener("click", () => {
+      if (won) return;
+      for (let y = 0; y < N; y++) {
+        for (let x = 0; x < N; x++) {
+          if (grid[y][x] !== solvedMask[y][x]) {
+            grid[y][x] = solvedMask[y][x];
+            locked[y][x] = true;
+            moves++;
+            recomputePower();
+            playTone(780, 0.09, "sine", 0.08);
+            return;
+          }
+        }
+      }
+    });
+
+    function draw() {
+      pulseT += 0.04;
+      if (!won) {
+        const s = Math.floor((Date.now() - startTime) / 1000);
+        document.getElementById("st-time").textContent = `${String(Math.floor(s / 60)).padStart(2,"0")}:${String(s % 60).padStart(2,"0")}`;
+      }
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const pad = 14, cell = (cv.width - pad * 2) / N;
+      const cx0 = N >> 1, cy0 = N >> 1;
+
+      for (let y = 0; y < N; y++) {
+        for (let x = 0; x < N; x++) {
+          if (Math.abs(animAngle[y][x]) > 0.01) animAngle[y][x] *= 0.65;
+          else animAngle[y][x] = 0;
+
+          const rx = pad + x * cell, ry = pad + y * cell;
+          const mx = rx + cell / 2, my = ry + cell / 2;
+          const isP = powered[y][x];
+          const m = grid[y][x];
+          const deg = ((m & 1) ? 1 : 0) + ((m & 2) ? 1 : 0) + ((m & 4) ? 1 : 0) + ((m & 8) ? 1 : 0);
+
+          ctx.fillStyle = locked[y][x] ? "#162044" : "#0e1530";
+          ctx.strokeStyle = isP ? "rgba(57,243,255,.35)" : "#1f2b57";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(rx + 2, ry + 2, cell - 4, cell - 4, 8);
+          ctx.fill(); ctx.stroke();
+
+          ctx.save();
+          ctx.translate(mx, my);
+          ctx.rotate(animAngle[y][x]);
+          ctx.strokeStyle = isP ? (won ? "#2be09e" : "#39f3ff") : "#49588a";
+          ctx.lineWidth = Math.max(5, cell * 0.16);
+          ctx.lineCap = "round";
+          if (isP) { ctx.shadowColor = won ? "#2be09e" : "#39f3ff"; ctx.shadowBlur = 10 + Math.sin(pulseT) * 4; }
+
+          for (let d = 0; d < 4; d++) {
+            if (m & BIT[d]) {
+              ctx.beginPath();
+              ctx.moveTo(0, 0);
+              ctx.lineTo(DX[d] * (cell * 0.48), DY[d] * (cell * 0.48));
+              ctx.stroke();
+            }
+          }
+
+          if (x === cx0 && y === cy0) {
+            ctx.fillStyle = "#ffd166";
+            ctx.beginPath(); ctx.arc(0, 0, cell * 0.22, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#090d1e";
+            ctx.beginPath(); ctx.arc(0, 0, cell * 0.09, 0, Math.PI * 2); ctx.fill();
+          } else if (deg === 1) {
+            ctx.fillStyle = isP ? "#2be09e" : "#7584ba";
+            ctx.beginPath(); ctx.arc(0, 0, cell * 0.17, 0, Math.PI * 2); ctx.fill();
+          } else {
+            ctx.fillStyle = isP ? "#39f3ff" : "#5a699e";
+            ctx.beginPath(); ctx.arc(0, 0, cell * 0.09, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    generateBoard(5);
+    requestAnimationFrame(draw);
+  </script>
+</body>
+</html>

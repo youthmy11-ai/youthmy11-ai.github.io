@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Google Play Production Access Questionnaire Studio (12 Testers × 14 Days) — Lucci Digital Studio</title>
+  <meta name="description" content="Free offline builder and readiness scorer for Google Play Console Production Access Questionnaire after completing 12 testers for 14 consecutive days. Avoid rejection with structured evidence.">
+  <meta property="og:title" content="Google Play Production Access Questionnaire Studio">
+  <meta property="og:description" content="Score and generate rejection-proof answers for Google Play Console Production Access after 14 days of closed testing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/google-play-production-access-questionnaire-studio.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Google Play Production Access Questionnaire Studio","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Lucci Digital Studio","url":"https://youthmy11-ai.github.io/android-studio/"}}</script>
+  <style>
+    :root{--bg:#0d1021;--card:#161b33;--line:#2b335c;--ink:#eef1ff;--muted:#a4afd8;--acc:#7c5cff;--mint:#25d39a;--warn:#ffb74d;--bad:#ff5d73}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at top right,#1f2350,#0d1021 55%);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+    a{color:#9db4ff;text-decoration:none}a:hover{text-decoration:underline}
+    .wrap{max-width:1160px;margin:0 auto;padding:24px 18px 60px}
+    .nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+    .nav-links{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:700}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#241c52;border:1px solid #4c3b9c;color:#c9beff;font-size:12px;font-weight:700}
+    h1{margin:10px 0 8px;font-size:clamp(26px,3.6vw,40px);line-height:1.15;letter-spacing:-.02em}
+    .sub{color:var(--muted);max-width:780px;margin:0 0 22px}
+    .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 16px 36px rgba(0,0,0,.28)}
+    .card h2{margin:0 0 14px;font-size:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .field{margin-bottom:14px}
+    label{display:block;font-size:12px;font-weight:700;color:#c8d1f5;margin-bottom:6px;letter-spacing:.02em}
+    input,select,textarea{width:100%;background:#0e1226;color:var(--ink);border:1px solid #303a68;border-radius:10px;padding:10px 12px;font:14px/1.45 inherit}
+    textarea{min-height:76px;resize:vertical}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(124,92,255,.22)}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+    .chip{padding:6px 10px;border-radius:9px;border:1px solid #374377;background:#121733;color:#cdd6f7;font-size:12px;cursor:pointer;user-select:none}
+    .chip.on{background:#2d2268;border-color:#8a6eff;color:#fff;font-weight:700}
+    .score-box{display:flex;align-items:center;gap:16px;padding:14px;border-radius:14px;background:#10152c;border:1px solid #2d3866;margin-bottom:16px}
+    .score-ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;border:4px solid var(--mint);color:var(--mint);flex-shrink:0}
+    .checks{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:12px}
+    .checks li.ok{color:var(--mint)}.checks li.warn{color:var(--warn)}.checks li.bad{color:var(--bad)}
+    .out-block{background:#0d1124;border:1px solid #2c3663;border-radius:12px;padding:14px;margin-bottom:14px}
+    .out-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;font-weight:800;color:#b8c4f4}
+    .out-text{white-space:pre-wrap;font-size:13px;color:#e7ecff;margin:0}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid transparent;background:var(--acc);color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+    .btn:hover{filter:brightness(1.08)}
+    .btn-ghost{background:#1b2244;border-color:#3a467d;color:#dce3ff}
+    .btn-sm{padding:5px 10px;font-size:11px;border-radius:8px}
+    .vela-banner{margin-top:22px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#241957,#12293a);border:1px solid #4c3b9c;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+    .toast{position:fixed;bottom:20px;right:20px;background:#19a97c;color:#062319;padding:10px 16px;border-radius:10px;font-weight:800;font-size:13px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+    .toast.show{opacity:1;transform:none}
+    @media(max-width:900px){.grid,.row2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="./index.html" style="font-weight:900;font-size:16px;color:#fff">⚡ Lucci Digital Studio · Android 16 Lab</a>
+      <div class="nav-links">
+        <a href="./index.html">🏠 Hub</a>
+        <a href="./playlaunch-tracker.html">📅 14-Day Tracker</a>
+        <a href="./google-play-closed-testing-optin-qr-flyer-studio.html">🖼️ QR Swap Card</a>
+        <a href="./pipes-netwalk-circuit-60fps.html">⚡ Pipes 60fps</a>
+        <a href="https://youthmy11-ai.github.io/vela-playtest/" style="color:#68f2da">🚀 Vela 1-Tap Playtest ↗</a>
+      </div>
+    </nav>
+
+    <span class="pill">✦ GOOGLE PLAY CONSOLE · ZERO-SERVER PRIVACY · PRODUCTION ACCESS BUILDER</span>
+    <h1>Google Play Production Access Questionnaire Studio</h1>
+    <p class="sub">Draft strong, concrete, rejection-proof answers for all 3 sections of Google Play's Production Access form after finishing your <strong>12+ testers × 14 consecutive days</strong> closed test. Everything runs 100% locally in your browser.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Closed Test Evidence Inputs <button class="btn btn-ghost btn-sm" id="preset-vela" type="button">Load Vela Example</button></h2>
+        <div class="row2">
+          <div class="field">
+            <label for="app-name">App / Game Name</label>
+            <input id="app-name" value="Vela Mini Games">
+          </div>
+          <div class="field">
+            <label for="pkg-id">Application ID (Package Name)</label>
+            <input id="pkg-id" value="com.vela.arcade">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="tester-count">Opted-In Testers (Min 12, Recommend 18+)</label>
+            <input id="tester-count" type="number" min="1" max="5000" value="18">
+          </div>
+          <div class="field">
+            <label for="days-run">Consecutive Closed-Test Days</label>
+            <input id="days-run" type="number" min="1" max="365" value="16">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="builds-shipped">Closed-Test Releases Shipped During 14 Days</label>
+            <input id="builds-shipped" type="number" min="1" max="100" value="3">
+          </div>
+          <div class="field">
+            <label for="recruit-ease">How easy was recruiting testers?</label>
+            <select id="recruit-ease">
+              <option value="Somewhat difficult">Somewhat difficult (Realistic indie dev experience)</option>
+              <option value="Neutral">Neutral (Steady via indie communities)</option>
+              <option value="Easy">Easy (Existing audience / waitlist)</option>
+              <option value="Very difficult">Very difficult</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Recruitment Channels Used (click to toggle)</label>
+          <div class="chips" id="channels">
+            <span class="chip on">r/AndroidClosedTesting &amp; r/TestersCommunity</span>
+            <span class="chip on">GitHub Playtest Portal &amp; Issue Tracker</span>
+            <span class="chip on">Dev.to &amp; Indie Android Developer Communities</span>
+            <span class="chip">Google Groups Opt-In List</span>
+            <span class="chip">Discord Indie Dev Channels</span>
+            <span class="chip">Friends &amp; Real Physical Devices</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="audience">Target Audience &amp; Core Value Proposition</label>
+          <textarea id="audience">Casual Android players seeking lightweight, zero-account, 100% offline 60fps mini-games (Rhythm Ring, Bloom Grid, and Star Drift) under 9 MB that run smoothly on Android 8.0 through Android 16 devices.</textarea>
+        </div>
+
+        <div class="field">
+          <label for="feedback">Specific Tester Feedback Collected</label>
+          <textarea id="feedback">Testers on mid-range Samsung Galaxy A-series, Pixel 7a, and Xiaomi devices reported: (1) touch hitboxes felt tight on 20:9 tall screens during Rhythm Ring bursts, (2) back-gesture exit accidentally closed an active game session, and (3) users requested clearer contrast on Bloom Grid combo badges.</textarea>
+        </div>
+
+        <div class="field">
+          <label for="changes">Concrete Code &amp; Build Changes Made Based on Feedback</label>
+          <textarea id="changes">Across 3 closed-track releases (v0.5.0 → v0.5.2), we expanded touch targets to >=48dp with edge-to-edge WindowInsets padding, added a confirmation guard for Predictive Back gestures mid-match, increased WCAG contrast ratios above 4.5:1, verified 16 KB ELF page alignment, and resolved 0 ANRs / 99.8% crash-free sessions in Play Vitals.</textarea>
+        </div>
+
+        <div class="field">
+          <label for="readiness">Production Readiness Criteria Met</label>
+          <textarea id="readiness">Maintained 18+ continuous testers over 16 days (buffer above the 12-tester requirement), verified Play Console Pre-Launch Report across multiple API levels with zero fatal crashes, validated live HTTPS Privacy Policy &amp; Data Safety declarations, and achieved stable retention across repeated multi-day play sessions.</textarea>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Rejection-Risk Audit &amp; Play Console Copy</h2>
+        <div class="score-box">
+          <div class="score-ring" id="score-ring">96</div>
+          <div>
+            <div style="font-weight:800;font-size:15px" id="score-label">Production-Ready Evidence</div>
+            <ul class="checks" id="checks-list"></ul>
+          </div>
+        </div>
+
+        <div class="out-block">
+          <div class="out-head">
+            <span>PART 1 — ABOUT YOUR CLOSED TEST (RECRUITMENT &amp; ENGAGEMENT)</span>
+            <button class="btn btn-sm" data-copy="out-p1" type="button">📋 Copy</button>
+          </div>
+          <p class="out-text" id="out-p1"></p>
+        </div>
+
+        <div class="out-block">
+          <div class="out-head">
+            <span>PART 2 — ABOUT YOUR APP &amp; TESTER FEEDBACK SUMMARY</span>
+            <button class="btn btn-sm" data-copy="out-p2" type="button">📋 Copy</button>
+          </div>
+          <p class="out-text" id="out-p2"></p>
+        </div>
+
+        <div class="out-block">
+          <div class="out-head">
+            <span>PART 3 — CHANGES MADE &amp; PRODUCTION READINESS</span>
+            <button class="btn btn-sm" data-copy="out-p3" type="button">📋 Copy</button>
+          </div>
+          <p class="out-text" id="out-p3"></p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
+          <button class="btn" id="btn-export-md" type="button">⬇️ Download Full Play Submission Packet (.md)</button>
+          <button class="btn btn-ghost" id="btn-export-json" type="button">⬇️ Export JSON Backup</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="vela-banner">
+      <div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:.1em;color:#68f2da">MUTUAL 14-DAY CLOSED TESTING SWAP · LUCCI DIGITAL STUDIO</div>
+        <div style="font-size:18px;font-weight:800;margin:4px 0">Still building your 12-tester cohort? Swap 14-day testing with Vela Mini Games!</div>
+        <div style="font-size:13px;color:#c7c1e6">Grab a 1-tap pre-filled Google Play promo pass for <code>com.vela.arcade</code> (8.8 MB, offline) — zero email collection — then drop your app link on our GitHub Playtest Tracker.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="https://youthmy11-ai.github.io/vela-playtest/" target="_blank" rel="noopener">🚀 1-Tap Vela Playtest Pass ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/youthmy11-ai/vela-playtest/issues/new" target="_blank" rel="noopener">🤝 Submit Your App Link ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const ids = ["app-name","pkg-id","tester-count","days-run","builds-shipped","recruit-ease","audience","feedback","changes","readiness"];
+
+    document.querySelectorAll("#channels .chip").forEach((ch) => {
+      ch.addEventListener("click", () => { ch.classList.toggle("on"); render(); });
+    });
+    ids.forEach((id) => $(id).addEventListener("input", render));
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function getChannels() {
+      return Array.from(document.querySelectorAll("#channels .chip.on")).map((el) => el.textContent.trim());
+    }
+
+    function render() {
+      const app = $("app-name").value.trim() || "Our Android App";
+      const pkg = $("pkg-id").value.trim() || "com.example.app";
+      const testers = Math.max(0, parseInt($("tester-count").value || "0", 10));
+      const days = Math.max(0, parseInt($("days-run").value || "0", 10));
+      const builds = Math.max(0, parseInt($("builds-shipped").value || "0", 10));
+      const ease = $("recruit-ease").value;
+      const chans = getChannels();
+      const audience = $("audience").value.trim();
+      const feedback = $("feedback").value.trim();
+      const changes = $("changes").value.trim();
+      const readiness = $("readiness").value.trim();
+
+      const p1 = `We recruited ${testers} active opted-in testers for ${app} (${pkg}) over ${days} consecutive days via ${chans.length ? chans.join(", ") : "direct developer outreach"}. Recruiting genuine multi-day testers felt "${ease}", so we intentionally built a safety buffer above the 12-tester minimum and encouraged repeat usage across different Android OEMs and screen sizes, collecting structured UX reports and crash-free session telemetry throughout the closed-testing cycle.`;
+      const p2 = `Target audience & core value: ${audience}\n\nTester engagement & feedback summary: ${feedback}`;
+      const p3 = `Changes implemented during closed testing (${builds} closed-track build updates shipped): ${changes}\n\nHow we verified production readiness: ${readiness}`;
+
+      $("out-p1").textContent = p1;
+      $("out-p2").textContent = p2;
+      $("out-p3").textContent = p3;
+
+      let score = 0;
+      const checks = [];
+      if (testers >= 16) { score += 22; checks.push(["ok", `✓ Strong cohort buffer (${testers} testers >= 16 recommended)`]); }
+      else if (testers >= 12) { score += 14; checks.push(["warn", `▲ Minimum met (${testers}), add 4+ buffer testers against uninstalls`]); }
+      else { checks.push(["bad", `✕ Below 12-tester minimum (${testers})`]); }
+
+      if (days >= 14) { score += 18; checks.push(["ok", `✓ Continuous 14+ day window achieved (${days} days)`]); }
+      else { checks.push(["bad", `✕ Must wait until >= 14 consecutive days (${days}/14)`]); }
+
+      if (builds >= 2) { score += 20; checks.push(["ok", `✓ Multiple closed-track updates shipped (${builds} builds shows iteration)`]); }
+      else { score += 6; checks.push(["warn", "▲ Shipping >=2 closed builds during 14 days greatly lowers rejection risk"]); }
+
+      if (feedback.length >= 110 && changes.length >= 120) { score += 25; checks.push(["ok", "✓ Concrete device feedback paired with measurable code fixes"]); }
+      else { score += 10; checks.push(["warn", "▲ Expand specific tester bugs + concrete code fixes (>120 chars each)"]); }
+
+      if (chans.length >= 2 && readiness.length >= 90) { score += 15; checks.push(["ok", "✓ Diversified recruitment channels & objective release gates"]); }
+      else { score += 6; checks.push(["warn", "▲ Select >=2 channels and specify Vitals/Pre-Launch exit criteria"]); }
+
+      const ring = $("score-ring");
+      ring.textContent = score;
+      ring.style.borderColor = score >= 85 ? "var(--mint)" : score >= 65 ? "var(--warn)" : "var(--bad)";
+      ring.style.color = ring.style.borderColor;
+      $("score-label").textContent = score >= 85 ? "High Approval Readiness" : score >= 65 ? "Moderate Risk — Strengthen Evidence" : "High Rejection Risk — Complete Gaps First";
+      $("checks-list").innerHTML = checks.map(([cls, txt]) => `<li class="${cls}">${txt}</li>`).join("");
+    }
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const txt = $(btn.getAttribute("data-copy")).textContent;
+        await navigator.clipboard.writeText(txt).catch(() => {});
+        showToast("Copied answer section!");
+      });
+    });
+
+    function downloadFile(name, content, mime) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    $("btn-export-md").addEventListener("click", () => {
+      const md = `# Google Play Production Access Packet — ${$("app-name").value}\n\n- Package ID: \`${$("pkg-id").value}\`\n- Score: ${$("score-ring").textContent}/100\n\n## Part 1: About Your Closed Test\n${$("out-p1").textContent}\n\n## Part 2: About Your App & Feedback\n${$("out-p2").textContent}\n\n## Part 3: Changes Made & Readiness\n${$("out-p3").textContent}\n`;
+      downloadFile(`play-production-packet-${($("pkg-id").value || "app").replace(/[^a-z0-9._-]/gi,"_")}.md`, md, "text/markdown");
+      showToast("Downloaded Markdown packet!");
+    });
+
+    $("btn-export-json").addEventListener("click", () => {
+      const payload = {
+        app_name: $("app-name").value,
+        package_id: $("pkg-id").value,
+        testers: Number($("tester-count").value),
+        days: Number($("days-run").value),
+        builds: Number($("builds-shipped").value),
+        channels: getChannels(),
+        score: Number($("score-ring").textContent),
+        part1: $("out-p1").textContent,
+        part2: $("out-p2").textContent,
+        part3: $("out-p3").textContent
+      };
+      downloadFile("play-production-questionnaire.json", JSON.stringify(payload, null, 2), "application/json");
+      showToast("Exported JSON backup!");
+    });
+
+    $("preset-vela").addEventListener("click", () => {
+      $("app-name").value = "Vela Mini Games";
+      $("pkg-id").value = "com.vela.arcade";
+      $("tester-count").value = 18;
+      $("days-run").value = 16;
+      $("builds-shipped").value = 3;
+      render();
+      showToast("Loaded Vela Closed-Test Example!");
+    });
+
+    render();
+  </script>
+</body>
+</html>

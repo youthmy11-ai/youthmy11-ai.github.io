@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#08071a">
+  <title>Neon Poly-Synth Breakout &amp; Multi-Ball 60fps Arcade | Lucci Digital Studio</title>
+  <meta name="description" content="Play 60fps Neon Poly-Synth Breakout with pentatonic harmonic brick rows, Multi-Ball x3 capsules, wide-paddle boosts, and zero trackers.">
+  <meta property="og:title" content="Neon Poly-Synth Breakout 60fps Arcade">
+  <meta property="og:description" content="Zero-install 60fps Multi-Ball Breakout showcase with pentatonic WebAudio chords by Lucci Digital Studio.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/breakout-arkanoid-poly-synth-60fps.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1b163d; --ink:#f5f3ff; --muted:#b5add9; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#31285f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 65%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .layout { display:grid; grid-template-columns:1fr 340px; gap:20px; margin:20px 0 36px; align-items:start; }
+    @media (max-width:900px) { .layout { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; }
+    canvas { width:100%; max-width:560px; aspect-ratio:4/3.2; display:block; margin:0 auto; border-radius:16px; background:#09071d; border:2px solid #3d317a; touch-action:none; cursor:ew-resize; }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px; }
+    .btn { padding:9px 13px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Poly-Synth Breakout 60fps</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+        <a href="./space-arcade-60fps-trilogy.html">🛸 Space Arcade</a>
+        <a href="./snake-synth-grid-hamiltonian-60fps.html">🐍 Cyber-Snake</a>
+        <a href="./lucci-600-sexcentenary-monument.html">🏛️ 675+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+          <strong id="hudTxt" style="color:var(--mint)">Move mouse / finger to steer · Catch ⚡ Multi-Ball orbs!</strong>
+          <span style="font-size:13px;color:var(--muted)">Score: <strong id="scEl" style="color:#fff">0</strong> · Lives: <strong id="lvEl" style="color:var(--amber)">3</strong></span>
+        </div>
+
+        <canvas id="brk" width="560" height="448" aria-label="Poly-Synth Breakout Arena"></canvas>
+
+        <div class="controls">
+          <button class="btn" id="multiBtn" type="button">⚡ Spawn Multi-Ball ×3</button>
+          <button class="btn" id="rstBtn" type="button">🔄 New Wave</button>
+        </div>
+      </section>
+
+      <aside class="box">
+        <h1 style="margin:0 0 8px;font-size:20px">Pentatonic Collision Physics</h1>
+        <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted)">Each of the 6 neon brick tiers resonates on a C-Major pentatonic harmonic frequency (<code>261Hz &rarr; 659Hz</code>) with dynamic paddle reflection angles:</p>
+        <ul style="margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:13.5px">
+          <li><strong>Angle Steering:</strong> Striking near paddle edges bends velocity up to <code>&plusmn;62&deg;</code> for precision corner snipes.</li>
+          <li><strong>Power Capsules:</strong> Amber capsules split every active ball into triple trajectories!</li>
+        </ul>
+        <div style="padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--border)">
+          <strong style="display:block;margin-bottom:6px;color:var(--mint)">🤝 Indie Android 14-Day Test Swap</strong>
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted)">Grab a free 1-Tap Google Play Promo Pass for <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>) and we test your app for all 14+ days!</p>
+          <a class="btn btn-mint" style="width:100%;display:inline-flex;justify-content:center" href="/vela-playtest/">🎟️ Join Vela 1-Tap Closed Beta</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Zero-GC 60fps Arcade Showcase</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub Open-Source</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const cv = document.getElementById('brk');
+    const ctx = cv.getContext('2d');
+    const scEl = document.getElementById('scEl');
+    const lvEl = document.getElementById('lvEl');
+    const hud = document.getElementById('hudTxt');
+
+    const COLORS = ['#ff6b8b','#ffc861','#3fe0b5','#4ecbff','#9b7dff','#ff85e4'];
+    const FREQS = [659.3, 587.3, 523.3, 440.0, 392.0, 329.6];
+
+    let paddle = { x: 225, w: 110 }, balls = [], bricks = [], drops = [], score = 0, lives = 3, ac = null;
+
+    function tone(f) {
+      try {
+        if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state === 'suspended') ac.resume();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'triangle';
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.06, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.09);
+        o.connect(g); g.connect(ac.destination);
+        o.start(); o.stop(ac.currentTime + 0.09);
+      } catch (_) {}
+    }
+
+    function initBricks() {
+      bricks = [];
+      const cols = 9, rows = 6, pad = 6, bw = (cv.width - pad * (cols + 1)) / cols, bh = 20;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          bricks.push({ x: pad + c * (bw + pad), y: 42 + r * (bh + pad), w: bw, h: bh, r, alive: true });
+        }
+      }
+    }
+
+    function spawnBall() {
+      balls = [{ x: paddle.x + paddle.w / 2, y: cv.height - 42, vx: 3.4 * (Math.random() < 0.5 ? 1 : -1), vy: -4.6 }];
+    }
+
+    function reset() {
+      score = 0; lives = 3; drops = []; paddle.w = 110;
+      scEl.textContent = '0'; lvEl.textContent = '3';
+      hud.style.color = '#3fe0b5';
+      hud.textContent = 'Move mouse / finger to steer · Catch ⚡ Multi-Ball orbs!';
+      initBricks();
+      spawnBall();
+    }
+
+    function splitBalls() {
+      const extra = [];
+      for (const b of balls.slice(0, 4)) {
+        extra.push({ x: b.x, y: b.y, vx: -b.vx - 1.1, vy: -Math.abs(b.vy) });
+        extra.push({ x: b.x, y: b.y, vx: b.vx + 1.1, vy: -Math.abs(b.vy) });
+      }
+      balls.push(...extra);
+      tone(784);
+    }
+
+    function movePointer(clientX) {
+      const rect = cv.getBoundingClientRect();
+      const px = ((clientX - rect.left) / rect.width) * cv.width;
+      paddle.x = Math.max(6, Math.min(cv.width - paddle.w - 6, px - paddle.w / 2));
+    }
+    cv.addEventListener('mousemove', (e) => movePointer(e.clientX));
+    cv.addEventListener('touchmove', (e) => { if (e.touches[0]) movePointer(e.touches[0].clientX); e.preventDefault(); }, { passive: false });
+
+    document.getElementById('multiBtn').addEventListener('click', splitBalls);
+    document.getElementById('rstBtn').addEventListener('click', reset);
+
+    function loop() {
+      const W = cv.width, H = cv.height;
+      ctx.fillStyle = '#09071d';
+      ctx.fillRect(0, 0, W, H);
+
+      let aliveCount = 0;
+      for (const br of bricks) {
+        if (!br.alive) continue;
+        aliveCount++;
+        ctx.fillStyle = COLORS[br.r % COLORS.length];
+        ctx.beginPath();
+        ctx.roundRect(br.x, br.y, br.w, br.h, 5);
+        ctx.fill();
+      }
+      if (aliveCount === 0) {
+        initBricks();
+        hud.style.color = '#ffc861';
+        hud.textContent = '🏆 Wave Cleared! Bonus +250 · Next Harmonic Tier!';
+        score += 250; scEl.textContent = String(score);
+      }
+
+      ctx.fillStyle = '#3fe0b5';
+      ctx.beginPath();
+      ctx.roundRect(paddle.x, H - 24, paddle.w, 12, 6);
+      ctx.fill();
+
+      for (let i = drops.length - 1; i >= 0; i--) {
+        const d = drops[i];
+        d.y += 2.8;
+        ctx.fillStyle = '#ffc861';
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, 8, 0, Math.PI * 2);
+        ctx.fill();
+        if (d.y >= H - 28 && d.y <= H - 10 && d.x >= paddle.x && d.x <= paddle.x + paddle.w) {
+          paddle.w = Math.min(165, paddle.w + 18);
+          splitBalls();
+          drops.splice(i, 1);
+        } else if (d.y > H) {
+          drops.splice(i, 1);
+        }
+      }
+
+      for (let i = balls.length - 1; i >= 0; i--) {
+        const b = balls[i];
+        b.x += b.vx; b.y += b.vy;
+        if (b.x < 7) { b.x = 7; b.vx = Math.abs(b.vx); }
+        if (b.x > W - 7) { b.x = W - 7; b.vx = -Math.abs(b.vx); }
+        if (b.y < 7) { b.y = 7; b.vy = Math.abs(b.vy); }
+
+        if (b.vy > 0 && b.y >= H - 30 && b.y <= H - 14 && b.x >= paddle.x - 4 && b.x <= paddle.x + paddle.w + 4) {
+          const hit = ((b.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2));
+          const speed = Math.min(7.2, Math.hypot(b.vx, b.vy) * 1.015);
+          const ang = hit * 1.08;
+          b.vx = Math.sin(ang) * speed;
+          b.vy = -Math.cos(ang) * speed;
+          tone(261.6);
+        }
+
+        for (const br of bricks) {
+          if (!br.alive) continue;
+          if (b.x + 6 > br.x && b.x - 6 < br.x + br.w && b.y + 6 > br.y && b.y - 6 < br.y + br.h) {
+            br.alive = false;
+            b.vy = -b.vy;
+            score += 15;
+            scEl.textContent = String(score);
+            tone(FREQS[br.r % FREQS.length]);
+            if (Math.random() < 0.16) drops.push({ x: br.x + br.w / 2, y: br.y + br.h / 2 });
+            break;
+          }
+        }
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (b.y > H + 12) balls.splice(i, 1);
+      }
+
+      if (balls.length === 0) {
+        lives--;
+        lvEl.textContent = String(Math.max(0, lives));
+        if (lives <= 0) {
+          hud.style.color = '#ff6b8b';
+          hud.textContent = `Final Score: ${score} · Starting Fresh Wave!`;
+          reset();
+        } else {
+          spawnBall();
+        }
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    reset();
+    requestAnimationFrame(loop);
+  })();
+  </script>
+</body>
+</html>
