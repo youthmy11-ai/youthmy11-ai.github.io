@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>PaperKit, PhotoKit &amp; JobPocket Privacy Utility Suite | Lucci Digital Studio</title>
+  <meta name="description" content="Try 3 flagship Lucci offline Android utilities in RAM: PaperKit printable dot/isometric SVG stationery, PhotoKit zero-upload EXIF stripper & WebP compressor, and JobPocket local Kanban tracker.">
+  <meta property="og:title" content="PaperKit, PhotoKit &amp; JobPocket Privacy Utility Suite">
+  <meta property="og:description" content="100% air-gapped client-side preview of PaperKit v0.4, PhotoKit v0.3 &amp; JobPocket v0.3 by Lucci Digital Studio.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/paperkit-photokit-jobpocket-suite.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1160px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:22px 0 14px; display:grid; grid-template-columns:1fr 330px; gap:18px; align-items:center; }
+    @media (max-width:920px) { .hero { grid-template-columns:1fr; } }
+    .pill { display:inline-block; padding:4px 11px; border-radius:999px; font-size:11.5px; font-weight:800; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    .tabs { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; }
+    .tab { padding:9px 15px; border-radius:11px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:800; font-size:13.5px; cursor:pointer; }
+    .tab.active { background:linear-gradient(135deg,#7c5cff,#4d32d9); border-color:#a690ff; }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:28px; }
+    .grid2 { display:grid; grid-template-columns:320px 1fr; gap:18px; align-items:start; }
+    @media (max-width:900px) { .grid2 { grid-template-columns:1fr; } }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    input, select { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-size:13.5px; margin-bottom:10px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:9px 14px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    .kanban { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .col { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; min-height:190px; }
+    .kcard { background:#110e29; border:1px solid var(--border); border-radius:10px; padding:9px 11px; margin-top:8px; font-size:12.8px; display:flex; justify-content:space-between; align-items:center; gap:6px; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>PaperKit · PhotoKit · JobPocket</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/daylarder-tamchuan-utility-suite.html">Daylarder &amp; Tấm Chuẩn</a>
+        <a href="/android-studio/lucci-flagship-6-in-1-showcase.html">6 Flagships Hub</a>
+        <a href="/android-studio/lucci-500-half-millennium-empire.html">🏛️ 500 Live Apps!</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">🛡️ ZERO UPLOAD · ZERO CLOUD ACCOUNT · 100% LOCAL PRIVACY</span>
+        <h1 style="margin:6px 0 8px;font-size:clamp(24px,3.4vw,34px)">PaperKit v0.4, PhotoKit v0.3 &amp; JobPocket v0.3 Browser Suite</h1>
+        <p style="margin:0;color:var(--muted);max-width:680px">Experience three of Lucci Digital Studio's core offline Android utilities right inside your browser—zero telemetry, zero cloud lock-in, and full 16 KB alignment.</p>
+      </div>
+      <aside class="box" style="margin:0;background:linear-gradient(135deg,#1d1646,#122938)">
+        <strong style="color:var(--amber);font-size:13px">🤝 Mutual 14-Day Playtest Swap</strong>
+        <p style="margin:6px 0 10px;font-size:12.6px;color:var(--muted)">Install <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>) via 1-Tap Promo Pass &amp; share your link—we test back daily!</p>
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Claim Vela 1-Tap Pass</a>
+      </aside>
+    </section>
+
+    <div class="tabs" id="appTabs">
+      <button class="tab active" data-pane="paper" type="button">📐 PaperKit v0.4 (Printable SVG Grids)</button>
+      <button class="tab" data-pane="photo" type="button">🖼️ PhotoKit v0.3 (Air-Gapped EXIF Strip &amp; WebP)</button>
+      <button class="tab" data-pane="job" type="button">💼 JobPocket v0.3 (Offline Job Kanban)</button>
+    </div>
+
+    <section class="box" id="pane_paper">
+      <div class="grid2">
+        <div>
+          <label for="pkPattern">Grid Pattern</label>
+          <select id="pkPattern">
+            <option value="dot">Dot Matrix (5mm)</option>
+            <option value="graph">Engineering Graph Grid</option>
+            <option value="iso">Isometric 30° Triangle Grid</option>
+            <option value="cornell">Cornell Note-Taking Layout</option>
+          </select>
+          <label for="pkStep">Spacing (px)</label>
+          <input id="pkStep" type="number" min="12" max="48" value="22">
+          <button class="btn btn-mint" id="dlSvgBtn" type="button">⬇️ Download Crisp A4 SVG</button>
+        </div>
+        <div id="svgPreview" style="background:#fff;border-radius:12px;padding:10px;min-height:290px;display:flex;justify-content:center;align-items:center"></div>
+      </div>
+    </section>
+
+    <section class="box" id="pane_photo" style="display:none">
+      <div class="grid2">
+        <div>
+          <label for="imgFile">Select Local Image (Never Leaves Browser RAM)</label>
+          <input id="imgFile" type="file" accept="image/*">
+          <label for="maxDim">Max Long-Edge Pixels</label>
+          <input id="maxDim" type="number" min="256" max="4096" value="1280">
+          <button class="btn btn-mint" id="dlCleanImg" type="button">🛡️ Download EXIF-Stripped WebP</button>
+          <p id="photoInfo" style="font-size:12.5px;color:var(--mint);margin-top:10px">Re-encoding through HTML5 Canvas strips 100% of GPS, camera serial &amp; EXIF metadata locally.</p>
+        </div>
+        <div style="display:flex;justify-content:center;align-items:center;background:#09071a;border-radius:12px;padding:14px;min-height:260px">
+          <canvas id="photoCv" width="420" height="240" style="max-width:100%;border-radius:8px"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="box" id="pane_job" style="display:none">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+        <input id="jobRole" placeholder="Company — Android Engineer (Remote)" style="max-width:340px;margin:0">
+        <button class="btn btn-mint" id="addJobBtn" type="button">➕ Add Application</button>
+      </div>
+      <div class="kanban" id="jobKanban"></div>
+    </section>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Complete 12-Flagship Offline Ecosystem</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    document.querySelectorAll('#appTabs .tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#appTabs .tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['paper','photo','job'].forEach(k => {
+          document.getElementById('pane_' + k).style.display = (k === btn.dataset.pane) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // 1. PaperKit SVG Generator
+    const pkPattern = document.getElementById('pkPattern');
+    const pkStep = document.getElementById('pkStep');
+    const svgPreview = document.getElementById('svgPreview');
+    function buildSvg(w = 560, h = 320) {
+      const pat = pkPattern.value;
+      const s = Math.max(12, Math.min(48, parseInt(pkStep.value || '22', 10)));
+      let els = [];
+      if (pat === 'dot') {
+        for (let y = s; y < h; y += s) for (let x = s; x < w; x += s) els.push(`<circle cx="${x}" cy="${y}" r="1.2" fill="#94a3b8"/>`);
+      } else if (pat === 'graph') {
+        for (let x = s; x < w; x += s) els.push(`<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="#e2e8f0" stroke-width="1"/>`);
+        for (let y = s; y < h; y += s) els.push(`<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`);
+      } else if (pat === 'iso') {
+        const dy = s * 0.866;
+        for (let r = 0; r * dy < h; r++) {
+          const off = (r % 2) * (s / 2);
+          for (let x = off + s/2; x < w; x += s) els.push(`<circle cx="${x.toFixed(1)}" cy="${(r*dy+12).toFixed(1)}" r="1.25" fill="#64748b"/>`);
+        }
+      } else {
+        els.push(`<line x1="${Math.round(w*0.28)}" y1="36" x2="${Math.round(w*0.28)}" y2="${h-54}" stroke="#ef4444" stroke-width="1.4"/>`);
+        els.push(`<line x1="0" y1="${h-54}" x2="${w}" y2="${h-54}" stroke="#64748b" stroke-width="1.4"/>`);
+        for (let y = 36; y < h - 54; y += s) els.push(`<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="#cbd5e1" stroke-width="1"/>`);
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="100%" height="${h}"><rect width="${w}" height="${h}" fill="#ffffff"/>${els.join('')}</svg>`;
+    }
+    function renderPaper() { svgPreview.innerHTML = buildSvg(); }
+    pkPattern.addEventListener('change', renderPaper);
+    pkStep.addEventListener('input', renderPaper);
+    document.getElementById('dlSvgBtn').addEventListener('click', () => {
+      const blob = new Blob([buildSvg(794, 1123)], { type: 'image/svg+xml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `paperkit-${pkPattern.value}-a4.svg`;
+      a.click();
+    });
+    renderPaper();
+
+    // 2. PhotoKit EXIF Stripper
+    const pCv = document.getElementById('photoCv');
+    const pCtx = pCv.getContext('2d');
+    function drawDefaultPhoto() {
+      pCtx.fillStyle = '#141132'; pCtx.fillRect(0, 0, pCv.width, pCv.height);
+      pCtx.fillStyle = '#3fe0b5'; pCtx.font = '700 15px system-ui,sans-serif';
+      pCtx.textAlign = 'center';
+      pCtx.fillText('PhotoKit v0.3 — Air-Gapped EXIF Strip Ready', pCv.width/2, pCv.height/2);
+    }
+    drawDefaultPhoto();
+    document.getElementById('imgFile').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => {
+        const cap = Math.max(256, parseInt(document.getElementById('maxDim').value || '1280', 10));
+        const scale = Math.min(1, cap / Math.max(img.width, img.height));
+        pCv.width = Math.round(img.width * scale);
+        pCv.height = Math.round(img.height * scale);
+        pCtx.drawImage(img, 0, 0, pCv.width, pCv.height);
+        document.getElementById('photoInfo').textContent = `✅ Stripped EXIF & resized to ${pCv.width}×${pCv.height}px locally in RAM.`;
+      };
+      img.src = URL.createObjectURL(f);
+    });
+    document.getElementById('dlCleanImg').addEventListener('click', () => {
+      pCv.toBlob((blob) => {
+        if (!blob) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'photokit-clean-no-exif.webp';
+        a.click();
+      }, 'image/webp', 0.88);
+    });
+
+    // 3. JobPocket Offline Kanban
+    const COLS = ['Saved', 'Applied', 'Interview', 'Offer'];
+    let jobs = [
+      { id: 1, title: 'Pixel Studio — Senior Kotlin Compose Dev', stage: 1 },
+      { id: 2, title: 'Indie Arcade — Android 16 Performance Eng', stage: 2 }
+    ];
+    try {
+      const raw = localStorage.getItem('lucci_jobpocket_demo');
+      if (raw) jobs = JSON.parse(raw);
+    } catch (_) {}
+    function saveJobs() { try { localStorage.setItem('lucci_jobpocket_demo', JSON.stringify(jobs)); } catch (_) {} }
+    function renderJobs() {
+      const wrap = document.getElementById('jobKanban');
+      wrap.innerHTML = COLS.map((cName, idx) => {
+        const cards = jobs.filter(j => j.stage === idx).map(j =>
+          `<div class="kcard"><span>${j.title.replace(/</g,'&lt;')}</span>${idx < 3 ? `<button class="btn" style="padding:3px 8px;font-size:11px" data-adv="${j.id}" type="button">→</button>` : '🎉'}</div>`
+        ).join('');
+        return `<div class="col"><strong style="color:var(--amber);font-size:13px">${cName} (${jobs.filter(j=>j.stage===idx).length})</strong>${cards}</div>`;
+      }).join('');
+      wrap.querySelectorAll('button[data-adv]').forEach(b => {
+        b.addEventListener('click', () => {
+          const item = jobs.find(x => x.id === parseInt(b.dataset.adv, 10));
+          if (item && item.stage < 3) { item.stage++; saveJobs(); renderJobs(); }
+        });
+      });
+    }
+    document.getElementById('addJobBtn').addEventListener('click', () => {
+      const inp = document.getElementById('jobRole');
+      const v = inp.value.trim();
+      if (!v) return;
+      jobs.push({ id: Date.now(), title: v, stage: 0 });
+      inp.value = '';
+      saveJobs();
+      renderJobs();
+    });
+    renderJobs();
+  })();
+  </script>
+</body>
+</html>
