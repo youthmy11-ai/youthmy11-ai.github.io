@@ -23,7 +23,7 @@
   <div class="wrap">
     <nav>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← 608-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← 616-App Studio Hub</a>
         <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
         <a class="btn" href="/android-studio/utility-lab.html">🛠️ 26-Tool Utility Lab</a>
       </div>
@@ -31,7 +31,7 @@
     </nav>
 
     <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
-    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>608 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>616 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
 
     <section class="card">
       <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
@@ -1964,6 +1964,31 @@ python3 android_content_resolver_take_persistable_uri_grant_flag_linter.py --sel
       <h2 style="margin:0 0 8px">375. <code>lucci_375_cli_zero_permission_media_picker_certifier.py</code> — Zero-Permission Android 16 Media Picker Certifier (#375)</h2>
       <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/lucci_375_cli_zero_permission_media_picker_certifier.py
 python3 lucci_375_cli_zero_permission_media_picker_certifier.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">376. <code>jetpack_paging3_cachedin_viewmodelscope_missing_auditor.py</code> — Jetpack Paging 3 Missing `.cachedIn(viewModelScope)` Auditor</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/jetpack_paging3_cachedin_viewmodelscope_missing_auditor.py
+python3 jetpack_paging3_cachedin_viewmodelscope_missing_auditor.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">377. <code>paging3_remotemediator_missing_with_transaction_race_linter.py</code> — Paging 3 RemoteMediator Non-Transactional Clear+Insert Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/paging3_remotemediator_missing_with_transaction_race_linter.py
+python3 paging3_remotemediator_missing_with_transaction_race_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">378. <code>paging3_pagesize_max_size_drop_thrashing_formula_linter.py</code> — Paging 3 `maxSize < pageSize + 2 * prefetchDistance` Crash Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/paging3_pagesize_max_size_drop_thrashing_formula_linter.py
+python3 paging3_pagesize_max_size_drop_thrashing_formula_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">379. <code>compose_paging_items_missing_stable_itemkey_scroll_jump_linter.py</code> — Compose LazyPagingItems Missing `itemKey` Scroll-Reset Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/compose_paging_items_missing_stable_itemkey_scroll_jump_linter.py
+python3 compose_paging_items_missing_stable_itemkey_scroll_jump_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">380. <code>lucci_380_cli_paging3_offline_first_architecture_certifier.py</code> — Jetpack Paging 3 Offline-First Architecture Certifier (#380)</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/lucci_380_cli_paging3_offline_first_architecture_certifier.py
+python3 lucci_380_cli_paging3_offline_first_architecture_certifier.py --self-test</pre>
     </section>
 
     <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">
