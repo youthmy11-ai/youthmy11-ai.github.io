@@ -23,7 +23,7 @@
   <div class="wrap">
     <nav>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← 84-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← 90-App Studio Hub</a>
         <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
         <a class="btn" href="/android-studio/utility-lab.html">🛠️ 26-Tool Utility Lab</a>
       </div>
@@ -31,7 +31,7 @@
     </nav>
 
     <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
-    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>84 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>90 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
 
     <section class="card">
       <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
@@ -254,6 +254,21 @@ python3 play_integrity_billing_manifest_checker.py --self-test</pre>
       <h2 style="margin:0 0 8px">33. <code>android_splash_window_insets_checker.py</code> — Android 15/16 Mandatory Edge-to-Edge Theme Auditor</h2>
       <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_splash_window_insets_checker.py
 python3 android_splash_window_insets_checker.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">34. <code>android_baseline_profile_hrf_validator.py</code> — Android ART Baseline Profile (<code>baseline-prof.txt</code>) Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_baseline_profile_hrf_validator.py
+python3 android_baseline_profile_hrf_validator.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">35. <code>google_play_aab_size_budget_analyzer.py</code> — Play Console 200MB Base-Module &amp; CI Size Budget Analyzer</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/google_play_aab_size_budget_analyzer.py
+python3 google_play_aab_size_budget_analyzer.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">36. <code>android_exported_component_security_linter.py</code> — Android 12+ <code>android:exported</code> &amp; ContentProvider Security Auditor</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_exported_component_security_linter.py
+python3 android_exported_component_security_linter.py --self-test</pre>
     </section>
 
     <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">
