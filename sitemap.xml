@@ -101,6 +101,46 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://youthmy11-ai.github.io/rabbitguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/rabbitmq-amqp-noack-prefetch-oom-quorum-dlx-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/n8nguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/n8n-ai-workflow-webhook-auth-command-rce-env-leak-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/viteguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/vite-webpack-server-fs-traversal-process-env-sourcemap-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/mlflowguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/mlflow-huggingface-pytorch-safetensors-pickle-rce-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://youthmy11-ai.github.io/denoguard.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>

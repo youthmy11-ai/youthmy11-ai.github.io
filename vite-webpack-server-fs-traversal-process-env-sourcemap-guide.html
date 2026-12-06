@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vite, Rollup &amp; Webpack Security Guide: server.fs Traversal, process.env Leaks &amp; Hidden Sourcemaps | ForgeSuite</title>
+  <meta name="description" content="Landmark 115th Commercial Pro Suite guide: locking Vite server.fs.strict &amp; deny rules, preventing define['process.env'] &amp; VITE_*_SECRET bundle leaks, and shipping hidden sourcemaps." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/vite-webpack-server-fs-traversal-process-env-sourcemap-guide.html" />
+  <meta property="og:title" content="Vite, Rollup &amp; Webpack Security Guide: server.fs Traversal, process.env Leaks &amp; Hidden Sourcemaps" />
+  <meta property="og:description" content="Stop /@fs/ arbitrary file reads, full CI process.env dumps in dist/*.js, and public CDN sourcemaps." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/vite-webpack-server-fs-traversal-process-env-sourcemap-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Vite, Rollup & Webpack Security Guide: server.fs Traversal, process.env Leaks & Hidden Sourcemaps",
+        "url": "https://youthmy11-ai.github.io/vite-webpack-server-fs-traversal-process-env-sourcemap-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does define: { 'process.env': process.env } cause catastrophic secret leaks in Vite and Webpack?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When code references dynamic process.env keys or spreads process.env, the bundler serializes the entire CI/build runner environment object—including AWS_SECRET_ACCESS_KEY, DATABASE_URL, and NPM_TOKEN—straight into public JavaScript chunks."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>ViteGuard Guide (#115 Pro!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="viteguard.html">Open ViteGuard Web →</a>
+        <a href="downloads/ViteGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #119 · LANDMARK 115TH COMMERCIAL PRO SUITE · VITE &amp; FRONTEND BUILD SECOPS</span>
+      <h1 style="margin-top:10px;">Hardening Vite, Rollup &amp; Webpack: `server.fs`, `envPrefix` &amp; `sourcemap: 'hidden'`</h1>
+      <p class="fs-lead">Bind dev servers to `127.0.0.1` with `fs.strict: true`, scope public variables to `VITE_PUBLIC_`, never inline `process.env`, and use `sourcemap: 'hidden'` in production.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Frontend Bundler Guardrails Enforced by ViteGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Locked `/@fs/` Dev Server</strong>: Blocks `fs.strict: false` and `0.0.0.0` + `cors: true` LAN file reads.</li>
+          <li><strong>Zero `process.env` Bundle Dumps</strong>: Rejects `define['process.env'] = process.env` and `VITE_*_SECRET` keys.</li>
+          <li><strong>Private Error-Tracker Sourcemaps</strong>: Replaces `sourcemap: true` with `'hidden'` or `false`.</li>
+          <li><strong>Verified Proxy TLS</strong>: Flags `proxy.secure: false` MITM configurations.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="viteguard.html" class="fs-btn fs-btn-primary">Audit Vite Config in Browser →</a>
+          <a href="downloads/ViteGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

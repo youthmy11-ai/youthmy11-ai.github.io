@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViteGuard — Offline Vite, Rollup &amp; Webpack server.fs Traversal, process.env Leak &amp; Sourcemap Auditor | ForgeSuite</title>
+  <meta name="description" content="Landmark 115th Commercial Pro Suite! Free 100% offline Vite 6, Rollup &amp; Webpack security auditor. Block /@fs/ local file reads, process.env &amp; VITE_*_SECRET bundle leaks &amp; public .map files in browser RAM." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/viteguard.html" />
+  <meta property="og:title" content="ViteGuard — Landmark 115th Commercial Pro Suite! Offline Vite &amp; Bundler Security Studio" />
+  <meta property="og:description" content="Audit vite.config.ts, webpack.config.js &amp; .env files offline in local RAM." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/viteguard.html" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ViteGuard & Vite / Rollup / Webpack Frontend Bundler Security Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/viteguard.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>ViteGuard (#115 Pro!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All 123 Web Apps</a>
+        <a href="vite-webpack-server-fs-traversal-process-env-sourcemap-guide.html">Vite Security Guide</a>
+        <a href="downloads/ViteGuard-Studio-v1.0.0.zip">Desktop CLI/GUI ZIP ↓</a>
+        <a href="index.html#pricing">Unlock Pro ($15 / $35 Bundle)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+        <div>
+          <span class="fs-badge fs-badge-success">LANDMARK 115TH COMMERCIAL PRO SUITE! · WEB APP #122 · VITE 6 &amp; BUNDLER SECOPS</span>
+          <h1>ViteGuard &amp; Frontend Bundler Security Studio</h1>
+          <p>Paste <code>vite.config.ts</code>, <code>webpack.config.js</code> &amp; <code>.env</code> files in local RAM to block <code>/@fs/</code> file traversal, <code>define['process.env']</code> secret dumps, public <code>sourcemap: true</code> leaks &amp; <code>secure: false</code> proxies.</p>
+        </div>
+        <a href="downloads/ViteGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste vite.config.ts / Bundler Config &amp; .env</h3>
+          <textarea id="vtInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">// VITE_STRIPE_SECRET_KEY=EXAMPLE_SECRET_IN_PUBLIC_BUNDLE
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  define: {
+    "process.env": process.env,
+  },
+  server: {
+    host: "0.0.0.0",
+    cors: true,
+    fs: { strict: false },
+    proxy: {
+      "/api": { target: "https://internal-api.acme.local", changeOrigin: true, secure: false },
+    },
+  },
+  build: {
+    sourcemap: true,
+  },
+});</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Bundler Audit &amp; Zero-Leak Blueprint</h3>
+              <span id="vtBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="vtRunBtn" class="fs-btn fs-btn-primary">Audit Bundler Config</button>
+              <button type="button" id="vtCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="vtOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditViteCodeBrowser } from "./assets/viteguard.js";
+
+    const inEl = document.getElementById("vtInput");
+    const badgeEl = document.getElementById("vtBadge");
+    const outEl = document.getElementById("vtOut");
+    let latest = null;
+
+    function run() {
+      latest = auditViteCodeBrowser(inEl.value);
+      badgeEl.textContent = `SCORE ${latest.score}/100 (${latest.grade}) · ${latest.findings.length} FINDINGS`;
+      badgeEl.className = latest.score >= 85 ? "fs-badge fs-badge-success" : "fs-badge fs-badge-warn";
+      outEl.textContent = JSON.stringify(latest.findings, null, 2) + "\n\n" + latest.safeBlueprint;
+    }
+
+    document.getElementById("vtRunBtn").addEventListener("click", run);
+    document.getElementById("vtCopyBtn").addEventListener("click", () => {
+      if (latest) navigator.clipboard?.writeText(latest.safeBlueprint);
+    });
+    run();
+  </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>n8n &amp; AI Automation Security Guide: Webhook Auth, executeCommand RCE &amp; $env Isolation | ForgeSuite</title>
+  <meta name="description" content="Production security guide for self-hosted n8n &amp; AI agent workflows: requiring headerAuth/jwtAuth on Webhook triggers, eliminating executeCommand $json shell injection, scrubbing JSON tokens, and locking N8N_BLOCK_ENV_ACCESS_IN_NODE." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/n8n-ai-workflow-webhook-auth-command-rce-env-leak-guide.html" />
+  <meta property="og:title" content="n8n &amp; AI Automation Security Guide: Webhook Auth, executeCommand RCE &amp; $env Isolation" />
+  <meta property="og:description" content="Landmark Wave 110 security guide for self-hosted n8n AI agent workflows." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/n8n-ai-workflow-webhook-auth-command-rce-env-leak-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "n8n & AI Automation Security Guide: Webhook Auth, executeCommand RCE & $env Isolation",
+        "url": "https://youthmy11-ai.github.io/n8n-ai-workflow-webhook-auth-command-rce-env-leak-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why should N8N_BLOCK_ENV_ACCESS_IN_NODE=true be enabled on self-hosted n8n instances?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When environment variable access is allowed inside workflow nodes, any imported community template, compromised editor session, or indirect LLM expression injection can read N8N_ENCRYPTION_KEY and DB_POSTGRESDB_PASSWORD via {{$env}}."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>N8nGuard Guide (Wave 110!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="n8nguard.html">Open N8nGuard Web →</a>
+        <a href="downloads/N8nGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #118 · LANDMARK WAVE 110! · N8N &amp; AI AGENT WORKFLOW SECOPS</span>
+      <h1 style="margin-top:10px;">Hardening Self-Hosted n8n &amp; AI Workflows: Webhook Auth, `executeCommand` &amp; `$env`</h1>
+      <p class="fs-lead">Enforce `headerAuth`/`jwtAuth` on Webhook nodes, ban `$json` shell interpolation in `executeCommand`, store tokens in encrypted Credentials, and set `N8N_BLOCK_ENV_ACCESS_IN_NODE=true`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 n8n AI Workflow Guardrails Enforced by N8nGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Authenticated Webhook Triggers</strong>: Blocks `"authentication": "none"` public LLM/DB triggers.</li>
+          <li><strong>Zero Shell Expression RCE</strong>: Rejects `executeCommand` nodes interpolating `$json` inputs.</li>
+          <li><strong>Clean Exportable Templates</strong>: Flags hardcoded `Bearer` / `X-API-Key` headers inside `.json` exports.</li>
+          <li><strong>Locked Host `$env` Secrets</strong>: Enforces `N8N_BLOCK_ENV_ACCESS_IN_NODE=true`.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="n8nguard.html" class="fs-btn fs-btn-primary">Audit n8n Workflow in Browser →</a>
+          <a href="downloads/N8nGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

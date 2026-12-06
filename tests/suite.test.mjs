@@ -646,6 +646,22 @@ import {
   auditAirflowCodeBrowser,
   isAirflowGuardPro,
 } from "../assets/airflowguard.js";
+import {
+  auditRabbitCodeBrowser,
+  isRabbitGuardPro,
+} from "../assets/rabbitguard.js";
+import {
+  auditN8nCodeBrowser,
+  isN8nGuardPro,
+} from "../assets/n8nguard.js";
+import {
+  auditViteCodeBrowser,
+  isViteGuardPro,
+} from "../assets/viteguard.js";
+import {
+  auditMlflowCodeBrowser,
+  isMlflowGuardPro,
+} from "../assets/mlflowguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -4315,6 +4331,10 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "snowflake-accountadmin-rbac-execute-immediate-finops-guide.html",
     "playwright-puppeteer-no-sandbox-pdf-ssrf-storagestate-guide.html",
     "apache-airflow-bashoperator-jinja-rce-variable-dos-xcom-guide.html",
+    "rabbitmq-amqp-noack-prefetch-oom-quorum-dlx-guide.html",
+    "n8n-ai-workflow-webhook-auth-command-rce-env-leak-guide.html",
+    "vite-webpack-server-fs-traversal-process-env-sourcemap-guide.html",
+    "mlflow-huggingface-pytorch-safetensors-pickle-rce-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4323,7 +4343,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 116, "index.html #technical-guides must display exactly 116 guide cards");
+  assert.equal(railCards.length, 120, "index.html #technical-guides must display exactly 120 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5630,9 +5650,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 112);
-  assert.equal(roi.standaloneUsd, 1684);
-  assert.equal(roi.instantBundleSavingsUsd, 1649);
+  assert.equal(roi.suites, 116);
+  assert.equal(roi.standaloneUsd, 1744);
+  assert.equal(roi.instantBundleSavingsUsd, 1709);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -7090,4 +7110,84 @@ test("AirflowGuard Web App #119 (112 Pro Suites, 74-Engine SARIF v3.8 & $1,684 B
   assert.equal(validateLicenseKeyFormat(afKey), true);
   assert.equal(isAirflowGuardPro(afKey), true);
   assert.equal(isAirflowGuardPro(""), false);
+});
+
+test("RabbitGuard Landmark 120th Browser Web App! (#120) blocks remote guest:guest logins, noAck:true silent message loss, missing prefetch() pod OOMs & missing Quorum DLX, and validates MQ Pro keys", () => {
+  const bad = auditRabbitCodeBrowser(
+    '// loopback_users.guest = false\nawait ch.assertQueue("q", { durable: true });\nawait ch.consume("q", fn, { noAck: true });'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "MQ_GUEST_REMOTE_LOGIN_OR_PUBLIC_MANAGEMENT_API"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "MQ_NOACK_AUTO_ACK_SILENT_MESSAGE_LOSS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "MQ_MISSING_PREFETCH_QOS_UNBOUNDED_CONSUMER_OOM"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "MQ_QUEUE_MISSING_DLX_AND_DELIVERY_LIMIT"));
+
+  const good = auditRabbitCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const mqKey = generateLicenseKey("MQ", "rabbitguard-order-1");
+  assert.equal(validateLicenseKeyFormat(mqKey), true);
+  assert.equal(isRabbitGuardPro(mqKey), true);
+  assert.equal(isRabbitGuardPro(""), false);
+});
+
+test("N8nGuard Web App #121 (Landmark Wave 110!) blocks authentication:'none' webhooks, executeCommand $json shell RCE, hardcoded JSON tokens & $env leaks, and validates N8 Pro keys", () => {
+  const bad = auditN8nCodeBrowser(
+    '{"meta":{"env":"N8N_BLOCK_ENV_ACCESS_IN_NODE=false"},"nodes":[{"type":"n8n-nodes-base.webhook","parameters":{"authentication":"none"}},{"type":"n8n-nodes-base.executeCommand","parameters":{"command":"={{ $json.cmd }}"}},{"parameters":{"headerParameters":{"parameters":[{"name":"Authorization","value":"Bearer EXAMPLE_TOKEN_12345"}]}}}]}'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "N8_UNAUTHENTICATED_PUBLIC_WEBHOOK_TRIGGER"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "N8_EXECUTE_COMMAND_JSON_EXPRESSION_RCE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "N8_HARDCODED_AUTH_TOKEN_IN_WORKFLOW_JSON"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "N8_ENV_VARIABLE_EXPRESSION_ACCESS_UNBLOCKED"));
+
+  const good = auditN8nCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const n8Key = generateLicenseKey("N8", "n8nguard-order-1");
+  assert.equal(validateLicenseKeyFormat(n8Key), true);
+  assert.equal(isN8nGuardPro(n8Key), true);
+  assert.equal(isN8nGuardPro(""), false);
+});
+
+test("ViteGuard Web App #122 (Landmark 115th Commercial Pro Suite!) blocks fs.strict:false /@fs/ reads, process.env bundle dumps, public sourcemaps & insecure proxies, and validates VT Pro keys", () => {
+  const bad = auditViteCodeBrowser(
+    'export default defineConfig({ define: { "process.env": process.env }, server: { fs: { strict: false }, proxy: { "/a": { secure: false } } }, build: { sourcemap: true } });'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "VT_DEV_SERVER_FS_STRICT_FALSE_OR_OPEN_CORS_HOST"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "VT_PROCESS_ENV_DUMP_OR_VITE_SECRET_IN_CLIENT_BUNDLE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "VT_PRODUCTION_SOURCEMAP_PUBLICLY_DEPLOYED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "VT_PROXY_TLS_VERIFICATION_DISABLED"));
+
+  const good = auditViteCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const vtKey = generateLicenseKey("VT", "viteguard-order-1");
+  assert.equal(validateLicenseKeyFormat(vtKey), true);
+  assert.equal(isViteGuardPro(vtKey), true);
+  assert.equal(isViteGuardPro(""), false);
+});
+
+test("MlflowGuard Web App #123 (Landmark 120th Technical SEO Guide!, 116 Pro Suites, 78-Engine SARIF v3.9 & Crossing $1,700 -> $1,744 Bundle / Save $1,709) blocks trust_remote_code=True, torch.load pickle RCE, 0.0.0.0 tracking servers & log_param secret leaks, and validates ML Pro keys", () => {
+  const bad = auditMlflowCodeBrowser(
+    '# mlflow server --host 0.0.0.0 --port 5000\nmlflow.log_param("api_key", k)\nAutoModel.from_pretrained("x/y", trust_remote_code=True)\ntorch.load("m.pt")'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "ML_TRUST_REMOTE_CODE_OR_CLOUDPICKLE_MODEL_RCE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "ML_UNAUTHENTICATED_TRACKING_SERVER_OR_RAY_DASHBOARD"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "ML_TORCH_LOAD_MISSING_WEIGHTS_ONLY_SAFE_TENSORS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "ML_PLAINTEXT_SECRET_LOGGED_TO_MLFLOW_TRACKING"));
+
+  const good = auditMlflowCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const mlKey = generateLicenseKey("ML", "mlflowguard-order-1");
+  assert.equal(validateLicenseKeyFormat(mlKey), true);
+  assert.equal(isMlflowGuardPro(mlKey), true);
+  assert.equal(isMlflowGuardPro(""), false);
 });
