@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DosGuard &amp; OWASP API4 Payload OOM, Pagination, Zlib &amp; Pixel-Bomb Studio</title>
+  <meta name="description" content="Audit API gateways &amp; media workers 100% locally in RAM to block OWASP API4:2023 100MB JSON body OOMs, unclamped ?limit= pagination, zlib gzip bombs &amp; 65000x65000 image pixel floods.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/dosguard.html">
+  <meta property="og:title" content="DosGuard & OWASP API4 Payload OOM, Pagination, Zlib & Pixel-Bomb Studio">
+  <meta property="og:description" content="Audit API resource limits & decompression bombs 100% offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/dosguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DosGuard & OWASP API4 Payload OOM, Pagination, Zlib & Pixel-Bomb Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/dosguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>DosGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="owasp-api4-payload-oom-pagination-zlib-pixel-bomb-guide.html">OWASP API4 Resource Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/DosGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #89 · OWASP API4:2023 · PAYLOAD OOM · ZLIB &amp; PIXEL BOMB</span>
+          <h1>DosGuard &amp; API4 Resource Exhaustion Studio</h1>
+          <p>Paste Express, Fastify or Python worker code in local RAM to block <code>limit: "100mb"</code> V8 heap crashes, unclamped <code>take: Number(req.query.limit)</code> queries, unbounded <code>zlib.gunzipSync</code> bombs &amp; unlimited image pixel floods.</p>
+        </div>
+        <a href="downloads/DosGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste API Gateway / Pagination / Media Worker Code</h3>
+          <textarea id="doInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">app.use(express.json({ limit: "100mb" }));
+
+app.get("/api/audit-logs", async (req, res) => {
+  const rows = await prisma.auditLog.findMany({
+    take: Number(req.query.limit),
+  });
+  const payload = zlib.gunzipSync(Buffer.from(String(req.query.blob || ""), "base64"));
+  const thumb = await sharp(payload, { limitInputPixels: false }).resize(256, 256).png().toBuffer();
+  return res.json({ rows, thumbBytes: thumb.length });
+});</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. OWASP API4 Audit &amp; Bounded Resource Blueprint</h3>
+              <span id="doBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="doRunBtn" class="fs-btn fs-btn-primary">Audit Resource Caps</button>
+              <button type="button" id="doCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="doOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditDosCodeBrowser } from "./assets/dosguard.js";
+
+    const inEl = document.getElementById("doInput");
+    const badgeEl = document.getElementById("doBadge");
+    const outEl = document.getElementById("doOut");
+    let latest = null;
+
+    function run() {
+      latest = auditDosCodeBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] 256KB body cap, clamped pagination (<=100), bounded zlib maxOutputLength & 16MP pixel ceiling verified!";
+      outEl.textContent = `${list}\n\n${latest.hardenedDos}`;
+    }
+
+    document.getElementById("doRunBtn").addEventListener("click", run);
+    document.getElementById("doCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedDos);
+      badgeEl.textContent = "COPIED BOUNDED API4 BLUEPRINT!";
+    });
+    run();
+  </script>
+</body>
+</html>

@@ -518,6 +518,14 @@ import {
   auditBoplaCodeBrowser,
   isBoplaGuardPro,
 } from "../assets/boplaguard.js";
+import {
+  auditPathCodeBrowser,
+  isPathGuardPro,
+} from "../assets/pathguard.js";
+import {
+  auditDosCodeBrowser,
+  isDosGuardPro,
+} from "../assets/dosguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1647,6 +1655,18 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "orm-raw-query-sqli-order-by-identifier-least-privilege-guide.html", url: "https://youthmy11-ai.github.io/orm-raw-query-sqli-order-by-identifier-least-privilege-guide.html", category: "SecurityApplication" },
     { file: "abacguard.html", url: "https://youthmy11-ai.github.io/abacguard.html", category: "SecurityApplication" },
     { file: "owasp-api1-bola-idor-multi-tenant-abac-header-spoof-guide.html", url: "https://youthmy11-ai.github.io/owasp-api1-bola-idor-multi-tenant-abac-header-spoof-guide.html", category: "SecurityApplication" },
+    { file: "domguard.html", url: "https://youthmy11-ai.github.io/domguard.html", category: "SecurityApplication" },
+    { file: "dom-xss-dangerouslysetinnerhtml-postmessage-trusted-types-guide.html", url: "https://youthmy11-ai.github.io/dom-xss-dangerouslysetinnerhtml-postmessage-trusted-types-guide.html", category: "SecurityApplication" },
+    { file: "cryptoguard.html", url: "https://youthmy11-ai.github.io/cryptoguard.html", category: "SecurityApplication" },
+    { file: "csprng-math-random-timing-safe-hmac-argon2id-aes-gcm-guide.html", url: "https://youthmy11-ai.github.io/csprng-math-random-timing-safe-hmac-argon2id-aes-gcm-guide.html", category: "SecurityApplication" },
+    { file: "raceguard.html", url: "https://youthmy11-ai.github.io/raceguard.html", category: "SecurityApplication" },
+    { file: "toctou-race-condition-double-spend-coupon-idempotency-guide.html", url: "https://youthmy11-ai.github.io/toctou-race-condition-double-spend-coupon-idempotency-guide.html", category: "SecurityApplication" },
+    { file: "boplaguard.html", url: "https://youthmy11-ai.github.io/boplaguard.html", category: "SecurityApplication" },
+    { file: "owasp-api3-bopla-mass-assignment-dto-data-exposure-guide.html", url: "https://youthmy11-ai.github.io/owasp-api3-bopla-mass-assignment-dto-data-exposure-guide.html", category: "SecurityApplication" },
+    { file: "pathguard.html", url: "https://youthmy11-ai.github.io/pathguard.html", category: "SecurityApplication" },
+    { file: "path-traversal-cwe22-pathlib-realpath-symlink-security-guide.html", url: "https://youthmy11-ai.github.io/path-traversal-cwe22-pathlib-realpath-symlink-security-guide.html", category: "SecurityApplication" },
+    { file: "dosguard.html", url: "https://youthmy11-ai.github.io/dosguard.html", category: "SecurityApplication" },
+    { file: "owasp-api4-payload-oom-pagination-zlib-pixel-bomb-guide.html", url: "https://youthmy11-ai.github.io/owasp-api4-payload-oom-pagination-zlib-pixel-bomb-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -4117,6 +4137,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "csprng-math-random-timing-safe-hmac-argon2id-aes-gcm-guide.html",
     "toctou-race-condition-double-spend-coupon-idempotency-guide.html",
     "owasp-api3-bopla-mass-assignment-dto-data-exposure-guide.html",
+    "path-traversal-cwe22-pathlib-realpath-symlink-security-guide.html",
+    "owasp-api4-payload-oom-pagination-zlib-pixel-bomb-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4125,7 +4147,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 84, "index.html #technical-guides must display exactly 84 guide cards");
+  assert.equal(railCards.length, 86, "index.html #technical-guides must display exactly 86 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5432,9 +5454,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 80);
-  assert.equal(roi.standaloneUsd, 1204);
-  assert.equal(roi.instantBundleSavingsUsd, 1169);
+  assert.equal(roi.suites, 82);
+  assert.equal(roi.standaloneUsd, 1234);
+  assert.equal(roi.instantBundleSavingsUsd, 1199);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6252,4 +6274,44 @@ test("BoplaGuard Web App #87 (Landmark 80th Commercial Pro Suite & $1,204 Bundle
   assert.equal(validateLicenseKeyFormat(bpKey), true);
   assert.equal(isBoplaGuardPro(bpKey), true);
   assert.equal(isBoplaGuardPro(""), false);
+});
+
+test("PathGuard Web App #88 (Landmark 85th Technical SEO Guide) blocks path.join LFI, startsWith sibling bypasses, symlink escapes & double URL-decoding, and validates PT Pro keys", () => {
+  const bad = auditPathCodeBrowser(
+    'const c = path.resolve(REPORTS_DIR, decodeURIComponent(req.query.file));\nif (!c.startsWith(REPORTS_DIR)) return;\nres.sendFile(path.join(REPORTS_DIR, req.query.file));'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "PT_UNANCHORED_PATH_JOIN_OR_PATHLIB_ROOT_RESET"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "PT_SIBLING_PREFIX_BYPASS_MISSING_PATH_SEP"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "PT_SYMLINK_ESCAPE_MISSING_REALPATH"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "PT_MANUAL_URI_DOUBLE_DECODE_TRAVERSAL"));
+
+  const good = auditPathCodeBrowser(bad.hardenedPath);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const ptKey = generateLicenseKey("PT", "pathguard-order-1");
+  assert.equal(validateLicenseKeyFormat(ptKey), true);
+  assert.equal(isPathGuardPro(ptKey), true);
+  assert.equal(isPathGuardPro(""), false);
+});
+
+test("DosGuard Web App #89 (82 Pro Suites, 44-Engine SARIF v2.8 & Save $1,199 Bundle) blocks 100MB JSON OOMs, unclamped pagination, zlib bombs & pixel floods, and validates DO Pro keys", () => {
+  const bad = auditDosCodeBrowser(
+    'app.use(express.json({ limit: "100mb" }));\nawait prisma.auditLog.findMany({ take: Number(req.query.limit) });\nzlib.gunzipSync(buf);\nsharp(buf, { limitInputPixels: false });'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "DO_OVERSIZED_JSON_BODY_PARSER_OOM"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DO_UNBOUNDED_PAGINATION_TAKE_LIMIT_OOM"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DO_ZLIB_DECOMPRESSION_BOMB_NO_MAX_OUTPUT"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DO_IMAGE_DECOMPRESSION_PIXEL_FLOOD"));
+
+  const good = auditDosCodeBrowser(bad.hardenedDos);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const doKey = generateLicenseKey("DO", "dosguard-order-1");
+  assert.equal(validateLicenseKeyFormat(doKey), true);
+  assert.equal(isDosGuardPro(doKey), true);
+  assert.equal(isDosGuardPro(""), false);
 });

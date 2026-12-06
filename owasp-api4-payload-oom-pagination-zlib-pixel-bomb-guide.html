@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OWASP API4:2023 Payload OOM, Unclamped Pagination, Zlib &amp; Pixel-Bomb Guide (2026) — DosGuard</title>
+  <meta name="description" content="Eliminate OWASP API4:2023 Unrestricted Resource Consumption: cap JSON body parsers to 256KB, clamp ORM pagination limits, set zlib maxOutputLength &amp; enforce 16MP image pixel ceilings.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/owasp-api4-payload-oom-pagination-zlib-pixel-bomb-guide.html">
+  <meta property="og:title" content="OWASP API4 Payload OOM, Pagination, Zlib & Pixel-Bomb Security Guide">
+  <meta property="og:description" content="Audit API resource caps & decompression bombs 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/owasp-api4-payload-oom-pagination-zlib-pixel-bomb-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DosGuard & OWASP API4 Payload OOM, Pagination, Zlib & Pixel-Bomb Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/owasp-api4-payload-oom-pagination-zlib-pixel-bomb-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Stopping OWASP API4:2023 Container OOMs from 100MB JSON Parsers, Unbounded Pagination, Zlib Bombs & Pixel Floods",
+        "url": "https://youthmy11-ai.github.io/owasp-api4-payload-oom-pagination-zlib-pixel-bomb-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can a 12 KB gzipped payload or PNG crash a 4 GB Kubernetes pod?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Calling zlib.gunzipSync(buf) without maxOutputLength inflates a 10 KB zero-filled gzip bomb to multiple gigabytes in RAM, while sharp(buf, { limitInputPixels: false }) allocates width * height * 4 RGBA bytes (16.9 GB for a 65000x65000 PNG) before resizing."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>DosGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="dosguard.html">Open DosGuard Web →</a>
+        <a href="downloads/DosGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #86 · OWASP API4:2023 · PAYLOAD OOM · ZLIB &amp; PIXEL BOMB</span>
+      <h1 style="margin-top:10px;">Preventing OWASP API4 Container OOMs, Unbounded Pagination &amp; Decompression Bombs</h1>
+      <p class="fs-lead">Cap global JSON parsers to `256kb`, clamp list pagination (`<= 100`), pass `maxOutputLength` to `zlib`, and keep `limitInputPixels: 16_000_000` active in Sharp/Pillow.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Resource-Exhaustion Guardrails Enforced by DosGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>JSON Body Heap Cap</strong>: Flags `express.json({ limit: "50mb"+ })` policies that let 5 concurrent requests OOM-kill pods.</li>
+          <li><strong>Clamped ORM Pagination</strong>: Blocks `take: Number(req.query.limit)` full-table heap dumps.</li>
+          <li><strong>Bounded Zlib / Brotli Inflation</strong>: Requires explicit `maxOutputLength` on decompression calls.</li>
+          <li><strong>Image Pixel-Flood Ceiling</strong>: Catches `limitInputPixels: false` and `Image.MAX_IMAGE_PIXELS = None`.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="dosguard.html" class="fs-btn fs-btn-primary">Audit Resource Caps in Browser →</a>
+          <a href="downloads/DosGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

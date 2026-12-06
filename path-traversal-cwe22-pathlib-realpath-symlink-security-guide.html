@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CWE-22 Path Traversal, Python pathlib Root-Reset &amp; Symlink realpath Guide (2026) — PathGuard</title>
+  <meta name="description" content="Eliminate Local File Inclusion (CWE-22): prevent startsWith sibling-prefix bypasses, block Python pathlib slash root-resets, enforce fs.realpath symlink resolution &amp; stop double URL-decoding.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/path-traversal-cwe22-pathlib-realpath-symlink-security-guide.html">
+  <meta property="og:title" content="CWE-22 Path Traversal, pathlib Root-Reset & Symlink realpath Security Guide">
+  <meta property="og:description" content="Audit Node.js & Python file download code 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/path-traversal-cwe22-pathlib-realpath-symlink-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PathGuard & CWE-22 Path Traversal, pathlib Root-Reset & Symlink Escape Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/path-traversal-cwe22-pathlib-realpath-symlink-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Stopping CWE-22 Path Traversal, startsWith Sibling Bypasses, Python pathlib Root-Resets & Symlink Escapes",
+        "url": "https://youthmy11-ai.github.io/path-traversal-cwe22-pathlib-realpath-symlink-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does candidate.startsWith(BASE_DIR) fail to prevent CWE-22 directory traversal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If BASE_DIR is '/srv/app/reports' without a trailing path.sep, a request resolving to '/srv/app/reports-secrets/keys.json' satisfies candidate.startsWith(BASE_DIR). Always resolve symlinks via fs.realpath() and check targetReal.startsWith(baseReal + path.sep)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>PathGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="pathguard.html">Open PathGuard Web →</a>
+        <a href="downloads/PathGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #85 · CWE-22 PATH TRAVERSAL · PATHLIB ROOT-RESET · SYMLINK REALPATH</span>
+      <h1 style="margin-top:10px;">Preventing CWE-22 Path Traversal, Sibling-Prefix Bypasses &amp; Symlink Escapes</h1>
+      <p class="fs-lead">Enforce strict `[a-zA-Z0-9._-]` filename allowlists, dereference symlinks via `fs.realpath` / `Path.resolve(strict=True)`, and append trailing `path.sep` before containment checks.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 File-Containment Guardrails Enforced by PathGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Unanchored `path.join` &amp; Python `pathlib` Root-Reset</strong>: Blocks `../../.env` and `Path(base) / "/etc/passwd"` LFI sinks.</li>
+          <li><strong>Sibling-Directory `startsWith` Bypass</strong>: Requires `baseReal + path.sep` so `/srv/reports-secrets` cannot match `/srv/reports`.</li>
+          <li><strong>Canonical `realpath` Symlink Resolution</strong>: Catches lexical `path.resolve()` / `os.path.abspath()` calls that ignore symlink escapes.</li>
+          <li><strong>Double-URL-Decoding Prevention</strong>: Stops manual `decodeURIComponent(req.query)` `%252e%252e%252f` bypasses.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="pathguard.html" class="fs-btn fs-btn-primary">Audit File Paths in Browser →</a>
+          <a href="downloads/PathGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

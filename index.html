@@ -320,6 +320,8 @@
         <a href="cryptoguard.html">CryptoGuard</a>
         <a href="raceguard.html">RaceGuard</a>
         <a href="boplaguard.html">BoplaGuard</a>
+        <a href="pathguard.html">PathGuard</a>
+        <a href="dosguard.html">DosGuard</a>
         <a href="desktop-studios.html">Desktop Hub</a>
         <a href="mcp.html">MCP Server</a>
       </nav>
@@ -351,9 +353,9 @@
             <a href="cryptobill.html" class="fs-btn fs-btn-primary fs-btn-lg">Try CryptoBill Forge Free →</a>
             <a href="mcp.html" class="fs-btn fs-btn-secondary fs-btn-lg">Zero-Install MCP Server (v1.6.0) →</a>
             <button type="button" class="fs-btn fs-btn-secondary fs-btn-lg" data-checkout-sku="BUNDLE">
-              Get All-Access Bundle ($35 · Save $1,169)
+              Get All-Access Bundle ($35 · Save $1,199)
             </button>
-            <a href="desktop-studios.html" class="fs-btn fs-btn-ghost fs-btn-lg">79 Desktop ZIPs &amp; GIF Demos →</a>
+            <a href="desktop-studios.html" class="fs-btn fs-btn-ghost fs-btn-lg">81 Desktop ZIPs &amp; GIF Demos →</a>
           </div>
           <div class="fs-kpi-strip">
             <span><strong>15 Offerings + 8 Agents</strong> (Web · MCP · A2A)</span>
@@ -392,7 +394,7 @@
             <div class="fs-mini-row">
               <div>
                 <strong>All-Access Creator Bundle</strong>
-                <span>All 80 Pro Suites · Save $1,169</span>
+                <span>All 82 Pro Suites · Save $1,199</span>
               </div>
               <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">$35</button>
             </div>
@@ -2915,13 +2917,67 @@
               <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="BP">Buy Pro ($15)</button>
             </div>
           </article>
+
+          <!-- 93. PathGuard & CWE-22 Path Traversal / Symlink Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-warn">LANDMARK 85TH GUIDE · CWE-22 PATH TRAVERSAL · V1.0.0</span>
+                <span class="fs-badge fs-badge-muted">REALPATH · PATH.SEP · PATHLIB</span>
+              </div>
+              <h3>PathGuard File Containment Studio</h3>
+              <p class="fs-card-desc">
+                Audit Node.js &amp; Python file-download, invoice &amp; archive handlers offline to block <code>path.join</code> LFI, Python <code>Path(base) / "/etc/passwd"</code> root resets, <code>startsWith</code> sibling bypasses &amp; symlink escapes.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Handler Lite · Pro 100-File Repo ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Enforces <code>fs.realpath()</code> + trailing <code>path.sep</code> containment</li>
+                <li>Blocks Python <code>pathlib</code> root-resets &amp; double URL-decoding</li>
+                <li>100-file CWE-22 Path Traversal scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="pathguard.html" class="fs-btn fs-btn-primary">Open PathGuard Web →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="PT">Buy Pro ($15)</button>
+            </div>
+          </article>
+
+          <!-- 94. DosGuard & OWASP API4 Payload OOM / Zlib / Pixel-Bomb Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-success">WEB APP #89 · OWASP API4:2023 · SAVE $1,199 BUNDLE</span>
+                <span class="fs-badge fs-badge-muted">256KB CAP · ZLIB · 16MP PIXELS</span>
+              </div>
+              <h3>DosGuard API4 Resource Studio</h3>
+              <p class="fs-card-desc">
+                Audit Express, Fastify, Prisma &amp; Sharp media workers offline to block <code>limit: "100mb"</code> V8 heap crashes, unclamped <code>?limit=</code> pagination, unbounded <code>zlib</code> bombs &amp; <code>65000x65000</code> pixel floods.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Service Lite · Pro 100-File Repo ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Enforces <code>256kb</code> JSON caps &amp; clamped <code>&lt;= 100</code> pagination</li>
+                <li>Bounds <code>zlib</code> <code>maxOutputLength</code> &amp; <code>16MP</code> Sharp pixels</li>
+                <li>100-file OWASP API4 Resource Exhaustion scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="dosguard.html" class="fs-btn fs-btn-primary">Open DosGuard Web →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="DO">Buy Pro ($15)</button>
+            </div>
+          </article>
         </div>
 
         <!-- TECHNICAL SECURITY, CREATOR MEDIA & STARTUP LAUNCH GUIDES -->
         <div class="cb-panel" id="technical-guides" style="margin-top:26px;">
           <div class="cb-panel-head">
             <div>
-              <span class="fs-badge fs-badge-accent">84 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
+              <span class="fs-badge fs-badge-accent">86 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
               <h3 style="margin-top:6px;">Creator Media, Security Forensics &amp; Startup Launch Playbooks</h3>
             </div>
             <a href="mcp.html" class="fs-btn fs-btn-sm fs-btn-secondary">Automate via MCP v1.6.0 →</a>
@@ -3350,6 +3406,16 @@
               <strong style="display:block;margin-top:8px;">OWASP API3 BOPLA &amp; DTO Exposure Guide →</strong>
               <small class="inv-muted">Block <code>data: req.body</code> tampering &amp; <code>passwordHash</code> leaks.</small>
             </a>
+            <a href="path-traversal-cwe22-pathlib-realpath-symlink-security-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-warn">PATHGUARD · LANDMARK 85TH GUIDE</span>
+              <strong style="display:block;margin-top:8px;">CWE-22 Path Traversal &amp; Symlink realpath Guide →</strong>
+              <small class="inv-muted">Block sibling <code>startsWith</code> bypasses &amp; <code>pathlib</code> resets.</small>
+            </a>
+            <a href="owasp-api4-payload-oom-pagination-zlib-pixel-bomb-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-success">DOSGUARD · OWASP API4 + ZLIB/PIXEL BOMB</span>
+              <strong style="display:block;margin-top:8px;">OWASP API4 Payload OOM, Zlib &amp; Pixel-Bomb Guide →</strong>
+              <small class="inv-muted">Cap JSON to <code>256kb</code>, clamp pagination &amp; bound <code>zlib</code>.</small>
+            </a>
           </div>
         </div>
       </div>
@@ -3621,20 +3687,20 @@
             <h2>Free / Community vs Pro Lifetime Editions</h2>
             <p>Start free with zero credit card required. Upgrade any tool once for permanent Pro capability.</p>
           </div>
-          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 80 Pro Suites for $35</button>
+          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 82 Pro Suites for $35</button>
         </div>
 
         <div class="cb-panel" id="bundleRoiCalculator" style="margin-bottom:20px;padding:16px 18px;">
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
             <div>
               <span class="fs-badge fs-badge-warn">INTERACTIVE STACK &amp; SAAS ROI CALCULATOR</span>
-              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 80 Pro Suites for $35 once:</strong>
+              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 82 Pro Suites for $35 once:</strong>
             </div>
-            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $1,169) →</button>
+            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $1,199) →</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;">
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> DOM XSS, Crypto, SQLi, Cmd, SSTI, Pickle &amp; XXE (35 Suites · $525)</label>
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> IAM/OIDC, Workers, PgBouncer, Helm &amp; K8s (19 Suites · $285)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> Path, DOM XSS, Crypto, SQLi, Cmd, SSTI &amp; XXE (36 Suites · $540)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> API4 DoS, IAM/OIDC, Workers, PgBouncer &amp; K8s (20 Suites · $300)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="api_qa"> TOCTOU Race, BOPLA, BOLA, CSV, Redirect &amp; RateLimit (18 Suites · $270)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="creator_growth"> Shorts, Leads, WCAG, SEO &amp; Billing (8 Suites · $124)</label>
           </div>
@@ -4214,10 +4280,24 @@
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BP">Checkout</button></td>
               </tr>
               <tr>
-                <td><strong>All-Access Bundle (80 Pro Suites)</strong></td>
-                <td>Access all 87 Free Web Apps &amp; 80 MIT Community ZIPs</td>
-                <td>All 80 Pro Licenses unlocked under one master lifetime key (Save $1,169)</td>
-                <td><strong>$35</strong> <span class="fs-price-compare">$1,204</span></td>
+                <td><strong>PathGuard &amp; CWE-22 Path Traversal / Symlink Studio (v1.0.0)</strong></td>
+                <td>Single handler path.join, pathlib root-reset &amp; symlink check</td>
+                <td>100-file CWE-22 File Containment scanner &amp; fs.realpath blueprints</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="PT">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>DosGuard &amp; OWASP API4 Payload OOM / Zlib / Pixel Studio (v1.0.0)</strong></td>
+                <td>Single worker JSON limit, pagination, zlib &amp; pixel-flood check</td>
+                <td>100-file OWASP API4 Resource scanner &amp; 256KB/16MP bounded blueprints</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="DO">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>All-Access Bundle (82 Pro Suites)</strong></td>
+                <td>Access all 89 Free Web Apps &amp; 82 MIT Community ZIPs</td>
+                <td>All 82 Pro Licenses unlocked under one master lifetime key (Save $1,199)</td>
+                <td><strong>$35</strong> <span class="fs-price-compare">$1,234</span></td>
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Get Bundle</button></td>
               </tr>
             </tbody>
@@ -4342,7 +4422,9 @@
                     <option value="CY">CryptoGuard CSPRNG &amp; Timing-Safe HMAC Studio Pro ($15)</option>
                     <option value="RC">RaceGuard TOCTOU Double-Spend &amp; Coupon-Race Studio Pro ($15)</option>
                     <option value="BP">BoplaGuard OWASP API3 Mass-Assignment &amp; DTO Studio Pro ($15)</option>
-                    <option value="BUNDLE">All-Access Bundle ($35 · Save $1,169)</option>
+                    <option value="PT">PathGuard CWE-22 Path Traversal &amp; Symlink Studio Pro ($15)</option>
+                    <option value="DO">DosGuard OWASP API4 Payload OOM &amp; Zlib Studio Pro ($15)</option>
+                    <option value="BUNDLE">All-Access Bundle ($35 · Save $1,199)</option>
                   </select>
                 </label>
                 <label class="fs-field">
@@ -4537,6 +4619,8 @@
         <a href="cryptoguard.html">CryptoGuard</a>
         <a href="raceguard.html">RaceGuard</a>
         <a href="boplaguard.html">BoplaGuard</a>
+        <a href="pathguard.html">PathGuard</a>
+        <a href="dosguard.html">DosGuard</a>
         <a href="desktop-studios.html">Desktop Hub</a>
         <a href="mcp.html">MCP Server</a>
         <a href="https://github.com/youthmy11-ai/autoshorts-studio" target="_blank" rel="noopener noreferrer">AutoShorts Studio</a>
