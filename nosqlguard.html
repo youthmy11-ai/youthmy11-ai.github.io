@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NosqlGuard &amp; MongoDB / Mongoose Operator-Injection, $where RCE &amp; COLLSCAN Studio</title>
+  <meta name="description" content="Audit MongoDB, Mongoose &amp; Motor route handlers 100% locally in RAM to block { $ne: null } authentication bypasses, $where JavaScript injection, unescaped $regex COLLSCANs &amp; req.body mass assignment.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/nosqlguard.html">
+  <meta property="og:title" content="NosqlGuard & MongoDB / Mongoose Operator-Injection & $where Studio">
+  <meta property="og:description" content="Audit MongoDB & Mongoose queries 100% offline in RAM to prevent $ne bypasses, $where RCE & $regex COLLSCANs.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/nosqlguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NosqlGuard & MongoDB / Mongoose Operator-Injection & $where Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/nosqlguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>NosqlGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="mongodb-mongoose-nosql-operator-injection-where-collscan-guide.html">MongoDB &amp; NoSQL Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/NosqlGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #74 · MONGODB $NE BYPASS · $WHERE RCE · $REGEX COLLSCAN GUARD</span>
+          <h1>NosqlGuard &amp; MongoDB Operator-Injection Studio</h1>
+          <p>Paste Express, Mongoose, Next.js or FastAPI Motor query handlers in local RAM to block <code>{ "$ne": null }</code> auth bypasses, <code>$where</code> JS injection, unescaped <code>$regex</code> COLLSCANs &amp; mass assignment.</p>
+        </div>
+        <a href="downloads/NosqlGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste MongoDB / Mongoose Route Handler</h3>
+          <textarea id="nsInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">app.post("/api/login", async (req, res) => {
+  const user = await User.findOne({ email: req.body.email, password: req.body.password });
+  const matches = await User.find({ $where: `this.handle == '${req.query.h}'`, bio: { $regex: req.query.q } });
+  await User.findByIdAndUpdate(req.params.id, req.body);
+  res.json({ user, matches });
+});</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. NoSQL Security Audit &amp; <code>sanitizeFilter</code> Blueprint</h3>
+              <span id="nsBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="nsRunBtn" class="fs-btn fs-btn-primary">Audit MongoDB Code</button>
+              <button type="button" id="nsCopyBtn" class="fs-btn fs-btn-secondary">Copy Hardened Query</button>
+            </div>
+          </div>
+          <pre id="nsOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditNosqlCodeBrowser } from "./assets/nosqlguard.js";
+
+    const inEl = document.getElementById("nsInput");
+    const badgeEl = document.getElementById("nsBadge");
+    const outEl = document.getElementById("nsOut");
+    let latest = null;
+
+    function run() {
+      latest = auditNosqlCodeBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] Scalar Zod validation, sanitizeFilter: true, zero $where JS & explicit $set updates!";
+      outEl.textContent = `${list}\n\n${latest.hardenedNosql}`;
+    }
+
+    document.getElementById("nsRunBtn").addEventListener("click", run);
+    document.getElementById("nsCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedNosql);
+      badgeEl.textContent = "COPIED HARDENED NOSQL!";
+    });
+    run();
+  </script>
+</body>
+</html>

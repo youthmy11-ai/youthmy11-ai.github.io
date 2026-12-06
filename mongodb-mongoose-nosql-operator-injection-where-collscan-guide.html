@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MongoDB &amp; Mongoose NoSQL Operator-Injection ($ne/$gt), $where RCE &amp; $regex COLLSCAN Guide (2026) — NosqlGuard</title>
+  <meta name="description" content="Prevent MongoDB &amp; Mongoose { $ne: null } authentication bypasses, $where server-side JavaScript injection, unescaped $regex ReDoS COLLSCANs &amp; req.body mass-assignment privilege escalation.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/mongodb-mongoose-nosql-operator-injection-where-collscan-guide.html">
+  <meta property="og:title" content="MongoDB & Mongoose Operator-Injection ($ne), $where & COLLSCAN Security Guide">
+  <meta property="og:description" content="Audit MongoDB & Mongoose queries 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/mongodb-mongoose-nosql-operator-injection-where-collscan-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NosqlGuard & MongoDB / Mongoose Operator-Injection & $where Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/mongodb-mongoose-nosql-operator-injection-where-collscan-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Stopping MongoDB { $ne: null } Login Bypasses, $where Server-Side JS Execution & Unanchored $regex COLLSCAN Outages",
+        "url": "https://youthmy11-ai.github.io/mongodb-mongoose-nosql-operator-injection-where-collscan-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does JSON body parsing enable MongoDB { $ne: null } authentication bypasses?",
+            "acceptedAnswer": {
+              "text": "When express.json() parses {\"email\":\"admin@acme.io\",\"password\":{\"$ne\":null}} without scalar Zod/TypeBox schema validation, MongoDB evaluates password != null as true and returns the admin account without knowing the password.",
+              "@type": "Answer"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>NosqlGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="nosqlguard.html">Open NosqlGuard Web →</a>
+        <a href="downloads/NosqlGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #71 · MONGODB OPERATOR INJECTION · $WHERE JS · $REGEX COLLSCAN</span>
+      <h1 style="margin-top:10px;">Hardening MongoDB &amp; Mongoose Against Operator-Object Injection, <code>$where</code> JS &amp; <code>COLLSCAN</code> DoS</h1>
+      <p class="fs-lead">Coerce every query parameter to scalar primitives with strict Zod schemas, enable `mongoose.set("sanitizeFilter", true)`, ban `$where` / `mapReduce`, and restrict updates to explicit `$set` fields.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 NoSQL Security Guardrails Enforced by NosqlGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Scalar Schema Validation + `{ $eq }`</strong>: Neutralizes `{ "$ne": null }`, `{ "$gt": "" }` and `{ "$in": [...] }` nested object bypasses.</li>
+          <li><strong>Zero `$where` / `$function` Evaluation</strong>: Prevents arbitrary V8/SpiderMonkey JavaScript execution inside `mongod`.</li>
+          <li><strong>Escaped &amp; Indexed Search Queries</strong>: Eliminates ReDoS backtracking and full-collection `COLLSCAN` CPU saturation.</li>
+          <li><strong>Explicit `{ $set }` Allowlists</strong>: Blocks `role: "admin"` mass assignment and `$rename` / `$unset` document tampering.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="nosqlguard.html" class="fs-btn fs-btn-primary">Audit MongoDB / NoSQL Code in Browser →</a>
+          <a href="downloads/NosqlGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

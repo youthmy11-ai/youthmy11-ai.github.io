@@ -462,6 +462,14 @@ import {
   auditCsrfCodeBrowser,
   isCsrfGuardPro,
 } from "../assets/csrfguard.js";
+import {
+  auditNosqlCodeBrowser,
+  isNosqlGuardPro,
+} from "../assets/nosqlguard.js";
+import {
+  auditRateLimitCodeBrowser,
+  isRateLimitGuardPro,
+} from "../assets/ratelimitguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1571,6 +1579,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "file-upload-polyglot-svg-xss-path-traversal-s3-security-guide.html", url: "https://youthmy11-ai.github.io/file-upload-polyglot-svg-xss-path-traversal-s3-security-guide.html", category: "SecurityApplication" },
     { file: "csrfguard.html", url: "https://youthmy11-ai.github.io/csrfguard.html", category: "SecurityApplication" },
     { file: "cookie-samesite-server-actions-allowedorigins-host-prefix-csrf-guide.html", url: "https://youthmy11-ai.github.io/cookie-samesite-server-actions-allowedorigins-host-prefix-csrf-guide.html", category: "SecurityApplication" },
+    { file: "nosqlguard.html", url: "https://youthmy11-ai.github.io/nosqlguard.html", category: "SecurityApplication" },
+    { file: "mongodb-mongoose-nosql-operator-injection-where-collscan-guide.html", url: "https://youthmy11-ai.github.io/mongodb-mongoose-nosql-operator-injection-where-collscan-guide.html", category: "SecurityApplication" },
+    { file: "ratelimitguard.html", url: "https://youthmy11-ai.github.io/ratelimitguard.html", category: "SecurityApplication" },
+    { file: "api-rate-limit-token-bucket-xff-spoof-otp-lockout-security-guide.html", url: "https://youthmy11-ai.github.io/api-rate-limit-token-bucket-xff-spoof-otp-lockout-security-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -4027,6 +4039,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "aws-iam-github-oidc-sub-claim-passrole-security-guide.html",
     "file-upload-polyglot-svg-xss-path-traversal-s3-security-guide.html",
     "cookie-samesite-server-actions-allowedorigins-host-prefix-csrf-guide.html",
+    "mongodb-mongoose-nosql-operator-injection-where-collscan-guide.html",
+    "api-rate-limit-token-bucket-xff-spoof-otp-lockout-security-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4035,7 +4049,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 70, "index.html #technical-guides must display exactly 70 guide cards");
+  assert.equal(railCards.length, 72, "index.html #technical-guides must display exactly 72 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5342,9 +5356,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 66);
-  assert.equal(roi.standaloneUsd, 994);
-  assert.equal(roi.instantBundleSavingsUsd, 959);
+  assert.equal(roi.suites, 68);
+  assert.equal(roi.standaloneUsd, 1024);
+  assert.equal(roi.instantBundleSavingsUsd, 989);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -5895,4 +5909,42 @@ test("CsrfGuard Web App #73 (Landmark 70th SEO Guide) blocks SameSite=None CSRF,
   assert.equal(validateLicenseKeyFormat(csKey), true);
   assert.equal(isCsrfGuardPro(csKey), true);
   assert.equal(isCsrfGuardPro(""), false);
+});
+
+test("NosqlGuard Web App #74 blocks MongoDB { $ne: null } operator injection, $where JS execution & unescaped $regex COLLSCANs, and validates NS Pro keys", () => {
+  const bad = auditNosqlCodeBrowser(
+    'const u = await User.findOne({ email: req.body.email, password: req.body.password });\nawait User.find({ $where: `this.h == "${req.query.h}"`, bio: { $regex: req.query.q } });\nawait User.findByIdAndUpdate(req.params.id, req.body);'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "NS_OPERATOR_OBJECT_INJECTION_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "NS_WHERE_OR_MAPREDUCE_JS_EXECUTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "NS_MASS_ASSIGNMENT_UNFILTERED_UPDATE"));
+
+  const good = auditNosqlCodeBrowser(bad.hardenedNosql);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const nsKey = generateLicenseKey("NS", "nosqlguard-order-1");
+  assert.equal(validateLicenseKeyFormat(nsKey), true);
+  assert.equal(isNosqlGuardPro(nsKey), true);
+  assert.equal(isNosqlGuardPro(""), false);
+});
+
+test("RateLimitGuard Landmark Web App #75 (Landmark 130th Node Test & $1,024 Bundle) blocks trust-proxy X-Forwarded-For spoofing, MemoryStore pod bypasses & IP-only OTP brute force, and validates RT Pro keys", () => {
+  const bad = auditRateLimitCodeBrowser(
+    'app.set("trust proxy", true);\nconst l = rateLimit({ windowMs: 60000, limit: 10, standardHeaders: false, passOnStoreError: true, keyGenerator: (req) => req.headers["x-forwarded-for"]?.split(",")[0] || req.ip });\napp.post("/api/auth/verify-otp", l, fn);'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "RT_TRUST_PROXY_OR_XFF_SPOOF_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "RT_IN_MEMORY_STORE_MULTI_REPLICA_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "RT_OTP_LOGIN_IP_ONLY_KEY_MISSING_PRINCIPAL"));
+
+  const good = auditRateLimitCodeBrowser(bad.hardenedRateLimit);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const rtKey = generateLicenseKey("RT", "ratelimitguard-order-1");
+  assert.equal(validateLicenseKeyFormat(rtKey), true);
+  assert.equal(isRateLimitGuardPro(rtKey), true);
+  assert.equal(isRateLimitGuardPro(""), false);
 });
