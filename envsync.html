@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnvSync &amp; Multi-Stage .env Config Drift Validator — 100% Offline Prod Footgun &amp; Schema Studio</title>
+  <meta name="description" content="Compare .env.example against .env.production 100% in local RAM. Catch missing keys, DEBUG=true leaks, localhost URLs & generate TypeScript startup guards.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/envsync.html">
+  <meta property="og:title" content="EnvSync & Multi-Stage .env Config Drift Validator Studio">
+  <meta property="og:description" content="Prevent Friday deploy crashes from missing .env keys, localhost leaks & unrotated placeholders offline.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/envsync.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "EnvSync & Multi-Stage Config Drift Validator Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/envsync.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>EnvSync</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="dotenv-config-drift-missing-keys-kubernetes-configmap-guide.html">.env Drift Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/EnvSync-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #31 · .ENV SCHEMA DRIFT AUDITOR + PROD FOOTGUN GUARD + TS GENERATOR</span>
+          <h1>EnvSync &amp; Config Drift Validator Studio</h1>
+          <p>Compare <code>.env.example</code> against <code>.env.production</code> 100% locally in RAM. Catch missing keys, <code>DEBUG=true</code>, <code>localhost</code> URLs, and export TypeScript startup guards.</p>
+        </div>
+        <a href="downloads/EnvSync-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">50-Service Monorepo Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Schema (`.env.example`) vs Target (`.env.production`)</h3>
+          <textarea id="esSchema" class="fs-input" rows="5" style="font-family:monospace;margin-top:8px;">PORT=8080
+API_BASE_URL=https://api.example.com
+DEBUG=false
+STRIPE_WEBHOOK_SECRET=changeme_required_secret
+REDIS_URL=redis://cache.internal:6379</textarea>
+          <textarea id="esTarget" class="fs-input" rows="5" style="font-family:monospace;margin-top:8px;">PORT=not_a_port
+API_BASE_URL=http://localhost:3000
+DEBUG=true
+STRIPE_WEBHOOK_SECRET=changeme</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Drift Alerts &amp; TypeScript Guard</h3>
+              <span id="esBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="esRunBtn" class="fs-btn fs-btn-primary">Audit Drift</button>
+              <button type="button" id="esCopyTsBtn" class="fs-btn fs-btn-secondary">Copy TS Guard</button>
+            </div>
+          </div>
+          <pre id="esOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:265px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditEnvDriftBrowser } from "./assets/envsync.js";
+
+    const sEl = document.getElementById("esSchema");
+    const tEl = document.getElementById("esTarget");
+    const badgeEl = document.getElementById("esBadge");
+    const outEl = document.getElementById("esOut");
+    let latest = null;
+
+    function run() {
+      latest = auditEnvDriftBrowser(sEl.value, tEl.value, "production");
+      badgeEl.textContent = `SCORE: ${latest.readinessScore}/100 · MISSING: ${latest.missingInTarget.length} · FINDINGS: ${latest.findings.length}`;
+      outEl.textContent = `${latest.markdownReport}\n\n--- TYPESCRIPT STARTUP GUARD ---\n${latest.typescriptGuard}`;
+    }
+
+    document.getElementById("esRunBtn").addEventListener("click", run);
+    document.getElementById("esCopyTsBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.typescriptGuard);
+      badgeEl.textContent = "COPIED TYPESCRIPT STARTUP GUARD!";
+    });
+    run();
+  </script>
+</body>
+</html>

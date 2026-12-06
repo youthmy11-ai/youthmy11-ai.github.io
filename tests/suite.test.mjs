@@ -284,6 +284,10 @@ import {
   auditRegexBrowser,
   isRegexBenchPro,
 } from "../assets/regexbench.js";
+import {
+  auditEnvDriftBrowser,
+  isEnvSyncPro,
+} from "../assets/envsync.js";
 import { matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -3762,6 +3766,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "jwt-alg-none-weak-secret-rfc8725-security-auditor-guide.html",
     "spf-10-dns-lookup-limit-dkim-dmarc-bimi-deliverability-guide.html",
     "redos-catastrophic-backtracking-regex-auditor-guide.html",
+    "dotenv-config-drift-missing-keys-kubernetes-configmap-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3770,7 +3775,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 26, "index.html #technical-guides must display exactly 26 guide cards");
+  assert.equal(railCards.length, 27, "index.html #technical-guides must display exactly 27 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4755,4 +4760,30 @@ test("RegexBench Web App #30 detects O(2^n) ReDoS backtracking bombs, rewrites i
   assert.equal(validateLicenseKeyFormat(rbKey), true);
   assert.equal(isRegexBenchPro(rbKey), true);
   assert.equal(isRegexBenchPro(""), false);
+});
+
+test("EnvSync Web App #31 catches missing prod keys, DEBUG=true & localhost leaks, generates TypeScript startup guards, and validates ES Pro keys", () => {
+  const bad = auditEnvDriftBrowser(
+    "PORT=8080\nAPI_URL=https://api.example.com\nDEBUG=false\nREDIS_URL=redis://cache:6379\n",
+    "PORT=abc\nAPI_URL=http://localhost:3000\nDEBUG=true\nSECRET=changeme\n",
+    "production"
+  );
+  assert.deepEqual(bad.missingInTarget, ["REDIS_URL"]);
+  const codes = new Set(bad.findings.map((f) => f.code));
+  assert.equal(codes.has("ENV_MISSING_REQUIRED_KEY"), true);
+  assert.equal(codes.has("ENV_PROD_DEBUG_ENABLED"), true);
+  assert.equal(codes.has("ENV_PROD_LOCALHOST_URL_LEAK"), true);
+
+  const good = auditEnvDriftBrowser(
+    "PORT=8080\nAPI_URL=https://api.example.com\nDEBUG=false\n",
+    "PORT=9000\nAPI_URL=https://prod.example.com\nDEBUG=false\n",
+    "production"
+  );
+  assert.equal(good.readinessScore, 100);
+  assert.match(good.typescriptGuard, /assertRequiredEnv/);
+
+  const esKey = generateLicenseKey("ES", "envsync-order-1");
+  assert.equal(validateLicenseKeyFormat(esKey), true);
+  assert.equal(isEnvSyncPro(esKey), true);
+  assert.equal(isEnvSyncPro(""), false);
 });
