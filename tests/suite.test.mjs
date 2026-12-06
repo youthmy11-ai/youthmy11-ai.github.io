@@ -558,6 +558,18 @@ import {
   auditLdapCodeBrowser,
   isLdapGuardPro,
 } from "../assets/ldapguard.js";
+import {
+  auditSmuggleCodeBrowser,
+  isSmuggleGuardPro,
+} from "../assets/smuggleguard.js";
+import {
+  auditSmtpCodeBrowser,
+  isSmtpGuardPro,
+} from "../assets/smtpguard.js";
+import {
+  auditWeb3CodeBrowser,
+  isWeb3GuardPro,
+} from "../assets/web3guard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -4191,6 +4203,9 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "totp-rfc6238-replay-pre-mfa-session-backup-code-guide.html",
     "clickjacking-csp-frame-ancestors-iframe-sandbox-escape-guide.html",
     "ldap-filter-injection-anonymous-bind-ldaps-security-guide.html",
+    "http-request-smuggling-cl-te-h2-desync-rfc9112-guide.html",
+    "smtp-header-injection-cwe93-recipient-bomb-reset-link-guide.html",
+    "eip-712-signature-replay-ecrecover-zero-siwe-nonce-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4199,7 +4214,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 94, "index.html #technical-guides must display exactly 94 guide cards");
+  assert.equal(railCards.length, 97, "index.html #technical-guides must display exactly 97 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5506,9 +5521,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 90);
-  assert.equal(roi.standaloneUsd, 1354);
-  assert.equal(roi.instantBundleSavingsUsd, 1319);
+  assert.equal(roi.suites, 93);
+  assert.equal(roi.standaloneUsd, 1399);
+  assert.equal(roi.instantBundleSavingsUsd, 1364);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6526,4 +6541,64 @@ test("LdapGuard Web App #97 (Landmark 90th Commercial Pro Suite, 52-Engine SARIF
   assert.equal(validateLicenseKeyFormat(ldKey), true);
   assert.equal(isLdapGuardPro(ldKey), true);
   assert.equal(isLdapGuardPro(""), false);
+});
+
+test("SmuggleGuard Web App #98 (Landmark 95th Technical SEO Guide) blocks proxy_http_version 1.0 downgrades, insecureHTTPParser & dual TE+CL smuggling, and validates SG Pro keys", () => {
+  const bad = auditSmuggleCodeBrowser(
+    'proxy_http_version 1.0;\nignore_invalid_headers off;\nconst s = http.createServer({ insecureHTTPParser: true, keepAliveTimeout: 120000 }, (req) => { if (req.headers["transfer-encoding"] === "chunked") {} });'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "SG_HTTP10_UPSTREAM_DOWNGRADE_DESYNC"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SG_LAX_HTTP_HEADER_PARSER_ENABLED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SG_NAIVE_TRANSFER_ENCODING_EXACT_MATCH_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SG_EXCESSIVE_UPSTREAM_KEEPALIVE_DESYNC_WINDOW"));
+
+  const good = auditSmuggleCodeBrowser(bad.hardenedSmuggle);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const sgKey = generateLicenseKey("SG", "smuggleguard-order-1");
+  assert.equal(validateLicenseKeyFormat(sgKey), true);
+  assert.equal(isSmuggleGuardPro(sgKey), true);
+  assert.equal(isSmuggleGuardPro(""), false);
+});
+
+test("SmtpGuard Web App #99 blocks CWE-93 CRLF Bcc header injection, req.body.to array spam bombs & reset-link click tracking, and validates EM Pro keys", () => {
+  const bad = auditSmtpCodeBrowser(
+    'const t = nodemailer.createTransport({ port: 25, tls: { rejectUnauthorized: false } });\nconst h = `Subject: Hi ${req.body.n}\\r\\nReply-To: ${req.body.r}`;\nt.sendMail({ to: req.body.to, trackingSettings: { clickTracking: { enable: true } } });'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "EM_CRLF_SMTP_HEADER_BCC_INJECTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "EM_UNVALIDATED_RECIPIENT_ARRAY_SPAM_AMPLIFICATION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "EM_INSECURE_PORT25_OR_DISABLED_SMTP_TLS_VERIFY"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "EM_AUTH_LINK_EXPOSED_TO_ESP_CLICK_TRACKING"));
+
+  const good = auditSmtpCodeBrowser(bad.hardenedSmtp);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const emKey = generateLicenseKey("EM", "smtpguard-order-1");
+  assert.equal(validateLicenseKeyFormat(emKey), true);
+  assert.equal(isSmtpGuardPro(emKey), true);
+  assert.equal(isSmtpGuardPro(""), false);
+});
+
+test("Web3Guard Historic Landmark Web App #100! (93 Pro Suites, 55-Engine SARIF v3.3 & $1,399 Bundle / Save $1,364) blocks raw ecrecover(0), cross-chain EIP-712 replays & unpinned SIWE nonces, and validates WC Pro keys", () => {
+  const bad = auditWeb3CodeBrowser(
+    'bytes32 d = keccak256(abi.encodePacked(r, a));\nrequire(ecrecover(d, v, r, s) == signer);\nconst domain = { name: "V", version: "1" };\nsiweMessage.verify({ signature: sig });'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "WC_RAW_ECRECOVER_MISSING_ZERO_ADDR_AND_S_BOUND"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "WC_EIP712_DOMAIN_MISSING_CHAINID_OR_CONTRACT"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "WC_SIWE_VERIFY_MISSING_PINNED_DOMAIN_OR_NONCE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "WC_SIGNED_PAYLOAD_MISSING_NONCE_OR_DEADLINE"));
+
+  const good = auditWeb3CodeBrowser(bad.hardenedWeb3);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const wcKey = generateLicenseKey("WC", "web3guard-order-1");
+  assert.equal(validateLicenseKeyFormat(wcKey), true);
+  assert.equal(isWeb3GuardPro(wcKey), true);
+  assert.equal(isWeb3GuardPro(""), false);
 });

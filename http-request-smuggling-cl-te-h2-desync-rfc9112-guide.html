@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTTP Request Smuggling (CL.TE / H2.CL Desync) &amp; RFC 9112 Guide (2026) — SmuggleGuard</title>
+  <meta name="description" content="Prevent HTTP Request Smuggling (CWE-444): eliminate proxy_http_version 1.0 upstream downgrades, disable insecureHTTPParser, enforce ALB drop_invalid_header_fields &amp; reject dual TE+CL.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/http-request-smuggling-cl-te-h2-desync-rfc9112-guide.html">
+  <meta property="og:title" content="HTTP Request Smuggling (CL.TE / H2.CL Desync) & RFC 9112 Guide">
+  <meta property="og:description" content="Audit reverse-proxy & Node.js HTTP framing 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/http-request-smuggling-cl-te-h2-desync-rfc9112-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SmuggleGuard & HTTP Request Smuggling (CL.TE / H2.CL), Desync & Parser Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/http-request-smuggling-cl-te-h2-desync-rfc9112-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Stopping CL.TE and H2.CL HTTP Request Smuggling Across Nginx, ALB & Node.js Connection Pools",
+        "url": "https://youthmy11-ai.github.io/http-request-smuggling-cl-te-h2-desync-rfc9112-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does RFC 9112 §6.3 prevent CL.TE and TE.CL HTTP Request Smuggling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RFC 9112 Section 6.3 mandates that an HTTP/1.1 recipient MUST treat any message containing both a Transfer-Encoding header field and a Content-Length header field as an error, rejecting it with 400 Bad Request and closing the upstream connection."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>SmuggleGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="smuggleguard.html">Open SmuggleGuard Web →</a>
+        <a href="downloads/SmuggleGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">LANDMARK 95TH GUIDE · CWE-444 HTTP SMUGGLING · CL.TE / H2.CL · RFC 9112</span>
+      <h1 style="margin-top:10px;">Preventing `CL.TE`, `TE.CL` &amp; `H2.CL` HTTP Request Smuggling Desyncs</h1>
+      <p class="fs-lead">Enforce `proxy_http_version 1.1` (or end-to-end HTTP/2), keep `insecureHTTPParser: false` + `ignore_invalid_headers on`, and reject dual `Transfer-Encoding` + `Content-Length` headers with `Connection: close`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 HTTP Framing Guardrails Enforced by SmuggleGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Upstream HTTP/1.0 Downgrade Blocker</strong>: Flags `proxy_http_version 1.0` connection-pool desyncs.</li>
+          <li><strong>Strict Header Parser Enforcement</strong>: Rejects `insecureHTTPParser: true`, `ignore_invalid_headers off` &amp; `underscores_in_headers on`.</li>
+          <li><strong>RFC 9112 §6.3 Dual-Header Gate</strong>: Replaces naive `=== "chunked"` checks with `uniqueHeaders` + `Connection: close`.</li>
+          <li><strong>Bounded Socket Reuse</strong>: Tightens `keepAliveTimeout` (`5000ms`), `headersTimeout` &amp; `requestTimeout`.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="smuggleguard.html" class="fs-btn fs-btn-primary">Audit HTTP Framing in Browser →</a>
+          <a href="downloads/SmuggleGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

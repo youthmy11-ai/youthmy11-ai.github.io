@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMTP Header Injection (CWE-93), Recipient-Array Bombs &amp; Reset-Link Tracking Guide (2026) — SmtpGuard</title>
+  <meta name="description" content="Harden Transactional Mailers (Nodemailer, SendGrid, AWS SES, smtplib): block CWE-93 CRLF Bcc header injection, reject req.body.to recipient arrays, enforce SMTPS :465 &amp; disable click tracking on auth links.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/smtp-header-injection-cwe93-recipient-bomb-reset-link-guide.html">
+  <meta property="og:title" content="SMTP Header Injection (CWE-93), Recipient-Array Bombs & Reset-Link Tracking Guide">
+  <meta property="og:description" content="Audit transactional email & password-reset mailers 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/smtp-header-injection-cwe93-recipient-bomb-reset-link-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SmtpGuard & SMTP Header-Injection (CWE-93), Recipient-Bomb & Reset-Link Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/smtp-header-injection-cwe93-recipient-bomb-reset-link-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Stopping CWE-93 CRLF Bcc Header Injection, Nodemailer Array Bombs & Magic-Link Click-Tracking Leaks",
+        "url": "https://youthmy11-ai.github.io/smtp-header-injection-cwe93-recipient-bomb-reset-link-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why must clickTracking be disabled on password-reset and magic-link emails?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When click-tracking is enabled, ESPs rewrite your secret one-time reset URL through third-party redirect domains—exposing tokens in external logs and triggering enterprise mail-scanner link pre-fetches that burn one-time tokens before the user clicks."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>SmtpGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="smtpguard.html">Open SmtpGuard Web →</a>
+        <a href="downloads/SmtpGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #96 · CWE-93 SMTP HEADER INJECTION · RECIPIENT BOMB · SMTPS :465</span>
+      <h1 style="margin-top:10px;">Hardening Transactional Mailers Against `Bcc:` Injection, Array Spam &amp; Link Leaks</h1>
+      <p class="fs-lead">Scrub `\r\n` bytes from every header field, enforce scalar single-recipient schemas (`z.string().email()`), connect over SMTPS `:465` TLS 1.3, and disable `clickTracking` on auth flows.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Transactional Email Controls Enforced by SmtpGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>CWE-93 CRLF `Bcc:` Blocker</strong>: Flags unescaped `Subject` / `Reply-To` header interpolation.</li>
+          <li><strong>Scalar Recipient Enforcement</strong>: Blocks `to: req.body.to` / `bcc` array spam-cannon amplification.</li>
+          <li><strong>SMTPS `:465` TLS Verification</strong>: Rejects cleartext port `25` and `rejectUnauthorized: false`.</li>
+          <li><strong>Auth-Token Link Protection</strong>: Flags `clickTracking: { enable: true }` on reset/magic-link mailers.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="smtpguard.html" class="fs-btn fs-btn-primary">Audit Mailer Code in Browser →</a>
+          <a href="downloads/SmtpGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
