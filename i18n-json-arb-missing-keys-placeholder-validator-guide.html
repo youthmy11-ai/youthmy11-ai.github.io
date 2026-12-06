@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>i18n JSON, Flutter ARB &amp; Chrome MV3 Placeholder Validation Guide (2026) — LocaleSync</title>
+  <meta name="description" content="Stop mistranslated {userName}, {{count}}, %s and $1 variables from crashing Next.js, React, Flutter and Chrome MV3 apps. Offline i18n CI/CD checklist.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/i18n-json-arb-missing-keys-placeholder-validator-guide.html">
+  <meta property="og:title" content="i18n Missing-Key & Placeholder Crash Prevention Guide">
+  <meta property="og:description" content="Audit nested JSON, Flutter .arb, Chrome MV3 messages.json & Gettext .po catalogs locally before release.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/i18n-json-arb-missing-keys-placeholder-validator-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LocaleSync & i18n Missing-Key Auditor Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/i18n-json-arb-missing-keys-placeholder-validator-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Preventing i18n Interpolation Crashes & Missing Keys Across Next.js JSON, Flutter ARB, and Chrome MV3",
+        "url": "https://youthmy11-ai.github.io/i18n-json-arb-missing-keys-placeholder-validator-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do translated interpolation variables like {tenNguoiDung} crash next-intl or Flutter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ICU MessageFormat and typed Dart/TypeScript formatters expect the exact variable identifier ({userName}) passed by application code. When human or LLM translators localize the variable name inside braces, formatting throws a runtime MissingValueError or renders raw broken tokens."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should Flutter @metadata keys in .arb files be handled during missing-key diffing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Flutter Application Resource Bundles (.arb), @@locale and @key objects hold developer context only and are optional in target locales. LocaleSync ignores @-prefixed metadata keys automatically so coverage percentages remain 100% accurate."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>LocaleSync Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="localesync.html">Open LocaleSync Web →</a>
+        <a href="downloads/LocaleSync-Studio-v1.0.0.zip">Desktop CI Gate ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">LOCALIZATION QA PLAYBOOK · ZERO RUNTIME CRASHES</span>
+      <h1 style="margin-top:10px;">Auditing i18n Missing Keys &amp; Broken Placeholders Offline</h1>
+      <p class="fs-lead">Validate every target language catalog against <code>en.json</code> locally without uploading unreleased product copy to cloud TMS subscriptions.</p>
+
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Localization Bugs Caught Before Release</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Broken Placeholders (<code>CRITICAL</code>)</strong>: Catches translated variable names (<code>{userName} -&gt; {usuario}</code>), dropped <code>%d</code>/<code>$1</code> tokens, and mismatched JSX tags (<code>&lt;0&gt;...&lt;/0&gt;</code>).</li>
+          <li><strong>Missing &amp; Empty Keys (<code>HIGH</code>)</strong>: Generates an auto-synced target JSON with <code>[TODO]</code> markers plus a UTF-8 Translator Handoff <code>.csv</code> sheet.</li>
+          <li><strong>Untranslated English Leaks &amp; Button Overflow (<code>WARN</code>)</strong>: Flags verbatim English fallbacks and <code>&gt;1.65x</code> text expansion on compact mobile CTAs.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="localesync.html" class="fs-btn fs-btn-primary">Audit Locale Files in Browser →</a>
+          <a href="downloads/LocaleSync-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 50-Locale Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

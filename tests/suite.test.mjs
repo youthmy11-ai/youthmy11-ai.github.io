@@ -240,6 +240,11 @@ import {
   diffApiContractsBrowser,
   isSpecDiffPro,
 } from "../assets/specdiff.js";
+import {
+  auditLocalePairBrowser,
+  extractLocalePlaceholders,
+  isLocaleSyncPro,
+} from "../assets/localesync.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -1287,6 +1292,8 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "cron-expression-systemd-timer-github-actions-generator-guide.html", url: "https://youthmy11-ai.github.io/cron-expression-systemd-timer-github-actions-generator-guide.html", category: "DeveloperApplication" },
     { file: "specdiff.html", url: "https://youthmy11-ai.github.io/specdiff.html", category: "DeveloperApplication" },
     { file: "openapi-breaking-change-diff-api-versioning-guide.html", url: "https://youthmy11-ai.github.io/openapi-breaking-change-diff-api-versioning-guide.html", category: "DeveloperApplication" },
+    { file: "localesync.html", url: "https://youthmy11-ai.github.io/localesync.html", category: "DeveloperApplication" },
+    { file: "i18n-json-arb-missing-keys-placeholder-validator-guide.html", url: "https://youthmy11-ai.github.io/i18n-json-arb-missing-keys-placeholder-validator-guide.html", category: "DeveloperApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3696,6 +3703,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "sanitize-chrome-har-file-remove-cookies-tokens-guide.html",
     "cron-expression-systemd-timer-github-actions-generator-guide.html",
     "openapi-breaking-change-diff-api-versioning-guide.html",
+    "i18n-json-arb-missing-keys-placeholder-validator-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3704,7 +3712,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 17, "index.html #technical-guides must display exactly 17 guide cards");
+  assert.equal(railCards.length, 18, "index.html #technical-guides must display exactly 18 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4451,4 +4459,32 @@ test("SpecDiff Web App #21 detects OpenAPI & JSON breaking changes, computes MAJ
   assert.equal(validateLicenseKeyFormat(sdKey), true);
   assert.equal(isSpecDiffPro(sdKey), true);
   assert.equal(isSpecDiffPro(""), false);
+});
+
+test("LocaleSync Web App #22 audits JSON/ARB/MV3/PO catalogs, catches broken placeholders, syncs keys, and validates LS Pro keys", () => {
+  assert.deepEqual(extractLocalePlaceholders("Hi {user}, {{count}} items for $1 (%d)"), ["$1", "%d", "{user}", "{{count}}"]);
+
+  const audit = auditLocalePairBrowser(
+    { nav: { save: "Save", pricing: "Pricing" }, msg: { hi: "Welcome {userName}!" } },
+    { nav: { save: "Luu toan bo thay doi vao co so du lieu ngay" }, msg: { hi: "Chao {tenNguoiDung}!" }, old: "x" }
+  );
+  assert.equal(audit.format, "nested-json");
+  assert.deepEqual(audit.missingKeys, ["nav.pricing"]);
+  assert.deepEqual(audit.brokenPlaceholderKeys, ["msg.hi"]);
+  assert.deepEqual(audit.overflowKeys, ["nav.save"]);
+  assert.deepEqual(audit.orphanKeys, ["old"]);
+  assert.match(audit.syncedJson, /\[TODO\] Pricing/);
+  assert.match(audit.translatorCsv, /BROKEN_PLACEHOLDER/);
+
+  const arbAudit = auditLocalePairBrowser(
+    { "@@locale": "en", title: "Hello {x}", "@title": { description: "Meta" } },
+    { "@@locale": "es", title: "Hola {x}" }
+  );
+  assert.equal(arbAudit.format, "flutter-arb");
+  assert.equal(arbAudit.healthScore, 100);
+
+  const lsKey = generateLicenseKey("LS", "localesync-order-1");
+  assert.equal(validateLicenseKeyFormat(lsKey), true);
+  assert.equal(isLocaleSyncPro(lsKey), true);
+  assert.equal(isLocaleSyncPro(""), false);
 });

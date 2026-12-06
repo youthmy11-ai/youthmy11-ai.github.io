@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocaleSync i18n JSON, Flutter ARB &amp; Chrome MV3 Auditor — Missing Keys &amp; Placeholder Checker</title>
+  <meta name="description" content="Audit Next.js/React i18n JSON, Flutter .arb, Chrome MV3 messages.json & Gettext .po files 100% locally. Catch broken {var}/%s/$1 placeholders, missing keys & export translator CSVs.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/localesync.html">
+  <meta property="og:title" content="LocaleSync i18n Missing-Key & Placeholder Auditor Studio">
+  <meta property="og:description" content="Prevent broken {userName} & %s translation crashes offline across JSON, Flutter .arb, Chrome MV3 & .po files.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/localesync.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LocaleSync & i18n Missing-Key Auditor Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/localesync.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>LocaleSync</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="i18n-json-arb-missing-keys-placeholder-validator-guide.html">i18n Audit Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/LocaleSync-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #22 · JSON / FLUTTER .ARB / CHROME MV3 / GETTEXT .PO</span>
+          <h1>LocaleSync &amp; i18n Missing-Key Studio</h1>
+          <p>Compare base vs target translation catalogs 100% in browser memory to block runtime-crashing <code>{userName}</code> / <code>{{count}}</code> / <code>%d</code> / <code>$1</code> placeholder errors, fill missing keys, and export Translator Handoff CSVs.</p>
+        </div>
+        <a href="downloads/LocaleSync-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">50-Locale Desktop CLI/GUI (Free ZIP) ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Base Catalog (<code>en.json</code> / <code>.arb</code> / <code>.po</code>)</h3>
+          <textarea id="lsSrc" class="fs-input" rows="10" style="font-family:monospace;margin-top:8px;">{
+  "nav": { "home": "Home", "pricing": "Pricing", "saveBtn": "Save" },
+  "checkout": {
+    "greeting": "Welcome back, {userName}!",
+    "items": "You selected {{count}} tools for $1",
+    "cta": "Complete secure checkout"
+  }
+}</textarea>
+        </div>
+        <div class="cb-panel">
+          <h3>2. Target Catalog (<code>vi.json</code> / <code>es.json</code> / <code>.arb</code> / <code>.po</code>)</h3>
+          <textarea id="lsTgt" class="fs-input" rows="10" style="font-family:monospace;margin-top:8px;">{
+  "nav": {
+    "home": "Trang chu",
+    "saveBtn": "Luu tat ca thay doi vao he thong ngay"
+  },
+  "checkout": {
+    "greeting": "Chao mung tro lai, {tenNguoiDung}!",
+    "items": "Ban da chon {{count}} cong cu voi gia $1",
+    "cta": "Complete secure checkout"
+  }
+}</textarea>
+        </div>
+      </div>
+
+      <div class="cb-panel" style="margin-top:18px;">
+        <div class="cb-panel-head">
+          <div>
+            <h3>3. Localization Health Verdict, Auto-Synced JSON &amp; Translator CSV</h3>
+            <span id="lsBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+          </div>
+          <div class="fs-card-actions">
+            <button type="button" id="lsRunBtn" class="fs-btn fs-btn-primary">Audit Locale Pair</button>
+            <button type="button" id="lsSyncBtn" class="fs-btn fs-btn-secondary">Copy Synced JSON</button>
+            <button type="button" id="lsCsvBtn" class="fs-btn fs-btn-secondary">Download Translator .CSV</button>
+          </div>
+        </div>
+        <pre id="lsOut" style="background:#0b1222;padding:14px;border-radius:10px;overflow:auto;margin-top:12px;font-size:13px;"></pre>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditLocalePairBrowser } from "./assets/localesync.js";
+
+    const srcEl = document.getElementById("lsSrc");
+    const tgtEl = document.getElementById("lsTgt");
+    const badgeEl = document.getElementById("lsBadge");
+    const outEl = document.getElementById("lsOut");
+    let latest = null;
+
+    function run() {
+      try {
+        latest = auditLocalePairBrowser(srcEl.value, tgtEl.value);
+        badgeEl.textContent = `HEALTH: ${latest.healthScore}/100 · COVERAGE: ${latest.coveragePct}% · BROKEN PLACEHOLDERS: ${latest.brokenPlaceholderKeys.length}`;
+        outEl.textContent = `${latest.markdownReport}\n\n--- AUTO-SYNCED TARGET JSON ---\n${latest.syncedJson}`;
+      } catch (err) {
+        badgeEl.textContent = `PARSE ERROR · ${err.message || err}`;
+      }
+    }
+
+    document.getElementById("lsRunBtn").addEventListener("click", run);
+    document.getElementById("lsSyncBtn").addEventListener("click", () => {
+      if (!latest) run();
+      if (latest) {
+        navigator.clipboard.writeText(latest.syncedJson);
+        badgeEl.textContent = "COPIED AUTO-SYNCED TARGET JSON!";
+      }
+    });
+    document.getElementById("lsCsvBtn").addEventListener("click", () => {
+      if (!latest) run();
+      if (!latest) return;
+      const blob = new Blob([latest.translatorCsv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "localesync-translator-handoff.csv";
+      a.click();
+    });
+    run();
+  </script>
+</body>
+</html>
