@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#08071a">
+  <title>Royal Mancala (Kalah 6-Pit) Extra-Turn Alpha-Beta AI Arena 60fps | Lucci Digital Studio</title>
+  <meta name="description" content="Play 60fps Mancala / Kalah against an offline Alpha-Beta tactical AI that chains extra-turn sows and opposite-pit captures with WebAudio stone chimes.">
+  <meta property="og:title" content="Royal Mancala (Kalah) Strategy AI Arena (60fps)">
+  <meta property="og:description" content="Zero-install Kalah / Mancala ancient board strategy showcase with extra-turn chaining AI and WebAudio chimes.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/mancala-kalah-alpha-beta-60fps.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1b163d; --ink:#f5f3ff; --muted:#b5add9; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#31285f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 65%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .layout { display:grid; grid-template-columns:1fr 340px; gap:20px; margin:20px 0 36px; align-items:start; }
+    @media (max-width:900px) { .layout { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; }
+    canvas { width:100%; max-width:680px; aspect-ratio:2.2/1; display:block; margin:0 auto; border-radius:16px; background:#0b0921; border:2px solid #3d317a; cursor:pointer; touch-action:manipulation; }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px; }
+    .btn, select { padding:9px 13px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Royal Mancala (Kalah) AI Arena</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+        <a href="./ancient-strategy-ai-arena.html">♟️ Ancient Strategy</a>
+        <a href="./reversi-othello-minimax-arena-60fps.html">🟢 Reversi 8×8</a>
+        <a href="./lucci-600-sexcentenary-monument.html">🏛️ 660+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+          <strong id="hudTxt" style="color:var(--mint)">Your Turn · Tap any bottom emerald pit (1–6) to sow!</strong>
+          <span style="font-size:13px;color:var(--muted)">Store — You: <strong id="youSt" style="color:#3fe0b5">0</strong> · AI: <strong id="aiSt" style="color:#ffc861">0</strong></span>
+        </div>
+
+        <canvas id="kalah" width="680" height="310" aria-label="Mancala Board"></canvas>
+
+        <div class="controls">
+          <select id="seedSel" aria-label="Starting Stones">
+            <option value="4" selected>Kalah(6,4) — 4 Stones / Pit (Fast Tactical)</option>
+            <option value="6">Kalah(6,6) — 6 Stones / Pit (Deep Classic)</option>
+          </select>
+          <button class="btn" id="hintBtn" type="button">💡 Suggest Pit</button>
+          <button class="btn" id="newBtn" type="button">🔄 New Match</button>
+        </div>
+      </section>
+
+      <aside class="box">
+        <h1 style="margin:0 0 8px;font-size:20px">Extra-Turn Chaining Alpha-Beta</h1>
+        <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted)">Standard Kalah rules solved for optimal play:</p>
+        <ul style="margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:13.5px">
+          <li><strong>Free Extra Turn:</strong> Landing your last stone inside your right-hand Store grants an immediate bonus turn!</li>
+          <li><strong>Opposite Capture:</strong> Landing your last stone in an empty pit on your side captures both it and all stones in the opposite AI pit!</li>
+          <li><strong>End Sweep:</strong> When either side empties, remaining stones sweep into their owner's Store.</li>
+        </ul>
+        <div style="padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--border)">
+          <strong style="display:block;margin-bottom:6px;color:var(--mint)">🤝 Indie Android 14-Day Test Swap</strong>
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted)">Grab a free 1-Tap Google Play Promo Pass for <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>) and we test your app for all 14+ days!</p>
+          <a class="btn btn-mint" style="width:100%;display:inline-flex;justify-content:center" href="/vela-playtest/">🎟️ Join Vela 1-Tap Closed Beta</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Zero-Permission Strategy Showcase</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub Open-Source</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    // Indices: 0..5 Human pits (bottom L->R), 6 Human Store (right), 7..12 AI pits (top R->L), 13 AI Store (left)
+    const cv = document.getElementById('kalah');
+    const ctx = cv.getContext('2d');
+    const hud = document.getElementById('hudTxt');
+    const youSt = document.getElementById('youSt');
+    const aiSt = document.getElementById('aiSt');
+    const seedSel = document.getElementById('seedSel');
+
+    let pits = [], turn = 0, over = false, hintPit = -1, ac = null; // turn: 0 human, 1 ai
+
+    function chime(f) {
+      try {
+        if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state === 'suspended') ac.resume();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.06, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.08);
+        o.connect(g); g.connect(ac.destination);
+        o.start(); o.stop(ac.currentTime + 0.08);
+      } catch (_) {}
+    }
+
+    function reset() {
+      const k = Number(seedSel.value) || 4;
+      pits = [k,k,k,k,k,k, 0, k,k,k,k,k,k, 0];
+      turn = 0; over = false; hintPit = -1;
+      syncHud('Your Turn · Tap any bottom emerald pit (1–6)!');
+      draw();
+    }
+
+    function applySow(b, moveIdx, player) {
+      const nb = b.slice();
+      let stones = nb[moveIdx];
+      nb[moveIdx] = 0;
+      let idx = moveIdx;
+      const skipStore = player === 0 ? 13 : 6;
+      const myStore = player === 0 ? 6 : 13;
+
+      while (stones > 0) {
+        idx = (idx + 1) % 14;
+        if (idx === skipStore) continue;
+        nb[idx]++;
+        stones--;
+      }
+
+      if (player === 0 && idx >= 0 && idx <= 5 && nb[idx] === 1 && nb[12 - idx] > 0) {
+        nb[6] += nb[12 - idx] + 1;
+        nb[12 - idx] = 0;
+        nb[idx] = 0;
+      } else if (player === 1 && idx >= 7 && idx <= 12 && nb[idx] === 1 && nb[12 - idx] > 0) {
+        nb[13] += nb[12 - idx] + 1;
+        nb[12 - idx] = 0;
+        nb[idx] = 0;
+      }
+
+      const hSum = nb.slice(0, 6).reduce((a, x) => a + x, 0);
+      const aSum = nb.slice(7, 13).reduce((a, x) => a + x, 0);
+      let ended = false;
+      if (hSum === 0 || aSum === 0) {
+        nb[6] += hSum;
+        nb[13] += aSum;
+        for (let i = 0; i < 6; i++) { nb[i] = 0; nb[7 + i] = 0; }
+        ended = true;
+      }
+      const extra = !ended && idx === myStore;
+      return { nb, nextPlayer: extra ? player : 1 - player, ended, extra };
+    }
+
+    function alphabeta(b, depth, alpha, beta, cur, pov) {
+      const start = cur === 0 ? 0 : 7;
+      const moves = [];
+      for (let i = start; i < start + 6; i++) if (b[i] > 0) moves.push(i);
+      if (depth === 0 || !moves.length) {
+        const diff = (b[13] - b[6]) * 10 + (b.slice(7,13).reduce((a,x)=>a+x,0) - b.slice(0,6).reduce((a,x)=>a+x,0));
+        return pov === 1 ? diff : -diff;
+      }
+      if (cur === pov) {
+        let best = -1e9;
+        for (const m of moves) {
+          const { nb, nextPlayer, ended } = applySow(b, m, cur);
+          const sc = ended ? ((pov === 1 ? nb[13] - nb[6] : nb[6] - nb[13]) * 100) : alphabeta(nb, depth - 1, alpha, beta, nextPlayer, pov);
+          if (sc > best) best = sc;
+          if (best > alpha) alpha = best;
+          if (beta <= alpha) break;
+        }
+        return best;
+      } else {
+        let best = 1e9;
+        for (const m of moves) {
+          const { nb, nextPlayer, ended } = applySow(b, m, cur);
+          const sc = ended ? ((pov === 1 ? nb[13] - nb[6] : nb[6] - nb[13]) * 100) : alphabeta(nb, depth - 1, alpha, beta, nextPlayer, pov);
+          if (sc < best) best = sc;
+          if (best < beta) beta = best;
+          if (beta <= alpha) break;
+        }
+        return best;
+      }
+    }
+
+    function bestMove(b, player) {
+      const start = player === 0 ? 0 : 7;
+      let bestM = -1, bestSc = -1e9;
+      for (let i = start; i < start + 6; i++) {
+        if (!b[i]) continue;
+        const { nb, nextPlayer, ended } = applySow(b, i, player);
+        const sc = ended ? ((player === 1 ? nb[13] - nb[6] : nb[6] - nb[13]) * 100) : alphabeta(nb, 6, -1e9, 1e9, nextPlayer, player);
+        if (sc > bestSc) { bestSc = sc; bestM = i; }
+      }
+      return bestM;
+    }
+
+    function syncHud(msg) {
+      youSt.textContent = String(pits[6]);
+      aiSt.textContent = String(pits[13]);
+      if (over) {
+        hud.style.color = '#ffc861';
+        hud.textContent = pits[6] > pits[13] ? `🏆 Victory! You won ${pits[6]}–${pits[13]}!` : (pits[13] > pits[6] ? `Solar AI won ${pits[13]}–${pits[6]} · Rematch?` : `Draw ${pits[6]}–${pits[13]}!`);
+      } else if (msg) {
+        hud.style.color = turn === 0 ? '#3fe0b5' : '#ffc861';
+        hud.textContent = msg;
+      }
+    }
+
+    function runAi() {
+      if (over || turn !== 1) return;
+      const m = bestMove(pits, 1);
+      if (m < 0) return;
+      const res = applySow(pits, m, 1);
+      pits = res.nb;
+      over = res.ended;
+      turn = res.nextPlayer;
+      chime(390);
+      draw();
+      if (over) { syncHud(); return; }
+      if (turn === 1) {
+        syncHud('⚡ Solar AI landed in Store — AI Bonus Turn!');
+        setTimeout(runAi, 520);
+      } else {
+        syncHud('Your Turn · Tap any bottom emerald pit (1–6)!');
+      }
+    }
+
+    function pitRects() {
+      const W = cv.width, H = cv.height;
+      const rects = [];
+      const storeW = 82, padX = 20, gap = 10;
+      const midW = W - padX * 2 - storeW * 2 - gap * 2;
+      const pw = (midW - gap * 5) / 6;
+      for (let i = 0; i < 6; i++) {
+        rects[i] = { x: padX + storeW + gap + i * (pw + gap), y: H - 128, w: pw, h: 102 };
+      }
+      rects[6] = { x: W - padX - storeW, y: 26, w: storeW, h: H - 52 };
+      for (let i = 0; i < 6; i++) {
+        rects[7 + i] = { x: padX + storeW + gap + (5 - i) * (pw + gap), y: 26, w: pw, h: 102 };
+      }
+      rects[13] = { x: padX, y: 26, w: storeW, h: H - 52 };
+      return rects;
+    }
+
+    function draw() {
+      const W = cv.width, H = cv.height;
+      ctx.fillStyle = '#0b0921';
+      ctx.fillRect(0, 0, W, H);
+      const rects = pitRects();
+
+      rects.forEach((r, idx) => {
+        const isHuman = idx <= 6;
+        ctx.fillStyle = (idx === 6 || idx === 13) ? '#18133d' : '#151133';
+        ctx.strokeStyle = (hintPit === idx) ? '#ffc861' : (isHuman ? '#3fe0b5' : 'rgba(255,200,97,0.55)');
+        ctx.lineWidth = (hintPit === idx) ? 3.5 : 1.8;
+        ctx.beginPath();
+        ctx.roundRect(r.x, r.y, r.w, r.h, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = isHuman ? '#8efce0' : '#ffd88a';
+        ctx.font = `900 ${(idx === 6 || idx === 13) ? 34 : 28}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(pits[idx]), r.x + r.w / 2, r.y + r.h / 2);
+
+        if (idx <= 5) {
+          ctx.fillStyle = 'rgba(255,255,255,0.45)';
+          ctx.font = '700 11px system-ui, sans-serif';
+          ctx.fillText(`Pit ${idx + 1}`, r.x + r.w / 2, r.y + r.h - 14);
+        }
+      });
+    }
+
+    cv.addEventListener('click', (e) => {
+      if (over || turn !== 0) return;
+      const br = cv.getBoundingClientRect();
+      const px = ((e.clientX - br.left) / br.width) * cv.width;
+      const py = ((e.clientY - br.top) / br.height) * cv.height;
+      const rects = pitRects();
+      for (let i = 0; i <= 5; i++) {
+        const r = rects[i];
+        if (px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h && pits[i] > 0) {
+          hintPit = -1;
+          const res = applySow(pits, i, 0);
+          pits = res.nb;
+          over = res.ended;
+          turn = res.nextPlayer;
+          chime(res.extra ? 700 : 520);
+          draw();
+          if (over) { syncHud(); return; }
+          if (turn === 0) {
+            syncHud('🌟 Bonus Turn! Last stone landed in your Store — Sow again!');
+          } else {
+            syncHud('Solar AI computing extra-turn tree...');
+            setTimeout(runAi, 480);
+          }
+          break;
+        }
+      }
+    });
+
+    document.getElementById('hintBtn').addEventListener('click', () => {
+      if (over || turn !== 0) return;
+      hintPit = bestMove(pits, 0);
+      chime(660);
+      draw();
+    });
+    document.getElementById('newBtn').addEventListener('click', reset);
+    seedSel.addEventListener('change', reset);
+
+    reset();
+  })();
+  </script>
+</body>
+</html>

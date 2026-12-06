@@ -6,7 +6,7 @@
   <link rel="manifest" href="/android-studio/manifest.webmanifest">
   <meta name="theme-color" content="#7c5cff">
   <title>Lucci Digital Studio — Indie Android Games &amp; Offline Utilities</title>
-  <meta name="description" content="Explore 667 privacy-first offline Android games and utilities by Lucci Digital Studio. Join the free Vela Mini Games Google Play closed beta with 1-tap invite redemption.">
+  <meta name="description" content="Explore 675 privacy-first offline Android games and utilities by Lucci Digital Studio. Join the free Vela Mini Games Google Play closed beta with 1-tap invite redemption.">
   <style>
     :root { --bg:#0e0b1e; --panel:#181331; --card:#1f193d; --ink:#f6f4ff; --muted:#b5add4; --accent:#8b6dff; --mint:#3fe0b5; --border:#32295e; }
     * { box-sizing:border-box; }
@@ -59,8 +59,9 @@
       </a>
       <nav class="nav">
         <a href="/vela-playtest/">Vela Closed Beta</a>
-        <a href="#catalog">667 Apps &amp; Games</a>
+        <a href="#catalog">675 Apps &amp; Games</a>
         <a href="./dev-tools.html">Open-Source CLI Suite</a>
+        <a href="./jetpack-appsearch-bm25-vector-studio.html">🔎 AppSearch BM25</a>
         <a href="./compose-material3-adaptive-panes-studio.html">📖 Adaptive Panes 16</a>
         <a href="./android-wifi-aware-nan-rtt-studio.html">📶 Wi-Fi Aware & RTT</a>
         <a href="./cli-400-quad-century-megapack.html">🏆🧰 400-CLI MONUMENT!</a>
@@ -177,6 +178,9 @@
         <a href="./snake-synth-grid-hamiltonian-60fps.html">🐍 Cyber-Snake BFS AI</a>
         <a href="./2048-fibonacci-merge-synth-60fps.html">🔢 2048 &amp; Fibonacci AI</a>
         <a href="./google-play-aab-versioncode-track-calculator.html">🧮 Play versionCode Calc</a>
+        <a href="./sliding-15-ida-manhattan-arena-60fps.html">🟦 15 &amp; 24-Puzzle IDA*</a>
+        <a href="./android-workmanager-periodic-constraints-builder.html">⏱️ WorkManager 2.10</a>
+        <a href="./mancala-kalah-alpha-beta-60fps.html">🏺 Royal Mancala AI</a>
         <a href="./play-preflight-bench.html">Play Preflight Bench</a>
         <a href="./board-ai-arena.html">Board AI Arena</a>
         <a href="./cli-playground.html">CLI Playground</a>
@@ -219,12 +223,12 @@
 
     <div class="section-title" id="catalog">
       <div>
-        <h2>667 Native Android Products + 410 MIT Google Play CLIs (MATERIAL 3 ADAPTIVE PANES & FOLDABLES)</h2>
+        <h2>675 Native Android Products + 415 MIT Google Play CLIs (JETPACK APPSEARCH & ON-DEVICE BM25)</h2>
         <p>Built, verified on Android 8 (API 26) through Android 16 (API 36), and backed by transparent privacy disclosures.</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-        <input id="studio-search" type="search" placeholder="🔍 Search 667 apps (e.g. SQLite, Chess, QR, PCM...)" aria-label="Search 60 Android apps" style="padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#15102c;color:#fff;min-width:250px;font-size:13px">
-        <button type="button" class="btn-ghost" data-cat="all" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">All (667)</button>
+        <input id="studio-search" type="search" placeholder="🔍 Search 675 apps (e.g. SQLite, Chess, QR, PCM...)" aria-label="Search 60 Android apps" style="padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#15102c;color:#fff;min-width:250px;font-size:13px">
+        <button type="button" class="btn-ghost" data-cat="all" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">All (675)</button>
         <button type="button" class="btn-ghost" data-cat="arcade" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Arcade</button>
         <button type="button" class="btn-ghost" data-cat="puzzle" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Puzzle &amp; AI</button>
         <button type="button" class="btn-ghost" data-cat="dev" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Dev &amp; Security</button>
@@ -8893,6 +8897,110 @@
           <a href="/android-studio/compose-material3-adaptive-panes-studio.html">🏛️ Open Wave Studio</a>
           <a href="./apps/adapt667deck.html">Details</a>
           <a href="/privacy/adapt667deck/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="chompgame">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">m×n Poset Strategy Puzzle</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Chomp Poison Bar AI</h3>
+          <p>Deterministic Lucci Chomp Poison Bar AI offline board strategy with instant hints and zero ads.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/puzzle-lab.html">▶ Play Strategy Lab</a>
+          <a href="./apps/chompgame.html">Details</a>
+          <a href="/privacy/chompgame/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="bm25scorer">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">`k1 = 1.2, b = 0.75`</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Okapi BM25 Rank Lab</h3>
+          <p>Air-gapped Lucci Okapi BM25 Rank Lab engineering calculator &amp; preflight inspector for Android 16.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/jetpack-appsearch-bm25-vector-studio.html">🛠 Open Wave Studio</a>
+          <a href="./apps/bm25scorer.html">Details</a>
+          <a href="/privacy/bm25scorer/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="indexbeam60">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">60fps Prefix-Tree Token Catcher Arcade</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Lexicon Stream 60fps</h3>
+          <p>Locked 60fps Lucci Lexicon Stream 60fps reflex arcade with synthesized audio and zero tracking.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/merry-glimpollen-arcade.html">🌸 Play 60fps Web Lab</a>
+          <a href="./apps/indexbeam60.html">Details</a>
+          <a href="/privacy/indexbeam60/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="cosinequant">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Float32 → Int8 Scalar Quantization</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Int8 Vector Quantizer</h3>
+          <p>Air-gapped Lucci Int8 Vector Quantizer engineering calculator &amp; preflight inspector for Android 16.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/jetpack-appsearch-bm25-vector-studio.html">🛠 Open Wave Studio</a>
+          <a href="./apps/cosinequant.html">Details</a>
+          <a href="/privacy/cosinequant/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="localicing">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">`INDEXING_TYPE_PREFIXES` vs `EXACT_TERMS` Index Sizer</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci AppSearch Schema Lab</h3>
+          <p>Air-gapped Lucci AppSearch Schema Lab engineering calculator &amp; preflight inspector for Android 16.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/jetpack-appsearch-bm25-vector-studio.html">🛠 Open Wave Studio</a>
+          <a href="./apps/localicing.html">Details</a>
+          <a href="/privacy/localicing/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="levenshtein">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Edit-Distance <= 2 Offline Fuzzy Autocomplete Engine</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Damerau Typo Tolerant</h3>
+          <p>Air-gapped Lucci Damerau Typo Tolerant engineering calculator &amp; preflight inspector for Android 16.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/jetpack-appsearch-bm25-vector-studio.html">🛠 Open Wave Studio</a>
+          <a href="./apps/levenshtein.html">Details</a>
+          <a href="/privacy/levenshtein/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="batchput100">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Optimal 100–250 Document Batch Flush Latency Estimator</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci AppSearch Batch Sizer</h3>
+          <p>Air-gapped Lucci AppSearch Batch Sizer engineering calculator &amp; preflight inspector for Android 16.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/jetpack-appsearch-bm25-vector-studio.html">🛠 Open Wave Studio</a>
+          <a href="./apps/batchput100.html">Details</a>
+          <a href="/privacy/batchput100/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="search675deck">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">MILESTONE #675</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci 675-App Search Suite</h3>
+          <p>Milestone #675: Lucci 675-App Search Suite by Lucci Digital Studio (100% offline, 16 KB aligned)!</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/jetpack-appsearch-bm25-vector-studio.html">🏛️ Open Wave Studio</a>
+          <a href="./apps/search675deck.html">Details</a>
+          <a href="/privacy/search675deck/">Privacy</a>
         </div>
       </article>
     </section>
