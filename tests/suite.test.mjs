@@ -446,6 +446,14 @@ import {
   auditDepSupplyChainBrowser,
   isDepGuardPro,
 } from "../assets/depguard.js";
+import {
+  auditWsCodeBrowser,
+  isWsGuardPro,
+} from "../assets/wsguard.js";
+import {
+  auditIamPolicyBrowser,
+  isIamGuardPro,
+} from "../assets/iamguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1547,6 +1555,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "llm-agent-token-cap-prompt-injection-tool-eval-security-guide.html", url: "https://youthmy11-ai.github.io/llm-agent-token-cap-prompt-injection-tool-eval-security-guide.html", category: "SecurityApplication" },
     { file: "depguard.html", url: "https://youthmy11-ai.github.io/depguard.html", category: "SecurityApplication" },
     { file: "npm-pypi-postinstall-dependency-confusion-supply-chain-guide.html", url: "https://youthmy11-ai.github.io/npm-pypi-postinstall-dependency-confusion-supply-chain-guide.html", category: "SecurityApplication" },
+    { file: "wsguard.html", url: "https://youthmy11-ai.github.io/wsguard.html", category: "SecurityApplication" },
+    { file: "websocket-socketio-cswsh-origin-maxpayload-security-guide.html", url: "https://youthmy11-ai.github.io/websocket-socketio-cswsh-origin-maxpayload-security-guide.html", category: "SecurityApplication" },
+    { file: "iamguard.html", url: "https://youthmy11-ai.github.io/iamguard.html", category: "SecurityApplication" },
+    { file: "aws-iam-github-oidc-sub-claim-passrole-security-guide.html", url: "https://youthmy11-ai.github.io/aws-iam-github-oidc-sub-claim-passrole-security-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3999,6 +4011,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "nextjs-middleware-cve-2025-29927-cloudflare-workers-security-guide.html",
     "llm-agent-token-cap-prompt-injection-tool-eval-security-guide.html",
     "npm-pypi-postinstall-dependency-confusion-supply-chain-guide.html",
+    "websocket-socketio-cswsh-origin-maxpayload-security-guide.html",
+    "aws-iam-github-oidc-sub-claim-passrole-security-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4007,7 +4021,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 66, "index.html #technical-guides must display exactly 66 guide cards");
+  assert.equal(railCards.length, 68, "index.html #technical-guides must display exactly 68 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5314,9 +5328,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 62);
-  assert.equal(roi.standaloneUsd, 934);
-  assert.equal(roi.instantBundleSavingsUsd, 899);
+  assert.equal(roi.suites, 64);
+  assert.equal(roi.standaloneUsd, 964);
+  assert.equal(roi.instantBundleSavingsUsd, 929);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -5791,4 +5805,42 @@ test("DepGuard Web App #69 blocks postinstall shell stealers, PyPI --extra-index
   assert.equal(validateLicenseKeyFormat(dpKey), true);
   assert.equal(isDepGuardPro(dpKey), true);
   assert.equal(isDepGuardPro(""), false);
+});
+
+test("WsGuard Landmark Web App #70 blocks Cross-Site WebSocket Hijacking (CSWSH), ?token= query leaks, missing maxPayload OOM & room spoofing, and validates WS Pro keys", () => {
+  const bad = auditWsCodeBrowser(
+    'import { Server } from "socket.io";\nconst io = new Server(httpServer, { cors: { origin: "*" } });\nconst t = new URL(u, "ws://realtime.acme.io").searchParams.get("token");\nsocket.join(msg.tenantRoom);'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "WS_MISSING_ORIGIN_CHECK_CSWSH"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "WS_CLEARTEXT_WS_OR_QUERY_TOKEN_LEAK"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "WS_MISSING_MAX_PAYLOAD_OOM_BOMB"));
+
+  const good = auditWsCodeBrowser(bad.hardenedWs);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const wsKey = generateLicenseKey("WS", "wsguard-order-1");
+  assert.equal(validateLicenseKeyFormat(wsKey), true);
+  assert.equal(isWsGuardPro(wsKey), true);
+  assert.equal(isWsGuardPro(""), false);
+});
+
+test("IamGuard Web App #71 blocks GitHub OIDC trust policies missing :sub repo claims, iam:PassRole escalation & Action:* wildcards, and validates IM Pro keys", () => {
+  const bad = auditIamPolicyBrowser(
+    '{"Statement":[{"Effect":"Allow","Principal":{"Federated":"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"},"Action":"sts:AssumeRoleWithWebIdentity","Condition":{"StringEquals":{"token.actions.githubusercontent.com:aud":"sts.amazonaws.com"}}},{"Effect":"Allow","Action":["iam:PassRole","lambda:CreateFunction","kms:Decrypt","*"],"Resource":"*"}]}'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "IM_OIDC_MISSING_SUB_REPO_CLAIM_ANY_REPO_TAKEOVER"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "IM_PASSROLE_LAMBDA_EC2_PRIVILEGE_ESCALATION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "IM_WILDCARD_ACTION_OR_ADMIN_RESOURCE_STAR"));
+
+  const good = auditIamPolicyBrowser(bad.hardenedIam);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const imKey = generateLicenseKey("IM", "iamguard-order-1");
+  assert.equal(validateLicenseKeyFormat(imKey), true);
+  assert.equal(isIamGuardPro(imKey), true);
+  assert.equal(isIamGuardPro(""), false);
 });

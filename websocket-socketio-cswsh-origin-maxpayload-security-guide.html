@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebSocket &amp; Socket.IO CSWSH, Query-Token Leak &amp; MaxPayload Security Guide (2026) — WsGuard</title>
+  <meta name="description" content="Harden ws, Socket.IO, FastAPI WebSocket &amp; Cloudflare Durable Objects gateways against Cross-Site WebSocket Hijacking (CSWSH), ?token= URL leaks, OOM frame bombs &amp; cross-tenant room spoofing.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/websocket-socketio-cswsh-origin-maxpayload-security-guide.html">
+  <meta property="og:title" content="WebSocket & Socket.IO CSWSH, Origin-Check & MaxPayload Security Guide">
+  <meta property="og:description" content="Audit WebSocket & Socket.IO gateways 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/websocket-socketio-cswsh-origin-maxpayload-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "WsGuard & WebSocket / Socket.IO CSWSH & MaxPayload Security Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/websocket-socketio-cswsh-origin-maxpayload-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Preventing Cross-Site WebSocket Hijacking (CSWSH), URL Token Leaks & Oversized Frame OOM Crashes in Real-Time Gateways",
+        "url": "https://youthmy11-ai.github.io/websocket-socketio-cswsh-origin-maxpayload-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why are browser WebSockets vulnerable to Cross-Site WebSocket Hijacking (CSWSH) even when CORS is configured on REST routes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Browsers do not enforce Same-Origin Policy preflight checks on HTTP Upgrade: websocket handshakes and automatically attach cookies unless the server explicitly validates req.headers.origin against an HTTPS allowlist."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>WsGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="wsguard.html">Open WsGuard Web →</a>
+        <a href="downloads/WsGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">WEBSOCKET · SOCKET.IO · CSWSH · MAXPAYLOAD · REAL-TIME SECOPS</span>
+      <h1 style="margin-top:10px;">Hardening Production WebSocket &amp; Socket.IO Gateways Against CSWSH, Log Leaks &amp; OOM Crashes</h1>
+      <p class="fs-lead">Validate `req.headers.origin` on every HTTP `Upgrade`, replace `?token=` query JWTs with single-use tickets over `wss://`, cap `maxPayload` at 64 KB, and bind rooms to server session claims.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Real-Time Gateway Guardrails Enforced by WsGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Strict `Origin` Set on `Upgrade`</strong>: Stops Cross-Site WebSocket Hijacking (`CSWSH`) across cookie-authenticated sessions.</li>
+          <li><strong>Zero `?token=` Query JWTs + Mandatory `wss://`</strong>: Keeps bearer credentials out of Nginx, Envoy &amp; CDN access logs.</li>
+          <li><strong>Bounded `maxPayload: 64 * 1024`</strong>: Prevents single-frame multi-gigabyte memory exhaustion crashes.</li>
+          <li><strong>Server-Verified Tenant Rooms + 30s `ping()`</strong>: Eliminates cross-tenant room eavesdropping and zombie socket leaks.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="wsguard.html" class="fs-btn fs-btn-primary">Audit WebSocket Gateway in Browser →</a>
+          <a href="downloads/WsGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

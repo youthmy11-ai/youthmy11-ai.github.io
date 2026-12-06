@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS IAM &amp; GitHub Actions OIDC Missing :sub Claim &amp; PassRole Escalation Guide (2026) — IamGuard</title>
+  <meta name="description" content="Lock down AWS IAM JSON policies &amp; GitHub Actions OIDC trust roles against missing token.actions.githubusercontent.com:sub cross-repo takeovers, iam:PassRole privilege escalation &amp; wildcard grants.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/aws-iam-github-oidc-sub-claim-passrole-security-guide.html">
+  <meta property="og:title" content="AWS IAM & GitHub OIDC Missing :sub Claim & PassRole Security Guide">
+  <meta property="og:description" content="Audit AWS IAM & GitHub OIDC trust policies 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/aws-iam-github-oidc-sub-claim-passrole-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "IamGuard & AWS IAM / GitHub OIDC Trust & PassRole Security Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/aws-iam-github-oidc-sub-claim-passrole-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Why Omitting token.actions.githubusercontent.com:sub Lets Any Public GitHub Repo Assume Your AWS IAM Role",
+        "url": "https://youthmy11-ai.github.io/aws-iam-github-oidc-sub-claim-passrole-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What happens if an AWS IAM OIDC trust policy checks token.actions.githubusercontent.com:aud == sts.amazonaws.com but omits :sub?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every GitHub Actions workflow across all public GitHub accounts shares the same OIDC issuer and sts.amazonaws.com audience. Without a strict :sub condition pinned to repo:your-org/your-repo:..., any attacker's GitHub workflow can assume your AWS role."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>IamGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="iamguard.html">Open IamGuard Web →</a>
+        <a href="downloads/IamGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">AWS IAM · GITHUB ACTIONS OIDC · PASSROLE · ZERO-TRUST CLOUD</span>
+      <h1 style="margin-top:10px;">Stopping Cross-Repo GitHub OIDC Cloud Takeovers &amp; `iam:PassRole` Shadow-Admin Escalation</h1>
+      <p class="fs-lead">Pin `token.actions.githubusercontent.com:sub` to exact `repo:org/repo:environment:production` claims, restrict `iam:PassRole` with `iam:PassedToService`, and eliminate `Action: "*"` wildcards.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Cloud IAM Guardrails Enforced by IamGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Pinned GitHub OIDC `:sub` Claim</strong>: Prevents external GitHub repositories from assuming `sts:AssumeRoleWithWebIdentity`.</li>
+          <li><strong>`iam:PassRole` + Compute Escalation Blocker</strong>: Stops shadow-admin privilege escalation via `lambda:CreateFunction` / `ec2:RunInstances`.</li>
+          <li><strong>Zero `Principal: "*"` or `Action: "*"` Wildcards</strong>: Enforces `aws:PrincipalOrgID`, `sts:ExternalId` &amp; exact resource ARNs.</li>
+          <li><strong>Scoped `kms:Decrypt` + `kms:ViaService`</strong>: Shrinks cross-bucket data exfiltration blast radius.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="iamguard.html" class="fs-btn fs-btn-primary">Audit IAM / OIDC Policy in Browser →</a>
+          <a href="downloads/IamGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
