@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>Jetpack Compose Material 3 Theme &amp; WCAG AA Contrast Builder | Lucci Digital Studio</title>
+  <meta name="description" content="Generate copy-ready Jetpack Compose Material 3 Color.kt &amp; Theme.kt (darkColorScheme + lightColorScheme) with live WCAG 2.1 AA contrast ratio verification.">
+  <meta property="og:title" content="Jetpack Compose Material 3 Theme &amp; WCAG AA Contrast Builder">
+  <meta property="og:description" content="Pick your brand seed hex color to export WCAG-verified Compose Color.kt &amp; Theme.kt in 1 click.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/android-compose-theme-oklch-material3-builder.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1150px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .grid { display:grid; grid-template-columns:360px 1fr; gap:18px; margin:20px 0 34px; align-items:start; }
+    @media (max-width:920px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:11px; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    input { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font:600 13.5px ui-monospace,Consolas,monospace; }
+    pre { margin:0; padding:12px; border-radius:11px; background:#09071a; border:1px solid #261f4d; color:#8ef7d6; font:12.4px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; overflow-x:auto; white-space:pre-wrap; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:9px 14px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Compose Material 3 Theme Studio</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/compose-recomposition-skippability-surgeon.html">Compose 60fps Surgeon</a>
+        <a href="/android-studio/google-play-screenshot-device-frame-composer.html">1080×1920 Shot Studio</a>
+        <a href="/android-studio/lucci-wave-100-centennial-550-hub.html">🏛️ Wave #100 (550 Apps)</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="box">
+        <h1 style="margin:0;font-size:23px">Material 3 <code>Theme.kt</code> &amp; WCAG AA Auditor</h1>
+        <p style="margin:0;font-size:13px;color:var(--muted)">Choose your brand accent &amp; dark surface colors to verify WCAG 2.1 AA (&ge; 4.5:1) legibility and generate Kotlin <code>Theme.kt</code>.</p>
+        <div>
+          <label for="pkgTheme">Kotlin Package Name</label>
+          <input id="pkgTheme" value="com.vela.arcade.ui.theme" spellcheck="false">
+        </div>
+        <div>
+          <label for="primHex">Primary Accent Hex (Dark Mode)</label>
+          <input id="primHex" value="#3FE0B5" maxlength="7">
+        </div>
+        <div>
+          <label for="onPrimHex">OnPrimary Text Hex</label>
+          <input id="onPrimHex" value="#041F17" maxlength="7">
+        </div>
+        <div>
+          <label for="surfHex">Dark Surface Hex</label>
+          <input id="surfHex" value="#0F0D24" maxlength="7">
+        </div>
+        <div id="wcagReport" style="padding:11px;border-radius:11px;background:var(--card);border:1px solid var(--border);font-size:12.8px"></div>
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Join Vela 14-Day Playtest Swap</a>
+      </section>
+
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="color:var(--amber)">Generated Kotlin Material 3 Theme.kt</strong>
+          <button class="btn" id="copyKtBtn" type="button">📋 Copy Kotlin</button>
+        </div>
+        <pre id="ktOut"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · WCAG 2.1 AA Accessibility Helper</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const pkgEl = document.getElementById('pkgTheme');
+    const pEl = document.getElementById('primHex');
+    const opEl = document.getElementById('onPrimHex');
+    const sEl = document.getElementById('surfHex');
+    const rep = document.getElementById('wcagReport');
+    const out = document.getElementById('ktOut');
+
+    function parseRgb(hex) {
+      const m = (hex || '').trim().replace('#', '');
+      if (!/^[0-9a-fA-F]{6}$/.test(m)) return [63, 224, 181];
+      return [parseInt(m.slice(0,2),16), parseInt(m.slice(2,4),16), parseInt(m.slice(4,6),16)];
+    }
+    function lum([r, g, b]) {
+      const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    }
+    function ratio(h1, h2) {
+      const l1 = lum(parseRgb(h1)), l2 = lum(parseRgb(h2));
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+    function ktHex(h) {
+      const m = (h || '').trim().replace('#', '').toUpperCase();
+      return /^[0-9A-F]{6}$/.test(m) ? `0xFF${m}` : '0xFF3FE0B5';
+    }
+
+    function update() {
+      const p = pEl.value, op = opEl.value, s = sEl.value;
+      const rBtn = ratio(p, op);
+      const rBody = ratio('#F5F3FF', s);
+      const okBtn = rBtn >= 4.5, okBody = rBody >= 4.5;
+      rep.innerHTML = [
+        `<div style="color:${okBtn ? '#3fe0b5' : '#ff6b8b'};font-weight:800">${okBtn ? '✅ PASS' : '⚠️ LOW'}: Primary / OnPrimary = ${rBtn.toFixed(2)}:1 (WCAG AA >= 4.5:1)</div>`,
+        `<div style="color:${okBody ? '#3fe0b5' : '#ff6b8b'};font-weight:800;margin-top:4px">${okBody ? '✅ PASS' : '⚠️ LOW'}: OnSurface (#F5F3FF) / Surface = ${rBody.toFixed(2)}:1</div>`
+      ].join('');
+
+      out.textContent = [
+        `package ${(pkgEl.value || 'com.vela.arcade.ui.theme').trim()}`,
+        ``,
+        `import androidx.compose.foundation.isSystemInDarkTheme`,
+        `import androidx.compose.material3.MaterialTheme`,
+        `import androidx.compose.material3.darkColorScheme`,
+        `import androidx.compose.material3.lightColorScheme`,
+        `import androidx.compose.runtime.Composable`,
+        `import androidx.compose.ui.graphics.Color`,
+        ``,
+        `private val DarkColors = darkColorScheme(`,
+        `    primary = Color(${ktHex(p)}),`,
+        `    onPrimary = Color(${ktHex(op)}),`,
+        `    background = Color(${ktHex(s)}),`,
+        `    surface = Color(${ktHex(s)}),`,
+        `    onBackground = Color(0xFFF5F3FF),`,
+        `    onSurface = Color(0xFFF5F3FF),`,
+        `)`,
+        ``,
+        `private val LightColors = lightColorScheme(`,
+        `    primary = Color(0xFF0E7A5F),`,
+        `    onPrimary = Color(0xFFFFFFFF),`,
+        `    background = Color(0xFFF8FAFC),`,
+        `    surface = Color(0xFFFFFFFF),`,
+        `    onBackground = Color(0xFF0F172A),`,
+        `    onSurface = Color(0xFF0F172A),`,
+        `)`,
+        ``,
+        `@Composable`,
+        `fun AppTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {`,
+        `    MaterialTheme(colorScheme = if (darkTheme) DarkColors else LightColors, content = content)`,
+        `}`
+      ].join('\n');
+    }
+
+    [pkgEl, pEl, opEl, sEl].forEach(el => el.addEventListener('input', update));
+    document.getElementById('copyKtBtn').addEventListener('click', (e) => {
+      navigator.clipboard.writeText(out.textContent);
+      e.target.textContent = '✅ Copied!';
+      setTimeout(() => { e.target.textContent = '📋 Copy Kotlin'; }, 1300);
+    });
+    update();
+  })();
+  </script>
+</body>
+</html>
