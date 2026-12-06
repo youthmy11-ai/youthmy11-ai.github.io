@@ -550,6 +550,14 @@ import {
   auditMfaCodeBrowser,
   isMfaGuardPro,
 } from "../assets/mfaguard.js";
+import {
+  auditClickjackCodeBrowser,
+  isClickjackGuardPro,
+} from "../assets/clickjackguard.js";
+import {
+  auditLdapCodeBrowser,
+  isLdapGuardPro,
+} from "../assets/ldapguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -4181,6 +4189,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "owasp-api10-upstream-tls-timeout-redirect-token-schema-guide.html",
     "subdomain-takeover-dangling-cname-custom-domain-txt-guide.html",
     "totp-rfc6238-replay-pre-mfa-session-backup-code-guide.html",
+    "clickjacking-csp-frame-ancestors-iframe-sandbox-escape-guide.html",
+    "ldap-filter-injection-anonymous-bind-ldaps-security-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4189,7 +4199,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 92, "index.html #technical-guides must display exactly 92 guide cards");
+  assert.equal(railCards.length, 94, "index.html #technical-guides must display exactly 94 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5496,9 +5506,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 88);
-  assert.equal(roi.standaloneUsd, 1324);
-  assert.equal(roi.instantBundleSavingsUsd, 1289);
+  assert.equal(roi.suites, 90);
+  assert.equal(roi.standaloneUsd, 1354);
+  assert.equal(roi.instantBundleSavingsUsd, 1319);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6476,4 +6486,44 @@ test("MfaGuard Landmark Web App #95 (Historic 150th Node Test, 50-Engine SARIF v
   assert.equal(validateLicenseKeyFormat(mfKey), true);
   assert.equal(isMfaGuardPro(mfKey), true);
   assert.equal(isMfaGuardPro(""), false);
+});
+
+test("ClickjackGuard Web App #96 blocks allow-scripts+allow-same-origin iframe sandbox escapes, deprecated ALLOW-FROM & wildcard capability delegation, and validates CJ Pro keys", () => {
+  const bad = auditClickjackCodeBrowser(
+    'app.use(helmet({ frameguard: false }));\nres.setHeader("X-Frame-Options", "ALLOW-FROM https://x.io");\nexport const F = () => <iframe sandbox="allow-scripts allow-same-origin" allow="camera *" />;'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "CJ_IFRAME_SANDBOX_ESCAPE_SCRIPTS_AND_SAME_ORIGIN"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CJ_WILDCARD_FRAME_ANCESTORS_OR_ALLOW_FROM_DEPRECATED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CJ_FRAMEGUARD_EXPLICITLY_DISABLED_ON_APP"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CJ_UNRESTRICTED_IFRAME_PERMISSION_DELEGATION"));
+
+  const good = auditClickjackCodeBrowser(bad.hardenedClickjack);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const cjKey = generateLicenseKey("CJ", "clickjackguard-order-1");
+  assert.equal(validateLicenseKeyFormat(cjKey), true);
+  assert.equal(isClickjackGuardPro(cjKey), true);
+  assert.equal(isClickjackGuardPro(""), false);
+});
+
+test("LdapGuard Web App #97 (Landmark 90th Commercial Pro Suite, 52-Engine SARIF v3.2 & Crossing $1,300 Savings -> Save $1,319 Bundle) blocks CWE-90 LDAP filter injection, RFC 4513 empty-password binds & cleartext ldap://, and validates LD Pro keys", () => {
+  const bad = auditLdapCodeBrowser(
+    'server = Server("ldap://ad.acme.io:389")\ndn = f"cn={u},dc=acme,dc=io"\nconn = Connection(server, user=dn, password=pw)\nconn.search("dc=acme,dc=io", f"(&(sAMAccountName={u})(objectClass=user))")'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "LD_RAW_LDAP_SEARCH_FILTER_INJECTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "LD_EMPTY_PASSWORD_ANONYMOUS_SIMPLE_BIND"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "LD_CLEARTEXT_LDAP_URI_OR_DISABLED_CERT_VERIFY"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "LD_UNESCAPED_DISTINGUISHED_NAME_TRAVERSAL"));
+
+  const good = auditLdapCodeBrowser(bad.hardenedLdap);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const ldKey = generateLicenseKey("LD", "ldapguard-order-1");
+  assert.equal(validateLicenseKeyFormat(ldKey), true);
+  assert.equal(isLdapGuardPro(ldKey), true);
+  assert.equal(isLdapGuardPro(""), false);
 });

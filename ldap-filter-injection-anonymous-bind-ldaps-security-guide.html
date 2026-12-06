@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LDAP Filter Injection (CWE-90), RFC 4513 Empty-Bind Bypass &amp; LDAPS Guide (2026) — LdapGuard</title>
+  <meta name="description" content="Secure Active Directory &amp; OpenLDAP Authentication: escape RFC 4515 search filters, block RFC 4513 §5.1.2 empty-password anonymous simple binds, enforce LDAPS :636 &amp; escape RDN values.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/ldap-filter-injection-anonymous-bind-ldaps-security-guide.html">
+  <meta property="og:title" content="LDAP Filter Injection (CWE-90), RFC 4513 Empty-Bind Bypass & LDAPS Guide">
+  <meta property="og:description" content="Audit Active Directory & OpenLDAP auth handlers 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/ldap-filter-injection-anonymous-bind-ldaps-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LdapGuard & Active Directory / OpenLDAP Filter-Injection, Empty-Bind & LDAPS Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/ldap-filter-injection-anonymous-bind-ldaps-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Why Submitting an Empty Password to LDAP Simple Bind Returns Success (RFC 4513 §5.1.2) and How to Stop CWE-90 Filter Injection",
+        "url": "https://youthmy11-ai.github.io/ldap-filter-injection-anonymous-bind-ldaps-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does LDAP Simple Bind return resultCode 0 (success) when a user submits an empty password?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under RFC 4513 Section 5.1.2, a Simple Bind request containing a non-empty DN and a zero-length password specifies an 'Unauthenticated Bind Mechanism' for trace logging—directory servers return success (0) without verifying any credential unless application code rejects empty passwords first."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>LdapGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="ldapguard.html">Open LdapGuard Web →</a>
+        <a href="downloads/LdapGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #94 · LANDMARK 90TH PRO SUITE · CWE-90 LDAP · RFC 4513 BIND</span>
+      <h1 style="margin-top:10px;">Preventing Active Directory / OpenLDAP Filter Injection &amp; Empty-Password Bind Bypasses</h1>
+      <p class="fs-lead">Reject empty passwords before calling `conn.bind()`, escape every filter operand via `escape_filter_chars()`, escape RDNs with `escape_rdn()`, and enforce `ldaps://:636` with `ssl.CERT_REQUIRED`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Enterprise Directory Guardrails Enforced by LdapGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>RFC 4515 Filter Escaping (`CWE-90`)</strong>: Blocks raw `*`, `(`, `)`, `\` and NUL byte injection in `conn.search()`.</li>
+          <li><strong>RFC 4513 §5.1.2 Non-Empty Bind Check</strong>: Prevents `password=""` unauthenticated bind auth bypasses.</li>
+          <li><strong>Strict LDAPS `:636` Transport</strong>: Rejects cleartext `ldap://` URIs and `TLS_REQCERT never` / `CERT_NONE`.</li>
+          <li><strong>Distinguished Name (`escape_rdn`) Containment</strong>: Stops comma/plus RDN traversal across organizational units.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="ldapguard.html" class="fs-btn fs-btn-primary">Audit LDAP &amp; AD Auth in Browser →</a>
+          <a href="downloads/LdapGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
