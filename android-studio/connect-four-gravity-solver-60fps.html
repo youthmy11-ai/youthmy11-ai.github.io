@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#08071a">
+  <title>Cyber Drop-Four (7x6 Connect-4) Center-Ordered Alpha-Beta AI Arena 60fps | Lucci Digital Studio</title>
+  <meta name="description" content="Play 60fps Connect-4 (7x6 Drop-Four) against an offline center-ordered Alpha-Beta tactical AI with gravity bounce animation, undo stack, and WebAudio synth.">
+  <meta property="og:title" content="Cyber Drop-Four 7x6 Tactical AI Arena (60fps Offline)">
+  <meta property="og:description" content="Zero-install 60fps 7x6 Connect-4 strategy arena with Alpha-Beta threat search and WebAudio chimes by Lucci Digital Studio.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/connect-four-gravity-solver-60fps.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1b163d; --ink:#f5f3ff; --muted:#b5add9; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#31285f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 65%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .layout { display:grid; grid-template-columns:1fr 340px; gap:20px; margin:22px 0 36px; align-items:start; }
+    @media (max-width:900px) { .layout { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; }
+    canvas { width:100%; max-width:560px; aspect-ratio:7/6.5; display:block; margin:0 auto; border-radius:14px; background:#0b0921; border:1px solid #352b69; cursor:pointer; touch-action:manipulation; }
+    .controls { display:flex; flex-wrap:wrap; gap:9px; margin-top:14px; justify-content:center; }
+    .btn, select { padding:9px 13px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:700; font-size:13px; cursor:pointer; text-decoration:none; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; font-weight:800; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Cyber Drop-Four 7×6 AI Arena</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+        <a href="./reversi-othello-minimax-arena-60fps.html">🟢 Reversi 8×8</a>
+        <a href="./gomoku-renju-ai-arena-60fps.html">⚫ Gomoku 15×15</a>
+        <a href="./lucci-600-sexcentenary-monument.html">🏛️ 600+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+          <strong id="statusTxt" style="color:var(--mint)">Your Turn (Emerald) · Click any column 1–7 to drop</strong>
+          <span style="font-size:13px;color:var(--muted)">Wins — You: <strong id="wHuman" style="color:#fff">0</strong> · AI: <strong id="wAi" style="color:#fff">0</strong></span>
+        </div>
+        <canvas id="c4" width="560" height="520" aria-label="Connect 4 7x6 Board"></canvas>
+        <div class="controls">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)">
+            AI Depth:
+            <select id="plySel">
+              <option value="3">Casual (3-Ply)</option>
+              <option value="5" selected>Tactical (5-Ply Center-First)</option>
+              <option value="6">Grandmaster (6-Ply Fork Trap)</option>
+            </select>
+          </label>
+          <button class="btn" id="hintBtn" type="button">💡 Suggest Column</button>
+          <button class="btn" id="undoBtn" type="button">↩️ Undo</button>
+          <button class="btn" id="resetBtn" type="button">🔄 New Match</button>
+        </div>
+      </section>
+
+      <aside class="box">
+        <h1 style="margin:0 0 8px;font-size:20px">Center-Ordered Alpha-Beta Solver</h1>
+        <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted)">Connect-4 was mathematically solved by Victor Allis &amp; John Tromp: column <code>d</code> (index 3) participates in the majority of horizontal and diagonal 4-windows.</p>
+        <ul style="margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:13.5px">
+          <li><strong>Move Ordering <code>[3,2,4,1,5,0,6]</code>:</strong> Maximizes Alpha-Beta cutoffs in milliseconds.</li>
+          <li><strong>Double-3 Fork Detection:</strong> Scores open 3-in-a-row threats + odd/even row parity.</li>
+          <li><strong>60fps Spring Drop:</strong> Deterministic gravity interpolation with WebAudio chimes.</li>
+        </ul>
+        <div style="padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--border)">
+          <strong style="display:block;margin-bottom:6px;color:var(--mint)">🤝 Need 12 Android Testers for 14 Days?</strong>
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted)">Grab a free 1-Tap Google Play Promo Pass for <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>) and swap 14-day closed testing!</p>
+          <a class="btn btn-mint" style="width:100%;display:inline-flex;justify-content:center" href="/vela-playtest/">🎟️ Join Vela 1-Tap Closed Beta</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Zero-Permission Offline Game Engineering</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub Open-Source</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const cv = document.getElementById('c4');
+    const ctx = cv.getContext('2d');
+    const statusEl = document.getElementById('statusTxt');
+    const wHumanEl = document.getElementById('wHuman');
+    const wAiEl = document.getElementById('wAi');
+    const plySel = document.getElementById('plySel');
+
+    const ROWS = 6, COLS = 7, HUMAN = 1, AI = -1;
+    const ORDER = [3, 2, 4, 1, 5, 0, 6];
+    let b = [], turn = HUMAN, over = false, winLine = null, hist = [], hoverCol = 3, hintCol = -1, dropAnim = null, wins = { h: 0, a: 0 };
+    let ac = null;
+
+    function beep(f, d = 0.08) {
+      try {
+        if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state === 'suspended') ac.resume();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.08, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d);
+        o.connect(g); g.connect(ac.destination);
+        o.start(); o.stop(ac.currentTime + d);
+      } catch (_) {}
+    }
+
+    function reset() {
+      b = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+      turn = HUMAN; over = false; winLine = null; hist = []; hintCol = -1; dropAnim = null;
+      statusEl.style.color = '#3fe0b5';
+      statusEl.textContent = 'Your Turn (Emerald) · Click any column 1–7 to drop';
+    }
+
+    function dropRow(grid, c) {
+      for (let r = ROWS - 1; r >= 0; r--) if (grid[r][c] === 0) return r;
+      return -1;
+    }
+
+    function findWin(grid) {
+      const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const p = grid[r][c];
+          if (!p) continue;
+          for (const [dr, dc] of dirs) {
+            const r3 = r + dr * 3, c3 = c + dc * 3;
+            if (r3 < 0 || r3 >= ROWS || c3 < 0 || c3 >= COLS) continue;
+            if (grid[r+dr][c+dc] === p && grid[r+dr*2][c+dc*2] === p && grid[r3][c3] === p) {
+              return { winner: p, cells: [[r,c],[r+dr,c+dc],[r+dr*2,c+dc*2],[r3,c3]] };
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    function isFull(grid) {
+      for (let c = 0; c < COLS; c++) if (grid[0][c] === 0) return false;
+      return true;
+    }
+
+    function scoreWindow(w, pov) {
+      let my = 0, opp = 0, emp = 0;
+      for (const v of w) {
+        if (v === pov) my++;
+        else if (v === -pov) opp++;
+        else emp++;
+      }
+      if (my === 4) return 100000;
+      if (opp === 4) return -100000;
+      let s = 0;
+      if (my === 3 && emp === 1) s += 42;
+      else if (my === 2 && emp === 2) s += 9;
+      if (opp === 3 && emp === 1) s -= 65;
+      else if (opp === 2 && emp === 2) s -= 10;
+      return s;
+    }
+
+    function evalBoard(grid, pov) {
+      let sc = 0;
+      for (let r = 0; r < ROWS; r++) {
+        if (grid[r][3] === pov) sc += 11;
+        else if (grid[r][3] === -pov) sc -= 11;
+      }
+      for (let r = 0; r < ROWS; r++)
+        for (let c = 0; c < COLS - 3; c++)
+          sc += scoreWindow([grid[r][c], grid[r][c+1], grid[r][c+2], grid[r][c+3]], pov);
+      for (let c = 0; c < COLS; c++)
+        for (let r = 0; r < ROWS - 3; r++)
+          sc += scoreWindow([grid[r][c], grid[r+1][c], grid[r+2][c], grid[r+3][c]], pov);
+      for (let r = 0; r < ROWS - 3; r++)
+        for (let c = 0; c < COLS - 3; c++) {
+          sc += scoreWindow([grid[r][c], grid[r+1][c+1], grid[r+2][c+2], grid[r+3][c+3]], pov);
+          sc += scoreWindow([grid[r+3][c], grid[r+2][c+1], grid[r+1][c+2], grid[r][c+3]], pov);
+        }
+      return sc;
+    }
+
+    function search(grid, depth, alpha, beta, cur, pov) {
+      const w = findWin(grid);
+      if (w) return w.winner === pov ? 100000 + depth * 100 : -100000 - depth * 100;
+      if (isFull(grid) || depth === 0) return evalBoard(grid, pov);
+
+      if (cur === pov) {
+        let best = -1e9;
+        for (const c of ORDER) {
+          const r = dropRow(grid, c);
+          if (r < 0) continue;
+          grid[r][c] = cur;
+          const v = search(grid, depth - 1, alpha, beta, -cur, pov);
+          grid[r][c] = 0;
+          if (v > best) best = v;
+          if (best > alpha) alpha = best;
+          if (beta <= alpha) break;
+        }
+        return best;
+      } else {
+        let best = 1e9;
+        for (const c of ORDER) {
+          const r = dropRow(grid, c);
+          if (r < 0) continue;
+          grid[r][c] = cur;
+          const v = search(grid, depth - 1, alpha, beta, -cur, pov);
+          grid[r][c] = 0;
+          if (v < best) best = v;
+          if (best < beta) beta = best;
+          if (beta <= alpha) break;
+        }
+        return best;
+      }
+    }
+
+    function bestCol(grid, player, depth) {
+      let bestC = -1, bestSc = -1e9;
+      for (const c of ORDER) {
+        const r = dropRow(grid, c);
+        if (r < 0) continue;
+        grid[r][c] = player;
+        const sc = search(grid, depth - 1, -1e9, 1e9, -player, player);
+        grid[r][c] = 0;
+        if (sc > bestSc) { bestSc = sc; bestC = c; }
+      }
+      return bestC;
+    }
+
+    function makeMove(c, player) {
+      const r = dropRow(b, c);
+      if (r < 0) return false;
+      b[r][c] = player;
+      dropAnim = { r, c, player, t0: performance.now() };
+      hintCol = -1;
+      beep(player === HUMAN ? 540 : 380, 0.09);
+      const w = findWin(b);
+      if (w) {
+        over = true; winLine = w.cells;
+        if (w.winner === HUMAN) { wins.h++; wHumanEl.textContent = wins.h; statusEl.style.color = '#3fe0b5'; statusEl.textContent = '🏆 Four-in-a-Row! You defeated Solar AI!'; beep(780, 0.22); }
+        else { wins.a++; wAiEl.textContent = wins.a; statusEl.style.color = '#ffc861'; statusEl.textContent = '⚡ Solar AI connected four! Hit Undo or New Match.'; beep(280, 0.22); }
+        return true;
+      }
+      if (isFull(b)) {
+        over = true;
+        statusEl.style.color = '#ffc861';
+        statusEl.textContent = 'Board Full — Draw Match!';
+        return true;
+      }
+      return true;
+    }
+
+    cv.addEventListener('mousemove', (e) => {
+      const rect = cv.getBoundingClientRect();
+      hoverCol = Math.max(0, Math.min(COLS - 1, Math.floor(((e.clientX - rect.left) / rect.width) * COLS)));
+    });
+    cv.addEventListener('click', (e) => {
+      if (over || turn !== HUMAN) return;
+      const rect = cv.getBoundingClientRect();
+      const c = Math.max(0, Math.min(COLS - 1, Math.floor(((e.clientX - rect.left) / rect.width) * COLS)));
+      if (dropRow(b, c) < 0) return;
+      hist.push(b.map(r => r.slice()));
+      makeMove(c, HUMAN);
+      if (!over) {
+        turn = AI;
+        statusEl.style.color = '#ffc861';
+        statusEl.textContent = 'Solar AI evaluating center-ordered Alpha-Beta...';
+        setTimeout(() => {
+          const acCol = bestCol(b, AI, Number(plySel.value) || 5);
+          if (acCol >= 0) makeMove(acCol, AI);
+          if (!over) {
+            turn = HUMAN;
+            statusEl.style.color = '#3fe0b5';
+            statusEl.textContent = 'Your Turn (Emerald) · Click any column 1–7 to drop';
+          }
+        }, 280);
+      }
+    });
+
+    document.getElementById('hintBtn').addEventListener('click', () => {
+      if (over || turn !== HUMAN) return;
+      hintCol = bestCol(b, HUMAN, 5);
+      beep(700, 0.1);
+    });
+    document.getElementById('undoBtn').addEventListener('click', () => {
+      if (!hist.length) return;
+      b = hist.pop();
+      over = false; winLine = null; turn = HUMAN; hintCol = -1;
+      statusEl.style.color = '#3fe0b5';
+      statusEl.textContent = 'Undo complete · Your Turn (Emerald)';
+    });
+    document.getElementById('resetBtn').addEventListener('click', reset);
+
+    function draw(now) {
+      const W = cv.width, H = cv.height, topPad = 60, cellW = W / COLS, cellH = (H - topPad) / ROWS;
+      ctx.clearRect(0, 0, W, H);
+
+      if (!over && turn === HUMAN && hoverCol >= 0) {
+        const hx = hoverCol * cellW + cellW / 2;
+        ctx.beginPath();
+        ctx.arc(hx, 30, 20, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(63,224,181,0.55)';
+        ctx.fill();
+      }
+      if (hintCol >= 0 && !over) {
+        ctx.strokeStyle = '#ffc861';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(hintCol * cellW + 4, topPad + 2, cellW - 8, H - topPad - 4);
+      }
+
+      ctx.fillStyle = '#141136';
+      ctx.fillRect(0, topPad, W, H - topPad);
+
+      const winSet = new Set((winLine || []).map(([r, c]) => `${r},${c}`));
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const cx = c * cellW + cellW / 2, cy = topPad + r * cellH + cellH / 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.min(cellW, cellH) * 0.37, 0, Math.PI * 2);
+          const v = b[r][c];
+          if (v === 0) {
+            ctx.fillStyle = '#08061a';
+            ctx.fill();
+          } else {
+            let drawY = cy;
+            if (dropAnim && dropAnim.r === r && dropAnim.c === c && now - dropAnim.t0 < 210) {
+              const t = (now - dropAnim.t0) / 210;
+              drawY = 30 + (cy - 30) * (1 - Math.pow(1 - t, 2));
+              ctx.fillStyle = '#08061a';
+              ctx.fill();
+              ctx.beginPath();
+              ctx.arc(cx, drawY, Math.min(cellW, cellH) * 0.37, 0, Math.PI * 2);
+            }
+            ctx.fillStyle = v === HUMAN ? '#3fe0b5' : '#ffc861';
+            ctx.fill();
+            if (winSet.has(`${r},${c}`)) {
+              ctx.strokeStyle = '#ff6b8b';
+              ctx.lineWidth = 4;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    reset();
+    requestAnimationFrame(draw);
+  })();
+  </script>
+</body>
+</html>

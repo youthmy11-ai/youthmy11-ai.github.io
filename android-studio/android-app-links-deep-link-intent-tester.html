@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#08071a">
+  <title>Android 16 Verified App Links, autoVerify Intent-Filter &amp; ADB Deep-Link Debugger | Lucci Digital Studio</title>
+  <meta name="description" content="Generate Android 12–16 Verified App Links (<intent-filter android:autoVerify='true'>), /.well-known/assetlinks.json, and pm get-app-links ADB verification scripts.">
+  <meta property="og:title" content="Android 16 App Links & ADB Deep-Link Verification Studio">
+  <meta property="og:description" content="Fix broken Android 12–16 deep links: generate autoVerify Manifest XML, assetlinks.json & pm verify-app-links ADB scripts.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/android-app-links-deep-link-intent-tester.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b5add9; --mint:#3fe0b5; --amber:#ffc861; --border:#31285f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 64%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1160px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:18px; margin:20px 0 36px; align-items:start; }
+    @media (max-width:940px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:11px; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    input { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font:13px system-ui,sans-serif; }
+    pre { margin:0; padding:12px; border-radius:11px; background:#09071a; border:1px solid #282052; color:#8ef7d6; font:12px/1.48 ui-monospace,Consolas,monospace; overflow-x:auto; white-space:pre; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:8px 13px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:800; font-size:12.5px; cursor:pointer; text-decoration:none; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Android 16 Verified App Links Studio</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+        <a href="./google-play-app-signing-pepk-sha256-studio.html">🔐 App Signing SHA-256</a>
+        <a href="./android-adb-shell-qa-cheatsheet.html">💻 ADB QA Studio</a>
+        <a href="./lucci-600-sexcentenary-monument.html">🏛️ 600+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="box">
+        <h1 style="margin:0;font-size:21px">1. Configure Domain, Package &amp; Signing SHA-256</h1>
+        <p style="margin:0;font-size:13px;color:var(--muted)">On Android 12–16, unverified web <code>&lt;intent-filter&gt;</code> blocks silently open in Chrome instead of your app—and mixing custom schemes inside an <code>autoVerify="true"</code> filter breaks domain verification!</p>
+        <div>
+          <label for="pkg">Application ID (package)</label>
+          <input id="pkg" value="com.vela.arcade">
+        </div>
+        <div>
+          <label for="act">Target Activity Class</label>
+          <input id="act" value=".MainActivity">
+        </div>
+        <div>
+          <label for="host">HTTPS Host Domain (no trailing slash)</label>
+          <input id="host" value="youthmy11-ai.github.io">
+        </div>
+        <div>
+          <label for="prefix">Path Prefix</label>
+          <input id="prefix" value="/vela-playtest">
+        </div>
+        <div>
+          <label for="sha">Play App Signing Certificate SHA-256 (colon-separated)</label>
+          <input id="sha" value="FA:C6:17:45:DC:09:03:78:6F:B9:ED:E6:2A:96:2B:39:9F:73:48:F0:BB:6F:89:9B:83:32:66:75:91:03:3B:9C">
+        </div>
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Swap 14-Day Closed Testing With Vela Mini Games</a>
+      </section>
+
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="color:var(--mint)">2A. AndroidManifest.xml (Split HTTPS autoVerify Filter)</strong>
+          <button class="btn" data-copy="xmlOut" type="button">📋 Copy XML</button>
+        </div>
+        <pre id="xmlOut"></pre>
+
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="color:var(--amber)">2B. /.well-known/assetlinks.json + ADB Live Re-Verify Commands</strong>
+          <button class="btn" data-copy="adbOut" type="button">📋 Copy JSON &amp; ADB</button>
+        </div>
+        <pre id="adbOut"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Air-Gapped Deep-Link &amp; App Links Debugger</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const ids = ['pkg', 'act', 'host', 'prefix', 'sha'];
+    const els = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+    const xmlOut = document.getElementById('xmlOut');
+    const adbOut = document.getElementById('adbOut');
+
+    function update() {
+      const pkg = els.pkg.value.trim() || 'com.example.app';
+      const act = els.act.value.trim() || '.MainActivity';
+      const host = els.host.value.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '') || 'example.com';
+      const prefix = els.prefix.value.trim() || '/';
+      const sha = els.sha.value.trim().toUpperCase();
+
+      xmlOut.textContent = `<activity
+    android:name="${act}"
+    android:exported="true">
+    <!-- Keep ONLY http/https inside autoVerify="true" so Android 12–16 domain verification succeeds -->
+    <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="https" />
+        <data android:host="${host}" />
+        <data android:pathPrefix="${prefix}" />
+    </intent-filter>
+</activity>`;
+
+      adbOut.textContent = `// Host at: https://${host}/.well-known/assetlinks.json (Content-Type: application/json, HTTP 200, zero redirects)
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "${pkg}",
+      "sha256_cert_fingerprints": [
+        "${sha}"
+      ]
+    }
+  }
+]
+
+# --- ADB Verification & Live Deep-Link Dispatch (Android 12–16) ---
+adb shell pm set-app-links --package ${pkg} 0 all
+adb shell pm verify-app-links --re-verify ${pkg}
+adb shell pm get-app-links --user cur ${pkg}
+adb shell am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "https://${host}${prefix}"`;
+    }
+
+    Object.values(els).forEach(el => el.addEventListener('input', update));
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-copy'));
+        navigator.clipboard.writeText(target.textContent);
+        const old = btn.textContent;
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => { btn.textContent = old; }, 1200);
+      });
+    });
+    update();
+  })();
+  </script>
+</body>
+</html>

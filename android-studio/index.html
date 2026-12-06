@@ -6,7 +6,7 @@
   <link rel="manifest" href="/android-studio/manifest.webmanifest">
   <meta name="theme-color" content="#7c5cff">
   <title>Lucci Digital Studio — Indie Android Games &amp; Offline Utilities</title>
-  <meta name="description" content="Explore 616 privacy-first offline Android games and utilities by Lucci Digital Studio. Join the free Vela Mini Games Google Play closed beta with 1-tap invite redemption.">
+  <meta name="description" content="Explore 625 privacy-first offline Android games and utilities by Lucci Digital Studio. Join the free Vela Mini Games Google Play closed beta with 1-tap invite redemption.">
   <style>
     :root { --bg:#0e0b1e; --panel:#181331; --card:#1f193d; --ink:#f6f4ff; --muted:#b5add4; --accent:#8b6dff; --mint:#3fe0b5; --border:#32295e; }
     * { box-sizing:border-box; }
@@ -59,8 +59,9 @@
       </a>
       <nav class="nav">
         <a href="/vela-playtest/">Vela Closed Beta</a>
-        <a href="#catalog">616 Apps &amp; Games</a>
+        <a href="#catalog">625 Apps &amp; Games</a>
         <a href="./dev-tools.html">Open-Source CLI Suite</a>
+        <a href="./android-uwb-ranging-spatial-radar-lab.html">📡 UWB Radar Lab</a>
         <a href="./jetpack-paging3-remotemediator-studio.html">📄 Paging 3 Studio</a>
         <a href="./android-16-embedded-photopicker-lab.html">🖼️ PhotoPicker 16 Lab</a>
         <a href="./lucci-600-sexcentenary-monument.html">🏛️🌌👑 600-APP SEXCENTENARY!</a>
@@ -161,6 +162,8 @@
         <a href="./google-play-release-notes-multilang-500char-studio.html">🌐 Release Notes 500-Char</a>
         <a href="./reversi-othello-minimax-arena-60fps.html">🟢 Reversi 8×8 AI 60fps</a>
         <a href="./android-keystore-biometricprompt-crypto-studio.html">🔐 Keystore &amp; StrongBox</a>
+        <a href="./connect-four-gravity-solver-60fps.html">🟡 Drop-Four 7×6 AI</a>
+        <a href="./android-app-links-deep-link-intent-tester.html">🔗 App Links Debugger</a>
         <a href="./play-preflight-bench.html">Play Preflight Bench</a>
         <a href="./board-ai-arena.html">Board AI Arena</a>
         <a href="./cli-playground.html">CLI Playground</a>
@@ -203,12 +206,12 @@
 
     <div class="section-title" id="catalog">
       <div>
-        <h2>616 Native Android Products + 380 MIT Google Play CLIs (JETPACK PAGING 3 & OFFLINE CACHE)</h2>
+        <h2>625 Native Android Products + 385 MIT Google Play CLIs (ANDROID UWB RANGING & SPATIAL RADAR)</h2>
         <p>Built, verified on Android 8 (API 26) through Android 16 (API 36), and backed by transparent privacy disclosures.</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-        <input id="studio-search" type="search" placeholder="🔍 Search 616 apps (e.g. SQLite, Chess, QR, PCM...)" aria-label="Search 60 Android apps" style="padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#15102c;color:#fff;min-width:250px;font-size:13px">
-        <button type="button" class="btn-ghost" data-cat="all" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">All (616)</button>
+        <input id="studio-search" type="search" placeholder="🔍 Search 625 apps (e.g. SQLite, Chess, QR, PCM...)" aria-label="Search 60 Android apps" style="padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#15102c;color:#fff;min-width:250px;font-size:13px">
+        <button type="button" class="btn-ghost" data-cat="all" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">All (625)</button>
         <button type="button" class="btn-ghost" data-cat="arcade" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Arcade</button>
         <button type="button" class="btn-ghost" data-cat="puzzle" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Puzzle &amp; AI</button>
         <button type="button" class="btn-ghost" data-cat="dev" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Dev &amp; Security</button>
@@ -8214,6 +8217,123 @@
           <a href="/android-studio/jetpack-paging3-remotemediator-studio.html">🏛️ Open Wave Studio</a>
           <a href="./apps/paging616deck.html">Details</a>
           <a href="/privacy/paging616deck/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="dao4x4game">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">4x4 Line, 4-Corners, or 2x2 Block Win</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Dao 4x4 Corner Slide</h3>
+          <p>Deterministic Lucci Dao 4x4 Corner Slide offline board strategy with instant hints and zero ads.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/puzzle-lab.html">▶ Play Strategy Lab</a>
+          <a href="./apps/dao4x4game.html">Details</a>
+          <a href="/privacy/dao4x4game/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="uwbranging">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">DS-TWR Double-Sided Two-Way Ranging</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci UWB Time-of-Flight Lab</h3>
+          <p>Air-gapped Lucci UWB Time-of-Flight Lab engineering calculator &amp; preflight inspector for Android 16.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/android-uwb-ranging-spatial-radar-lab.html">🛠 Open Wave Studio</a>
+          <a href="./apps/uwbranging.html">Details</a>
+          <a href="/privacy/uwbranging/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="pulseradar60">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">60fps Polar Angle-of-Arrival Ping Interceptor</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Azimuth Radar 60fps</h3>
+          <p>Locked 60fps Lucci Azimuth Radar 60fps reflex arcade with synthesized audio and zero tracking.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/merry-glimpollen-arcade.html">🌸 Play 60fps Web Lab</a>
+          <a href="./apps/pulseradar60.html">Details</a>
+          <a href="/privacy/pulseradar60/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="uwbchannel9">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">7.987 GHz Channel 9 Preamble &amp; Regulatory Region Checker</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci UWB Channel 9 Planner</h3>
+          <p>Air-gapped Lucci UWB Channel 9 Planner engineering calculator &amp; preflight inspector for Android 16.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/android-uwb-ranging-spatial-radar-lab.html">🛠 Open Wave Studio</a>
+          <a href="./apps/uwbchannel9.html">Details</a>
+          <a href="/privacy/uwbchannel9/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="aoaphase16">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Phase-Difference-of-Arrival Dual-Antenna Azimuth Solver</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci PDoA Angle-of-Arrival</h3>
+          <p>Air-gapped Lucci PDoA Angle-of-Arrival engineering calculator &amp; preflight inspector for Android 16.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/android-uwb-ranging-spatial-radar-lab.html">🛠 Open Wave Studio</a>
+          <a href="./apps/aoaphase16.html">Details</a>
+          <a href="/privacy/aoaphase16/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="stscrypto8">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Scrambled Timestamp Sequence</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci IEEE 802.15.4z STS Lab</h3>
+          <p>Air-gapped Lucci IEEE 802.15.4z STS Lab engineering calculator &amp; preflight inspector for Android 16.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/android-uwb-ranging-spatial-radar-lab.html">🛠 Open Wave Studio</a>
+          <a href="./apps/stscrypto8.html">Details</a>
+          <a href="/privacy/stscrypto8/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="bleoobhand">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">GATT OOB Discovery → High-Precision UWB Session State Machine</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci BLE-to-UWB Handover</h3>
+          <p>Air-gapped Lucci BLE-to-UWB Handover engineering calculator &amp; preflight inspector for Android 16.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/android-uwb-ranging-spatial-radar-lab.html">🛠 Open Wave Studio</a>
+          <a href="./apps/bleoobhand.html">Details</a>
+          <a href="/privacy/bleoobhand/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="kalman2duwb">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Jitter-Free Azimuth &amp; Range Smoothing Filter Offline</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci 2D Alpha-Beta Tracker</h3>
+          <p>Air-gapped Lucci 2D Alpha-Beta Tracker engineering calculator &amp; preflight inspector for Android 16.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/android-uwb-ranging-spatial-radar-lab.html">🛠 Open Wave Studio</a>
+          <a href="./apps/kalman2duwb.html">Details</a>
+          <a href="/privacy/kalman2duwb/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="uwb625suite">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">MILESTONE #625 (25×25!)</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci 625-App UWB Radar Deck</h3>
+          <p>Milestone #625: Lucci 625-App UWB Radar Deck by Lucci Digital Studio (100% offline, 16 KB aligned)!</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/android-uwb-ranging-spatial-radar-lab.html">🏛️ Open Wave Studio</a>
+          <a href="./apps/uwb625suite.html">Details</a>
+          <a href="/privacy/uwb625suite/">Privacy</a>
         </div>
       </article>
     </section>
