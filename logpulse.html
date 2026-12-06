@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LogPulse Nginx &amp; JSON Access Log Forensics Studio — Offline p95/p99 Latency &amp; WAF Blocklist Builder</title>
+  <meta name="description" content="Analyze Nginx, Apache & NDJSON access logs 100% locally. Compute p50/p95/p99 latencies, detect OWASP SQLi/LFI/.env exploit probes, and export Cloudflare WAF & UFW blocklists.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/logpulse.html">
+  <meta property="og:title" content="LogPulse Access Log Forensics & WAF Blocklist Studio">
+  <meta property="og:description" content="Investigate 5xx outages, p99 latency spikes & OWASP scanners offline without uploading customer IP logs.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/logpulse.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LogPulse & Access Log Incident Forensics Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/logpulse.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>LogPulse</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="nginx-access-log-p99-latency-owasp-waf-forensics-guide.html">Log Forensics Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/LogPulse-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #27 · NGINX / APACHE / NDJSON P99 LATENCY + OWASP WAF BUILDER</span>
+          <h1>LogPulse &amp; Access Log Forensics Studio</h1>
+          <p>Paste Nginx/Apache Combined or JSON Lines logs to compute <code>p50/p95/p99</code> latencies, detect <code>/.env</code>, SQLi &amp; LFI exploit scanners, and generate Cloudflare WAF &amp; UFW blocklists 100% locally.</p>
+        </div>
+        <a href="downloads/LogPulse-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">1M-Line .GZ Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Nginx Combined or NDJSON Access Logs</h3>
+          <textarea id="lpInput" class="fs-input" rows="11" style="font-family:monospace;margin-top:8px;">198.51.100.12 - - [06/Dec/2026:12:00:01 +0000] "GET /api/v1/orders HTTP/1.1" 200 1420 "-" "Mozilla/5.0" 0.024
+198.51.100.12 - - [06/Dec/2026:12:00:02 +0000] "GET /api/v1/products HTTP/1.1" 200 3210 "-" "Mozilla/5.0" 0.038
+203.0.113.77 - - [06/Dec/2026:12:00:03 +0000] "GET /.env HTTP/1.1" 404 153 "-" "python-requests/2.31" 0.004
+203.0.113.77 - - [06/Dec/2026:12:00:04 +0000] "GET /search?q=1%20UNION%20SELECT%20password HTTP/1.1" 500 512 "-" "sqlmap/1.8" 1.420
+192.0.2.99 - - [06/Dec/2026:12:00:05 +0000] "GET /../../etc/passwd HTTP/1.1" 403 162 "-" "curl/8.5.0" 0.005</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Latency, Attack Alerts &amp; WAF Rules</h3>
+              <span id="lpBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="lpRunBtn" class="fs-btn fs-btn-primary">Analyze Logs</button>
+              <button type="button" id="lpCopyWafBtn" class="fs-btn fs-btn-secondary">Copy Cloudflare WAF</button>
+            </div>
+          </div>
+          <pre id="lpOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:255px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { analyzeAccessLogsBrowser } from "./assets/logpulse.js";
+
+    const inEl = document.getElementById("lpInput");
+    const badgeEl = document.getElementById("lpBadge");
+    const outEl = document.getElementById("lpOut");
+    let latest = null;
+
+    function run() {
+      latest = analyzeAccessLogsBrowser(inEl.value);
+      badgeEl.textContent = `REQ: ${latest.totalRequests} · P95: ${latest.p95Ms}ms · THREATS: ${latest.threatHits.length}`;
+      outEl.textContent = `${latest.markdownReport}\n\n--- CLOUDFLARE WAF EXPRESSION ---\n${latest.wafPack.cloudflareWaf}\n--- NGINX DENY ---\n${latest.wafPack.nginxDeny}`;
+    }
+
+    document.getElementById("lpRunBtn").addEventListener("click", run);
+    document.getElementById("lpCopyWafBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.wafPack.cloudflareWaf);
+      badgeEl.textContent = "COPIED CLOUDFLARE WAF EXPRESSION!";
+    });
+    run();
+  </script>
+</body>
+</html>

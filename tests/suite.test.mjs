@@ -265,6 +265,10 @@ import {
   auditContainerSpecBrowser,
   isComposeGuardPro,
 } from "../assets/composeguard.js";
+import {
+  analyzeAccessLogsBrowser,
+  isLogPulsePro,
+} from "../assets/logpulse.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -1322,6 +1326,8 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "csp-hsts-cors-nginx-cloudflare-security-headers-guide.html", url: "https://youthmy11-ai.github.io/csp-hsts-cors-nginx-cloudflare-security-headers-guide.html", category: "SecurityApplication" },
     { file: "composeguard.html", url: "https://youthmy11-ai.github.io/composeguard.html", category: "SecurityApplication" },
     { file: "docker-compose-ufw-firewall-bypass-hardening-guide.html", url: "https://youthmy11-ai.github.io/docker-compose-ufw-firewall-bypass-hardening-guide.html", category: "SecurityApplication" },
+    { file: "logpulse.html", url: "https://youthmy11-ai.github.io/logpulse.html", category: "SecurityApplication" },
+    { file: "nginx-access-log-p99-latency-owasp-waf-forensics-guide.html", url: "https://youthmy11-ai.github.io/nginx-access-log-p99-latency-owasp-waf-forensics-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3736,6 +3742,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "postgres-mysql-sqlite-explain-composite-index-advisor-guide.html",
     "csp-hsts-cors-nginx-cloudflare-security-headers-guide.html",
     "docker-compose-ufw-firewall-bypass-hardening-guide.html",
+    "nginx-access-log-p99-latency-owasp-waf-forensics-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3744,7 +3751,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 22, "index.html #technical-guides must display exactly 22 guide cards");
+  assert.equal(railCards.length, 23, "index.html #technical-guides must display exactly 23 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4627,4 +4634,23 @@ test("ComposeGuard Web App #26 detects Docker UFW 0.0.0.0 port bypasses, writabl
   assert.equal(validateLicenseKeyFormat(cgKey), true);
   assert.equal(isComposeGuardPro(cgKey), true);
   assert.equal(isComposeGuardPro(""), false);
+});
+
+test("LogPulse Web App #27 computes p50/p95/p99 latencies, flags OWASP SQLi/LFI/.env scanners, builds Cloudflare/Nginx WAF rules, and validates LP Pro keys", () => {
+  const rep = analyzeAccessLogsBrowser(
+    [
+      '198.51.100.1 - - [06/Dec/2026:12:00:01 +0000] "GET /api/ok HTTP/1.1" 200 400 "-" "Mozilla" 0.025',
+      '203.0.113.8 - - [06/Dec/2026:12:00:02 +0000] "GET /.env HTTP/1.1" 404 120 "-" "scanner" 0.004',
+      '203.0.113.8 - - [06/Dec/2026:12:00:03 +0000] "GET /s?q=1%20UNION%20SELECT%201 HTTP/1.1" 500 210 "-" "sqlmap" 1.500',
+    ].join("\n")
+  );
+  assert.equal(rep.totalRequests, 3);
+  assert.equal(rep.statusBuckets["5xx"], 1);
+  assert.equal(rep.p95Ms, 1500);
+  assert.match(rep.wafPack.cloudflareWaf, /203\.0\.113\.8/);
+
+  const lpKey = generateLicenseKey("LP", "logpulse-order-1");
+  assert.equal(validateLicenseKeyFormat(lpKey), true);
+  assert.equal(isLogPulsePro(lpKey), true);
+  assert.equal(isLogPulsePro(""), false);
 });
