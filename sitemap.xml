@@ -821,11 +821,16 @@
     <priority>0.9</priority>
   </url>
   <url>
+
     <loc>https://youthmy11-ai.github.io/schemaseo.html</loc>
+
+    <loc>https://youthmy11-ai.github.io/android-studio/cli-playground.html</loc>
+
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+
     <loc>https://youthmy11-ai.github.io/llms-txt-json-ld-ai-search-seo-auditor-guide.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -839,5 +844,65 @@
     <loc>https://youthmy11-ai.github.io/stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+
+    <loc>https://youthmy11-ai.github.io/privacy/checkersvault/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/checkersvault.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/semverguard/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/semverguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/flappyvault/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/flappyvault.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/protobufinspector/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/protobufinspector.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/slidingblocks/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/slidingblocks.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/svgpathlab/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/svgpathlab.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+
   </url>
 </urlset>

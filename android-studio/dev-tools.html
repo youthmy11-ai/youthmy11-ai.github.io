@@ -23,7 +23,7 @@
   <div class="wrap">
     <nav>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← 60-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← 66-App Studio Hub</a>
         <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
         <a class="btn" href="/android-studio/utility-lab.html">🛠️ 26-Tool Utility Lab</a>
       </div>
@@ -31,7 +31,7 @@
     </nav>
 
     <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
-    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>60 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>66 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
 
     <section class="card">
       <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
@@ -171,6 +171,32 @@ python3 android_dex_64k_method_counter.py --self-test</pre>
       <p style="color:var(--muted)">Flags <code>'unsafe-eval'</code>, wildcard <code>script-src *</code>, missing <code>base-uri/object-src</code>, and critical <code>ACAO: *</code> + <code>Allow-Credentials: true</code> vulnerabilities.</p>
       <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/csp_cors_security_header_auditor.py
 python3 csp_cors_security_header_auditor.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">⚡ Try Live in Browser: <a href="/android-studio/cli-playground.html" style="color:#3fe0b5">Interactive Air-Gapped CLI Playground →</a></h2>
+      <p style="color:var(--muted)">Paste your <code>libs.versions.toml</code>, <code>.env</code>, X.509 PEM cert, CSP headers, or <code>VectorDrawable</code> path right in your browser—zero install!</p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">21. <code>gradle_libs_versions_toml_auditor.py</code> — Gradle Version Catalog (<code>libs.versions.toml</code>) Linter</h2>
+      <p style="color:var(--muted)">Catches undefined <code>version.ref</code> targets, dynamic <code>+</code> / <code>SNAPSHOT</code> versions, duplicate Maven modules, and unused version keys.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/gradle_libs_versions_toml_auditor.py
+python3 gradle_libs_versions_toml_auditor.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">22. <code>protobuf_raw_wire_decoder.py</code> — Schema-Free Protocol Buffers &amp; AAB <code>BundleConfig.pb</code> Decoder</h2>
+      <p style="color:var(--muted)">Inspects raw Protobuf binary streams and Android <code>.aab</code> metadata offline without a <code>.proto</code> schema or pip dependencies.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/protobuf_raw_wire_decoder.py
+python3 protobuf_raw_wire_decoder.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">23. <code>android_vector_drawable_path_optimizer.py</code> — Android VectorDrawable GPU Guard &amp; Float Compactor</h2>
+      <p style="color:var(--muted)">Flags oversized <code>&gt;200dp</code> vectors and <code>&gt;800</code>-char <code>pathData</code> strings while trimming excess float precision safely.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_vector_drawable_path_optimizer.py
+python3 android_vector_drawable_path_optimizer.py --self-test</pre>
     </section>
 
     <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">

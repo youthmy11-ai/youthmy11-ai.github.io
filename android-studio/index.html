@@ -6,7 +6,7 @@
   <link rel="manifest" href="/android-studio/manifest.webmanifest">
   <meta name="theme-color" content="#7c5cff">
   <title>Lucci Digital Studio — Indie Android Games &amp; Offline Utilities</title>
-  <meta name="description" content="Explore 60 privacy-first offline Android games and utilities by Lucci Digital Studio. Join the free Vela Mini Games Google Play closed beta with 1-tap invite redemption.">
+  <meta name="description" content="Explore 66 privacy-first offline Android games and utilities by Lucci Digital Studio. Join the free Vela Mini Games Google Play closed beta with 1-tap invite redemption.">
   <style>
     :root { --bg:#0e0b1e; --panel:#181331; --card:#1f193d; --ink:#f6f4ff; --muted:#b5add4; --accent:#8b6dff; --mint:#3fe0b5; --border:#32295e; }
     * { box-sizing:border-box; }
@@ -59,7 +59,7 @@
       </a>
       <nav class="nav">
         <a href="/vela-playtest/">Vela Closed Beta</a>
-        <a href="#catalog">60 Apps &amp; Games</a>
+        <a href="#catalog">66 Apps &amp; Games</a>
         <a href="./dev-tools.html">Open-Source CLI Suite</a>
         <a href="./playlaunch-tracker.html">12-Tester Dev Tool</a>
         <a href="./puzzle-lab.html">KnotPop &amp; Prism</a>
@@ -98,12 +98,12 @@
 
     <div class="section-title" id="catalog">
       <div>
-        <h2>60 Native Android Products (Diamond Milestone)</h2>
+        <h2>66 Native Android Products + Browser CLI Playground</h2>
         <p>Built, verified on Android 8 (API 26) through Android 16 (API 36), and backed by transparent privacy disclosures.</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-        <input id="studio-search" type="search" placeholder="🔍 Search 60 apps (e.g. SQLite, Chess, QR, PCM...)" aria-label="Search 60 Android apps" style="padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#15102c;color:#fff;min-width:250px;font-size:13px">
-        <button type="button" class="btn-ghost" data-cat="all" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">All (60)</button>
+        <input id="studio-search" type="search" placeholder="🔍 Search 66 apps (e.g. SQLite, Chess, QR, PCM...)" aria-label="Search 60 Android apps" style="padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#15102c;color:#fff;min-width:250px;font-size:13px">
+        <button type="button" class="btn-ghost" data-cat="all" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">All (66)</button>
         <button type="button" class="btn-ghost" data-cat="arcade" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Arcade</button>
         <button type="button" class="btn-ghost" data-cat="puzzle" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Puzzle &amp; AI</button>
         <button type="button" class="btn-ghost" data-cat="dev" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Dev &amp; Security</button>
@@ -881,6 +881,84 @@
           <a href="/android-studio/dev-tools.html">▶ Get csp_cors_security_header_auditor.py CLI (#20)</a>
           <a href="./apps/cspvault.html">Details</a>
           <a href="/privacy/cspvault/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="checkersvault">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">8×8 English Draughts</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Checkers &amp; Draughts AI</h3>
+          <p>Play classic 8×8 Checkers / English Draughts offline with strict mandatory-jump enforcement, King crowning, and Alpha-Beta Minimax hints.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/puzzle-lab.html">▶ Explore Strategy Puzzle Lab</a>
+          <a href="./apps/checkersvault.html">Details</a>
+          <a href="/privacy/checkersvault/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="semverguard">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">libs.versions.toml Linter</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Gradle Catalog &amp; SemVer Lab</h3>
+          <p>Audit Android Gradle Version Catalogs (libs.versions.toml) completely offline before broken dependencies hit CI.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/cli-playground.html">▶ Run Live in Browser CLI Playground</a>
+          <a href="./apps/semverguard.html">Details</a>
+          <a href="/privacy/semverguard/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="flappyvault">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">60fps Impulse Wing</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Cyber Pulse Wing 60fps</h3>
+          <p>Thread high-speed neon energy gates at 60fps backed by a rechargeable Phase Shield that absorbs impacts every 5 gates.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/arcade-hall.html">▶ Play in Studio Arcade Hall</a>
+          <a href="./apps/flappyvault.html">Details</a>
+          <a href="/privacy/flappyvault/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="protobufinspector">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Schema-Free Protobuf Hex Decoder</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Protobuf Wire &amp; Varint Lab</h3>
+          <p>Decode raw binary Protocol Buffer wire payloads and Android AAB BundleConfig.pb structures offline without a .proto schema.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/dev-tools.html">▶ Get protobuf_raw_wire_decoder.py CLI</a>
+          <a href="./apps/protobufinspector.html">Details</a>
+          <a href="/privacy/protobufinspector/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="slidingblocks">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">4×5 Sliding-Block Escape</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Klotski &amp; BFS Block Solver</h3>
+          <p>Guide the 2×2 Master Core through tight 4×5 sliding-block vaults backed by a 1-tap exact breadth-first shortest-path hint engine.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/puzzle-lab.html">▶ Explore Logic Puzzle Lab</a>
+          <a href="./apps/slidingblocks.html">Details</a>
+          <a href="/privacy/slidingblocks/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="svgpathlab">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">App #66</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci VectorDrawable &amp; SVG Path Lab</h3>
+          <p>Compact bloated SVG and Android VectorDrawable pathData floats offline while verifying [18..90] 108dp Adaptive Icon circular mask safety.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/cli-playground.html">▶ Try Vector Safe-Zone in CLI Playground</a>
+          <a href="./apps/svgpathlab.html">Details</a>
+          <a href="/privacy/svgpathlab/">Privacy</a>
         </div>
       </article>
     </section>

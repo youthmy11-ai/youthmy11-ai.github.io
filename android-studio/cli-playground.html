@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser Play Console &amp; Android Preflight Playground — Lucci Digital Studio (66 Apps)</title>
+  <meta name="description" content="100% client-side Android & Google Play preflight playground: audit libs.versions.toml, .env secrets, X.509 PEM SHA-256 assetlinks.json, CSP/CORS headers, and VectorDrawable paths instantly in your browser.">
+  <style>
+    :root { --bg:#0d0a1e; --card:#191336; --ink:#f6f4ff; --muted:#b8b0d8; --accent:#7c5cff; --mint:#34d399; --border:#332a60; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15.5px/1.6 system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:980px; margin:0 auto; padding:26px 20px 64px; }
+    nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); font-weight:700; font-size:14px; }
+    nav a { color:var(--mint); text-decoration:none; }
+    .hero { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:28px; margin-top:22px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 14px; }
+    .tabs button { padding:9px 14px; border-radius:10px; border:1px solid var(--border); background:#130e29; color:var(--ink); cursor:pointer; font-weight:700; font-size:13px; }
+    .tabs button.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    textarea { width:100%; min-height:170px; border-radius:14px; border:1px solid var(--border); background:#0f0b21; color:#e2e8f0; padding:16px; font:13.5px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
+    pre { background:#0b0818; border:1px solid var(--border); border-radius:14px; padding:16px; overflow:auto; color:var(--mint); font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; min-height:90px; }
+    .btn { display:inline-flex; align-items:center; padding:11px 18px; border-radius:11px; font-weight:700; font-size:14px; text-decoration:none; border:0; cursor:pointer; }
+    .btn-primary { background:linear-gradient(135deg,#7c5cff,#5637e6); color:#fff; }
+    .cta-box { margin-top:26px; background:linear-gradient(135deg,#251b52,#171134); border:1px solid #4c3b90; border-radius:20px; padding:22px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="/android-studio/">← 66-App Studio Hub</a>
+      <a href="/android-studio/dev-tools.html">🛠 23 MIT Python CLIs</a>
+      <a href="/vela-playtest/">🚀 Vela 1-Tap 14-Day Playtest Swap</a>
+    </nav>
+    <main class="hero">
+      <h1 style="margin:0 0 6px;font-size:clamp(24px,4vw,34px)">⚡ Instant Browser Android Preflight Playground</h1>
+      <p style="margin:0;color:var(--muted)">100% air-gapped in your browser tab—zero server uploads, zero tracking. Select an analyzer below or download the matching zero-dependency Python CLI.</p>
+      <div class="tabs" id="mode-tabs">
+        <button type="button" class="active" data-mode="toml">1. Gradle libs.versions.toml</button>
+        <button type="button" data-mode="dotenv">2. .env Secret Redactor</button>
+        <button type="button" data-mode="pem">3. PEM → assetlinks.json</button>
+        <button type="button" data-mode="csp">4. WebView CSP &amp; CORS</button>
+        <button type="button" data-mode="svg">5. VectorDrawable Safe-Zone</button>
+      </div>
+      <textarea id="src-box" spellcheck="false"></textarea>
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+        <button type="button" class="btn btn-primary" id="run-btn">▶ Run Air-Gapped Audit</button>
+        <span style="font-size:12.5px;color:var(--muted)">Runs locally via WebCrypto &amp; pure JS</span>
+      </div>
+      <pre id="out-box"></pre>
+    </main>
+    <aside class="cta-box">
+      <h2 style="margin:0 0 8px;font-size:20px">🤝 Working on Google Play's 12 Testers × 14 Days Gate?</h2>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:14px">Claim an instant <strong>1-Tap Pre-Filled Google Play Promo Pass</strong> (zero email signup form) for our 8.8 MB offline 3-in-1 arcade pack <strong>Vela Mini Games (com.vela.arcade)</strong>, then open a 1-Click Mutual Swap Issue—we install back on physical Android hardware for all 14+ days!</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn btn-primary" href="/vela-playtest/">Claim 1-Tap Google Play Pass →</a>
+        <a class="btn" style="background:rgba(52,211,153,.16);color:var(--mint);border:1px solid rgba(52,211,153,.4)" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml">Open 1-Click Mutual 14-Day Swap Issue ↗</a>
+      </div>
+    </aside>
+  </div>
+  <script>
+  const SAMPLES = {
+    toml: `[versions]\nagp = "9.0.1"\ncoreKtx = "1.15.0"\ndynamicBad = "2.1.+"\n\n[libraries]\nandroidx-core = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }\nbroken-dep = { module = "com.example:sdk", version.ref = "missingRef" }`,
+    dotenv: `APP_ENV=production\nOPENAI_API_KEY=sk-live-987654321abcdef\nDATABASE_URL=postgres://admin:supersecret@db.internal:5432/prod\nAPP_ENV=staging`,
+    pem: `-----BEGIN CERTIFICATE-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv3vela16kbaligneddemo\n-----END CERTIFICATE-----`,
+    csp: `Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' *;\nAccess-Control-Allow-Origin: *\nAccess-Control-Allow-Credentials: true`,
+    svg: `M 24.123456 28.00000 L 83.987654 28.00000 L 54.00001 82.49999 Z`
+  };
+  let curMode = 'toml';
+  const srcBox = document.getElementById('src-box');
+  const outBox = document.getElementById('out-box');
+
+  async function runAudit() {
+    const txt = srcBox.value;
+    if (curMode === 'toml') {
+      let sec = '', vers = {}, used = new Set(), issues = [];
+      txt.split(/\r?\n/).forEach((l, idx) => {
+        const s = l.trim();
+        if (!s || s.startsWith('#')) return;
+        const m = s.match(/^\[([a-z0-9_.-]+)\]$/i);
+        if (m) { sec = m[1].toLowerCase(); return; }
+        const kv = s.split('=');
+        if (kv.length < 2) return;
+        const k = kv[0].trim(), rhs = kv.slice(1).join('=').trim();
+        if (sec === 'versions') {
+          const v = rhs.replace(/['"]/g, '');
+          vers[k] = v;
+          if (v.includes('+') || /snapshot/i.test(v)) issues.push(`WARN L${idx+1}: Dynamic version '${k} = ${v}'`);
+        } else if (sec === 'libraries' || sec === 'plugins') {
+          const rm = rhs.match(/version\.ref\s*=\s*['"]([^'"]+)['"]/);
+          if (rm) { used.add(rm[1]); if (!(rm[1] in vers)) issues.push(`ERROR L${idx+1}: Undefined version.ref '${rm[1]}' in '${k}'`); }
+        }
+      });
+      Object.keys(vers).forEach(k => { if (!used.has(k)) issues.push(`INFO: Unused version key '${k}'`); });
+      outBox.textContent = issues.length ? issues.join('\n') : 'PASS: Clean libs.versions.toml (0 issues)!';
+    } else if (curMode === 'dotenv') {
+      const seen = new Set(), out = [], example = [];
+      txt.split(/\r?\n/).forEach((l, idx) => {
+        const m = l.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
+        if (!m) return;
+        const [_, k, v] = m;
+        if (seen.has(k)) out.push(`WARN L${idx+1}: Duplicate key '${k}' overrides previous value`);
+        seen.add(k);
+        const secret = /key|token|secret|pass|url|auth/i.test(k) || /sk-|postgres:\/\//i.test(v);
+        if (secret) out.push(`REDACTED L${idx+1}: Masked sensitive key '${k}'`);
+        example.push(`${k}=${secret ? '<REDACTED_SECRET>' : v}`);
+      });
+      outBox.textContent = (out.join('\n') || 'Clean!') + '\n\n--- Safe .env.example ---\n' + example.join('\n');
+    } else if (curMode === 'pem') {
+      try {
+        const b64 = txt.replace(/-----BEGIN [^-]+-----|-----END [^-]+-----|\s+/g, '');
+        const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+        const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bin));
+        const fp = [...hash].map(b => b.toString(16).padStart(2, '0').toUpperCase()).join(':');
+        outBox.textContent = JSON.stringify([{
+          relation: ['delegate_permission/common.handle_all_urls'],
+          target: { namespace: 'android_app', package_name: 'com.yourcompany.app', sha256_cert_fingerprints: [fp] }
+        }], null, 2);
+      } catch (e) { outBox.textContent = 'Invalid Base64 PEM payload: ' + e.message; }
+    } else if (curMode === 'csp') {
+      const warns = [];
+      if (/unsafe-eval/i.test(txt)) warns.push("HIGH: 'unsafe-eval' permits arbitrary string code execution");
+      if (/script-src[^;]*\*/i.test(txt)) warns.push("HIGH: Wildcard '*' in script-src");
+      if (!/object-src/i.test(txt)) warns.push("WARN: Missing object-src 'none'");
+      if (/access-control-allow-origin:\s*\*/i.test(txt) && /access-control-allow-credentials:\s*true/i.test(txt)) {
+        warns.push("CRITICAL: ACAO: * combined with Allow-Credentials: true");
+      }
+      outBox.textContent = warns.length ? warns.join('\n') : 'PASS: Hardened CSP & CORS headers!';
+    } else if (curMode === 'svg') {
+      const nums = (txt.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+      const comp = txt.replace(/-?\d+\.\d+/g, m => String(Math.round(parseFloat(m)*100)/100)).replace(/\s+/g, ' ').trim();
+      let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+      nums.forEach((v, i) => { if (i % 2 === 0) { minX = Math.min(minX, v); maxX = Math.max(maxX, v); } else { minY = Math.min(minY, v); maxY = Math.max(maxY, v); } });
+      const safe = minX >= 18 && minY >= 18 && maxX <= 90 && maxY <= 90;
+      outBox.textContent = `Compacted (${txt.length} -> ${comp.length} chars):\n${comp}\n\nBounds: [${minX}, ${minY}] .. [${maxX}, ${maxY}]\n108dp Safe-Zone [18..90]: ${safe ? 'PASS (No circular launcher clipping)' : 'WARN (Outside [18..90] safe ring)'}`;
+    }
+  }
+
+  document.querySelectorAll('#mode-tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#mode-tabs button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    curMode = b.getAttribute('data-mode');
+    srcBox.value = SAMPLES[curMode];
+    runAudit();
+  }));
+  document.getElementById('run-btn').addEventListener('click', runAudit);
+  srcBox.value = SAMPLES.toml;
+  runAudit();
+  </script>
+</body>
+</html>
