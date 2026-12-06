@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>Google Play Pre-Launch Report robo-script.json Builder | Lucci Digital Studio</title>
+  <meta name="description" content="Visual robo-script.json generator for Google Play Console Pre-Launch Reports &amp; Firebase Test Lab: guide automated crawlers past onboarding, demo logins &amp; game tutorials.">
+  <meta property="og:title" content="Google Play Pre-Launch Report robo-script.json Builder">
+  <meta property="og:description" content="Build and download verified Google Play Pre-Launch robo-script.json crawler actions in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/google-play-prelaunch-firebase-testlab-robo-builder.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1150px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .grid { display:grid; grid-template-columns:390px 1fr; gap:18px; margin:20px 0 34px; align-items:start; }
+    @media (max-width:920px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:11px; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    input, select { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-size:13.5px; }
+    pre { margin:0; padding:12px; border-radius:11px; background:#09071a; border:1px solid #261f4d; color:#8ef7d6; font:12.4px/1.5 ui-monospace,Consolas,monospace; overflow-x:auto; white-space:pre-wrap; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:9px 14px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Robo-Script JSON Builder</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/play-prelaunch-robo-surgeon.html">Pre-Launch Surgeon</a>
+        <a href="/android-studio/android-adb-shell-qa-cheatsheet.html">ADB 16KB QA</a>
+        <a href="/android-studio/lucci-wave-100-centennial-550-hub.html">🏛️ Wave #100 (550 Apps)</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="box">
+        <h1 style="margin:0;font-size:22px">Add Pre-Launch Crawler Step</h1>
+        <p style="margin:0;font-size:13px;color:var(--muted)">Upload the exported <code>robo-script.json</code> in <em>Play Console &rarr; Settings &rarr; Pre-launch report</em> so automated Pixel crawlers test deep gameplay screens.</p>
+        <div>
+          <label for="evtType">Action Type</label>
+          <select id="evtType">
+            <option value="VIEW_CLICKED">Click UI Element (by Text or Resource ID)</option>
+            <option value="VIEW_TEXT_CHANGED">Type Demo Text Into Input</option>
+            <option value="WAIT">Wait Milliseconds (Splash / Level Load)</option>
+            <option value="SOFT_KEYBOARD_CLOSED">Close Soft Keyboard</option>
+          </select>
+        </div>
+        <div>
+          <label for="resIdIn">Android Resource Name (optional, e.g. btn_play_demo)</label>
+          <input id="resIdIn" value="btn_start_game" spellcheck="false">
+        </div>
+        <div>
+          <label for="txtIn">Visible Text / Input Value / Delay ms</label>
+          <input id="txtIn" value="Play Now">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-mint" id="addStepBtn" type="button">➕ Append Action</button>
+          <button class="btn" id="clearStepsBtn" type="button">🗑️ Reset Preset</button>
+        </div>
+        <a class="btn" href="/vela-playtest/">🎮 Join Vela 14-Day Mutual Test Cohort</a>
+      </section>
+
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <strong style="color:var(--amber)">Generated robo-script.json (<span id="cntLbl">3</span> actions)</strong>
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="copyBtn" type="button">📋 Copy JSON</button>
+            <button class="btn btn-mint" id="dlBtn" type="button">⬇️ Download robo-script.json</button>
+          </div>
+        </div>
+        <pre id="jsonPane"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Firebase Test Lab &amp; Play Console Helper</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const DEFAULT_STEPS = [
+      { eventType: 'WAIT', delayTime: 1800, elementDescriptors: [] },
+      { eventType: 'VIEW_CLICKED', elementDescriptors: [{ resourceId: 'com.vela.arcade:id/btn_skip_intro', text: 'Skip Intro' }] },
+      { eventType: 'VIEW_CLICKED', elementDescriptors: [{ resourceId: 'com.vela.arcade:id/card_rhythm_ring', text: 'Rhythm Ring' }] }
+    ];
+    let steps = JSON.parse(JSON.stringify(DEFAULT_STEPS));
+    const pane = document.getElementById('jsonPane');
+    const cntLbl = document.getElementById('cntLbl');
+
+    function render() {
+      cntLbl.textContent = String(steps.length);
+      pane.textContent = JSON.stringify(steps, null, 2);
+    }
+
+    document.getElementById('addStepBtn').addEventListener('click', () => {
+      const t = document.getElementById('evtType').value;
+      const rid = document.getElementById('resIdIn').value.trim();
+      const txt = document.getElementById('txtIn').value.trim();
+      if (t === 'WAIT') {
+        steps.push({ eventType: 'WAIT', delayTime: Math.max(250, parseInt(txt || '1500', 10) || 1500), elementDescriptors: [] });
+      } else if (t === 'SOFT_KEYBOARD_CLOSED') {
+        steps.push({ eventType: 'SOFT_KEYBOARD_CLOSED', elementDescriptors: [] });
+      } else if (t === 'VIEW_TEXT_CHANGED') {
+        const d = {}; if (rid) d.resourceId = rid;
+        steps.push({ eventType: 'VIEW_TEXT_CHANGED', replacementText: txt || 'demo_tester', elementDescriptors: [d] });
+      } else {
+        const d = {}; if (rid) d.resourceId = rid; if (txt) d.text = txt;
+        steps.push({ eventType: 'VIEW_CLICKED', elementDescriptors: [d] });
+      }
+      render();
+    });
+
+    document.getElementById('clearStepsBtn').addEventListener('click', () => {
+      steps = JSON.parse(JSON.stringify(DEFAULT_STEPS));
+      render();
+    });
+    document.getElementById('copyBtn').addEventListener('click', (e) => {
+      navigator.clipboard.writeText(pane.textContent);
+      e.target.textContent = '✅ Copied!';
+      setTimeout(() => { e.target.textContent = '📋 Copy JSON'; }, 1300);
+    });
+    document.getElementById('dlBtn').addEventListener('click', () => {
+      const blob = new Blob([pane.textContent], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'robo-script.json';
+      a.click();
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>
