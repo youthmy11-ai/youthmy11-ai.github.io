@@ -315,6 +315,15 @@ import {
   buildHardenedHclRemediationBrowser,
   isTerraGuardPro,
 } from "../assets/terraguard.js";
+import {
+  auditCertificateChainBrowser,
+  isCertWatchPro,
+  matchesRfc6125Hostname,
+} from "../assets/certwatch.js";
+import {
+  auditWorkflowYamlBrowser,
+  isGhActionsGuardPro,
+} from "../assets/ghactionsguard.js";
 import { matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1375,6 +1384,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "docker-compose-ufw-firewall-bypass-hardening-guide.html", url: "https://youthmy11-ai.github.io/docker-compose-ufw-firewall-bypass-hardening-guide.html", category: "SecurityApplication" },
     { file: "logpulse.html", url: "https://youthmy11-ai.github.io/logpulse.html", category: "SecurityApplication" },
     { file: "nginx-access-log-p99-latency-owasp-waf-forensics-guide.html", url: "https://youthmy11-ai.github.io/nginx-access-log-p99-latency-owasp-waf-forensics-guide.html", category: "SecurityApplication" },
+    { file: "certwatch.html", url: "https://youthmy11-ai.github.io/certwatch.html", category: "SecurityApplication" },
+    { file: "x509-pem-tls-certificate-chain-san-caa-auditor-guide.html", url: "https://youthmy11-ai.github.io/x509-pem-tls-certificate-chain-san-caa-auditor-guide.html", category: "SecurityApplication" },
+    { file: "ghactionsguard.html", url: "https://youthmy11-ai.github.io/ghactionsguard.html", category: "SecurityApplication" },
+    { file: "github-actions-pull-request-target-script-injection-sha-pinning-guide.html", url: "https://youthmy11-ai.github.io/github-actions-pull-request-target-script-injection-sha-pinning-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3800,6 +3813,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "kubernetes-pod-security-standards-resource-limits-auditor-guide.html",
     "graphql-query-depth-alias-batching-dos-security-guide.html",
     "terraform-s3-public-bucket-iam-wildcard-security-scanner-guide.html",
+    "x509-pem-tls-certificate-chain-san-caa-auditor-guide.html",
+    "github-actions-pull-request-target-script-injection-sha-pinning-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3808,7 +3823,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 33, "index.html #technical-guides must display exactly 33 guide cards");
+  assert.equal(railCards.length, 35, "index.html #technical-guides must display exactly 35 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4951,4 +4966,86 @@ test("TerraGuard Web App #37 catches public S3 buckets, 0.0.0.0/0 DB SGs, IAM *:
   assert.equal(validateLicenseKeyFormat(tgKey), true);
   assert.equal(isTerraGuardPro(tgKey), true);
   assert.equal(isTerraGuardPro(""), false);
+});
+
+test("CertWatch Web App #38 audits X.509 chains, enforces RFC 6125 wildcard SAN matching, builds CAA records, and validates CW Pro keys", () => {
+  assert.equal(matchesRfc6125Hostname("*.acme.io", "api.acme.io"), true);
+  assert.equal(matchesRfc6125Hostname("*.acme.io", "api.v2.acme.io"), false);
+  assert.equal(matchesRfc6125Hostname("*.acme.io", "acme.io"), false);
+
+  const bad = auditCertificateChainBrowser(
+    JSON.stringify([
+      {
+        subject_cn: "*.acme.io",
+        issuer_cn: "R11",
+        self_signed: false,
+        is_ca: false,
+        not_before: "2024-01-01T00:00:00Z",
+        not_after: "2026-11-01T00:00:00Z",
+        signature_algorithm: "sha1WithRSAEncryption",
+        key_type: "RSA",
+        key_bits: 1024,
+        sans: ["*.acme.io"],
+      },
+    ]),
+    "api.v2.acme.io",
+    "2026-12-06T00:00:00Z"
+  );
+  assert.equal(bad.grade, "F");
+  assert.match(bad.caaDnsConfig, /IN CAA 0 issue "letsencrypt\.org"/);
+
+  const good = auditCertificateChainBrowser(
+    JSON.stringify([
+      {
+        subject_cn: "*.acme.io",
+        issuer_cn: "R11",
+        self_signed: false,
+        is_ca: false,
+        not_before: "2026-11-15T00:00:00Z",
+        not_after: "2027-02-10T00:00:00Z",
+        signature_algorithm: "sha256WithRSAEncryption",
+        key_type: "RSA",
+        key_bits: 2048,
+        sans: ["*.acme.io", "acme.io"],
+      },
+      {
+        subject_cn: "R11",
+        issuer_cn: "ISRG Root X1",
+        self_signed: false,
+        is_ca: true,
+        not_before: "2024-01-01T00:00:00Z",
+        not_after: "2029-01-01T00:00:00Z",
+        sans: [],
+      },
+    ]),
+    "api.acme.io",
+    "2026-12-06T00:00:00Z"
+  );
+  assert.equal(good.securityScore, 100);
+  assert.equal(good.grade, "A+");
+
+  const cwKey = generateLicenseKey("CW", "certwatch-order-1");
+  assert.equal(validateLicenseKeyFormat(cwKey), true);
+  assert.equal(isCertWatchPro(cwKey), true);
+  assert.equal(isCertWatchPro(""), false);
+});
+
+test("GhActionsGuard Web App #39 blocks pull_request_target Pwn Requests, shell injection & mutable tags, auto-hardens YAML, and validates GH Pro keys", () => {
+  const bad = auditWorkflowYamlBrowser(
+    "on:\n  pull_request_target:\npermissions: write-all\njobs:\n  b:\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          ref: ${{ github.event.pull_request.head.sha }}\n      - uses: thirdparty/act@v3\n      - run: echo ${{ github.event.pull_request.title }}\n"
+  );
+  assert.equal(bad.grade, "F");
+  assert.match(bad.hardenedYaml, /contents: read/);
+  assert.match(bad.hardenedYaml, /SAFE_/);
+
+  const safe = auditWorkflowYamlBrowser(
+    "on: [push]\npermissions:\n  contents: read\njobs:\n  b:\n    steps:\n      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683\n      - uses: thirdparty/act@a9b8c7d6e5f40123456789abcdef0123456789ab\n"
+  );
+  assert.equal(safe.securityScore, 100);
+  assert.equal(safe.grade, "A+");
+
+  const ghKey = generateLicenseKey("GH", "ghactionsguard-order-1");
+  assert.equal(validateLicenseKeyFormat(ghKey), true);
+  assert.equal(isGhActionsGuardPro(ghKey), true);
+  assert.equal(isGhActionsGuardPro(""), false);
 });

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Actions pull_request_target Pwn-Request, Script Injection &amp; SHA Pinning Guide (2026) — GhActionsGuard</title>
+  <meta name="description" content="Stop CVE-2025-30066 mutable tag supply-chain attacks, pull_request_target fork secret exfiltration, and ${{ github.event.* }} shell command injection offline.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/github-actions-pull-request-target-script-injection-sha-pinning-guide.html">
+  <meta property="og:title" content="GitHub Actions pull_request_target, Script Injection & 40-Char SHA Pinning Guide">
+  <meta property="og:description" content="Audit .github/workflows/*.yml 100% locally with zero repository access tokens required.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/github-actions-pull-request-target-script-injection-sha-pinning-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GhActionsGuard & GitHub Actions CI/CD Supply-Chain Security Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/github-actions-pull-request-target-script-injection-sha-pinning-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Hardening GitHub Actions CI/CD: Preventing Pwn Requests, Expression Injection, and Mutable Tag Hijacks",
+        "url": "https://youthmy11-ai.github.io/github-actions-pull-request-target-script-injection-sha-pinning-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is pinning third-party GitHub Actions to '@v4' instead of a 40-character commit SHA dangerous?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Git tags like '@v4' are mutable pointers. As demonstrated in the tj-actions/changed-files supply-chain incident (CVE-2025-30066), an attacker who compromises an upstream maintainer token can repoint existing version tags to malicious secret-dumping commits."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>GhActionsGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="ghactionsguard.html">Open GhActionsGuard Web →</a>
+        <a href="downloads/GhActionsGuard-Studio-v1.0.0.zip">Desktop 100-Workflow ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">CI/CD SUPPLY-CHAIN SECURITY PLAYBOOK · ZERO GITHUB OAUTH APPS NEEDED</span>
+      <h1 style="margin-top:10px;">Locking Down `.github/workflows/*.yml` Against Supply-Chain RCE</h1>
+      <p class="fs-lead">Audit CI/CD workflows locally in RAM and rewrite unsafe shell expressions automatically.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 High-Severity CI/CD Attack Vectors Blocked</h2>
+        <ul class="fs-feature-list">
+          <li><strong>`pull_request_target` + PR Head Checkout</strong>: Stops untrusted forks from stealing repository secrets and pushing malicious releases.</li>
+          <li><strong>`${{ github.event.* }}` Shell Injection</strong>: Rewrites untrusted PR/issue titles into safe quoted `env:` bindings.</li>
+          <li><strong>Mutable `@main` &amp; `@v4` Action Tags</strong>: Enforces immutable 40-character commit SHA pinning on third-party actions.</li>
+          <li><strong>`permissions: write-all` Token Bloat</strong>: Injects least-privilege `permissions: contents: read` defaults.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="ghactionsguard.html" class="fs-btn fs-btn-primary">Audit Workflow in Browser →</a>
+          <a href="downloads/GhActionsGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-Workflow Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

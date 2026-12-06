@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CertWatch &amp; X.509 TLS / mTLS / CAA Chain Auditor Studio — Offline ASN.1 PEM Decoder</title>
+  <meta name="description" content="Decode X.509 PEM certificate chains 100% locally in RAM. Catch expired certs, missing intermediate CAs, RFC 6125 wildcard SAN mismatches, >398d spans & weak RSA/SHA-1.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/certwatch.html">
+  <meta property="og:title" content="CertWatch & X.509 TLS / mTLS / CAA Chain Auditor Studio">
+  <meta property="og:description" content="Audit fullchain.pem & Kubernetes tls.crt secrets locally in RAM with zero SSL scanner leaks.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/certwatch.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CertWatch & X.509 TLS / mTLS / CAA Chain Auditor Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/certwatch.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>CertWatch</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="x509-pem-tls-certificate-chain-san-caa-auditor-guide.html">TLS &amp; CAA Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/CertWatch-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #38 · OFFLINE ASN.1 DER/PEM DECODER + RFC 6125 WILDCARD SAN &amp; CAA STUDIO</span>
+          <h1>CertWatch &amp; X.509 TLS Chain Studio</h1>
+          <p>Audit <code>fullchain.pem</code> bundles, Kubernetes <code>tls.crt</code> secrets &amp; JSON manifests in local RAM to prevent missing intermediate CAs, wildcard SAN mismatches &amp; 2 AM expiry outages.</p>
+        </div>
+        <a href="downloads/CertWatch-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">200-Cert Fleet Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. PEM Certificate Chain or Manifest + Target Host</h3>
+          <input id="cwHost" class="fs-input" value="api.v2.acme.io" placeholder="Target hostname (e.g. api.acme.io)" style="margin-top:8px;">
+          <textarea id="cwInput" class="fs-input" rows="9" style="font-family:monospace;margin-top:8px;">[
+  {
+    "subject_cn": "*.acme.io",
+    "issuer_cn": "Let's Encrypt R11",
+    "self_signed": false,
+    "is_ca": false,
+    "not_before": "2025-01-01T00:00:00Z",
+    "not_after": "2026-12-10T00:00:00Z",
+    "signature_algorithm": "sha256WithRSAEncryption",
+    "key_type": "RSA",
+    "key_bits": 2048,
+    "sans": ["*.acme.io", "acme.io"]
+  }
+]</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. PKI Chain Grade &amp; DNS CAA Records</h3>
+              <span id="cwBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="cwRunBtn" class="fs-btn fs-btn-primary">Audit Chain</button>
+              <button type="button" id="cwCopyBtn" class="fs-btn fs-btn-secondary">Copy CAA DNS</button>
+            </div>
+          </div>
+          <pre id="cwOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:265px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditCertificateChainBrowser } from "./assets/certwatch.js";
+
+    const inEl = document.getElementById("cwInput");
+    const hostEl = document.getElementById("cwHost");
+    const badgeEl = document.getElementById("cwBadge");
+    const outEl = document.getElementById("cwOut");
+    let latest = null;
+
+    function run() {
+      latest = auditCertificateChainBrowser(inEl.value, hostEl.value);
+      badgeEl.textContent = `GRADE: ${latest.grade} (${latest.securityScore}/100) · FINDINGS: ${latest.findings.length}`;
+      outEl.textContent = `${latest.markdownReport}\n\n--- RECOMMENDED DNS CAA RECORDS ---\n${latest.caaDnsConfig}`;
+    }
+
+    document.getElementById("cwRunBtn").addEventListener("click", run);
+    document.getElementById("cwCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.caaDnsConfig);
+      badgeEl.textContent = "COPIED CAA RECORDS!";
+    });
+    run();
+  </script>
+</body>
+</html>
