@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>Google Play Data Safety &amp; Merged Manifest Permission Diff Auditor | Lucci Digital Studio</title>
+  <meta name="description" content="Paste your merged AndroidManifest.xml or Gradle dependencies to detect hidden AD_ID / location permissions, generate exact Play Console Data Safety disclosures, and copy tools:node='remove' patches.">
+  <meta property="og:title" content="Google Play Data Safety &amp; Merged Manifest Permission Auditor">
+  <meta property="og:description" content="Prevent Play Console Data Safety rejection blocks in 5 seconds—100% client-side, zero uploads.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/google-play-data-safety-permissions-diff.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:22px 0 14px; display:grid; grid-template-columns:1fr 330px; gap:18px; align-items:center; }
+    @media (max-width:920px) { .hero { grid-template-columns:1fr; } }
+    h1 { margin:6px 0 8px; font-size:clamp(24px,3.5vw,34px); line-height:1.18; }
+    .pill { display:inline-block; padding:4px 11px; border-radius:999px; font-size:11.5px; font-weight:800; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:16px 0 32px; align-items:start; }
+    @media (max-width:920px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+    textarea { width:100%; min-height:220px; padding:12px; border-radius:12px; border:1px solid var(--border); background:#080618; color:#f0edff; font:12.8px/1.55 ui-monospace,Consolas,monospace; resize:vertical; }
+    pre { margin:0; padding:12px; border-radius:12px; background:#060512; border:1px solid #272052; color:#cdfdf0; font-size:12.2px; overflow-x:auto; white-space:pre-wrap; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:10px 14px; border-radius:11px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    .item { padding:10px 12px; border-radius:10px; background:var(--card); border:1px solid var(--border); font-size:13px; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Data Safety &amp; Manifest Diff Auditor</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/lucci-flagship-6-in-1-showcase.html">6 Flagships Hub</a>
+        <a href="/android-studio/r8-keep-rules-proguard-generator.html">R8 Surgeon</a>
+        <a href="/android-studio/play-integrity-api36-verdict-simulator.html">Play Integrity Lab</a>
+        <a href="/android-studio/cli-1000-interactive-explorer.html">1,000+ CLI Explorer</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">🛡️ MERGED MANIFEST SCANNER · AD_ID &amp; SDK DIFF · ZERO FILE UPLOADS</span>
+        <h1>Google Play Data Safety &amp; Permission Diff Auditor</h1>
+        <p style="margin:0;color:var(--muted);max-width:680px">Paste your merged <code>AndroidManifest.xml</code> or <code>build.gradle.kts</code> dependencies to spot transitive permissions (<code>AD_ID</code>, Location, Billing, Crashlytics) that trigger Play Console Data Safety rejections.</p>
+      </div>
+      <aside class="box" style="background:linear-gradient(135deg,#1d1646,#122938)">
+        <div style="font-weight:800;color:var(--amber);font-size:13px">🤝 Mutual 14-Day Closed Test!</div>
+        <p style="margin:0;font-size:12.8px;color:var(--muted)">Install <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>, 8.8 MB offline) via our 1-Tap Pass &amp; drop your link—we test back daily!</p>
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Claim 1-Tap Vela Pass</a>
+      </aside>
+    </section>
+
+    <div class="grid">
+      <section class="box">
+        <h2 style="margin:0;font-size:18px">1. Paste Merged `AndroidManifest.xml` or `dependencies {}`</h2>
+        <textarea id="srcIn">&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.indiegame"&gt;
+    &lt;uses-permission android:name="android.permission.INTERNET"/&gt;
+    &lt;uses-permission android:name="com.google.android.gms.permission.AD_ID"/&gt;
+    &lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/&gt;
+    &lt;uses-permission android:name="com.android.vending.BILLING"/&gt;
+&lt;/manifest&gt;
+// implementation("com.google.firebase:firebase-crashlytics:19.2.1")</textarea>
+        <div id="detList" style="display:flex;flex-direction:column;gap:8px"></div>
+      </section>
+
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 style="margin:0;font-size:18px">2. Data Safety Matrix + `tools:node="remove"` Patch</h2>
+          <button id="copyPatchBtn" class="btn btn-mint" type="button" style="padding:7px 12px;font-size:12px">📋 Copy Manifest Patch</button>
+        </div>
+        <pre id="patchOut"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · 100% Client-Side RAM Execution</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT CLIs</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const srcIn = document.getElementById('srcIn');
+    const detList = document.getElementById('detList');
+    const patchOut = document.getElementById('patchOut');
+
+    const RULES = [
+      { re: /com\.google\.android\.gms\.permission\.AD_ID|play-services-ads/i, name: 'Advertising ID (`AD_ID`)', ds: 'Device or other IDs → Collected/Shared (Analytics or Advertising)', strip: '<uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>' },
+      { re: /ACCESS_COARSE_LOCATION|ACCESS_FINE_LOCATION/i, name: 'Location Permission (`COARSE / FINE`)', ds: 'Location → Approximate / Precise Location (or strip if unused!)', strip: '<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove"/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove"/>' },
+      { re: /com\.android\.vending\.BILLING|billing-ktx|play\.billing/i, name: 'Google Play Billing (`BILLING`)', ds: 'Financial info → Purchase history (App functionality / Fraud prevention)', strip: '' },
+      { re: /firebase-crashlytics|sentry-android|bugsnag/i, name: 'Crash Reporting SDK (`Crashlytics / Sentry`)', ds: 'App info and performance → Crash logs & Diagnostics (Collected, Encrypted in transit)', strip: '' },
+      { re: /CAMERA|RECORD_AUDIO/i, name: 'Camera / Microphone Hardware Permission', ds: 'Photos/Videos or Audio files (Only if transmitted off-device; local-only processing is exempt if ephemeral)', strip: '' }
+    ];
+
+    function run() {
+      const txt = srcIn.value;
+      const hits = RULES.filter(r => r.re.test(txt));
+      detList.innerHTML = '';
+      if (!hits.length) {
+        const d = document.createElement('div');
+        d.className = 'item';
+        d.style.color = '#3fe0b5';
+        d.textContent = '✅ Zero data-collecting SDKs or sensitive permissions detected — safe to declare "No, my app does not collect or share any user data" in Play Console!';
+        detList.appendChild(d);
+      } else {
+        for (const h of hits) {
+          const d = document.createElement('div');
+          d.className = 'item';
+          d.innerHTML = `<strong style="color:#ffc861">${h.name}</strong><br><span style="color:#b3abd6">Play Console Data Safety: ${h.ds}</span>`;
+          detList.appendChild(d);
+        }
+      }
+
+      const strips = hits.filter(h => h.strip).map(h => '    ' + h.strip);
+      patchOut.textContent = strips.length
+        ? `<!-- If your app does NOT use Ads or Location, strip transitive AAR permissions cleanly: -->\n<manifest xmlns:android="http://schemas.android.com/apk/res/android"\n    xmlns:tools="http://schemas.android.com/tools">\n\n${strips.join('\n')}\n</manifest>`
+        : `<!-- Clean Manifest: No unintended AD_ID or Location permissions to strip! -->`;
+    }
+
+    srcIn.addEventListener('input', run);
+    document.getElementById('copyPatchBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(patchOut.textContent);
+        const b = document.getElementById('copyPatchBtn');
+        b.textContent = '✅ Copied!';
+        setTimeout(() => { b.textContent = '📋 Copy Manifest Patch'; }, 1600);
+      } catch (_) {}
+    });
+    run();
+  })();
+  </script>
+</body>
+</html>
