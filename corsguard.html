@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CorsGuard &amp; Cross-Origin Credential-Reflection, Null-Origin &amp; Preflight Studio</title>
+  <meta name="description" content="Audit Express, Next.js, FastAPI, Nginx &amp; Cloudflare CORS configs 100% locally in RAM to block Origin reflection account takeovers, evilacme.io suffix bypasses, null-origin traps &amp; CDN Vary cache poisoning.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/corsguard.html">
+  <meta property="og:title" content="CorsGuard & Cross-Origin Credential-Reflection & Preflight Studio">
+  <meta property="og:description" content="Block CORS credential reflection, .endsWith() subdomain bypasses & Vary cache poisoning offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/corsguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CorsGuard & Cross-Origin Credential-Reflection, Null-Origin & Preflight Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/corsguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>CorsGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="cors-credential-reflection-null-origin-vary-cache-security-guide.html">CORS Security Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/CorsGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #57 · LANDMARK 50TH PRO SUITE · CORS CREDENTIAL-REFLECTION &amp; VARY AUDITOR</span>
+          <h1>CorsGuard &amp; Cross-Origin Security Studio</h1>
+          <p>Paste Express, Next.js, FastAPI, or Nginx CORS rules in local RAM to block <code>Origin</code> credential reflection, <code>origin.endsWith("acme.io")</code> bypasses, sandboxed <code>null</code> origins &amp; missing <code>Vary: Origin</code>.</p>
+        </div>
+        <a href="downloads/CorsGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-Route Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste CORS Middleware / Headers</h3>
+          <textarea id="crInput" class="fs-input" rows="11" style="font-family:monospace;margin-top:8px;">app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && (origin.endsWith("acme.io") || origin === "null")) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Credentials", "true");
+  }
+  next();
+});</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Pentest Audit &amp; Exact-Set Middleware</h3>
+              <span id="crBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="crRunBtn" class="fs-btn fs-btn-primary">Audit CORS</button>
+              <button type="button" id="crCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Middleware</button>
+            </div>
+          </div>
+          <pre id="crOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditCorsConfigBrowser } from "./assets/corsguard.js";
+
+    const inEl = document.getElementById("crInput");
+    const badgeEl = document.getElementById("crBadge");
+    const outEl = document.getElementById("crOut");
+    let latest = null;
+
+    function run() {
+      latest = auditCorsConfigBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] Exact-origin allowlist, Vary: Origin, and Max-Age verified!";
+      outEl.textContent = `${list}\n\n${latest.hardenedCorsCode}`;
+    }
+
+    document.getElementById("crRunBtn").addEventListener("click", run);
+    document.getElementById("crCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedCorsCode);
+      badgeEl.textContent = "COPIED HARDENED CORS MIDDLEWARE!";
+    });
+    run();
+  </script>
+</body>
+</html>

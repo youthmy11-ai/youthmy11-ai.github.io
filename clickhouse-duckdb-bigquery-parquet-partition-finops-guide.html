@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClickHouse MergeTree, DuckDB Parquet &amp; BigQuery Scan FinOps Guide (2026) — ParquetGuard</title>
+  <meta name="description" content="Eliminate BigQuery & Athena $6.25/TB SELECT * scan taxes, ClickHouse Too many parts small-file crashes & UUID-first ORDER BY bloat 100% offline.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/clickhouse-duckdb-bigquery-parquet-partition-finops-guide.html">
+  <meta property="og:title" content="ClickHouse, DuckDB Parquet & BigQuery Partition FinOps Guide">
+  <meta property="og:description" content="Audit columnar partitions, ZSTD codecs & analytical queries 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/clickhouse-duckdb-bigquery-parquet-partition-finops-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ParquetGuard & ClickHouse, DuckDB & BigQuery FinOps Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/clickhouse-duckdb-bigquery-parquet-partition-finops-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Ordering Columnar Clustering Keys and Stopping Small-File Partition Explosions in ClickHouse, DuckDB & BigQuery",
+        "url": "https://youthmy11-ai.github.io/clickhouse-duckdb-bigquery-parquet-partition-finops-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why should UUID never come first in ClickHouse ORDER BY?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Random UUIDv4 values scatter identical tenant_id and event_type rows across every 8,192-row granule, defeating sparse primary-index skipping and slashing ZSTD column compression ratios by 2x-4x."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>ParquetGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="parquetguard.html">Open ParquetGuard Web →</a>
+        <a href="downloads/ParquetGuard-Studio-v1.0.0.zip">Desktop 100-Model ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">DATA ENGINEERING &amp; WAREHOUSE FINOPS PLAYBOOK · CLICKHOUSE · DUCKDB · BIGQUERY</span>
+      <h1 style="margin-top:10px;">Slashing Columnar Scan Bills &amp; Small-File Crashes Offline</h1>
+      <p class="fs-lead">Audit dbt models, MergeTree DDL, and Parquet pipelines before running multi-terabyte queries.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Columnar FinOps Rules Enforced by ParquetGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Coarse Time Partitioning</strong>: Enforces <code>toYYYYMM(created_at)</code> instead of per-tenant small-file explosions.</li>
+          <li><strong>Column Pruning Guard</strong>: Flags <code>SELECT *</code> queries paying `$6.25/TB` across unused JSON/String blobs.</li>
+          <li><strong>Low-to-High Cardinality `ORDER BY`</strong>: Places <code>LowCardinality</code> tenant/type filters ahead of timestamps &amp; UUIDs.</li>
+          <li><strong>`Delta + ZSTD(3)` Codec Tuning</strong>: Cuts object-storage &amp; NVMe footprints while accelerating scan throughput.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="parquetguard.html" class="fs-btn fs-btn-primary">Audit Warehouse SQL in Browser →</a>
+          <a href="downloads/ParquetGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-Model Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

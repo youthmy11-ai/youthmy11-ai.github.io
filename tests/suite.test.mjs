@@ -390,6 +390,14 @@ import {
   auditBillingCodeBrowser,
   isBillingGuardPro,
 } from "../assets/billingguard.js";
+import {
+  auditWarehouseSqlBrowser,
+  isParquetGuardPro,
+} from "../assets/parquetguard.js";
+import {
+  auditCorsConfigBrowser,
+  isCorsGuardPro,
+} from "../assets/corsguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -3927,6 +3935,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "cdn-cache-control-set-cookie-leak-web-cache-deception-guide.html",
     "rag-vector-db-hnsw-memory-quantization-prompt-injection-guide.html",
     "stripe-webhook-idempotency-floating-point-cents-revenue-leak-guide.html",
+    "clickhouse-duckdb-bigquery-parquet-partition-finops-guide.html",
+    "cors-credential-reflection-null-origin-vary-cache-security-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3935,7 +3945,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 52, "index.html #technical-guides must display exactly 52 guide cards");
+  assert.equal(railCards.length, 54, "index.html #technical-guides must display exactly 54 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5242,9 +5252,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 48);
-  assert.equal(roi.standaloneUsd, 724);
-  assert.equal(roi.instantBundleSavingsUsd, 689);
+  assert.equal(roi.suites, 50);
+  assert.equal(roi.standaloneUsd, 754);
+  assert.equal(roi.instantBundleSavingsUsd, 719);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -5457,4 +5467,40 @@ test("BillingGuard Web App #55 catches spoofed Stripe webhooks, missing idempote
   assert.equal(validateLicenseKeyFormat(bgKey), true);
   assert.equal(isBillingGuardPro(bgKey), true);
   assert.equal(isBillingGuardPro(""), false);
+});
+
+test("ParquetGuard Web App #56 flags SELECT * columnar scan taxes, small-file partitions & UUID sort keys, and validates PQ Pro keys", () => {
+  const bad = auditWarehouseSqlBrowser(
+    "CREATE TABLE ev (event_uuid UUID, tenant_id String) ENGINE = MergeTree() PARTITION BY tenant_id ORDER BY (event_uuid);\nSELECT * FROM ev;"
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.estimatedMonthlyWasteUsd > 1000);
+  assert.ok(bad.findings.some((f) => f.ruleId === "PQ_SMALL_FILE_PARTITION_EXPLOSION"));
+
+  const good = auditWarehouseSqlBrowser(bad.optimizedSql);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const pqKey = generateLicenseKey("PQ", "parquetguard-order-1");
+  assert.equal(validateLicenseKeyFormat(pqKey), true);
+  assert.equal(isParquetGuardPro(pqKey), true);
+  assert.equal(isParquetGuardPro(""), false);
+});
+
+test("CorsGuard Web App #57 (Landmark 50th Pro Suite) blocks credential reflection, .endsWith() bypasses & null origins, and validates CR Pro keys", () => {
+  const bad = auditCorsConfigBrowser(
+    'if (origin.endsWith("acme.io") || origin === "null") { res.setHeader("Access-Control-Allow-Origin", origin); res.setHeader("Access-Control-Allow-Credentials", "true"); }'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "CORS_UNANCHORED_SUBDOMAIN_PREFIX_SUFFIX_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CORS_SANDBOXED_NULL_ORIGIN_ALLOWED"));
+
+  const good = auditCorsConfigBrowser(bad.hardenedCorsCode);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const crKey = generateLicenseKey("CR", "corsguard-order-1");
+  assert.equal(validateLicenseKeyFormat(crKey), true);
+  assert.equal(isCorsGuardPro(crKey), true);
+  assert.equal(isCorsGuardPro(""), false);
 });
