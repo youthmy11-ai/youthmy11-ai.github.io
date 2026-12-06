@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>HexaSweep 60fps — Safe-First-Tap Hex Minesweeper Arena | Lucci Digital Studio</title>
+  <meta name="description" content="Playable 60fps Hexagonal Minesweeper (HexaSweep) with guaranteed zero-mine opening, 6-neighbor deduction, mobile flag mode, WebAudio chimes, and zero ads.">
+  <meta property="og:title" content="HexaSweep 60fps — Safe-First-Tap Hex Minesweeper Arena">
+  <meta property="og:description" content="6-neighbor hexagonal Minesweeper with safe first tap &amp; zero ads—built by Lucci Digital Studio.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/hex-minesweeper-chord-arena-60fps.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#30275c; }
+    * { box-sizing:border-box; user-select:none; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .arena { display:grid; grid-template-columns:1fr 340px; gap:20px; margin:20px 0 34px; align-items:start; }
+    @media (max-width:900px) { .arena { grid-template-columns:1fr; } }
+    .stage { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+    canvas { width:100%; max-width:520px; aspect-ratio:1/1; border-radius:14px; background:#09071a; border:1px solid #2e2559; cursor:pointer; touch-action:manipulation; }
+    .side { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:9px 14px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn.active { background:linear-gradient(135deg,#ff6b8b,#c8375d); border-color:#ff9bb0; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>HexaSweep 60fps Logic Arena</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/gomoku-renju-ai-arena-60fps.html">Gomoku 15×15 AI</a>
+        <a href="/android-studio/logic-vault-daily-brain-arena.html">Logic Vault</a>
+        <a href="/android-studio/lucci-wave-100-centennial-550-hub.html">🏛️ 590+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="arena">
+      <section class="stage">
+        <canvas id="hexCv" width="520" height="520"></canvas>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="flagModeBtn" type="button">🚩 Mode: Reveal (Tap to Flag)</button>
+          <button class="btn" id="newHexBtn" type="button">🔄 New Hex Field</button>
+        </div>
+      </section>
+
+      <aside class="side">
+        <h1 style="margin:0;font-size:24px">HexaSweep 6-Neighbor</h1>
+        <p style="margin:0;font-size:13.2px;color:var(--muted)">Every hex cell touches <strong>6 neighbors</strong> instead of 8—creating tighter, cleaner pure-logic deductions! Your first tap is <strong>100% guaranteed safe</strong>. Right-click or toggle Flag Mode to mark mines.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px"><small style="color:var(--muted);display:block;font-size:11px">MINES LEFT</small><strong id="mineRem" style="font-size:20px;color:var(--amber)">10</strong></div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px"><small style="color:var(--muted);display:block;font-size:11px">FIELDS CLEARED</small><strong id="winCnt" style="font-size:20px;color:var(--mint)">0</strong></div>
+        </div>
+        <div id="hexStatus" style="padding:11px 13px;border-radius:11px;background:var(--card);border:1px solid var(--border);font-size:13px;color:var(--mint);font-weight:700">Tap any hex tile to open a safe landing zone!</div>
+        <div style="padding:14px;border-radius:14px;background:linear-gradient(135deg,#1d1646,#122938);border:1px solid var(--border);display:flex;flex-direction:column;gap:8px">
+          <strong style="color:var(--amber);font-size:13.5px">🚀 Play Vela Mini Games on Android!</strong>
+          <span style="font-size:12.5px;color:var(--muted)">Grab an instant 1-Tap Google Play Promo Pass for <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>) &amp; swap 14-day testing!</span>
+          <a class="btn btn-mint" href="/vela-playtest/">🎟️ Claim Free 1-Tap Vela Pass</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Safe-First-Tap Logic Engine</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const RAD = 4, MINES = 10, HEX_R = 29;
+    const cv = document.getElementById('hexCv');
+    const ctx = cv.getContext('2d');
+    const DIRS = [[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+    let cells = new Map(), seeded = false, over = false, flagMode = false, ac = null;
+
+    function chime(f, d = 0.06) {
+      try {
+        if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.08, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d);
+        o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+      } catch (_) {}
+    }
+
+    function getWins() { try { return parseInt(localStorage.getItem('lucci_hex_wins') || '0', 10) || 0; } catch (_) { return 0; } }
+    function addWin() { try { localStorage.setItem('lucci_hex_wins', String(getWins() + 1)); } catch (_) {} }
+
+    function axialToPixel(q, r) {
+      const x = 260 + HEX_R * Math.sqrt(3) * (q + r / 2);
+      const y = 260 + HEX_R * 1.5 * r;
+      return [x, y];
+    }
+
+    function neighbors(q, r) {
+      return DIRS.map(([dq, dr]) => `${q+dq},${r+dr}`).filter(k => cells.has(k));
+    }
+
+    function reset() {
+      cells = new Map(); seeded = false; over = false;
+      for (let q = -RAD; q <= RAD; q++) {
+        for (let r = -RAD; r <= RAD; r++) {
+          if (Math.abs(q + r) <= RAD) {
+            const [x, y] = axialToPixel(q, r);
+            cells.set(`${q},${r}`, { q, r, x, y, mine: false, open: false, flag: false, adj: 0 });
+          }
+        }
+      }
+      syncHud('Tap any hex to open a guaranteed safe cluster!');
+      draw();
+    }
+
+    function seedBoard(safeKey) {
+      const safeSet = new Set([safeKey, ...neighbors(...safeKey.split(',').map(Number))]);
+      const pool = Array.from(cells.keys()).filter(k => !safeSet.has(k));
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      pool.slice(0, MINES).forEach(k => { cells.get(k).mine = true; });
+      cells.forEach((c) => {
+        c.adj = neighbors(c.q, c.r).filter(nk => cells.get(nk).mine).length;
+      });
+      seeded = true;
+    }
+
+    function floodReveal(startKey) {
+      const q = [startKey];
+      while (q.length) {
+        const k = q.pop();
+        const c = cells.get(k);
+        if (!c || c.open || c.flag) continue;
+        c.open = true;
+        if (c.adj === 0 && !c.mine) {
+          neighbors(c.q, c.r).forEach(nk => { if (!cells.get(nk).open) q.push(nk); });
+        }
+      }
+    }
+
+    function syncHud(msg) {
+      let flags = 0;
+      cells.forEach(c => { if (c.flag) flags++; });
+      document.getElementById('mineRem').textContent = String(Math.max(0, MINES - flags));
+      document.getElementById('winCnt').textContent = String(getWins());
+      if (msg) document.getElementById('hexStatus').textContent = msg;
+    }
+
+    function interact(key, isFlag) {
+      if (over || !cells.has(key)) return;
+      const c = cells.get(key);
+      if (isFlag) {
+        if (c.open) return;
+        c.flag = !c.flag;
+        chime(c.flag ? 587.33 : 392);
+        syncHud(c.flag ? '🚩 Mine flagged.' : 'Flag removed.');
+        draw();
+        return;
+      }
+      if (c.flag || c.open) return;
+      if (!seeded) seedBoard(key);
+      if (c.mine) {
+        c.open = true; over = true;
+        cells.forEach(x => { if (x.mine) x.open = true; });
+        chime(180, 0.2);
+        syncHud('💥 Quantum Mine triggered! Tap New Hex Field to play again.');
+        draw();
+        return;
+      }
+      floodReveal(key);
+      chime(523.25);
+      let unopenSafe = 0;
+      cells.forEach(x => { if (!x.mine && !x.open) unopenSafe++; });
+      if (unopenSafe === 0) {
+        over = true; addWin(); chime(880, 0.22);
+        syncHud('🏆 FLAWLESS! All 61 hex cells deduced cleanly!');
+      } else {
+        syncHud(`${unopenSafe} safe hex cells remaining.`);
+      }
+      draw();
+    }
+
+    function drawHex(x, y, r, fill, stroke) {
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = Math.PI / 180 * (60 * i - 30);
+        const px = x + r * Math.cos(a), py = y + r * Math.sin(a);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill; ctx.fill();
+      ctx.strokeStyle = stroke; ctx.lineWidth = 1.6; ctx.stroke();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const COLORS = ['','#3fe0b5','#60a5fa','#ffc861','#ff6b8b','#c084fc','#f43f5e'];
+      cells.forEach((c) => {
+        const fill = c.open ? (c.mine ? '#5c192b' : '#13102b') : '#241d4f';
+        const stroke = c.flag ? '#ffc861' : '#3d3278';
+        drawHex(c.x, c.y, HEX_R - 2, fill, stroke);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        if (c.flag && !c.open) {
+          ctx.font = '16px system-ui,sans-serif'; ctx.fillText('🚩', c.x, c.y + 1);
+        } else if (c.open && c.mine) {
+          ctx.font = '16px system-ui,sans-serif'; ctx.fillText('💥', c.x, c.y + 1);
+        } else if (c.open && c.adj > 0) {
+          ctx.fillStyle = COLORS[c.adj] || '#fff';
+          ctx.font = '800 15px system-ui,sans-serif';
+          ctx.fillText(String(c.adj), c.x, c.y + 1);
+        }
+      });
+    }
+
+    function hitCell(e) {
+      const rect = cv.getBoundingClientRect();
+      const sx = (e.clientX - rect.left) * (cv.width / rect.width);
+      const sy = (e.clientY - rect.top) * (cv.height / rect.height);
+      let bestK = null, bestD = 999;
+      cells.forEach((c, k) => {
+        const d = Math.hypot(c.x - sx, c.y - sy);
+        if (d < HEX_R * 0.9 && d < bestD) { bestD = d; bestK = k; }
+      });
+      return bestK;
+    }
+
+    cv.addEventListener('pointerdown', (e) => {
+      if (e.button === 2) return;
+      const k = hitCell(e);
+      if (k) interact(k, flagMode);
+    });
+    cv.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      const k = hitCell(e);
+      if (k) interact(k, true);
+    });
+
+    const fBtn = document.getElementById('flagModeBtn');
+    fBtn.addEventListener('click', () => {
+      flagMode = !flagMode;
+      fBtn.classList.toggle('active', flagMode);
+      fBtn.textContent = flagMode ? '🚩 Mode: FLAG ACTIVE' : '🚩 Mode: Reveal (Tap to Flag)';
+    });
+    document.getElementById('newHexBtn').addEventListener('click', reset);
+    reset();
+  })();
+  </script>
+</body>
+</html>

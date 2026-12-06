@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>Android 16 NDK Tombstone &amp; llvm-addr2line Command Studio | Lucci Digital Studio</title>
+  <meta name="description" content="Air-gapped Android native crash parser: paste Play Console SIGSEGV / SIGABRT tombstones to extract BuildId, PC offsets, 16 KB page-fault diagnosis, and exact llvm-addr2line commands.">
+  <meta property="og:title" content="Android 16 NDK Tombstone &amp; llvm-addr2line Command Studio">
+  <meta property="og:description" content="Decode Android native .so stacktraces locally in RAM—diagnose 16 KB SEGV_ACCERR faults &amp; generate llvm-addr2line commands.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/android-ndk-tombstone-addr2line-decoder.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1150px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .grid { display:grid; grid-template-columns:1fr 1.1fr; gap:18px; margin:20px 0 34px; align-items:start; }
+    @media (max-width:920px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:11px; }
+    textarea { width:100%; min-height:220px; padding:11px; border-radius:11px; border:1px solid var(--border); background:var(--card); color:#fff; font:12.4px/1.5 ui-monospace,Consolas,monospace; resize:vertical; }
+    pre { margin:0; padding:12px; border-radius:11px; background:#09071a; border:1px solid #261f4d; color:#8ef7d6; font:12.4px/1.5 ui-monospace,Consolas,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:9px 14px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>NDK Tombstone &amp; addr2line Studio</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/google-play-crash-anr-triage-kit.html">Crash &amp; ANR Kit</a>
+        <a href="/android-studio/aab-elf-surgeon.html">AAB 16KB Surgeon</a>
+        <a href="/android-studio/lucci-wave-100-centennial-550-hub.html">🏛️ 590+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="box">
+        <h1 style="margin:0;font-size:22px">1. Paste Play Console Native Tombstone</h1>
+        <p style="margin:0;font-size:13px;color:var(--muted)">100% air-gapped in RAM—proprietary symbols and stacktraces never leave your browser.</p>
+        <textarea id="traceIn" spellcheck="false">signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x0000007a9c004000
+backtrace:
+  #00 pc 000000000004a2b8  /data/app/~~x9/com.example.game/lib/arm64/libengine.so (BuildId: 8f3e19a0c4b2)
+  #01 pc 000000000001e914  /data/app/~~x9/com.example.game/lib/arm64/libengine.so (BuildId: 8f3e19a0c4b2)</textarea>
+        <a class="btn btn-mint" href="/vela-playtest/">🎮 Join Vela Mini Games 14-Day Playtest Swap</a>
+      </section>
+
+      <section class="box">
+        <div id="diagBox" style="padding:11px 13px;border-radius:11px;background:var(--card);border:1px solid var(--border);font-size:13.2px;font-weight:700"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="color:var(--amber)">2. NDK r28 llvm-addr2line Symbolication Script</strong>
+          <button class="btn" id="copyCmdBtn" type="button">📋 Copy Commands</button>
+        </div>
+        <pre id="cmdOut"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Zero-Upload Native Crash Debugger</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const traceIn = document.getElementById('traceIn');
+    const diagBox = document.getElementById('diagBox');
+    const cmdOut = document.getElementById('cmdOut');
+
+    function parse() {
+      const raw = traceIn.value || '';
+      let diag = '🩺 Signal Analysis: Standard native backtrace detected.';
+      let col = '#3fe0b5';
+      if (/SEGV_ACCERR/i.test(raw) && /4000|1000/.test(raw)) {
+        diag = '🚨 16 KB PAGE-SIZE ALERT: SEGV_ACCERR on page boundary! Check hardcoded 4096 mmap/mprotect calls or unaligned PT_LOAD segments (< 0x4000).';
+        col = '#ffc861';
+      } else if (/SEGV_MAPERR.*0x0{8,}/i.test(raw)) {
+        diag = '❌ NULL POINTER DEREFERENCE (SEGV_MAPERR near 0x0): Unchecked C/C++ pointer or released JNI GlobalRef.';
+        col = '#ff6b8b';
+      } else if (/SIGABRT/i.test(raw)) {
+        diag = '⚠️ SIGABRT ABORT: Check pending JNI Java exceptions (env->ExceptionCheck()), Scudo heap corruption, or assert() failure.';
+        col = '#ffc861';
+      }
+      diagBox.style.color = col;
+      diagBox.textContent = diag;
+
+      const byLib = new Map();
+      const re = /#\d+\s+pc\s+([0-9a-fA-F]+)\s+\S*?\/([^/\s]+\.so)(?:.*?BuildId:\s*([0-9a-fA-F]+))?/g;
+      let m;
+      while ((m = re.exec(raw)) !== null) {
+        const pc = '0x' + m[1].replace(/^0+/, '') || '0x0';
+        const lib = m[2];
+        const bid = m[3] || 'unknown';
+        if (!byLib.has(lib)) byLib.set(lib, { bid, pcs: [] });
+        byLib.get(lib).pcs.push(pc);
+      }
+
+      if (!byLib.size) {
+        cmdOut.textContent = '# Paste backtrace lines containing "#00 pc <hex> .../libfoo.so" above.';
+        return;
+      }
+
+      const lines = [
+        '# Set path to unstripped native-debug-symbols directory (from app/build/intermediates/merged_native_libs/...):',
+        'NDK_BIN="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"',
+        'SYM_DIR="./symbols/arm64-v8a"',
+        ''
+      ];
+      byLib.forEach((info, lib) => {
+        lines.push(`# ${lib} (Verify BuildId matches: ${info.bid})`);
+        lines.push(`"$NDK_BIN/llvm-readelf" -n "$SYM_DIR/${lib}" | grep "Build ID"`);
+        lines.push(`"$NDK_BIN/llvm-addr2line" -Cfie "$SYM_DIR/${lib}" ${info.pcs.join(' ')}`);
+        lines.push('');
+      });
+      cmdOut.textContent = lines.join('\n');
+    }
+
+    traceIn.addEventListener('input', parse);
+    document.getElementById('copyCmdBtn').addEventListener('click', (e) => {
+      navigator.clipboard.writeText(cmdOut.textContent);
+      e.target.textContent = '✅ Copied!';
+      setTimeout(() => { e.target.textContent = '📋 Copy Commands'; }, 1300);
+    });
+    parse();
+  })();
+  </script>
+</body>
+</html>
