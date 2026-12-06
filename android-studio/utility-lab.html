@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 46-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 54-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind twenty-two of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind twenty-six of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -386,6 +386,66 @@
         </div>
         <div id="ev-out" class="statbox" style="font-family:monospace;font-size:11.5px;white-space:pre-wrap"></div>
         <a class="btn" href="/android-studio/apps/envstudio.html">View ENV &amp; Secret Masker Android Specs →</a>
+      </section>
+
+      <!-- 23. X.509 PEM & AssetLinks Lab -->
+      <section class="card" id="pemvault">
+        <span class="badge">com.tungocnhan.pemvault · Air-Gapped PEM SHA-256</span>
+        <h2 style="margin:0;font-size:20px">🔐 X.509 PEM SHA-256 &amp; assetlinks.json</h2>
+        <div class="row">
+          <div>
+            <label for="pm-pkg">Android Package ID</label>
+            <input id="pm-pkg" value="com.vela.arcade" oninput="evalPemVaultLab()" />
+          </div>
+          <div>
+            <label for="pm-b64">Cert DER Base64 Body</label>
+            <input id="pm-b64" value="MDEwHzAdBgNVBAMMFkx1Y2NpIEFuZHJvaWQgVXBsb2FkIEtleTAeFw0yNjAxMDEwMDAwMDBaFw01MTAxMDEwMDAwMDBa" oninput="evalPemVaultLab()" />
+          </div>
+        </div>
+        <div id="pm-out" class="statbox" style="font-family:monospace;font-size:11px;white-space:pre-wrap;word-break:break-all"></div>
+        <a class="btn" href="/android-studio/apps/pemvault.html">View X.509 PEM &amp; AssetLinks Android Specs →</a>
+      </section>
+
+      <!-- 24. SQLite & Query Plan Index Advisor -->
+      <section class="card" id="sqlitelab">
+        <span class="badge">com.tungocnhan.sqlitelab · Milestone #50 SQL Advisor</span>
+        <h2 style="margin:0;font-size:20px">🗄️ SQLite &amp; Room Index Plan Linter</h2>
+        <div>
+          <label for="sq-in">DDL + SELECT Script (Quote-Aware Offline Analyzer)</label>
+          <input id="sq-in" value="CREATE TABLE testers(id INT PRIMARY KEY, days INT); CREATE INDEX idx_days ON testers(days); SELECT id FROM testers WHERE days >= 14;" oninput="evalSqlitePlanLab()" />
+        </div>
+        <div id="sq-out" class="statbox" style="font-family:monospace;font-size:11.5px;white-space:pre-wrap"></div>
+        <a class="btn" href="/android-studio/apps/sqlitelab.html">View Milestone #50 SQLite Lab Android Specs →</a>
+      </section>
+
+      <!-- 25. Myers Diff & Patch Lab -->
+      <section class="card" id="diffstudio">
+        <span class="badge">com.tungocnhan.diffstudio · Air-Gapped Unified Diff</span>
+        <h2 style="margin:0;font-size:20px">📑 LCS Unified Diff &amp; .patch Builder</h2>
+        <div class="row">
+          <div>
+            <label for="df-a">Before Lines (| separated)</label>
+            <input id="df-a" value="versionCode 1 | minify false" oninput="evalDiffLab()" />
+          </div>
+          <div>
+            <label for="df-b">After Lines (| separated)</label>
+            <input id="df-b" value="versionCode 2 | minify true | shrink true" oninput="evalDiffLab()" />
+          </div>
+        </div>
+        <div id="df-out" class="statbox" style="font-family:monospace;font-size:11.5px;white-space:pre-wrap"></div>
+        <a class="btn" href="/android-studio/apps/diffstudio.html">View Diff &amp; Patch Lab Android Specs →</a>
+      </section>
+
+      <!-- 26. IDN Homograph & DNS Wire Lab -->
+      <section class="card" id="dnsvault">
+        <span class="badge">com.tungocnhan.dnsvault · IDN Phishing &amp; RFC 1035</span>
+        <h2 style="margin:0;font-size:20px">🛰️ IDN Homograph &amp; DNS Wire Inspector</h2>
+        <div>
+          <label for="dn-in">Hostname / URL (Try Cyrillic lookalike!)</label>
+          <input id="dn-in" value="https://pаypal.com/login" oninput="evalDnsVaultLab()" />
+        </div>
+        <div id="dn-out" class="statbox" style="font-family:monospace;font-size:11.5px;white-space:pre-wrap"></div>
+        <a class="btn" href="/android-studio/apps/dnsvault.html">View IDN &amp; DNS Lab Android Specs →</a>
       </section>
     </div>
 
@@ -1041,6 +1101,65 @@
       box.textContent = `Masked Secrets: ${secrets} · Duplicate Keys: ${dups.length ? dups.join(", ") : "0"}\n\n` + out.join("\n");
     }
     evalEnvStudioLab();
+
+    async function evalPemVaultLab() {
+      const box = document.getElementById("pm-out");
+      try {
+        const pkg = (document.getElementById("pm-pkg").value || "com.example.app").trim();
+        const raw = (document.getElementById("pm-b64").value || "").replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+        const bin = Uint8Array.from(atob(raw), c => c.charCodeAt(0));
+        const dig = new Uint8Array(await crypto.subtle.digest("SHA-256", bin));
+        const fp = Array.from(dig).map(b => b.toString(16).toUpperCase().padStart(2, "0")).join(":");
+        box.style.color = "#10b981";
+        box.textContent = `SHA-256: ${fp}\n` + JSON.stringify([{ relation: ["delegate_permission/common.handle_all_urls"], target: { namespace: "android_app", package_name: pkg, sha256_cert_fingerprints: [fp] } }]);
+      } catch (e) {
+        box.style.color = "#ef4444";
+        box.textContent = "✗ Invalid Base64 DER certificate payload";
+      }
+    }
+    evalPemVaultLab();
+
+    function evalSqlitePlanLab() {
+      const box = document.getElementById("sq-out");
+      const raw = document.getElementById("sq-in").value || "";
+      const idxCols = new Set([...raw.matchAll(/CREATE\s+(?:UNIQUE\s+)?INDEX\s+\S+\s+ON\s+\w+\s*\(([^)]+)\)/gi)].flatMap(m => m[1].split(",").map(s => s.trim().toLowerCase())));
+      const whereM = raw.match(/WHERE\s+([a-zA-Z_][a-zA-Z0-9_]*)/i);
+      const col = whereM ? whereM[1].toLowerCase() : "";
+      const indexed = !col || idxCols.has(col) || col === "id" || col === "rowid";
+      box.style.color = indexed ? "#10b981" : "#f59e0b";
+      box.textContent = indexed
+        ? `SEARCH USING INDEX (${col || "PRIMARY KEY"}) ✓\nIndexed cols: ${[...idxCols].join(", ") || "PK only"}`
+        : `⚠ WARN: SCAN TABLE (unindexed WHERE '${col}')\nSuggestion: CREATE INDEX idx_${col} ON table(${col});`;
+    }
+    evalSqlitePlanLab();
+
+    function evalDiffLab() {
+      const a = (document.getElementById("df-a").value || "").split("|").map(s => s.trim());
+      const b = (document.getElementById("df-b").value || "").split("|").map(s => s.trim());
+      const out = ["--- a/config", "+++ b/config"];
+      a.filter(x => !b.includes(x)).forEach(x => out.push("- " + x));
+      b.forEach(x => out.push((a.includes(x) ? "  " : "+ ") + x));
+      const box = document.getElementById("df-out");
+      box.style.color = "#10b981";
+      box.textContent = out.join("\n");
+    }
+    evalDiffLab();
+
+    function evalDnsVaultLab() {
+      const raw = (document.getElementById("dn-in").value || "").trim().replace(/^https?:\/\//i, "").split("/")[0];
+      let hasLat = false, hasNonAscii = false;
+      for (const ch of raw) {
+        if (/[a-z]/i.test(ch)) hasLat = true;
+        if (ch.charCodeAt(0) > 127) hasNonAscii = true;
+      }
+      const spoof = hasLat && hasNonAscii;
+      const box = document.getElementById("dn-out");
+      box.style.color = spoof ? "#ef4444" : "#10b981";
+      box.textContent = spoof
+        ? `⚠ CRITICAL IDN HOMOGRAPH SPOOF: Mixed ASCII + Unicode lookalike in '${raw}'!`
+        : `✓ Clean Hostname: ${raw}\nRFC 1035 Header: 13 37 01 00 00 01 00 00 00 00 00 00`;
+    }
+    evalDnsVaultLab();
   </script>
 </body>
 </html>

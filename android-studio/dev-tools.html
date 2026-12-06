@@ -23,15 +23,15 @@
   <div class="wrap">
     <nav>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← 46-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← 54-App Studio Hub</a>
         <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
-        <a class="btn" href="/android-studio/utility-lab.html">🛠️ 22-Tool Utility Lab</a>
+        <a class="btn" href="/android-studio/utility-lab.html">🛠️ 26-Tool Utility Lab</a>
       </div>
       <a class="btn primary" href="/vela-playtest/">🚀 Swap 14-Day Playtesting (Vela 1-Tap Pass)</a>
     </nav>
 
     <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
-    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>46 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>54 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
 
     <section class="card">
       <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
@@ -115,6 +115,41 @@ python3 android_adaptive_icon_svg_checker.py --self-test</pre>
       <p style="color:var(--muted)">Audits <code>.env</code>, <code>local.properties</code>, and <code>gradle.properties</code> offline for duplicate key overrides, unclosed quotes, and leaked API/DB credentials—generating a commit-safe <code>.env.example</code> template.</p>
       <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/dotenv_secret_leak_redactor.py
 python3 dotenv_secret_leak_redactor.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">13. <code>pem_x509_der_fingerprint_auditor.py</code> — X.509 PEM/DER SHA-256 &amp; Android <code>assetlinks.json</code> CLI</h2>
+      <p style="color:var(--muted)">Computes colon-formatted <code>SHA-256</code> and <code>SHA-1</code> fingerprints from any Google Play Upload Key <code>.pem</code> or <code>.der</code> certificate offline and outputs a ready-to-deploy <code>/.well-known/assetlinks.json</code> file.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/pem_x509_der_fingerprint_auditor.py
+python3 pem_x509_der_fingerprint_auditor.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">14. <code>play_data_safety_manifest_auditor.py</code> — AndroidManifest vs Google Play Data Safety Cross-Auditor</h2>
+      <p style="color:var(--muted)">Cross-checks merged <code>uses-permission</code> entries (such as <code>AD_ID</code>, <code>INTERNET</code>, and location) against your Play Console <code>DATA_SAFETY_AND_DECLARATIONS.json</code> to prevent Data Safety policy rejections.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/play_data_safety_manifest_auditor.py
+python3 play_data_safety_manifest_auditor.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">15. <code>sqlite_explain_index_advisor.py</code> — Zero-Dependency SQLite <code>EXPLAIN QUERY PLAN</code> &amp; Room Index Advisor</h2>
+      <p style="color:var(--muted)">Executes SQLite / Room schemas and <code>SELECT</code> queries inside an ephemeral <code>:memory:</code> database and flags O(N) full-table <code>SCAN</code> bottlenecks before mobile release.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/sqlite_explain_index_advisor.py
+python3 sqlite_explain_index_advisor.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">16. <code>unified_diff_stat_auditor.py</code> — Air-Gapped Unified Diff (<code>.patch</code>) &amp; Churn Gate CLI</h2>
+      <p style="color:var(--muted)">Generates Unified Diffs (<code>--- a/ +++ b/</code>) and similarity ratios completely offline for release-candidate manifest and Gradle diff gates.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/unified_diff_stat_auditor.py
+python3 unified_diff_stat_auditor.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">17. <code>idn_homograph_domain_auditor.py</code> — IDN Mixed-Script Phishing Guard &amp; RFC 1035 DNS Wire CLI</h2>
+      <p style="color:var(--muted)">Detects Cyrillic/Greek/Latin lookalike domain spoofing via Python stdlib <code>unicodedata</code> + <code>idna</code> and outputs hexadecimal RFC 1035 DNS wire query packets.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/idn_homograph_domain_auditor.py
+python3 idn_homograph_domain_auditor.py --self-test</pre>
     </section>
 
     <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">

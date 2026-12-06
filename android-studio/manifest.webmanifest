@@ -1,0 +1,18 @@
+{
+  "name": "Lucci Digital Studio \u2014 Offline Arcade, Puzzle & Android Dev Suite",
+  "short_name": "Lucci Studio",
+  "description": "Play 23+ instant HTML5 mini-games & puzzles and run 26+ air-gapped Android developer utilities offline.",
+  "start_url": "/android-studio/",
+  "scope": "/android-studio/",
+  "display": "standalone",
+  "background_color": "#0e0b1e",
+  "theme_color": "#7c5cff",
+  "icons": [
+    {
+      "src": "/android-studio/assets/vela-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

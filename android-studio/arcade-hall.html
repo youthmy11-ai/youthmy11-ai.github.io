@@ -28,14 +28,14 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="/android-studio/">← Lucci Digital Studio (46 Android Apps)</a>
+      <a href="/android-studio/">← Lucci Digital Studio (54 Android Apps)</a>
       <a href="/vela-playtest/">🚀 Claim Free 1-Tap Vela Google Play Pass →</a>
     </header>
     <section class="panel">
       <div>
         <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Studio Arcade Hall</span>
-        <h1>Daily Tiles · Merry · Glimpollen · Reflex · Orbit · Brick Synth · Simon · Vector Drift</h1>
-        <p>Sample eight native Android games from our 46-app portfolio right in your browser—zero install, zero tracking.</p>
+        <h1>Daily Tiles · Merry · Glimpollen · Reflex · Orbit · Brick Synth · Simon · Vector Drift · Lunar Lander · Neon Snake</h1>
+        <p>Sample ten native Android games from our 54-app portfolio right in your browser—zero install, zero tracking.</p>
         <div class="tabs">
           <button type="button" data-hall="tiles" class="active">1. Daily Tiles (15-Puzzle)</button>
           <button type="button" data-hall="merry">2. Merry Paddle Rally</button>
@@ -45,6 +45,8 @@
           <button type="button" data-hall="synth">6. Brick Synth Combo</button>
           <button type="button" data-hall="simon">7. Simon Melody Memory</button>
           <button type="button" data-hall="vector">8. Vector Asteroid Drift</button>
+          <button type="button" data-hall="lunar">9. Lunar Thruster Lander</button>
+          <button type="button" data-hall="snake">10. Neon Snake Synth</button>
         </div>
         <p id="hall-desc">Tap any tile adjacent to the empty slot to slide numbers 1–15 into order!</p>
         <a class="cta" href="/vela-playtest/">🎮 Join Vela Mini Games 14-Day Android Playtest</a>
@@ -62,7 +64,7 @@
     const stEl = document.getElementById('hall-status');
     const descEl = document.getElementById('hall-desc');
     const btns = document.querySelectorAll('[data-hall]');
-    let mode = location.hash === '#glimpollen' ? 'glim' : (location.hash === '#reflexmatrix' ? 'reflex' : (location.hash === '#orbitgolf' ? 'orbit' : (location.hash === '#bricksynth' ? 'synth' : (location.hash === '#simonsynth' ? 'simon' : (location.hash === '#vectordrift' ? 'vector' : 'tiles')))));
+    let mode = location.hash === '#glimpollen' ? 'glim' : (location.hash === '#reflexmatrix' ? 'reflex' : (location.hash === '#orbitgolf' ? 'orbit' : (location.hash === '#bricksynth' ? 'synth' : (location.hash === '#simonsynth' ? 'simon' : (location.hash === '#vectordrift' ? 'vector' : (location.hash === '#lunarlander' ? 'lunar' : (location.hash === '#snakevault' ? 'snake' : 'tiles')))))));
 
     // 1. Daily Tiles solvable 15-puzzle
     let board = [], moves = 0;
@@ -228,6 +230,19 @@
       }
     }
 
+    // 9. Lunar Thruster Lander
+    let ll = { x: 180, y: 45, vx: 0, vy: 0, fuel: 100, padX: 135, padW: 90, thrust: false, steer: 0, score: 0, done: '' };
+    function initLunar(nextPad = false) {
+      const sc = nextPad ? ll.score : 0;
+      const pw = Math.max(64, 96 - Math.floor(sc / 300) * 8);
+      const px = 30 + Math.floor(Math.random() * (300 - pw));
+      ll = { x: 180, y: 44, vx: (Math.random() - 0.5) * 0.9, vy: 0.2, fuel: 100, padX: px, padW: pw, thrust: false, steer: 0, score: sc, done: '' };
+    }
+
+    // 10. Neon Snake Synth (12x12 browser preview)
+    let snBody = [], snDir = 1, snFood = 40, snTick = 0, snScore = 0;
+    function initSnake() { snBody = [76, 75, 74]; snDir = 1; snFood = 79; snTick = 0; snScore = 0; }
+
     function selectMode(m) {
       mode = m;
       btns.forEach(b => b.classList.toggle('active', b.getAttribute('data-hall') === m));
@@ -260,11 +275,21 @@
       } else if (m === 'simon') {
         initSimon();
         descEl.textContent = 'Listen to the A-major harmonic sequence (A4, C#5, E5, A5) and tap the glowing pads in order—tap center hub to spend a Replay token!';
-      } else {
+      } else if (m === 'vector') {
         clearSmTimers();
         initVector(1);
         descEl.textContent = 'Tap anywhere in space to aim, fire frequency-swept laser bolts, and thrust your toroidal vector ship through splitting asteroids!';
         stEl.textContent = 'Wave 1 · Score: 0';
+      } else if (m === 'lunar') {
+        clearSmTimers();
+        initLunar(false);
+        descEl.textContent = 'Hold Left / Center / Right of the sky to fire your lunar main thruster and touch down gently (Vy < 1.8) on the emerald pad!';
+        stEl.textContent = 'Fuel: 100% · Score: 0';
+      } else {
+        clearSmTimers();
+        initSnake();
+        descEl.textContent = 'Tap Top / Bottom / Left / Right of the arena to steer your neon serpent and collect golden synth apples!';
+        stEl.textContent = 'Score: 0 · Length: 3';
       }
     }
     btns.forEach(b => b.addEventListener('click', () => selectMode(b.getAttribute('data-hall'))));
@@ -365,8 +390,17 @@
           vdBolts.push({ x: vdShip.x, y: vdShip.y, vx: Math.cos(vdShip.ang) * 7.2, vy: Math.sin(vdShip.ang) * 7.2, ttl: 38 });
           playLaserSweep();
         }
+      } else if (mode === 'lunar') {
+        if (ll.done) { initLunar(ll.done === 'win'); return; }
+        ll.thrust = true;
+        ll.steer = p.x < 120 ? -1 : (p.x > 240 ? 1 : 0);
+      } else if (mode === 'snake') {
+        const dx = p.x - 180, dy = p.y - 180;
+        const nd = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 3 : 1) : (dy < 0 ? 0 : 2);
+        if ((nd + 2) % 4 !== snDir) snDir = nd;
       }
     });
+    window.addEventListener('pointerup', () => { ll.thrust = false; ll.steer = 0; });
     canvas.addEventListener('pointermove', e => {
       if (mode === 'merry') padX = Math.max(42, Math.min(318, pos(e).x));
       if (mode === 'synth') bsPad = Math.max(44, Math.min(316, pos(e).x));
@@ -568,6 +602,63 @@
         ctx.lineTo(vdShip.x + Math.cos(vdShip.ang + 2.5) * 10, vdShip.y + Math.sin(vdShip.ang + 2.5) * 10);
         ctx.lineTo(vdShip.x + Math.cos(vdShip.ang - 2.5) * 10, vdShip.y + Math.sin(vdShip.ang - 2.5) * 10);
         ctx.closePath(); ctx.stroke();
+      } else if (mode === 'lunar') {
+        if (!ll.done) {
+          if (ll.thrust && ll.fuel > 0) {
+            ll.fuel = Math.max(0, ll.fuel - 0.35);
+            ll.vy -= 0.085;
+            ll.vx += ll.steer * 0.045;
+          }
+          ll.vy += 0.034;
+          ll.x = Math.max(18, Math.min(342, ll.x + ll.vx));
+          ll.y += ll.vy;
+          if (ll.y >= 304) {
+            ll.y = 304;
+            const onPad = ll.x >= ll.padX + 8 && ll.x <= ll.padX + ll.padW - 8;
+            if (onPad && Math.abs(ll.vy) <= 1.85 && Math.abs(ll.vx) <= 1.2) {
+              ll.done = 'win';
+              ll.score += 200 + Math.round(ll.fuel * 2);
+              stEl.textContent = `🦅 Eagle Landed! Score: ${ll.score} (Tap for next pad)`;
+            } else {
+              ll.done = 'crash';
+              stEl.textContent = `💥 Hard impact (Vy=${ll.vy.toFixed(2)})! Tap to retry`;
+            }
+          } else {
+            stEl.textContent = `Fuel: ${Math.round(ll.fuel)}% · Vy: ${ll.vy.toFixed(2)} · Score: ${ll.score}`;
+          }
+        }
+        ctx.fillStyle = '#334155'; ctx.fillRect(0, 316, 360, 44);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(ll.padX, 312, ll.padW, 8);
+        ctx.fillStyle = ll.done === 'crash' ? '#ef4444' : '#38bdf8';
+        ctx.fillRect(ll.x - 12, ll.y - 14, 24, 18);
+        if (ll.thrust && ll.fuel > 0 && !ll.done) {
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath(); ctx.moveTo(ll.x - 7, ll.y + 4); ctx.lineTo(ll.x + 7, ll.y + 4); ctx.lineTo(ll.x, ll.y + 20); ctx.closePath(); ctx.fill();
+        }
+      } else if (mode === 'snake') {
+        if (++snTick >= 9) {
+          snTick = 0;
+          const dr = [-1,0,1,0][snDir], dc = [0,1,0,-1][snDir];
+          const hr = Math.floor(snBody[0] / 12) + dr, hc = (snBody[0] % 12) + dc;
+          if (hr < 0 || hr >= 12 || hc < 0 || hc >= 12 || snBody.includes(hr * 12 + hc)) {
+            stEl.textContent = `💥 Crash! Final Score: ${snScore} — Resetting...`;
+            initSnake();
+          } else {
+            const nxt = hr * 12 + hc;
+            snBody.unshift(nxt);
+            if (nxt === snFood) {
+              snScore += 15; playSynthChime(snBody.length);
+              while (snBody.includes(snFood)) snFood = Math.floor(Math.random() * 144);
+              stEl.textContent = `Score: ${snScore} · Length: ${snBody.length}`;
+            } else snBody.pop();
+          }
+        }
+        const fx = 24 + (snFood % 12) * 26, fy = 24 + Math.floor(snFood / 12) * 26;
+        ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(fx + 13, fy + 13, 9, 0, Math.PI * 2); ctx.fill();
+        snBody.forEach((cell, i) => {
+          ctx.fillStyle = i === 0 ? '#34d399' : '#38bdf8';
+          ctx.fillRect(24 + (cell % 12) * 26 + 2, 24 + Math.floor(cell / 12) * 26 + 2, 22, 22);
+        });
       }
       requestAnimationFrame(frame);
     }

@@ -30,15 +30,15 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="/android-studio/">← Back to Lucci Digital Studio (46 Apps)</a>
+      <a href="/android-studio/">← Back to Lucci Digital Studio (54 Apps)</a>
       <a href="/vela-playtest/">🚀 Join Vela 14-Day Google Play Beta →</a>
     </header>
 
     <section class="panel">
       <div>
-        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 12 Modes</span>
-        <h1>KnotPop, Prism, Logic Grid, Sudoku, 8-Queens, 2048, Hanoi, Gomoku, Sokoban, Lights-Out &amp; Reversi</h1>
-        <p>Test twelve of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Puzzle Lab · 14 Modes</span>
+        <h1>KnotPop, Prism, Logic Grid, Sudoku, 8-Queens, 2048, Hanoi, Gomoku, Sokoban, Lights-Out, Reversi &amp; Connect-Four</h1>
+        <p>Test fourteen of our signed 16 KB offline Android puzzle releases directly in your browser — zero accounts, zero tracking, instant play.</p>
         <div class="tabs">
           <button type="button" id="btn-knot" class="active">1. KnotPop Untangle</button>
           <button type="button" id="btn-prism">2. Prism Mirror Beam</button>
@@ -52,6 +52,8 @@
           <button type="button" id="btn-sokoban">10. Sokoban Crate Push</button>
           <button type="button" id="btn-lights">11. Lights-Out 5×5</button>
           <button type="button" id="btn-reversi">12. Reversi 8×8 AI</button>
+          <button type="button" id="btn-connect4">13. Connect-Four AI</button>
+          <button type="button" id="btn-mancala">14. Mancala Kalah AI</button>
         </div>
         <p id="mode-desc">Drag the glowing charms onto different pins until zero ribbons cross each other!</p>
         <a class="cta" href="/vela-playtest/">🎮 Also Try Vela Mini Games + Claim 1-Tap Google Play Pass</a>
@@ -86,6 +88,8 @@
     const btnSokoban = document.getElementById('btn-sokoban');
     const btnLights = document.getElementById('btn-lights');
     const btnReversi = document.getElementById('btn-reversi');
+    const btnConnect4 = document.getElementById('btn-connect4');
+    const btnMancala = document.getElementById('btn-mancala');
     const btnFlag = document.getElementById('btn-flag');
     const btnReset = document.getElementById('btn-reset');
 
@@ -473,6 +477,54 @@
       return best;
     }
 
+    // 13. Connect-Four 7x6 Gravity Drop vs Tactical AI
+    let c4Board = [], c4Win = 0, c4LastAi = -1;
+    function initConnect4() { c4Board = Array(42).fill(0); c4Win = 0; c4LastAi = -1; }
+    function c4DropRow(b, col) {
+      for (let r = 5; r >= 0; r--) if (b[r * 7 + col] === 0) return r;
+      return -1;
+    }
+    function c4Check(b) {
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) { const p = b[r*7+c]; if (p && p===b[r*7+c+1] && p===b[r*7+c+2] && p===b[r*7+c+3]) return p; }
+      for (let c = 0; c < 7; c++) for (let r = 0; r < 3; r++) { const p = b[r*7+c]; if (p && p===b[(r+1)*7+c] && p===b[(r+2)*7+c] && p===b[(r+3)*7+c]) return p; }
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+        const p = b[r*7+c]; if (p && p===b[(r+1)*7+c+1] && p===b[(r+2)*7+c+2] && p===b[(r+3)*7+c+3]) return p;
+        const q = b[(r+3)*7+c]; if (q && q===b[(r+2)*7+c+1] && q===b[(r+1)*7+c+2] && q===b[r*7+c+3]) return q;
+      }
+      return 0;
+    }
+    function c4BestAi(b) {
+      const order = [3,2,4,1,5,0,6];
+      for (const c of order) { const r = c4DropRow(b, c); if (r >= 0) { b[r*7+c] = 2; const w = c4Check(b); b[r*7+c] = 0; if (w === 2) return c; } }
+      for (const c of order) { const r = c4DropRow(b, c); if (r >= 0) { b[r*7+c] = 1; const w = c4Check(b); b[r*7+c] = 0; if (w === 1) return c; } }
+      for (const c of order) {
+        const r = c4DropRow(b, c);
+        if (r < 0) continue;
+        b[r*7+c] = 2;
+        let blunders = false;
+        if (r > 0) { b[(r-1)*7+c] = 1; if (c4Check(b) === 1) blunders = true; b[(r-1)*7+c] = 0; }
+        b[r*7+c] = 0;
+        if (!blunders) return c;
+      }
+      return order.find(c => c4DropRow(b, c) >= 0) ?? -1;
+    }
+
+    // 14. Mancala Kalah 14-Pit Sowing
+    let mcBoard = [];
+    function initMancala() { mcBoard = [4,4,4,4,4,4,0, 4,4,4,4,4,4,0]; }
+    function mcSow(b, pit, human) {
+      if (b[pit] <= 0) return null;
+      const nb = b.slice(); let s = nb[pit]; nb[pit] = 0;
+      const skip = human ? 13 : 6, myStore = human ? 6 : 13;
+      let idx = pit;
+      while (s > 0) { idx = (idx + 1) % 14; if (idx === skip) continue; nb[idx]++; s--; }
+      const own = human ? (idx >= 0 && idx <= 5) : (idx >= 7 && idx <= 12);
+      if (own && nb[idx] === 1 && nb[12 - idx] > 0) { nb[myStore] += nb[12 - idx] + 1; nb[12 - idx] = 0; nb[idx] = 0; }
+      const hE = nb.slice(0,6).every(x=>x===0), aE = nb.slice(7,13).every(x=>x===0);
+      if (hE || aE) { for (let i=0;i<6;i++) { nb[6]+=nb[i]; nb[i]=0; nb[13]+=nb[7+i]; nb[7+i]=0; } }
+      return { b: nb, extra: idx === myStore && !hE && !aE };
+    }
+
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
       const cx = e.touches ? e.touches[0].clientX : e.clientX;
@@ -557,6 +609,37 @@
               const ai = rvBestAi(rvBoard, 2);
               if (ai >= 0) { rvBoard = rvApply(rvBoard, ai, 2); rvLastAi = ai; }
               if (rvLegal(rvBoard, 1).length || ai < 0) break;
+            }
+          }
+        }
+      } else if (mode === 'connect4') {
+        if (c4Win || c4Board.every(x => x !== 0)) { initConnect4(); draw(); return; }
+        const col = Math.floor((p.x - 22.5) / 45);
+        if (col >= 0 && col < 7) {
+          const r = c4DropRow(c4Board, col);
+          if (r >= 0) {
+            c4Board[r * 7 + col] = 1;
+            c4Win = c4Check(c4Board);
+            if (!c4Win) {
+              const ai = c4BestAi(c4Board);
+              if (ai >= 0) { const ar = c4DropRow(c4Board, ai); c4Board[ar * 7 + ai] = 2; c4LastAi = ar * 7 + ai; c4Win = c4Check(c4Board); }
+            }
+          }
+        }
+      } else if (mode === 'mancala') {
+        if (mcBoard.slice(0,6).every(x=>x===0) && mcBoard.slice(7,13).every(x=>x===0)) { initMancala(); draw(); return; }
+        if (p.y > 195 && p.x >= 54 && p.x <= 306) {
+          const pit = Math.floor((p.x - 54) / 42);
+          const tr = mcSow(mcBoard, pit, true);
+          if (tr) {
+            mcBoard = tr.b;
+            let rep = !tr.extra;
+            while (rep) {
+              const opts = [7,8,9,10,11,12].filter(i => mcBoard[i] > 0);
+              if (!opts.length) break;
+              const pick = opts.find(i => (i + mcBoard[i]) % 14 === 13) ?? opts[opts.length - 1];
+              const atr = mcSow(mcBoard, pick, false);
+              mcBoard = atr.b; rep = atr.extra;
             }
           }
         }
@@ -782,12 +865,37 @@
         statusEl.textContent = over
           ? `${bCnt > wCnt ? '🏆 You Win!' : (wCnt > bCnt ? '🤖 Corner AI Wins!' : '🤝 Draw!')} Cyan: ${bCnt} vs Gold: ${wCnt} (Tap for rematch)`
           : `You (Cyan): ${bCnt} · Corner AI (Gold): ${wCnt} · Legal moves: ${legSet.size}`;
+      } else if (mode === 'connect4') {
+        ctx.fillStyle = '#1e3a8a'; ctx.fillRect(18, 40, 324, 278);
+        for (let r = 0; r < 6; r++)
+          for (let c = 0; c < 7; c++) {
+            const idx = r * 7 + c, v = c4Board[idx], cx = 22.5 + c * 45 + 22.5, cy = 45 + r * 45 + 22.5;
+            ctx.fillStyle = v === 1 ? '#38bdf8' : (v === 2 ? '#fbbf24' : '#0f172a');
+            ctx.beginPath(); ctx.arc(cx, cy, 17, 0, Math.PI * 2); ctx.fill();
+            if (idx === c4LastAi) { ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill(); }
+          }
+        statusEl.textContent = c4Win === 1 ? '🏆 You Connected 4! Tap rack for rematch.' : (c4Win === 2 ? '🤖 Tactical AI Connected 4! Tap rack for rematch.' : 'Tap any column (1–7) to drop Cyan disc vs Tactical AI!');
+      } else if (mode === 'mancala') {
+        ctx.fillStyle = '#271d47'; ctx.fillRect(14, 96, 332, 168);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(20, 110, 30, 140); ctx.fillRect(310, 110, 30, 140);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = 'bold 18px system-ui';
+        ctx.fillStyle = '#fbbf24'; ctx.fillText(String(mcBoard[13]), 35, 180);
+        ctx.fillStyle = '#38bdf8'; ctx.fillText(String(mcBoard[6]), 325, 180);
+        for (let i = 0; i < 6; i++) {
+          const cx = 54 + i * 42 + 21;
+          ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(cx, 138, 17, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fbbf24'; ctx.fillText(String(mcBoard[12 - i]), cx, 138);
+          ctx.fillStyle = '#1e3a8a'; ctx.beginPath(); ctx.arc(cx, 222, 17, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#38bdf8'; ctx.fillText(String(mcBoard[i]), cx, 222);
+        }
+        const over = mcBoard.slice(0,6).every(x=>x===0) && mcBoard.slice(7,13).every(x=>x===0);
+        statusEl.textContent = over ? `Match Over — You: ${mcBoard[6]} vs Kalah AI: ${mcBoard[13]} (Tap for rematch)` : `Your Store (Right): ${mcBoard[6]} · Kalah AI Store (Left): ${mcBoard[13]} — Tap bottom pits!`;
       }
     }
 
     function setTab(nextMode, desc) {
       mode = nextMode;
-      [btnKnot, btnPrism, btnMines, btnNono, btnSudoku, btnChess, btnMerge, btnHanoi, btnGomoku, btnSokoban, btnLights, btnReversi].forEach(b => b.classList.remove('active'));
+      [btnKnot, btnPrism, btnMines, btnNono, btnSudoku, btnChess, btnMerge, btnHanoi, btnGomoku, btnSokoban, btnLights, btnReversi, btnConnect4, btnMancala].forEach(b => b.classList.remove('active'));
       if (nextMode === 'knot') btnKnot.classList.add('active');
       if (nextMode === 'prism') btnPrism.classList.add('active');
       if (nextMode === 'mines') btnMines.classList.add('active');
@@ -800,6 +908,8 @@
       if (nextMode === 'sokoban') btnSokoban.classList.add('active');
       if (nextMode === 'lights') btnLights.classList.add('active');
       if (nextMode === 'reversi') btnReversi.classList.add('active');
+      if (nextMode === 'connect4') btnConnect4.classList.add('active');
+      if (nextMode === 'mancala') btnMancala.classList.add('active');
       btnFlag.style.display = nextMode === 'mines' ? 'inline-block' : 'none';
       descEl.textContent = desc;
       draw();
@@ -817,6 +927,8 @@
     btnSokoban.addEventListener('click', () => setTab('sokoban', 'Lucci Sokoban & Crate Vault preview: Tap Up/Down/Left/Right of the cyan worker (or press Arrow keys) to push every golden crate onto an emerald dock!'));
     btnLights.addEventListener('click', () => setTab('lights', 'Lucci Lights-Out & GF(2) Lab preview: Tap any tile to flip a 5-cell cross until all 25 golden lights are extinguished!'));
     btnReversi.addEventListener('click', () => setTab('reversi', 'Lucci Reversi & Othello AI preview: Tap highlighted emerald dots to outflank gold discs across 8 directions and seize corners!'));
+    btnConnect4.addEventListener('click', () => setTab('connect4', 'Lucci Connect-Four & Minimax AI preview: Tap any of the 7 columns to drop a cyan disc and connect 4 before the tactical AI!'));
+    btnMancala.addEventListener('click', () => setTab('mancala', 'Lucci Mancala & Kalah AI preview: Tap any bottom cyan pit to sow seeds counter-clockwise—land in your right store for a free extra turn!'));
     btnFlag.addEventListener('click', () => {
       flagMode = !flagMode;
       btnFlag.textContent = flagMode ? '🚩 Mode: Flag' : '⛏ Mode: Dig';
@@ -833,11 +945,13 @@
       else if (mode === 'gomoku') initGomoku();
       else if (mode === 'sokoban') initSokoban(true);
       else if (mode === 'lights') initLights();
-      else initReversi();
+      else if (mode === 'reversi') initReversi();
+      else if (mode === 'connect4') initConnect4();
+      else initMancala();
       draw();
     });
 
-    initKnot(); initPrism(); initMines(); initNono(false); initSudoku(); initChess(); initMerge(); initHanoi(); initGomoku(); initSokoban(false); initLights(); initReversi();
+    initKnot(); initPrism(); initMines(); initNono(false); initSudoku(); initChess(); initMerge(); initHanoi(); initGomoku(); initSokoban(false); initLights(); initReversi(); initConnect4(); initMancala();
     if (location.hash === '#sudoku') setTab('sudoku', 'Lucci Sudoku Vault preview: Fill numbers 1–6 in every row, column, and 2×3 block!');
     else if (location.hash === '#chess') setTab('chess', 'Lucci Chess Knight & Queens preview: Place 8 Queens on the 8×8 board so zero queens share a row, column, or diagonal!');
     else if (location.hash === '#mergelab') setTab('merge', 'Lucci 2048 & Merge Vault preview: Tap Top/Bottom/Left/Right edge of the board (or press Arrow keys) to fuse matching powers of two!');
@@ -846,6 +960,8 @@
     else if (location.hash === '#sokoban') setTab('sokoban', 'Lucci Sokoban & Crate Vault preview: Push every golden crate onto an emerald dock without trapping crates in corners!');
     else if (location.hash === '#lightsout') setTab('lights', 'Lucci Lights-Out & GF(2) Lab preview: Flip 5-cell crosses until all 25 lights are extinguished!');
     else if (location.hash === '#reversi') setTab('reversi', 'Lucci Reversi & Othello AI preview: Outflank golden discs across 8 directions against our Corner-Mobility AI!');
+    else if (location.hash === '#connect4') setTab('connect4', 'Lucci Connect-Four & Minimax AI preview: Drop cyan discs in columns 1–7 to connect 4 in a row!');
+    else if (location.hash === '#mancala') setTab('mancala', 'Lucci Mancala & Kalah AI preview: Sow bottom cyan pits counter-clockwise and chain free extra turns!');
     else draw();
   })();
   </script>
