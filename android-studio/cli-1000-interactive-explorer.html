@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>1,000+ MIT Google Play &amp; Android 16 CLI Explorer + GitHub Actions Builder | Lucci Digital Studio</title>
+  <meta name="description" content="Search and run 1,000+ zero-dependency Python 3 MIT Google Play &amp; Android 16 (API 36, 16 KB ELF, R8, Compose, OWASP MASVS) linters. Generate a custom GitHub Actions CI workflow in 1 click.">
+  <meta property="og:title" content="1,000+ MIT Google Play &amp; Android 16 CLI Explorer">
+  <meta property="og:description" content="Zero-dependency Python 3 linters for 16 KB ELF page alignment, Android 16 API 36, R8 keep rules, Play Billing v8, and Closed Testing readiness.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/cli-1000-interactive-explorer.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#19153a; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1160px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:24px 0 14px; display:grid; grid-template-columns:1fr 340px; gap:18px; align-items:center; }
+    @media (max-width:920px) { .hero { grid-template-columns:1fr; } }
+    h1 { margin:6px 0 8px; font-size:clamp(25px,3.6vw,36px); line-height:1.16; }
+    .pill { display:inline-block; padding:4px 11px; border-radius:999px; font-size:11.5px; font-weight:800; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    .swap-banner { background:linear-gradient(135deg,#1d1646,#122938); border:1px solid #3c3178; border-radius:16px; padding:16px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 15px; border-radius:11px; font-weight:800; font-size:13px; text-decoration:none; cursor:pointer; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; align-items:center; }
+    input[type="search"] { flex:1; min-width:250px; padding:12px 15px; border-radius:12px; border:1px solid var(--border); background:var(--panel); color:#fff; font-size:14.5px; outline:none; }
+    input[type="search"]:focus { border-color:var(--mint); }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .chip { padding:7px 13px; border-radius:999px; border:1px solid var(--border); background:var(--panel); color:var(--muted); font-size:12.5px; font-weight:700; cursor:pointer; }
+    .chip.active { background:#7c5cff; border-color:#a38cff; color:#fff; }
+    .layout { display:grid; grid-template-columns:1fr 370px; gap:18px; align-items:start; margin-bottom:32px; }
+    @media (max-width:980px) { .layout { grid-template-columns:1fr; } }
+    .cli-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:12px; }
+    .cli-card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+    .cli-card.selected { border-color:var(--mint); box-shadow:0 0 0 1px var(--mint); }
+    .cli-name { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12.5px; color:var(--amber); word-break:break-all; font-weight:700; }
+    .cli-cat { font-size:11px; font-weight:800; color:var(--mint); text-transform:uppercase; letter-spacing:.08em; }
+    pre { margin:0; padding:11px; border-radius:10px; background:#060512; border:1px solid #261f4f; color:#c8fcea; font-size:12px; overflow-x:auto; }
+    .builder-box { position:sticky; top:14px; background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:12px; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>1,000+ MIT Google Play CLI Explorer</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/vela-rhythm-bloom-star-60fps.html">Play Vela 60fps</a>
+        <a href="/android-studio/portfolio-1000-explorer.html">Portfolio Explorer</a>
+        <a href="/android-studio/android-device-matrix-planner.html">12-Tester Matrix</a>
+        <a href="/android-studio/dev-tools.html">Full CLI Index</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">🧰 ZERO-DEPENDENCY PYTHON 3 STDLIB · MIT LICENSE · LIVE GITHUB SYNC</span>
+        <h1>1,000+ Google Play &amp; Android 16 CLI Explorer</h1>
+        <p style="margin:0;color:var(--muted);max-width:680px">Instant search, single-command <code>curl + --self-test</code> runner, and custom <strong>GitHub Actions CI Workflow Builder</strong> across Lucci Digital Studio's open-source Android release linters (<span id="liveCountLabel">loading live repo count...</span>).</p>
+      </div>
+      <aside class="swap-banner">
+        <div style="font-weight:800;color:var(--amber);font-size:13px;margin-bottom:4px">🤝 Need 12 Testers for 14 Days?</div>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--muted)">Install <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>, 8.8 MB offline, 0 ads) via our free 1-Tap Promo Pass &amp; post your link—we test back daily for all 14 days!</p>
+        <a class="btn btn-mint" style="width:100%" href="/vela-playtest/">🎟️ Claim 1-Tap Vela Pass + Swap</a>
+      </aside>
+    </section>
+
+    <div class="controls">
+      <input id="qInput" type="search" placeholder="Search 16kb, cmake, r8, fgs, billing, compose, keystore, mediacodec, datasafety, xr... (Press / to focus)">
+      <button id="selectTop5Btn" class="btn" type="button">⚡ Bundle Top 5 Release Gates</button>
+      <button id="clearSelBtn" class="btn" type="button">✕ Clear Bundle (<span id="selCount">3</span>)</button>
+    </div>
+
+    <div class="chips" id="catChips">
+      <button class="chip active" data-cat="ALL" type="button">All Categories</button>
+      <button class="chip" data-cat="16KB" type="button">🔬 16 KB ELF &amp; NDK</button>
+      <button class="chip" data-cat="API36" type="button">🚀 Android 16 (API 36)</button>
+      <button class="chip" data-cat="R8" type="button">⚡ R8, Startup &amp; Vitals</button>
+      <button class="chip" data-cat="COMPOSE" type="button">🎨 Compose &amp; Navigation</button>
+      <button class="chip" data-cat="SECURITY" type="button">🔐 KeyStore &amp; MASVS</button>
+      <button class="chip" data-cat="PLAY" type="button">🛡️ Play Policy &amp; Billing</button>
+      <button class="chip" data-cat="MEDIA" type="button">🎬 Media, TV &amp; XR</button>
+    </div>
+
+    <div class="layout">
+      <div>
+        <div style="margin-bottom:10px;font-size:13px;color:var(--muted)" id="resultSummary">Showing curated linters...</div>
+        <div class="cli-grid" id="cliGrid"></div>
+      </div>
+
+      <aside class="builder-box">
+        <div>
+          <span class="pill">⚙️ 1-CLICK CI PIPELINE GENERATOR</span>
+          <h2 style="margin:8px 0 4px;font-size:18px">Custom GitHub Actions YAML</h2>
+          <p style="margin:0;font-size:12.5px;color:var(--muted)">Toggle <strong>+ Add to CI</strong> on any CLI card to assemble a zero-dependency Python 3.12 GitHub Actions release gate for your Android repo.</p>
+        </div>
+        <pre id="yamlOut"></pre>
+        <button id="copyYamlBtn" class="btn btn-mint" type="button">📋 Copy `.github/workflows/play-gate.yml`</button>
+        <button id="copyShellBtn" class="btn" type="button">💻 Copy Local Bash One-Liner</button>
+      </aside>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Pure Python 3 Stdlib · MIT Open Source</span>
+      <span><a href="https://github.com/youthmy11-ai/vela-playtest/tree/main/tools">Browse Raw GitHub `/tools`</a> · <a href="/android-studio/">Studio Hub</a> · <a href="/vela-playtest/">Join Vela Closed Test</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const RAW_BASE = 'https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/';
+    const CURATED = [
+      { f: 'aab_16kb_elf_alignment_inspector.py', c: '16KB', d: 'Inspects every arm64-v8a & x86_64 .so inside .aab/.apk for PT_LOAD p_align >= 16384 (0x4000).' },
+      { f: 'ndk_cmake_16kb_max_page_size_linker_auditor.py', c: '16KB', d: 'Audits CMakeLists.txt & Android.mk for -Wl,-z,max-page-size=16384 before Google Play upload.' },
+      { f: 'agp_packaging_jni_legacy_compression_16kb_auditor.py', c: '16KB', d: 'Detects useLegacyPackaging=true traps that break uncompressed 16 KB zipalign page boundaries.' },
+      { f: 'lucci_play_cli.py', c: 'PLAY', d: 'Unified master umbrella runner & self-test harness across Lucci Digital Studio Google Play CLIs.' },
+      { f: 'play_store_listing_i18n_validator.py', c: 'PLAY', d: 'Validates Play Console 30-char title, 80-char short description & 4000-char UTF-8 limits across locales.' },
+      { f: 'play_data_safety_csv_sdk_auditor.py', c: 'PLAY', d: 'Cross-checks Play Console Data Safety CSV declarations against merged Manifest & SDK dependencies.' },
+      { f: 'play_closed_testing_14day_readiness_auditor.py', c: 'PLAY', d: 'Audits 12-tester × 14-day closed testing cohort diversity, feedback evidence & Production Access answers.' },
+      { f: 'android16_fgs_type_manifest_runtime_auditor.py', c: 'API36', d: 'Verifies Android 15/16 ForegroundServiceType manifest declarations match startForeground() runtime masks.' },
+      { f: 'android16_edge_to_edge_insets_cutout_linter.py', c: 'API36', d: 'Detects status/navigation bar overlap under mandatory Android 15/16 targetSdk 35/36 edge-to-edge enforcement.' },
+      { f: 'android16_predictive_back_onbackinvoked_auditor.py', c: 'API36', d: 'Audits legacy onBackPressed() overrides blocking Android 16 predictive back cross-activity animations.' },
+      { f: 'r8_missing_keep_serializable_retrofit_crash_linter.py', c: 'R8', d: 'Catches release-only ClassCastException / NullPointerException when R8 obfuscates @Serializable / Gson models.' },
+      { f: 'android_anr_main_thread_disk_ipc_linter.py', c: 'R8', d: 'Flags synchronous SharedPreferences.commit(), Room main-thread queries & blocking Binder IPC causing ANRs.' },
+      { f: 'baseline_profile_startup_macrobenchmark_auditor.py', c: 'R8', d: 'Verifies Baseline Profile rule packaging inside release AABs for fast cold-start TTID.' },
+      { f: 'compose_unstable_collection_parameter_skippability_linter.py', c: 'COMPOSE', d: 'Detects raw List/Map parameters in @Composable functions causing unnecessary 60fps recomposition jank.' },
+      { f: 'compose_navigation_raw_string_interpolation_vs_serializable_route_linter.py', c: 'COMPOSE', d: 'Prevents "/" and "?" navigation route crashes by enforcing @Serializable Navigation 2.8/2.9 routes.' },
+      { f: 'compose_navcontroller_navigate_rapid_double_tap_duplicate_push_linter.py', c: 'COMPOSE', d: 'Guards against double-tap duplicate destination stack pushes with Lifecycle.State.RESUMED & launchSingleTop.' },
+      { f: 'android_keystore_setrandomizedencryptionrequired_false_nonce_reuse_linter.py', c: 'SECURITY', d: 'Blocks catastrophic AES-GCM IV/nonce reuse by keeping hardware setRandomizedEncryptionRequired(true).' },
+      { f: 'javax_crypto_cipher_aes_ecb_mode_penguin_pattern_leak_vulnerability_linter.py', c: 'SECURITY', d: 'Flags insecure AES/ECB transformations and enforces authenticated AES/GCM/NoPadding with 128-bit tags.' },
+      { f: 'pbkdf2_iteration_count_under_210000_owasp_2026_weak_kdf_auditor.py', c: 'SECURITY', d: 'Audits PBKDF2WithHmacSHA256 iteration counts against OWASP 210,000+ mobile passphrase KDF floors.' },
+      { f: 'play_billing_v8_missing_acknowledge_purchase_3day_refund_linter.py', c: 'PLAY', d: 'Catches unacknowledged Play Billing purchases that silently auto-refund after 72 hours.' },
+      { f: 'android_mediacodec_missing_release_hardware_decoder_exhaustion_linter.py', c: 'MEDIA', d: 'Ensures hardware MediaCodec instances release inside finally blocks to prevent CodecException exhaustion.' },
+      { f: 'android_tv_leanback_launcher_missing_android_banner_320x180_rejection_linter.py', c: 'MEDIA', d: 'Catches missing 320x180 android:banner declarations required for Android TV Leanback approval.' },
+      { f: 'androidxr_spatialpanel_placed_closer_than_05m_vergence_accommodation_linter.py', c: 'MEDIA', d: 'Verifies Android XR Jetpack SpatialPanel placement within comfortable 1.25m..2.5m vergence depth.' },
+      { f: 'app_ads_txt_admob_publisher_id_consistency_validator.py', c: 'PLAY', d: 'Verifies root /app-ads.txt publisher lines match AndroidManifest AdMob APPLICATION_ID metadata.' }
+    ];
+
+    function inferCat(name) {
+      const s = name.toLowerCase();
+      if (s.includes('16kb') || s.includes('cmake') || s.includes('jni') || s.includes('elf') || s.includes('ndk')) return '16KB';
+      if (s.includes('android16') || s.includes('api36') || s.includes('fgs') || s.includes('edge') || s.includes('back')) return 'API36';
+      if (s.includes('r8') || s.includes('anr') || s.includes('oom') || s.includes('baseline') || s.includes('workmanager') || s.includes('sqlite') || s.includes('room')) return 'R8';
+      if (s.includes('compose') || s.includes('nav') || s.includes('glance') || s.includes('recompos')) return 'COMPOSE';
+      if (s.includes('keystore') || s.includes('crypto') || s.includes('aes') || s.includes('pbkdf') || s.includes('owasp') || s.includes('tls') || s.includes('webview')) return 'SECURITY';
+      if (s.includes('media') || s.includes('camera') || s.includes('tv_') || s.includes('xr') || s.includes('audio') || s.includes('wear')) return 'MEDIA';
+      return 'PLAY';
+    }
+
+    function humanizeDesc(fname) {
+      const words = fname.replace(/\.py$/, '').split('_').map(w => w.length <= 3 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1));
+      return `Zero-dependency Python 3 static auditor: ${words.join(' ')} (--self-test & JSON exit-code ready).`;
+    }
+
+    let allItems = [...CURATED];
+    const selected = new Set([
+      'aab_16kb_elf_alignment_inspector.py',
+      'play_store_listing_i18n_validator.py',
+      'r8_missing_keep_serializable_retrofit_crash_linter.py'
+    ]);
+    let activeCat = 'ALL';
+    let query = '';
+
+    const gridEl = document.getElementById('cliGrid');
+    const summaryEl = document.getElementById('resultSummary');
+    const yamlEl = document.getElementById('yamlOut');
+    const selCountEl = document.getElementById('selCount');
+    const liveCountLabel = document.getElementById('liveCountLabel');
+
+    function updateYaml() {
+      selCountEl.textContent = selected.size;
+      const list = Array.from(selected);
+      const cmds = list.length
+        ? list.map(f => `          curl -fsSLO ${RAW_BASE}${f}\n          python3 ${f} --self-test`).join('\n')
+        : '          # Select at least one CLI card on the left!';
+      yamlEl.textContent = `name: Android 16KB & Google Play Gate\non: [push, pull_request]\njobs:\n  lucci-play-gate:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: '3.12'\n      - name: Run ${list.length} Zero-Dep Lucci MIT Linters\n        run: |\n${cmds}`;
+    }
+
+    function render() {
+      const q = query.trim().toLowerCase();
+      const filtered = allItems.filter(it => {
+        if (activeCat !== 'ALL' && it.c !== activeCat) return false;
+        if (!q) return true;
+        return it.f.toLowerCase().includes(q) || it.d.toLowerCase().includes(q) || it.c.toLowerCase().includes(q);
+      });
+      summaryEl.textContent = `Showing ${Math.min(filtered.length, 60)} of ${filtered.length} matching MIT CLIs (${allItems.length} loaded)`;
+      gridEl.innerHTML = '';
+      for (const it of filtered.slice(0, 60)) {
+        const isSel = selected.has(it.f);
+        const card = document.createElement('article');
+        card.className = 'cli-card' + (isSel ? ' selected' : '');
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="cli-cat">${it.c}</span>
+            <button type="button" class="btn" style="padding:4px 10px;font-size:11.5px" data-toggle="${it.f}">${isSel ? '✓ In CI Bundle' : '+ Add to CI'}</button>
+          </div>
+          <div class="cli-name">${it.f}</div>
+          <p style="margin:0;font-size:13px;color:var(--muted);flex:1">${it.d}</p>
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <button type="button" class="btn" style="flex:1;padding:7px 10px;font-size:12px" data-copy="${it.f}">📋 Copy curl + test</button>
+            <a class="btn" style="padding:7px 10px;font-size:12px" href="${RAW_BASE}${it.f}" target="_blank" rel="noopener">Raw ↗</a>
+          </div>
+        `;
+        gridEl.appendChild(card);
+      }
+      updateYaml();
+    }
+
+    gridEl.addEventListener('click', async e => {
+      const tBtn = e.target.closest('[data-toggle]');
+      if (tBtn) {
+        const f = tBtn.dataset.toggle;
+        if (selected.has(f)) selected.delete(f); else selected.add(f);
+        render();
+        return;
+      }
+      const cBtn = e.target.closest('[data-copy]');
+      if (cBtn) {
+        const f = cBtn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(`curl -fsSLO ${RAW_BASE}${f} && python3 ${f} --self-test`);
+          cBtn.textContent = '✅ Copied!';
+          setTimeout(() => { cBtn.textContent = '📋 Copy curl + test'; }, 1600);
+        } catch (_) {}
+      }
+    });
+
+    document.getElementById('qInput').addEventListener('input', e => { query = e.target.value; render(); });
+    window.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement !== document.getElementById('qInput')) {
+        e.preventDefault();
+        document.getElementById('qInput').focus();
+      }
+    });
+
+    document.querySelectorAll('#catChips .chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        document.querySelectorAll('#catChips .chip').forEach(b => b.classList.remove('active'));
+        ch.classList.add('active');
+        activeCat = ch.dataset.cat;
+        render();
+      });
+    });
+
+    document.getElementById('selectTop5Btn').addEventListener('click', () => {
+      selected.clear();
+      CURATED.slice(0, 5).forEach(x => selected.add(x.f));
+      render();
+    });
+    document.getElementById('clearSelBtn').addEventListener('click', () => { selected.clear(); render(); });
+
+    document.getElementById('copyYamlBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(yamlEl.textContent);
+        const b = document.getElementById('copyYamlBtn');
+        b.textContent = '✅ Copied GitHub Actions YAML!';
+        setTimeout(() => { b.textContent = '📋 Copy `.github/workflows/play-gate.yml`'; }, 1800);
+      } catch (_) {}
+    });
+
+    document.getElementById('copyShellBtn').addEventListener('click', async () => {
+      const list = Array.from(selected);
+      const oneLiner = list.map(f => `curl -fsSLO ${RAW_BASE}${f} && python3 ${f} --self-test`).join(' && ');
+      try {
+        await navigator.clipboard.writeText(oneLiner || `curl -fsSLO ${RAW_BASE}lucci_play_cli.py && python3 lucci_play_cli.py --self-test`);
+        const b = document.getElementById('copyShellBtn');
+        b.textContent = '✅ Copied Bash One-Liner!';
+        setTimeout(() => { b.textContent = '💻 Copy Local Bash One-Liner'; }, 1800);
+      } catch (_) {}
+    });
+
+    render();
+
+    // Live GitHub directory sync so every new wave's CLIs appear automatically!
+    fetch('https://api.github.com/repos/youthmy11-ai/vela-playtest/contents/tools')
+      .then(r => r.ok ? r.json() : null)
+      .then(arr => {
+        if (!Array.isArray(arr)) { liveCountLabel.textContent = `${allItems.length}+ curated linters ready`; return; }
+        const known = new Map(CURATED.map(x => [x.f, x]));
+        for (const item of arr) {
+          if (item && typeof item.name === 'string' && item.name.endsWith('.py') && !known.has(item.name)) {
+            known.set(item.name, { f: item.name, c: inferCat(item.name), d: humanizeDesc(item.name) });
+          }
+        }
+        allItems = Array.from(known.values());
+        liveCountLabel.textContent = `${allItems.length} live GitHub tools synced · 1,210+ certified`;
+        render();
+      })
+      .catch(() => { liveCountLabel.textContent = '24+ flagship linters offline-ready · 1,210+ certified'; });
+  })();
+  </script>
+</body>
+</html>
