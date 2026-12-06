@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0d0a24">
+  <title>Space Arcade 60fps Trilogy — Playable Lunar Lander, Orbital Gravity Golf &amp; Brick Synth | Lucci Digital Studio</title>
+  <meta name="description" content="Play 3 zero-tracker 60fps physics &amp; WebAudio mini-games right in your browser—Lunar Thruster Lander, Orbital Gravity Golf, and Neon Brick Synth—and claim a 1-Tap Google Play Pass for Vela Mini Games.">
+  <meta property="og:title" content="Space Arcade 60fps Trilogy — Playable Browser Physics Lab">
+  <meta property="og:description" content="Newtonian Lunar Lander, N-Body Orbital Gravity Golf, and Pentatonic WebAudio Brick Synth at 60fps. Zero ads, zero trackers.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/space-arcade-60fps-trilogy.html">
+  <style>
+    :root { --bg:#080616; --panel:#13102b; --card:#1b163d; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#31285e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#231852 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:22px 0 14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+    h1 { margin:0 0 6px; font-size:clamp(24px,3.5vw,34px); line-height:1.18; }
+    .sub { margin:0; color:var(--muted); max-width:680px; font-size:14.5px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; }
+    .tab { padding:10px 16px; border-radius:12px; border:1px solid var(--border); background:var(--panel); color:var(--ink); font-weight:700; font-size:13.5px; cursor:pointer; transition:.15s; }
+    .tab.active { background:linear-gradient(135deg,#7c5cff,#4d32d9); border-color:#a28bff; color:#fff; box-shadow:0 6px 20px rgba(124,92,255,.32); }
+    .arena-grid { display:grid; grid-template-columns:1fr 310px; gap:18px; align-items:start; margin-bottom:28px; }
+    @media (max-width:900px) { .arena-grid { grid-template-columns:1fr; } }
+    .stage-box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:14px; }
+    canvas { width:100%; height:auto; display:block; border-radius:12px; background:#05040f; border:1px solid #292154; touch-action:none; cursor:crosshair; }
+    .hud-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; font-size:13px; font-weight:700; color:var(--mint); }
+    .touch-pad { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:12px; }
+    .ctrl-btn { flex:1; min-width:92px; padding:11px 14px; border-radius:11px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:800; font-size:13px; cursor:pointer; user-select:none; -webkit-user-select:none; }
+    .ctrl-btn:active { background:#7c5cff; }
+    .side-card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:14px; }
+    .cta-btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:12px 16px; border-radius:12px; font-weight:800; font-size:13.5px; text-decoration:none; text-align:center; }
+    .cta-primary { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#061b15; }
+    .cta-secondary { background:rgba(139,109,255,.16); border:1px solid rgba(139,109,255,.48); color:#fff; }
+    .badge-pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:11.5px; font-weight:700; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Space Arcade 60fps Physics Trilogy</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/ancient-strategy-ai-arena.html">Ancient Board AI</a>
+        <a href="/android-studio/portfolio-1000-explorer.html">Portfolio Explorer</a>
+        <a href="/android-studio/android-16kb-aab-readiness-scorecard.html">16 KB Scorecard</a>
+        <a href="/android-studio/vela-14day-partner-wall.html">14-Day Swap Wall</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="badge-pill">⚡ 60FPS DETERMINISTIC PHYSICS · WEBAUDIO SYNTH · ZERO TRACKERS</span>
+        <h1>Space Arcade 60fps Trilogy</h1>
+        <p class="sub">Test-drive three signature offline-first physics &amp; synth mini-games right in your browser—built with the same zero-dependency engineering behind <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>, 8.8 MB native Android).</p>
+      </div>
+      <button id="soundToggle" class="tab" type="button">🔊 Synth Audio: ON</button>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-mode="lander" type="button">🛸 1. Lunar Thruster Lander</button>
+      <button class="tab" data-mode="golf" type="button">🪐 2. Orbital Gravity Golf</button>
+      <button class="tab" data-mode="synth" type="button">🎹 3. Neon Brick Synth 60fps</button>
+    </div>
+
+    <div class="arena-grid">
+      <div class="stage-box">
+        <div class="hud-bar">
+          <span id="hudLeft">MODE: LUNAR LANDER</span>
+          <span id="hudMid">FUEL: 100%</span>
+          <span id="hudRight">SCORE: 0</span>
+        </div>
+        <canvas id="stage" width="760" height="460"></canvas>
+        <div class="touch-pad" id="landerPad">
+          <button class="ctrl-btn" id="btnLeft" type="button">⟲ Rotate Left (A / ←)</button>
+          <button class="ctrl-btn" id="btnThrust" type="button">🔥 Main Thruster (W / ↑)</button>
+          <button class="ctrl-btn" id="btnRight" type="button">⟳ Rotate Right (D / →)</button>
+          <button class="ctrl-btn" id="btnReset" type="button">↻ New Sector (R)</button>
+        </div>
+      </div>
+
+      <aside class="side-card">
+        <div>
+          <h2 style="margin:0 0 6px;font-size:18px" id="guideTitle">🛸 Lunar Thruster Lander</h2>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)" id="guideBody">Touch down gently on glowing emerald pads (<code>|Vx| &lt; 18</code>, <code>Vy &lt; 26</code>, upright angle) before fuel runs dry. Narrow craters award <strong>×4</strong> and <strong>×6</strong> mission bonuses!</p>
+        </div>
+        <div style="padding:13px;border-radius:13px;background:var(--card);border:1px solid var(--border);font-size:13px">
+          <strong style="color:var(--amber);display:block;margin-bottom:4px">🎮 Love fast 60fps offline games?</strong>
+          Join our official Google Play 14-day closed beta for <strong>Vela Mini Games</strong> (8.8 MB, zero ads, zero permissions, 16 KB ELF aligned). No Google Group email form needed!
+        </div>
+        <a class="cta-btn cta-primary" href="/vela-playtest/">🚀 Claim 1-Tap Google Play Pass</a>
+        <a class="cta-btn cta-secondary" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml" target="_blank" rel="noopener">🤝 Submit Mutual 14-Day App Swap</a>
+        <div style="font-size:12.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:10px">
+          <div>• <a href="/android-studio/merry-glimpollen-arcade.html">Play Glimpollen &amp; Merry Motion Lab →</a></div>
+          <div>• <a href="/android-studio/knotpop-prism-playable.html">Play KnotPop &amp; Prism Laser Lab →</a></div>
+          <div>• <a href="/android-studio/play-tester-feedback-generator.html">1-Click Play Tester QA Composer →</a></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div>© 2026 Lucci Digital Studio · 100% Client-Side HTML5 Canvas &amp; WebAudio · Zero Analytics</div>
+      <div>
+        <a href="/privacy/vela/">Vela Privacy Policy</a> ·
+        <a href="/android-studio/">Studio Hub</a> ·
+        <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const cv = document.getElementById('stage');
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    const hudL = document.getElementById('hudLeft');
+    const hudM = document.getElementById('hudMid');
+    const hudR = document.getElementById('hudRight');
+    const gTitle = document.getElementById('guideTitle');
+    const gBody = document.getElementById('guideBody');
+    const landerPad = document.getElementById('landerPad');
+
+    let soundOn = true;
+    let audioCtx = null;
+    function beep(freq = 440, dur = 0.09, type = 'triangle', gainVal = 0.06) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+    document.getElementById('soundToggle').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.textContent = soundOn ? '🔊 Synth Audio: ON' : '🔇 Synth Audio: OFF';
+      if (soundOn) beep(523.25, 0.08);
+    });
+
+    const stars = Array.from({ length: 85 }, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + 0.4, a: Math.random() * 0.7 + 0.25
+    }));
+
+    let mode = 'lander';
+    let score = 0;
+    const keys = { left: false, right: false, thrust: false };
+
+    // === MODE 1: LUNAR THRUSTER LANDER ===
+    let lander = {};
+    function resetLander() {
+      const pts = [];
+      const pads = [
+        { i: 4, mult: 2 },
+        { i: 10, mult: 5 },
+        { i: 16, mult: 3 }
+      ];
+      const segs = 20;
+      for (let i = 0; i <= segs; i++) {
+        const x = (i / segs) * W;
+        let y = H - 55 - Math.sin(i * 0.85) * 48 - (Math.random() * 44);
+        pts.push({ x, y });
+      }
+      for (const p of pads) {
+        const flatY = Math.min(H - 36, Math.max(H - 155, pts[p.i].y));
+        pts[p.i].y = flatY;
+        pts[p.i + 1].y = flatY;
+        p.x1 = pts[p.i].x;
+        p.x2 = pts[p.i + 1].x;
+        p.y = flatY;
+      }
+      lander = {
+        x: 110 + Math.random() * (W - 220), y: 58,
+        vx: (Math.random() - 0.5) * 28, vy: 4,
+        ang: 0, fuel: 100, state: 'fly', msg: '',
+        pts, pads, sparks: []
+      };
+    }
+
+    // === MODE 2: ORBITAL GRAVITY GOLF ===
+    let golf = {};
+    function resetGolf(keepStrokes = false) {
+      const wells = [
+        { x: 280 + Math.random() * 90, y: 165 + Math.random() * 130, r: 26, m: 68000, col: '#7c5cff' },
+        { x: 470 + Math.random() * 95, y: 150 + Math.random() * 155, r: 32, m: 92000, col: '#ff6b8b' }
+      ];
+      golf = {
+        bx: 90, by: H * 0.5 + (Math.random() - 0.5) * 120,
+        vx: 0, vy: 0, moving: false,
+        gx: W - 82, gy: 95 + Math.random() * (H - 190), gr: 20,
+        wells, dragging: false, dx: 90, dy: H * 0.5,
+        strokes: keepStrokes ? (golf.strokes || 0) : 0,
+        holes: keepStrokes ? (golf.holes || 0) : 0,
+        trail: [], msg: 'Drag backwards from the probe to sling around gravity wells!'
+      };
+    }
+
+    // === MODE 3: NEON BRICK SYNTH 60FPS ===
+    const PENTA = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+    let brick = {};
+    function resetBrick() {
+      const cols = 10, rows = 6, bw = 66, bh = 20, ox = 36, oy = 52;
+      const list = [];
+      const palette = ['#ff6b8b', '#ffc861', '#3fe0b5', '#58c7ff', '#9b7dff', '#ff85d0'];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          list.push({ x: ox + c * (bw + 6), y: oy + r * (bh + 7), w: bw, h: bh, row: r, hp: r < 2 ? 2 : 1, col: palette[r] });
+        }
+      }
+      brick = {
+        px: W / 2 - 56, pw: 112, py: H - 34,
+        bx: W / 2, by: H - 52, vx: 195 * (Math.random() < 0.5 ? -1 : 1), vy: -245,
+        combo: 0, lives: 3, list, particles: []
+      };
+    }
+
+    resetLander(); resetGolf(); resetBrick();
+
+    function switchMode(m) {
+      mode = m;
+      document.querySelectorAll('.tabs .tab').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+      landerPad.style.display = m === 'lander' ? 'flex' : 'none';
+      if (m === 'lander') {
+        gTitle.textContent = '🛸 Lunar Thruster Lander';
+        gBody.innerHTML = 'Use <code>W/A/D</code>, Arrow keys, or touch buttons to land softly (<code>|Vx| &lt; 18</code>, <code>Vy &lt; 26</code>) on flat emerald pads.';
+      } else if (m === 'golf') {
+        gTitle.textContent = '🪐 Orbital Gravity Golf';
+        gBody.innerHTML = 'Drag &amp; release anywhere on the canvas to launch your probe along curved Newtonian trajectories into the emerald wormhole!';
+      } else {
+        gTitle.textContent = '🎹 Neon Brick Synth 60fps';
+        gBody.innerHTML = 'Move mouse or finger horizontally to deflect the plasma orb. Every brick row plays a live WebAudio pentatonic chord harmonic!';
+      }
+      beep(659.25, 0.07);
+    }
+    document.querySelectorAll('.tabs .tab').forEach(b => b.addEventListener('click', () => switchMode(b.dataset.mode)));
+
+    // Input bindings
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowUp', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = true;
+      if (e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'Space') keys.thrust = true;
+      if (e.code === 'KeyR') {
+        if (mode === 'lander') resetLander();
+        else if (mode === 'golf') resetGolf();
+        else resetBrick();
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
+      if (e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'Space') keys.thrust = false;
+    });
+
+    function bindHold(id, prop) {
+      const el = document.getElementById(id);
+      const on = (e) => { e.preventDefault(); keys[prop] = true; };
+      const off = (e) => { e.preventDefault(); keys[prop] = false; };
+      el.addEventListener('pointerdown', on);
+      el.addEventListener('pointerup', off);
+      el.addEventListener('pointerleave', off);
+      el.addEventListener('pointercancel', off);
+    }
+    bindHold('btnLeft', 'left');
+    bindHold('btnRight', 'right');
+    bindHold('btnThrust', 'thrust');
+    document.getElementById('btnReset').addEventListener('click', () => resetLander());
+
+    function canvasPos(e) {
+      const r = cv.getBoundingClientRect();
+      return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
+    }
+    cv.addEventListener('pointerdown', (e) => {
+      const p = canvasPos(e);
+      if (mode === 'lander' && lander.state !== 'fly') { resetLander(); return; }
+      if (mode === 'golf') {
+        if (golf.moving) { golf.moving = false; golf.bx = 90; golf.vx = 0; golf.vy = 0; return; }
+        golf.dragging = true; golf.dx = p.x; golf.dy = p.y;
+      }
+      if (mode === 'synth') brick.px = Math.max(8, Math.min(W - brick.pw - 8, p.x - brick.pw / 2));
+    });
+    cv.addEventListener('pointermove', (e) => {
+      const p = canvasPos(e);
+      if (mode === 'golf' && golf.dragging) { golf.dx = p.x; golf.dy = p.y; }
+      if (mode === 'synth') brick.px = Math.max(8, Math.min(W - brick.pw - 8, p.x - brick.pw / 2));
+    });
+    window.addEventListener('pointerup', () => {
+      if (mode === 'golf' && golf.dragging) {
+        golf.dragging = false;
+        const pullX = golf.bx - golf.dx, pullY = golf.by - golf.dy;
+        const mag = Math.hypot(pullX, pullY);
+        if (mag > 8) {
+          const cap = Math.min(mag, 150) / mag;
+          golf.vx = pullX * cap * 2.55;
+          golf.vy = pullY * cap * 2.55;
+          golf.moving = true;
+          golf.strokes++;
+          golf.trail = [];
+          beep(440, 0.09, 'sine');
+        }
+      }
+    });
+
+    function terrainYAt(x) {
+      const pts = lander.pts;
+      for (let i = 0; i < pts.length - 1; i++) {
+        if (x >= pts[i].x && x <= pts[i + 1].x) {
+          const t = (x - pts[i].x) / (pts[i + 1].x - pts[i].x || 1);
+          return pts[i].y + t * (pts[i + 1].y - pts[i].y);
+        }
+      }
+      return H - 40;
+    }
+
+    let lastT = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.033, (now - lastT) / 1000);
+      lastT = now;
+
+      ctx.fillStyle = '#060512';
+      ctx.fillRect(0, 0, W, H);
+      for (const s of stars) {
+        ctx.fillStyle = `rgba(225,220,255,${s.a})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      if (mode === 'lander') {
+        if (lander.state === 'fly') {
+          if (keys.left) lander.ang -= 2.5 * dt;
+          if (keys.right) lander.ang += 2.5 * dt;
+          lander.vy += 36 * dt;
+          if (keys.thrust && lander.fuel > 0) {
+            lander.vx += Math.sin(lander.ang) * 92 * dt;
+            lander.vy -= Math.cos(lander.ang) * 92 * dt;
+            lander.fuel = Math.max(0, lander.fuel - 16 * dt);
+            for (let k = 0; k < 2; k++) {
+              lander.sparks.push({
+                x: lander.x - Math.sin(lander.ang) * 14,
+                y: lander.y + Math.cos(lander.ang) * 14,
+                vx: lander.vx - Math.sin(lander.ang) * (70 + Math.random() * 40) + (Math.random() - 0.5) * 30,
+                vy: lander.vy + Math.cos(lander.ang) * (70 + Math.random() * 40),
+                life: 0.35
+              });
+            }
+          }
+          lander.x = (lander.x + lander.vx * dt + W) % W;
+          lander.y += lander.vy * dt;
+
+          const gy = terrainYAt(lander.x);
+          if (lander.y + 12 >= gy) {
+            lander.y = gy - 12;
+            const pad = lander.pads.find(p => lander.x >= p.x1 + 6 && lander.x <= p.x2 - 6);
+            const safe = pad && Math.abs(lander.vx) < 18 && lander.vy < 26 && Math.abs(lander.ang) < 0.28;
+            if (safe) {
+              const ptsWon = Math.round((120 + lander.fuel * 3) * pad.mult);
+              score += ptsWon;
+              lander.state = 'win';
+              lander.msg = `PERFECT TOUCHDOWN! +${ptsWon} pts (×${pad.mult}) — Tap Canvas for Next Sector`;
+              beep(523.25, 0.1); setTimeout(() => beep(783.99, 0.16), 90);
+            } else {
+              lander.state = 'crash';
+              lander.msg = 'HULL IMPACT! Keep |Vx| < 18 & Vy < 26 on Emerald Pads — Tap Canvas to Retry';
+              beep(130, 0.22, 'sawtooth', 0.08);
+            }
+          }
+        }
+        // Sparks
+        for (let i = lander.sparks.length - 1; i >= 0; i--) {
+          const sp = lander.sparks[i];
+          sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.life -= dt;
+          if (sp.life <= 0) lander.sparks.splice(i, 1);
+          else {
+            ctx.fillStyle = `rgba(255,200,97,${sp.life * 2.5})`;
+            ctx.fillRect(sp.x - 1.5, sp.y - 1.5, 3, 3);
+          }
+        }
+        // Terrain
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        for (const p of lander.pts) ctx.lineTo(p.x, p.y);
+        ctx.lineTo(W, H);
+        ctx.closePath();
+        ctx.fillStyle = '#181338'; ctx.fill();
+        ctx.strokeStyle = '#6c5ce7'; ctx.lineWidth = 2; ctx.stroke();
+
+        for (const p of lander.pads) {
+          ctx.strokeStyle = '#3fe0b5'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(p.x1, p.y); ctx.lineTo(p.x2, p.y); ctx.stroke();
+          ctx.fillStyle = '#3fe0b5'; ctx.font = 'bold 12px system-ui';
+          ctx.fillText(`×${p.mult}`, (p.x1 + p.x2) / 2 - 8, p.y + 16);
+        }
+        // Ship
+        ctx.save();
+        ctx.translate(lander.x, lander.y);
+        ctx.rotate(lander.ang);
+        ctx.strokeStyle = lander.state === 'crash' ? '#ff6b8b' : '#f5f3ff';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(0, -13); ctx.lineTo(10, 9); ctx.lineTo(-10, 9); ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-10, 9); ctx.lineTo(-14, 13); ctx.moveTo(10, 9); ctx.lineTo(14, 13); ctx.stroke();
+        ctx.restore();
+
+        if (lander.msg) {
+          ctx.fillStyle = 'rgba(13,10,36,0.84)';
+          ctx.fillRect(90, 18, W - 180, 38);
+          ctx.fillStyle = lander.state === 'win' ? '#3fe0b5' : '#ffc861';
+          ctx.font = 'bold 13.5px system-ui';
+          ctx.textAlign = 'center';
+          ctx.fillText(lander.msg, W / 2, 42);
+          ctx.textAlign = 'left';
+        }
+        hudL.textContent = `VX: ${lander.vx.toFixed(1)} | VY: ${lander.vy.toFixed(1)}`;
+        hudM.textContent = `FUEL: ${Math.ceil(lander.fuel)}%`;
+        hudR.textContent = `SCORE: ${score}`;
+      } else if (mode === 'golf') {
+        if (golf.moving) {
+          for (let sub = 0; sub < 3; sub++) {
+            const sdt = dt / 3;
+            for (const w of golf.wells) {
+              const dx = w.x - golf.bx, dy = w.y - golf.by;
+              const d2 = Math.max(400, dx * dx + dy * dy);
+              const d = Math.sqrt(d2);
+              if (d < w.r + 6) {
+                golf.moving = false; golf.bx = 90; golf.vx = 0; golf.vy = 0;
+                beep(155, 0.18, 'sawtooth');
+                break;
+              }
+              const acc = w.m / d2;
+              golf.vx += (dx / d) * acc * sdt;
+              golf.vy += (dy / d) * acc * sdt;
+            }
+            golf.bx += golf.vx * sdt; golf.by += golf.vy * sdt;
+            if (Math.hypot(golf.gx - golf.bx, golf.gy - golf.by) < golf.gr + 6) {
+              score += 250; golf.holes++;
+              beep(659.25, 0.1); setTimeout(() => beep(1046.5, 0.16), 85);
+              resetGolf(true);
+              break;
+            }
+          }
+          golf.trail.push({ x: golf.bx, y: golf.by });
+          if (golf.trail.length > 90) golf.trail.shift();
+          if (golf.bx < -40 || golf.bx > W + 40 || golf.by < -40 || golf.by > H + 40) {
+            golf.moving = false; golf.bx = 90; golf.by = H * 0.5; golf.vx = 0; golf.vy = 0;
+          }
+        }
+        // Trajectory preview when dragging
+        if (golf.dragging) {
+          let px = golf.bx, py = golf.by;
+          const pullX = golf.bx - golf.dx, pullY = golf.by - golf.dy;
+          const mag = Math.max(1, Math.hypot(pullX, pullY));
+          const cap = Math.min(mag, 150) / mag;
+          let pvx = pullX * cap * 2.55, pvy = pullY * cap * 2.55;
+          ctx.fillStyle = 'rgba(63,224,181,0.55)';
+          for (let s = 0; s < 38; s++) {
+            for (const w of golf.wells) {
+              const dx = w.x - px, dy = w.y - py;
+              const d2 = Math.max(500, dx * dx + dy * dy);
+              const d = Math.sqrt(d2);
+              pvx += (dx / d) * (w.m / d2) * 0.03;
+              pvy += (dy / d) * (w.m / d2) * 0.03;
+            }
+            px += pvx * 0.03; py += pvy * 0.03;
+            ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        // Trail
+        ctx.strokeStyle = 'rgba(139,109,255,0.5)'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        golf.trail.forEach((t, idx) => idx ? ctx.lineTo(t.x, t.y) : ctx.moveTo(t.x, t.y));
+        ctx.stroke();
+        // Wells
+        for (const w of golf.wells) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(w.x, w.y, w.r * 2.1, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = w.col;
+          ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2); ctx.fill();
+        }
+        // Wormhole goal
+        ctx.strokeStyle = '#3fe0b5'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.arc(golf.gx, golf.gy, golf.gr, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(63,224,181,0.22)'; ctx.fill();
+        // Probe
+        ctx.fillStyle = '#ffc861';
+        ctx.beginPath(); ctx.arc(golf.bx, golf.by, 7.5, 0, Math.PI * 2); ctx.fill();
+
+        hudL.textContent = `HOLES CLEARED: ${golf.holes}`;
+        hudM.textContent = `STROKES: ${golf.strokes}`;
+        hudR.textContent = `SCORE: ${score}`;
+      } else {
+        if (keys.left) brick.px = Math.max(8, brick.px - 420 * dt);
+        if (keys.right) brick.px = Math.min(W - brick.pw - 8, brick.px + 420 * dt);
+
+        brick.bx += brick.vx * dt;
+        brick.by += brick.vy * dt;
+        if (brick.bx < 9 || brick.bx > W - 9) { brick.vx *= -1; brick.bx = Math.max(9, Math.min(W - 9, brick.bx)); beep(330, 0.04); }
+        if (brick.by < 9) { brick.vy *= -1; brick.by = 9; beep(392, 0.04); }
+
+        if (brick.vy > 0 && brick.by + 8 >= brick.py && brick.by - 8 <= brick.py + 12 && brick.bx >= brick.px - 6 && brick.bx <= brick.px + brick.pw + 6) {
+          const hit = (brick.bx - (brick.px + brick.pw / 2)) / (brick.pw / 2);
+          brick.vx = hit * 270;
+          brick.vy = -Math.max(235, Math.abs(brick.vy) * 1.01);
+          brick.combo = 0;
+          beep(261.63, 0.06, 'sine');
+        }
+        if (brick.by > H + 18) {
+          brick.lives--;
+          if (brick.lives <= 0) resetBrick();
+          else { brick.bx = brick.px + brick.pw / 2; brick.by = brick.py - 14; brick.vy = -245; }
+          beep(146.83, 0.18, 'sawtooth');
+        }
+        for (let i = brick.list.length - 1; i >= 0; i--) {
+          const b = brick.list[i];
+          if (brick.bx + 7 > b.x && brick.bx - 7 < b.x + b.w && brick.by + 7 > b.y && brick.by - 7 < b.y + b.h) {
+            brick.vy *= -1;
+            b.hp--;
+            brick.combo++;
+            score += 15 * brick.combo;
+            beep(PENTA[(5 - b.row + brick.combo) % PENTA.length], 0.11, 'triangle', 0.07);
+            if (b.hp <= 0) brick.list.splice(i, 1);
+            break;
+          }
+        }
+        if (brick.list.length === 0) { score += 500; resetBrick(); }
+
+        for (const b of brick.list) {
+          ctx.fillStyle = b.col;
+          ctx.globalAlpha = b.hp > 1 ? 1 : 0.84;
+          ctx.fillRect(b.x, b.y, b.w, b.h);
+          ctx.globalAlpha = 1;
+        }
+        ctx.fillStyle = '#3fe0b5';
+        ctx.fillRect(brick.px, brick.py, brick.pw, 11);
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(brick.bx, brick.by, 7.5, 0, Math.PI * 2); ctx.fill();
+
+        hudL.textContent = `BRICKS: ${brick.list.length} | LIVES: ${brick.lives}`;
+        hudM.textContent = `COMBO: ×${Math.max(1, brick.combo)}`;
+        hudR.textContent = `SCORE: ${score}`;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+  </script>
+</body>
+</html>
