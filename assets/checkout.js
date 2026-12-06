@@ -213,25 +213,37 @@ export const PRODUCTS = Object.freeze({
     deliveryHint:
       "Unlocks 50-locale directory batch auditing & bidirectional Translator CSV merge immediately.",
   },
+  LA: {
+    sku: "LA",
+    name: "LicenseAudit & CycloneDX SBOM Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline AGPL/GPL/SSPL/BUSL copyleft lockfile scanner, CycloneDX 1.5 SBOM exporter & 50-lockfile monorepo auditor.",
+    launchUrl: "licenseaudit.html",
+    repoUrl: "https://youthmy11-ai.github.io/licenseaudit.html",
+    deliveryHint:
+      "Unlocks 50-lockfile monorepo compliance auditing, CycloneDX 1.5 SBOMs & THIRD-PARTY-NOTICES exports immediately.",
+  },
   BUNDLE: {
     sku: "BUNDLE",
     name: "All-Access Creator & Freelancer Bundle",
     priceUsd: 35,
-    compareAtUsd: 229,
-    savingsUsd: 194,
+    compareAtUsd: 244,
+    savingsUsd: 209,
     billing: "Lifetime All-Access",
     tagline:
-      "Unlocks ALL 15 Pro Licenses + 22 Web Apps ($229 combined value): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync & CryptoBill Pro.",
+      "Unlocks ALL 16 Pro Licenses + 23 Web Apps ($244 combined value): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit & CryptoBill Pro.",
     launchUrl: "desktop-studios.html",
     repoUrl: "https://github.com/youthmy11-ai",
     deliveryHint:
-      "Instantly unlocks every ForgeSuite Web Pro app AND all 14 Desktop/MV3 Pro Suites ($229 combined value)!",
+      "Instantly unlocks every ForgeSuite Web Pro app AND all 15 Desktop/MV3 Pro Suites ($244 combined value)!",
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "LS", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "LS", "LA", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|LS|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|LS|LA|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 

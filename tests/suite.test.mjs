@@ -245,6 +245,11 @@ import {
   extractLocalePlaceholders,
   isLocaleSyncPro,
 } from "../assets/localesync.js";
+import {
+  auditLockfileBrowser,
+  classifySpdxBrowser,
+  isLicenseAuditPro,
+} from "../assets/licenseaudit.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -1294,6 +1299,8 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "openapi-breaking-change-diff-api-versioning-guide.html", url: "https://youthmy11-ai.github.io/openapi-breaking-change-diff-api-versioning-guide.html", category: "DeveloperApplication" },
     { file: "localesync.html", url: "https://youthmy11-ai.github.io/localesync.html", category: "DeveloperApplication" },
     { file: "i18n-json-arb-missing-keys-placeholder-validator-guide.html", url: "https://youthmy11-ai.github.io/i18n-json-arb-missing-keys-placeholder-validator-guide.html", category: "DeveloperApplication" },
+    { file: "licenseaudit.html", url: "https://youthmy11-ai.github.io/licenseaudit.html", category: "SecurityApplication" },
+    { file: "agpl-gpl-copyleft-license-cyclonedx-sbom-scanner-guide.html", url: "https://youthmy11-ai.github.io/agpl-gpl-copyleft-license-cyclonedx-sbom-scanner-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3704,6 +3711,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "cron-expression-systemd-timer-github-actions-generator-guide.html",
     "openapi-breaking-change-diff-api-versioning-guide.html",
     "i18n-json-arb-missing-keys-placeholder-validator-guide.html",
+    "agpl-gpl-copyleft-license-cyclonedx-sbom-scanner-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3712,7 +3720,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 18, "index.html #technical-guides must display exactly 18 guide cards");
+  assert.equal(railCards.length, 19, "index.html #technical-guides must display exactly 19 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4487,4 +4495,41 @@ test("LocaleSync Web App #22 audits JSON/ARB/MV3/PO catalogs, catches broken pla
   assert.equal(validateLicenseKeyFormat(lsKey), true);
   assert.equal(isLocaleSyncPro(lsKey), true);
   assert.equal(isLocaleSyncPro(""), false);
+});
+
+test("LicenseAudit Web App #23 classifies SPDX OR/AND expressions, audits npm/Python/Rust lockfiles, exports CycloneDX 1.5 SBOMs, and validates LA Pro keys", () => {
+  assert.equal(classifySpdxBrowser("(MIT OR GPL-2.0-only)").tier, "PERMISSIVE");
+  assert.equal(classifySpdxBrowser("MIT AND AGPL-3.0-only").tier, "RESTRICTED");
+
+  const rep = auditLockfileBrowser(
+    {
+      name: "app",
+      lockfileVersion: 3,
+      packages: {
+        "": { name: "app", version: "1.0.0" },
+        "node_modules/@acme/sdk": { version: "1.2.0", license: "MIT" },
+        "node_modules/dual": { version: "2.0.0", license: "(Apache-2.0 OR GPL-3.0)" },
+        "node_modules/agpl-lib": { version: "3.1.0", license: "AGPL-3.0-only" },
+      },
+    },
+    "AcmeApp"
+  );
+  assert.equal(rep.ecosystem, "npm");
+  assert.equal(rep.permissiveCount, 2);
+  assert.equal(rep.restrictedCount, 1);
+  assert.equal(rep.complianceScore, 75);
+  const sbom = JSON.parse(rep.cyclonedxSbom);
+  assert.equal(sbom.bomFormat, "CycloneDX");
+  assert.equal(sbom.specVersion, "1.5");
+  assert.equal(sbom.components[0].purl, "pkg:npm/%40acme/sdk@1.2.0");
+  assert.match(rep.thirdPartyNotices, /THIRD-PARTY OPEN SOURCE SOFTWARE NOTICES/);
+
+  const pyRep = auditLockfileBrowser("fastapi==0.115.0\npymupdf==1.24.0\n", "PyService");
+  assert.equal(pyRep.ecosystem, "pypi");
+  assert.equal(pyRep.restrictedCount, 1);
+
+  const laKey = generateLicenseKey("LA", "licenseaudit-order-1");
+  assert.equal(validateLicenseKeyFormat(laKey), true);
+  assert.equal(isLicenseAuditPro(laKey), true);
+  assert.equal(isLicenseAuditPro(""), false);
 });

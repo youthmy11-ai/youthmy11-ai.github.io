@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LicenseAudit Copyleft &amp; CycloneDX 1.5 SBOM Studio — Offline AGPL, GPL, SSPL &amp; BSL Scanner</title>
+  <meta name="description" content="Scan package-lock.json, requirements.txt, Cargo.lock & composer.lock 100% locally for viral AGPL/GPL/SSPL/BUSL licenses, export CycloneDX 1.5 SBOMs & THIRD-PARTY-NOTICES.txt.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/licenseaudit.html">
+  <meta property="og:title" content="LicenseAudit Copyleft & CycloneDX 1.5 SBOM Compliance Studio">
+  <meta property="og:description" content="Catch viral AGPL/GPL/SSPL/BUSL dependencies offline and export CycloneDX 1.5 SBOM + THIRD-PARTY-NOTICES.txt.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/licenseaudit.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LicenseAudit & CycloneDX SBOM Compliance Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/licenseaudit.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>LicenseAudit</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="agpl-gpl-copyleft-license-cyclonedx-sbom-scanner-guide.html">Copyleft &amp; SBOM Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/LicenseAudit-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-warn">WEB APP #23 · AGPL / GPL / SSPL / BUSL BLOCKER + CYCLONEDX 1.5 SBOM</span>
+          <h1>LicenseAudit &amp; SBOM Compliance Studio</h1>
+          <p>Paste <code>package-lock.json</code>, <code>requirements.txt</code>, <code>Cargo.lock</code>, or <code>composer.lock</code> to flag viral copyleft dependencies locally, export <code>CycloneDX 1.5</code> SBOMs, and generate <code>THIRD-PARTY-NOTICES.txt</code>.</p>
+        </div>
+        <a href="downloads/LicenseAudit-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">50-Lockfile Monorepo CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Dependency Lockfile (<code>npm / Python / Rust / Composer</code>)</h3>
+          <textarea id="laInput" class="fs-input" rows="13" style="font-family:monospace;margin-top:8px;">{
+  "name": "acme-commercial-saas",
+  "lockfileVersion": 3,
+  "packages": {
+    "": { "name": "acme-commercial-saas", "version": "1.0.0" },
+    "node_modules/fastify": { "version": "5.1.0", "license": "MIT" },
+    "node_modules/dual-lib": { "version": "2.0.1", "license": "(MIT OR GPL-2.0-only)" },
+    "node_modules/agpl-pdf-engine": { "version": "1.9.0", "license": "AGPL-3.0-only" },
+    "node_modules/bsl-cache": { "version": "8.0.0", "license": "BUSL-1.1" }
+  }
+}</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Legal Risk Verdict &amp; Shipping Artifacts</h3>
+              <span id="laBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+          </div>
+          <div class="fs-card-actions" style="margin-top:10px;flex-wrap:wrap;">
+            <button type="button" id="laRunBtn" class="fs-btn fs-btn-primary">Audit Lockfile</button>
+            <button type="button" id="laSbomBtn" class="fs-btn fs-btn-secondary">Download CycloneDX SBOM</button>
+            <button type="button" id="laNoticeBtn" class="fs-btn fs-btn-secondary">Download THIRD-PARTY-NOTICES</button>
+          </div>
+          <pre id="laOut" style="background:#0b1222;padding:14px;border-radius:10px;overflow:auto;margin-top:12px;font-size:12.5px;max-height:280px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditLockfileBrowser } from "./assets/licenseaudit.js";
+
+    const inEl = document.getElementById("laInput");
+    const badgeEl = document.getElementById("laBadge");
+    const outEl = document.getElementById("laOut");
+    let current = null;
+
+    function run() {
+      try {
+        current = auditLockfileBrowser(inEl.value, "AcmeCommercialApp");
+        badgeEl.textContent = `SCORE: ${current.complianceScore}/100 · RESTRICTED: ${current.restrictedCount} · PERMISSIVE: ${current.permissiveCount}`;
+        outEl.textContent = `${current.markdownReport}\n\n--- THIRD-PARTY-NOTICES.TXT ---\n${current.thirdPartyNotices}`;
+      } catch (err) {
+        badgeEl.textContent = `PARSE ERROR · ${err.message || err}`;
+      }
+    }
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    document.getElementById("laRunBtn").addEventListener("click", run);
+    document.getElementById("laSbomBtn").addEventListener("click", () => {
+      if (!current) run();
+      if (current) downloadFile(current.cyclonedxSbom, "bom.cdx.json", "application/json");
+    });
+    document.getElementById("laNoticeBtn").addEventListener("click", () => {
+      if (!current) run();
+      if (current) downloadFile(current.thirdPartyNotices, "THIRD-PARTY-NOTICES.txt", "text/plain");
+    });
+    run();
+  </script>
+</body>
+</html>
