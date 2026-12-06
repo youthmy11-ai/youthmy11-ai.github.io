@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play Store Listing &amp; 500-Char What's New Studio — Live UTF-16 Validator</title>
+  <meta name="description" content="Draft, validate, and preview bilingual Google Play Store listings (30/80/4000/500 UTF-16 character limits) and export Play Console What's New XML tags 100% locally in your browser.">
+  <style>
+    :root { --bg:#0b0918; --panel:#16122c; --card:#1f193d; --ink:#f6f4ff; --muted:#b3abd2; --mint:#3fe0b5; --bad:#fb7185; --border:#332a60; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:1100px; margin:0 auto; padding:26px 20px 68px; }
+    nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); font-weight:700; }
+    nav a { color:var(--mint); text-decoration:none; }
+    h1 { font-size:clamp(26px,4vw,38px); margin:22px 0 8px; }
+    .cols { display:grid; grid-template-columns:1.15fr .85fr; gap:22px; margin-top:20px; }
+    @media (max-width:860px) { .cols { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:20px; }
+    label { display:flex; justify-content:space-between; font-weight:700; font-size:13px; margin:12px 0 5px; }
+    input, textarea { width:100%; background:var(--card); color:var(--ink); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font:14px/1.5 system-ui,sans-serif; }
+    .ok { color:var(--mint); }
+    .bad { color:var(--bad); }
+    .phone { background:#10141d; border:2px solid #2b354d; border-radius:28px; padding:22px; }
+    pre { background:#090713; border:1px solid var(--border); border-radius:12px; padding:14px; overflow-x:auto; font-size:12.5px; color:#d7d1f3; }
+    .cta-btn { border:1px solid rgba(63,224,181,.45); background:rgba(63,224,181,.16); color:var(--mint); font:700 14px system-ui,sans-serif; padding:11px 18px; border-radius:12px; text-decoration:none; display:inline-flex; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="/android-studio/">← Lucci Android Studio Hub</a>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="/android-studio/aab-elf-surgeon.html">AAB 16KB Surgeon</a>
+        <a href="/android-studio/tester-kit.html">14-Day Tester Kit</a>
+        <a href="/vela-playtest/">🚀 Vela 1-Tap Closed Test Swap</a>
+      </div>
+    </nav>
+
+    <h1>📝 Google Play Store Listing &amp; 500-Char What's New Studio</h1>
+    <p style="color:var(--muted);margin:0">Live UTF-16 code-unit validation for Google Play Console limits (<code>30</code> Title · <code>80</code> Short · <code>4000</code> Full · <code>500</code> Release Notes) + instant <code>&lt;en-US&gt;</code> / <code>&lt;vi-VN&gt;</code> XML packer.</p>
+
+    <div class="cols">
+      <div class="box">
+        <label><span>App Title (en-US)</span><span id="cTitle"></span></label>
+        <input id="fTitle" value="Vela Mini Games — Offline Hub" oninput="syncListing()">
+
+        <label><span>Short Description (en-US)</span><span id="cShort"></span></label>
+        <input id="fShort" value="3 crisp 60fps offline arcade mini-games in 8.8 MB with zero ads or trackers." oninput="syncListing()">
+
+        <label><span>What's New Release Notes (en-US)</span><span id="cEnNotes"></span></label>
+        <textarea id="fEnNotes" rows="3" oninput="syncListing()">• Full 16 KB ELF page-size support for Android 15/16 devices.
+• Smoother 60fps touch response across Rhythm Ring, Bloom Grid &amp; Star Drift.</textarea>
+
+        <label><span>What's New Release Notes (vi-VN)</span><span id="cViNotes"></span></label>
+        <textarea id="fViNotes" rows="3" oninput="syncListing()">• Tương thích chuẩn trang bộ nhớ 16 KB trên Android 15/16.
+• Phản hồi cảm ứng 60fps mượt mà hoàn toàn ngoại tuyến.</textarea>
+      </div>
+
+      <div>
+        <div class="phone">
+          <div style="display:flex;gap:14px;align-items:center">
+            <div style="width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,#7c5cff,#3fe0b5);display:grid;place-items:center;font-size:26px">🎮</div>
+            <div>
+              <div id="pTitle" style="font-weight:800;font-size:18px"></div>
+              <div style="color:var(--mint);font-size:13px;font-weight:700">Lucci Digital Studio · 16 KB Ready</div>
+            </div>
+          </div>
+          <p id="pShort" style="color:var(--muted);font-size:14px;margin:14px 0"></p>
+          <div style="background:#01875f;color:#fff;text-align:center;padding:10px;border-radius:999px;font-weight:700;font-size:14px">Install (Offline · Zero Ads)</div>
+        </div>
+
+        <h3 style="margin:18px 0 8px;font-size:16px">Ready-to-Paste Play Console What's New XML</h3>
+        <pre id="xmlOut"></pre>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:26px">
+      <h2 style="margin:0 0 8px;font-size:20px">🤝 Need 12 Active Testers for 14 Consecutive Days?</h2>
+      <p style="margin:0 0 14px;color:var(--muted)">Claim an instant <strong>1-Tap Pre-Filled Google Play Pass</strong> for <strong>Vela Mini Games (<code>com.vela.arcade</code>)</strong> and drop your app link on our GitHub Swap Issue Form—we install back on physical Android devices for all 14+ days!</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="cta-btn" href="/vela-playtest/">🎮 Claim 1-Tap Vela Closed Test Pass</a>
+        <a class="cta-btn" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml">📋 Submit Mutual 14-Day Swap</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setCounter(id, val, max) {
+      const len = val.length;
+      const el = document.getElementById(id);
+      el.textContent = len + " / " + max;
+      el.className = len <= max ? "ok" : "bad";
+    }
+    function syncListing() {
+      const t = document.getElementById("fTitle").value;
+      const s = document.getElementById("fShort").value;
+      const en = document.getElementById("fEnNotes").value.trim();
+      const vi = document.getElementById("fViNotes").value.trim();
+      setCounter("cTitle", t, 30);
+      setCounter("cShort", s, 80);
+      setCounter("cEnNotes", en, 500);
+      setCounter("cViNotes", vi, 500);
+      document.getElementById("pTitle").textContent = t;
+      document.getElementById("pShort").textContent = s;
+      document.getElementById("xmlOut").textContent = `<en-US>\n${en}\n</en-US>\n<vi-VN>\n${vi}\n</vi-VN>`;
+    }
+    syncListing();
+  </script>
+</body>
+</html>
