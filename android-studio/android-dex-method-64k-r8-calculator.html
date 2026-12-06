@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>Android DEX 64K Method Count &amp; R8 Shrink Budget Calculator | Lucci Digital Studio</title>
+  <meta name="description" content="Estimate Android DEX method counts, compressed .aab download megabytes, and AGP 9.0 R8 Full-Mode savings across Jetpack Compose, Room, OkHttp, Play Billing, and Firebase.">
+  <meta property="og:title" content="Android DEX 64K Method Count &amp; R8 Shrink Budget Calculator">
+  <meta property="og:description" content="Toggle common Android SDKs to see exact DEX method counts &amp; R8 Full-Mode .aab size savings.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/android-dex-method-64k-r8-calculator.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:18px; margin:20px 0 34px; align-items:start; }
+    @media (max-width:920px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:10px; }
+    .sdk-row { display:flex; justify-content:space-between; align-items:center; padding:9px 12px; border-radius:10px; background:var(--card); border:1px solid var(--border); cursor:pointer; font-size:13.3px; }
+    pre { margin:0; padding:12px; border-radius:11px; background:#09071a; border:1px solid #261f4d; color:#8ef7d6; font:12.4px/1.5 ui-monospace,Consolas,monospace; overflow-x:auto; white-space:pre-wrap; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:9px 14px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>DEX 64K &amp; R8 Budget Calculator</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/r8-keep-rules-proguard-generator.html">R8 Keep Surgeon</a>
+        <a href="/android-studio/aab-size-treemap-visualizer.html">AAB Size Treemap</a>
+        <a href="/android-studio/lucci-wave-100-centennial-550-hub.html">🏛️ Wave #100 (550 Apps)</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="box">
+        <h1 style="margin:0;font-size:23px">1. Select Your Android Dependencies</h1>
+        <p style="margin:0;font-size:13px;color:var(--muted)">See unshrunk vs AGP 9.0 <strong>R8 Full Mode + Resource Shrinking</strong> DEX method counts and Play Store download footprint.</p>
+        <div id="sdkList" style="display:flex;flex-direction:column;gap:8px"></div>
+        <label class="sdk-row" style="border-color:var(--mint)">
+          <span><strong>⚡ Enable AGP 9.0 R8 Full Mode + ShrinkResources</strong></span>
+          <input type="checkbox" id="r8Chk" checked>
+        </label>
+      </section>
+
+      <section class="box">
+        <strong style="color:var(--amber);font-size:16px">2. Estimated Release Footprint</strong>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px"><small style="color:var(--muted);display:block;font-size:11px">FINAL DEX METHODS</small><strong id="mCnt" style="font-size:22px;color:var(--mint)">0</strong></div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px"><small style="color:var(--muted);display:block;font-size:11px">PLAY DOWNLOAD SIZE</small><strong id="szMb" style="font-size:22px;color:var(--amber)">0 MB</strong></div>
+        </div>
+        <div id="dexBadge" style="padding:10px 12px;border-radius:10px;background:var(--card);font-size:13px;font-weight:700"></div>
+        <pre id="gradleSnippet"></pre>
+        <a class="btn btn-mint" href="/vela-playtest/">🎮 See How Vela Fits 3 Games in 8.8 MB (1-Tap Pass)</a>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Zero-Bloat Android Architecture</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const SDKS = [
+      { id:'kt', name:'Kotlin Stdlib + Coroutines Core', m:11800, kb:920, keep:0.34, on:true },
+      { id:'comp', name:'Jetpack Compose UI + Material 3', m:34500, kb:2650, keep:0.42, on:true },
+      { id:'room', name:'AndroidX Room + SQLite KTX', m:6400, kb:540, keep:0.48, on:true },
+      { id:'net', name:'OkHttp 4 + Retrofit + Kotlinx Serialization', m:11200, kb:880, keep:0.39, on:false },
+      { id:'media', name:'AndroidX Media3 ExoPlayer', m:19800, kb:1750, keep:0.46, on:false },
+      { id:'bill', name:'Google Play Billing v8 + Play Integrity', m:5200, kb:430, keep:0.55, on:false },
+      { id:'gms', name:'Play Services Base / Ads / Auth', m:28400, kb:2400, keep:0.52, on:false }
+    ];
+
+    const listEl = document.getElementById('sdkList');
+    SDKS.forEach((s) => {
+      const lbl = document.createElement('label');
+      lbl.className = 'sdk-row';
+      lbl.innerHTML = `<span>${s.name} <small style="color:var(--muted)">(${(s.m/1000).toFixed(1)}k methods)</small></span><input type="checkbox" data-id="${s.id}" ${s.on ? 'checked' : ''}>`;
+      listEl.appendChild(lbl);
+    });
+
+    function calc() {
+      const r8 = document.getElementById('r8Chk').checked;
+      let methods = 1400, kb = 380; // Base app code + resources
+      listEl.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+        if (!chk.checked) return;
+        const s = SDKS.find(x => x.id === chk.dataset.id);
+        methods += Math.round(s.m * (r8 ? s.keep : 1));
+        kb += Math.round(s.kb * (r8 ? s.keep * 0.92 : 1));
+      });
+      const dexFiles = Math.max(1, Math.ceil(methods / 65536));
+      document.getElementById('mCnt').textContent = methods.toLocaleString();
+      document.getElementById('szMb').textContent = `${(kb / 1024).toFixed(2)} MB`;
+      const badge = document.getElementById('dexBadge');
+      badge.style.color = dexFiles === 1 ? '#3fe0b5' : '#ffc861';
+      badge.textContent = dexFiles === 1
+        ? `✅ Fits inside a SINGLE classes.dex (${((methods/65536)*100).toFixed(1)}% of 64K cap) — fastest possible cold-start!`
+        : `📦 Spans ${dexFiles} DEX files (classes.dex..classes${dexFiles}.dex). Native ART oatoat merges cleanly on minSdk >= 26!`;
+
+      document.getElementById('gradleSnippet').textContent = [
+        `// build.gradle.kts (AGP 9.0 Release Configuration)`,
+        `buildTypes {`,
+        `    release {`,
+        `        isMinifyEnabled = ${r8}`,
+        `        isShrinkResources = ${r8}`,
+        `        proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")`,
+        `    }`,
+        `}`
+      ].join('\n');
+    }
+
+    listEl.addEventListener('change', calc);
+    document.getElementById('r8Chk').addEventListener('change', calc);
+    calc();
+  })();
+  </script>
+</body>
+</html>
