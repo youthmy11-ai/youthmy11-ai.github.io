@@ -1,6 +1,6 @@
-# Lucci Digital Studio — 500 Air-Gapped 16 KB-Aligned Android Apps, 311 MIT Google Play CLIs & Vela 14-Day Playtest Hub
+# Lucci Digital Studio — 508 Air-Gapped 16 KB-Aligned Android Apps, 316 MIT Google Play CLIs & Vela 14-Day Playtest Hub
 
-> Privacy-first Android application studio and open-source Google Play engineering toolkit by Lucci Digital Studio (`youthmy11-ai`). Ships 500 signed 16 KB ELF page-size aligned Android apps & games (Android 8 API 26 through Android 16 API 36), 91 interactive client-side HTML5 browser DevSecOps labs, 311 zero-dependency MIT Python 3.9+ Google Play Console preflight CLIs, and an open 1-Tap Google Play 14-Day Mutual Closed Testing Swap Hub for **Vela Mini Games** (`com.vela.arcade`).
+> Privacy-first Android application studio and open-source Google Play engineering toolkit by Lucci Digital Studio (`youthmy11-ai`). Ships 508 signed 16 KB ELF page-size aligned Android apps & games (Android 8 API 26 through Android 16 API 36), 93 interactive client-side HTML5 browser DevSecOps labs, 316 zero-dependency MIT Python 3.9+ Google Play Console preflight CLIs, and an open 1-Tap Google Play 14-Day Mutual Closed Testing Swap Hub for **Vela Mini Games** (`com.vela.arcade`).
 
 ## 1. Mutual 14-Day Google Play Closed Testing Swap (12+ Testers Cohort)
 - [Vela Mini Games 1-Tap Playtest Portal](https://youthmy11-ai.github.io/vela-playtest/): Instant 1-tap pre-filled Google Play Closed Testing promo code generator (`https://play.google.com/redeem?code=...`), PC-to-phone SVG QR code, and 60fps playable HTML5 browser preview (*Rhythm Ring*, *Bloom Grid*, *Star Drift*) — zero email form required.
@@ -13,14 +13,14 @@
 - [Google Play Production Access Questionnaire Composer](https://youthmy11-ai.github.io/android-studio/production-access-composer.html): Score and draft the 3 Google Play Console Production Access review answers.
 - [1-Click Mutual 14-Day Tester Swap Issue Form](https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml): Submit your Android app's Google Group + Play testing URL for a verified 14+ consecutive day physical-device test swap.
 
-## 2. Live Searchable Portfolio (500 Apps, 311 MIT CLIs & 91 Browser Labs)
+## 2. Live Searchable Portfolio (508 Apps, 316 MIT CLIs & 93 Browser Labs)
 - [Lucci 6-in-1 Flagship Android Showcase](https://youthmy11-ai.github.io/android-studio/lucci-flagship-6-in-1-showcase.html): Unified playable showcase of Vela Mini Games, Ô Vui v2, Tidal Workshop v2, Glimpollen v2, Daylarder v2 & Tấm Chuẩn v2.
-- [Instant Portfolio & CLI Explorer](https://youthmy11-ai.github.io/android-studio/portfolio-1000-explorer.html): Zero-latency client-side search & category filter across all 500 signed 16 KB Android apps, 311 MIT Python CLIs, and 91 browser studios.
+- [Instant Portfolio & CLI Explorer](https://youthmy11-ai.github.io/android-studio/portfolio-1000-explorer.html): Zero-latency client-side search & category filter across all 508 signed 16 KB Android apps, 316 MIT Python CLIs, and 93 browser studios.
 - [1,000+ MIT Google Play CLI Explorer & GitHub Actions Builder](https://youthmy11-ai.github.io/android-studio/cli-1000-interactive-explorer.html): Live-synced Python 3 linter search + 1-click `.github/workflows/play-gate.yml` generator.
 - [Space Arcade 60fps Physics Trilogy](https://youthmy11-ai.github.io/android-studio/space-arcade-60fps-trilogy.html): Playable Newtonian Lunar Lander, Orbital Gravity Golf & Pentatonic Brick Synth.
 - [Logic & Brain Vault Arena](https://youthmy11-ai.github.io/android-studio/logic-vault-daily-brain-arena.html): Playable GF(2) Quantum Lights-Out, Futoshiki & Chimp Working-Memory Arena.
 - [Daylarder FIFO Pantry & Tấm Chuẩn 60fps Clinometer](https://youthmy11-ai.github.io/android-studio/daylarder-tamchuan-utility-suite.html): Flagship local-first FIFO pantry planner & dual-axis bubble spirit level.
-- [500-App Android Studio Catalog](https://youthmy11-ai.github.io/android-studio/): Full catalog with Schema.org `SoftwareApplication` metadata and verified HTTPS privacy policies.
+- [508-App Android Studio Catalog](https://youthmy11-ai.github.io/android-studio/): Full catalog with Schema.org `SoftwareApplication` metadata and verified HTTPS privacy policies.
 - [Merry, Glimpollen & Daylarder 60fps Showcase](https://youthmy11-ai.github.io/android-studio/merry-glimpollen-arcade.html): Playable 3-in-1 browser physics & FIFO utility demo.
 - [Play Integrity API Verdict Simulator (Android 16)](https://youthmy11-ai.github.io/android-studio/play-integrity-api36-verdict-simulator.html): Simulate Standard/Classic verdicts, SHA-256 `requestHash`, and closed-track licensing.
 - [Jetpack Compose 60fps Skippability Surgeon](https://youthmy11-ai.github.io/android-studio/compose-recomposition-skippability-surgeon.html): Detect unstable `List<T>` / `var` state fields & generate `@Immutable` Kotlin fixes.
@@ -35,6 +35,6 @@
 - [AAB 16 KB ELF64 Surgeon](https://youthmy11-ai.github.io/android-studio/aab-elf-surgeon.html): Client-side `.aab`/`.apk` ZIP + ELF64 `PT_LOAD` `p_align >= 0x4000` inspector.
 - [Air-Gapped R8/ProGuard Retrace & SARIF Studio](https://youthmy11-ai.github.io/android-studio/aab-proguard-retrace.html): Deobfuscate stacktraces locally in browser RAM with zero server upload.
 
-## 3. 311 Zero-Dependency MIT Python Google Play & Android Preflight CLIs
+## 3. 316 Zero-Dependency MIT Python Google Play & Android Preflight CLIs
 - [Open-Source CLI Documentation & One-Line Downloads](https://youthmy11-ai.github.io/android-studio/dev-tools.html): Covers 16 KB ELF `p_align` verification, binary `.aab` `AndroidManifest.xml` auditing, CycloneDX/SPDX SBOMs, SARIF 2.1.0 CI gates, OWASP MASVS v2.1 checks, Play Billing v8 guards, Android Vitals ANR/Crash math, and `app-ads.txt` IAB validation.
-- [Verified HTTPS Privacy Hub (All 500 Apps)](https://youthmy11-ai.github.io/privacy/): Transparent zero-permission / AdMob disclosures hosted with 99.99% uptime.
+- [Verified HTTPS Privacy Hub (All 508 Apps)](https://youthmy11-ai.github.io/privacy/): Transparent zero-permission / AdMob disclosures hosted with 99.99% uptime.

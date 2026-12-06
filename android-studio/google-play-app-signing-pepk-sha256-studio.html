@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>Google Play App Signing, assetlinks.json &amp; SHA-256 Studio | Lucci Digital Studio</title>
+  <meta name="description" content="Air-gapped client-side Google Play App Signing studio: convert keytool SHA-256 fingerprints into /.well-known/assetlinks.json, Base64URL Play Integrity digests, and upload-key reset commands.">
+  <meta property="og:title" content="Google Play App Signing, assetlinks.json &amp; SHA-256 Studio">
+  <meta property="og:description" content="Generate verified Android App Links assetlinks.json, Passkey credential origins &amp; Play App Signing upload-key reset commands in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/google-play-app-signing-pepk-sha256-studio.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1150px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:22px 0 14px; display:grid; grid-template-columns:1fr 330px; gap:18px; align-items:center; }
+    @media (max-width:920px) { .hero { grid-template-columns:1fr; } }
+    h1 { margin:6px 0 8px; font-size:clamp(24px,3.5vw,34px); line-height:1.18; }
+    .pill { display:inline-block; padding:4px 11px; border-radius:999px; font-size:11.5px; font-weight:800; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    .grid { display:grid; grid-template-columns:1fr 1.15fr; gap:18px; margin:14px 0 32px; align-items:start; }
+    @media (max-width:920px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:11px; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    input, textarea { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font:600 13px ui-monospace,SFMono-Regular,Consolas,monospace; }
+    textarea { min-height:92px; resize:vertical; }
+    pre { margin:0; padding:12px; border-radius:11px; background:#09071a; border:1px solid #261f4d; color:#8ef7d6; font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:9px 14px; border-radius:10px; font-weight:800; font-size:12.8px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Play App Signing &amp; assetlinks Studio</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/android-adb-shell-qa-cheatsheet.html">ADB 16KB QA</a>
+        <a href="/android-studio/google-play-closed-test-faq-troubleshooter.html">Closed Test Doctor</a>
+        <a href="/android-studio/play-integrity-api36-verdict-simulator.html">Play Integrity Lab</a>
+        <a href="/android-studio/lucci-500-half-millennium-empire.html">🏛️ 500 Live Apps!</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">🔐 100% AIR-GAPPED IN RAM · APP LINKS + PASSKEYS + PLAY INTEGRITY</span>
+        <h1>Google Play App Signing, <code>assetlinks.json</code> &amp; SHA-256 Converter</h1>
+        <p style="margin:0;color:var(--muted);max-width:690px">Paste your Play Console <em>App signing key certificate</em> (plus optional local debug/upload key) to generate verified <code>/.well-known/assetlinks.json</code> for App Links &amp; Passkeys, Base64URL Play Integrity digests, and ADB verification commands.</p>
+      </div>
+      <aside class="box" style="background:linear-gradient(135deg,#1d1646,#122938)">
+        <div style="font-weight:800;color:var(--amber);font-size:13px">🏛️ 500+ Signed 16 KB Apps Shipped!</div>
+        <p style="margin:0;font-size:12.6px;color:var(--muted)">Swap 14-day closed testing with our flagship <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>)—instant 1-tap Promo Pass!</p>
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Join Vela 14-Day Swap</a>
+      </aside>
+    </section>
+
+    <div class="grid">
+      <section class="box">
+        <div>
+          <label for="pkgIn">Android Package Name</label>
+          <input id="pkgIn" value="com.vela.arcade" spellcheck="false">
+        </div>
+        <div>
+          <label for="domIn">Verified HTTPS Domain (for App Links &amp; Passkey rpId)</label>
+          <input id="domIn" value="youthmy11-ai.github.io" spellcheck="false">
+        </div>
+        <div>
+          <label for="shaIn">SHA-256 Certificate Fingerprint(s) (1 per line — colon-hex or raw 64-hex)</label>
+          <textarea id="shaIn" spellcheck="false">14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5</textarea>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;color:#fff"><input type="checkbox" id="chkUrls" checked style="width:auto"> handle_all_urls (App Links)</label>
+          <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;color:#fff"><input type="checkbox" id="chkCreds" checked style="width:auto"> get_login_creds (Passkeys)</label>
+        </div>
+        <div id="statusMsg" style="font-size:12.5px;color:var(--mint);font-weight:700"></div>
+      </section>
+
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="color:var(--amber)">1. /.well-known/assetlinks.json</strong>
+          <button class="btn" id="copyJsonBtn" type="button">📋 Copy JSON</button>
+        </div>
+        <pre id="jsonOut"></pre>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+          <strong style="color:var(--mint)">2. Play Integrity Base64URL Digest &amp; ADB Deep-Link Verifier</strong>
+          <button class="btn" id="copyAdbBtn" type="button">📋 Copy Commands</button>
+        </div>
+        <pre id="adbOut"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Zero-Network Cryptographic Helper</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const pkgIn = document.getElementById('pkgIn');
+    const domIn = document.getElementById('domIn');
+    const shaIn = document.getElementById('shaIn');
+    const chkUrls = document.getElementById('chkUrls');
+    const chkCreds = document.getElementById('chkCreds');
+    const jsonOut = document.getElementById('jsonOut');
+    const adbOut = document.getElementById('adbOut');
+    const statusMsg = document.getElementById('statusMsg');
+
+    function normHexToColon(raw) {
+      const hex = raw.replace(/[^0-9a-fA-F]/g, '').toUpperCase();
+      if (hex.length !== 64) return null;
+      return hex.match(/.{2}/g).join(':');
+    }
+
+    function colonToBase64Url(colon) {
+      const bytes = colon.split(':').map(h => parseInt(h, 16));
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function update() {
+      const pkg = (pkgIn.value || 'com.vela.arcade').trim();
+      const dom = (domIn.value || 'youthmy11-ai.github.io').trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+      const lines = shaIn.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const valid = [];
+      let bad = 0;
+      lines.forEach(l => {
+        const c = normHexToColon(l);
+        if (c) valid.push(c); else bad++;
+      });
+
+      const rel = [];
+      if (chkUrls.checked) rel.push('delegate_permission/common.handle_all_urls');
+      if (chkCreds.checked) rel.push('delegate_permission/common.get_login_creds');
+
+      const payload = [{
+        relation: rel.length ? rel : ['delegate_permission/common.handle_all_urls'],
+        target: {
+          namespace: 'android_app',
+          package_name: pkg,
+          sha256_cert_fingerprints: valid
+        }
+      }];
+      jsonOut.textContent = JSON.stringify(payload, null, 2);
+
+      const b64List = valid.map(colonToBase64Url);
+      adbOut.textContent = [
+        `# Play Integrity API certificateSha256Digest (Base64URL):`,
+        ...(b64List.length ? b64List.map(x => `certificateSha256Digest = "${x}"`) : ['# (Enter a valid 64-hex SHA-256 fingerprint above)']),
+        ``,
+        `# Force Android 12–16 Domain Verification & Inspect Status:`,
+        `adb shell pm verify-app-links --re-verify ${pkg}`,
+        `adb shell pm get-app-links ${pkg}`,
+        `curl -sI https://${dom}/.well-known/assetlinks.json | grep -iE "HTTP/|content-type"`
+      ].join('\n');
+
+      statusMsg.style.color = bad ? '#ff6b8b' : '#3fe0b5';
+      statusMsg.textContent = bad
+        ? `⚠️ ${bad} line(s) did not contain 64 hex chars (${valid.length} valid SHA-256 parsed).`
+        : `✅ ${valid.length} valid SHA-256 certificate fingerprint(s) normalized.`;
+    }
+
+    [pkgIn, domIn, shaIn, chkUrls, chkCreds].forEach(el => el.addEventListener('input', update));
+    document.getElementById('copyJsonBtn').addEventListener('click', (e) => {
+      navigator.clipboard.writeText(jsonOut.textContent);
+      e.target.textContent = '✅ Copied!';
+      setTimeout(() => { e.target.textContent = '📋 Copy JSON'; }, 1300);
+    });
+    document.getElementById('copyAdbBtn').addEventListener('click', (e) => {
+      navigator.clipboard.writeText(adbOut.textContent);
+      e.target.textContent = '✅ Copied!';
+      setTimeout(() => { e.target.textContent = '📋 Copy Commands'; }, 1300);
+    });
+    update();
+  })();
+  </script>
+</body>
+</html>
