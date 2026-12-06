@@ -101,6 +101,26 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://youthmy11-ai.github.io/takeoverguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/subdomain-takeover-dangling-cname-custom-domain-txt-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/mfaguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/totp-rfc6238-replay-pre-mfa-session-backup-code-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://youthmy11-ai.github.io/bflaguard.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>

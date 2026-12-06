@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TakeoverGuard &amp; Subdomain Takeover, Dangling CNAME &amp; Custom-Domain Studio</title>
+  <meta name="description" content="Audit DNS BIND/Route53 zones &amp; multi-tenant SaaS custom-domain onboarding 100% locally in RAM to block dangling S3/GitHub/Azure CNAME takeovers &amp; unverified Host hijacks.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/takeoverguard.html">
+  <meta property="og:title" content="TakeoverGuard & Subdomain Takeover, Dangling CNAME & Custom-Domain Studio">
+  <meta property="og:description" content="Audit DNS zones & SaaS custom-domain onboarding 100% offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/takeoverguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TakeoverGuard & Subdomain Takeover, Dangling CNAME & Custom-Domain Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/takeoverguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>TakeoverGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="subdomain-takeover-dangling-cname-custom-domain-txt-guide.html">Subdomain Takeover Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/TakeoverGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #94 · SUBDOMAIN TAKEOVER · DANGLING CNAME · TXT CHALLENGE</span>
+          <h1>TakeoverGuard &amp; Custom-Domain Security Studio</h1>
+          <p>Paste BIND/Cloudflare zone files or SaaS custom-domain code in local RAM to block dangling <code>s3.amazonaws.com</code> / <code>github.io</code> / <code>azurewebsites.net</code> CNAMEs &amp; unverified tenant <code>hostname</code> hijacks.</p>
+        </div>
+        <a href="downloads/TakeoverGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste DNS Zone Records / Custom-Domain Handler</h3>
+          <textarea id="tkInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">promo.acme.io. 300 IN CNAME acme-campaign-2024.s3.amazonaws.com.
+docs-beta.acme.io. 300 IN CNAME old-org.github.io.
+labs.acme.io. 3600 IN NS ns1.retired-dns-vendor.net.
+
+app.post("/api/domains/attach", async (req, res) => {
+  await prisma.customDomain.create({
+    data: { hostname: req.body.hostname, tenantId: req.session.tenantId, active: true },
+  });
+});</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Takeover Audit &amp; TXT Ownership Blueprint</h3>
+              <span id="tkBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="tkRunBtn" class="fs-btn fs-btn-primary">Audit DNS &amp; Domains</button>
+              <button type="button" id="tkCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="tkOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditTakeoverCodeBrowser } from "./assets/takeoverguard.js";
+
+    const inEl = document.getElementById("tkInput");
+    const badgeEl = document.getElementById("tkBadge");
+    const outEl = document.getElementById("tkOut");
+    let latest = null;
+
+    function run() {
+      latest = auditTakeoverCodeBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] Cryptographic TXT challenge, CAA lock & verified cloud aliases verified!";
+      outEl.textContent = `${list}\n\n${latest.hardenedTakeover}`;
+    }
+
+    document.getElementById("tkRunBtn").addEventListener("click", run);
+    document.getElementById("tkCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedTakeover);
+      badgeEl.textContent = "COPIED TXT CHALLENGE BLUEPRINT!";
+    });
+    run();
+  </script>
+</body>
+</html>

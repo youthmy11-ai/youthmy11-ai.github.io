@@ -542,6 +542,14 @@ import {
   auditApiTrustCodeBrowser,
   isApiTrustGuardPro,
 } from "../assets/apitrustguard.js";
+import {
+  auditTakeoverCodeBrowser,
+  isTakeoverGuardPro,
+} from "../assets/takeoverguard.js";
+import {
+  auditMfaCodeBrowser,
+  isMfaGuardPro,
+} from "../assets/mfaguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1691,6 +1699,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "owasp-api5-bfla-admin-route-method-override-actuator-guide.html", url: "https://youthmy11-ai.github.io/owasp-api5-bfla-admin-route-method-override-actuator-guide.html", category: "SecurityApplication" },
     { file: "apitrustguard.html", url: "https://youthmy11-ai.github.io/apitrustguard.html", category: "SecurityApplication" },
     { file: "owasp-api10-upstream-tls-timeout-redirect-token-schema-guide.html", url: "https://youthmy11-ai.github.io/owasp-api10-upstream-tls-timeout-redirect-token-schema-guide.html", category: "SecurityApplication" },
+    { file: "takeoverguard.html", url: "https://youthmy11-ai.github.io/takeoverguard.html", category: "SecurityApplication" },
+    { file: "subdomain-takeover-dangling-cname-custom-domain-txt-guide.html", url: "https://youthmy11-ai.github.io/subdomain-takeover-dangling-cname-custom-domain-txt-guide.html", category: "SecurityApplication" },
+    { file: "mfaguard.html", url: "https://youthmy11-ai.github.io/mfaguard.html", category: "SecurityApplication" },
+    { file: "totp-rfc6238-replay-pre-mfa-session-backup-code-guide.html", url: "https://youthmy11-ai.github.io/totp-rfc6238-replay-pre-mfa-session-backup-code-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -4167,6 +4179,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "owasp-a09-crlf-log-forging-ansi-escape-secret-redaction-guide.html",
     "owasp-api5-bfla-admin-route-method-override-actuator-guide.html",
     "owasp-api10-upstream-tls-timeout-redirect-token-schema-guide.html",
+    "subdomain-takeover-dangling-cname-custom-domain-txt-guide.html",
+    "totp-rfc6238-replay-pre-mfa-session-backup-code-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4175,7 +4189,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 90, "index.html #technical-guides must display exactly 90 guide cards");
+  assert.equal(railCards.length, 92, "index.html #technical-guides must display exactly 92 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5482,9 +5496,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 86);
-  assert.equal(roi.standaloneUsd, 1294);
-  assert.equal(roi.instantBundleSavingsUsd, 1259);
+  assert.equal(roi.suites, 88);
+  assert.equal(roi.standaloneUsd, 1324);
+  assert.equal(roi.instantBundleSavingsUsd, 1289);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6422,4 +6436,44 @@ test("ApiTrustGuard Web App #93 (Landmark 90th Technical SEO Guide, 48-Engine SA
   assert.equal(validateLicenseKeyFormat(atKey), true);
   assert.equal(isApiTrustGuardPro(atKey), true);
   assert.equal(isApiTrustGuardPro(""), false);
+});
+
+test("TakeoverGuard Web App #94 blocks dangling S3/GitHub/Azure CNAME takeovers, unverified SaaS custom domains & unlocked NS delegations, and validates TK Pro keys", () => {
+  const bad = auditTakeoverCodeBrowser(
+    'promo.acme.io. 300 IN CNAME old.s3.amazonaws.com.\nlabs.acme.io. 3600 IN NS ns1.old.net.\nawait prisma.customDomain.create({ data: { hostname: h, active: true } });'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "TK_TAKEOVER_PRONE_CLOUD_CNAME_TARGET"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "TK_CUSTOM_DOMAIN_ACTIVATED_WITHOUT_TXT_CHALLENGE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "TK_SUBZONE_NS_DELEGATION_WITHOUT_CAA_GUARD"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "TK_MISSING_OWNERSHIP_CHALLENGE_TXT_RECORD"));
+
+  const good = auditTakeoverCodeBrowser(bad.hardenedTakeover);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const tkKey = generateLicenseKey("TK", "takeoverguard-order-1");
+  assert.equal(validateLicenseKeyFormat(tkKey), true);
+  assert.equal(isTakeoverGuardPro(tkKey), true);
+  assert.equal(isTakeoverGuardPro(""), false);
+});
+
+test("MfaGuard Landmark Web App #95 (Historic 150th Node Test, 50-Engine SARIF v3.1 & $1,324 Bundle) blocks pre-MFA full-session bypasses, RFC 6238 TOTP replays, plaintext backup codes & wide drift, and validates MF Pro keys", () => {
+  const bad = auditMfaCodeBrowser(
+    'req.session.userId = u.id; const x = { mfaRequired: true };\nspeakeasy.totp.verify({ secret: s, token: c, window: 10 });\nconst d = { backupCodes: req.body.b };'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "MF_FULL_SESSION_ISSUED_BEFORE_MFA_STEP"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "MF_TOTP_REPLAY_MISSING_STEP_CONSUMPTION_LOCK"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "MF_PLAINTEXT_TOTP_SECRET_OR_UNHASHED_BACKUP_CODES"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "MF_EXCESSIVE_TOTP_DRIFT_WINDOW"));
+
+  const good = auditMfaCodeBrowser(bad.hardenedMfa);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const mfKey = generateLicenseKey("MF", "mfaguard-order-1");
+  assert.equal(validateLicenseKeyFormat(mfKey), true);
+  assert.equal(isMfaGuardPro(mfKey), true);
+  assert.equal(isMfaGuardPro(""), false);
 });

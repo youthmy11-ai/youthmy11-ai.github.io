@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RFC 6238 TOTP Replay, Pre-MFA Session Bypass &amp; Backup-Code Hashing Guide (2026) — MfaGuard</title>
+  <meta name="description" content="Eliminate 2FA/MFA authentication bypasses: block pre-MFA full-session cookies, lock used RFC 6238 TOTP time-steps with Redis NX, hash recovery codes &amp; cap window drift to 1.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/totp-rfc6238-replay-pre-mfa-session-backup-code-guide.html">
+  <meta property="og:title" content="RFC 6238 TOTP Replay, Pre-MFA Session Bypass & Backup-Code Guide">
+  <meta property="og:description" content="Audit 2FA/MFA ceremonies & recovery codes 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/totp-rfc6238-replay-pre-mfa-session-backup-code-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MfaGuard & RFC 6238 TOTP Replay, Pre-MFA Session Bypass & Backup-Code Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/totp-rfc6238-replay-pre-mfa-session-backup-code-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Stopping Pre-MFA Session Bypasses, RFC 6238 §5.2 TOTP Replays & Unhashed Recovery Codes",
+        "url": "https://youthmy11-ai.github.io/totp-rfc6238-replay-pre-mfa-session-backup-code-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does RFC 6238 Section 5.2 forbid accepting the same TOTP code twice within its 30-second step?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Stateless TOTP libraries return true for all requests during the 30-second (or +/- 1 step 90-second) validity window. Without an atomic Redis NX or monotonic last_used_step lock, an attacker observing or racing a code can mint a parallel session."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>MfaGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="mfaguard.html">Open MfaGuard Web →</a>
+        <a href="downloads/MfaGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #92 · LANDMARK 95TH WEB APP · 50-ENGINE SARIF V3.1 · $1,324 BUNDLE</span>
+      <h1 style="margin-top:10px;">Preventing Pre-MFA Session Bypasses, RFC 6238 TOTP Replays &amp; Plaintext Backup Codes</h1>
+      <p class="fs-lead">Issue scoped `mfa_challenge_only` tickets until second-factor verification succeeds, lock `(userId, step)` in Redis with `NX EX 120`, cap `window: 1`, and hash backup codes.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 MFA Guardrails Enforced by MfaGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Pre-MFA Session Isolation</strong>: Blocks setting `req.session.userId` before 2FA completion.</li>
+          <li><strong>RFC 6238 §5.2 One-Time Step Lock</strong>: Prevents TOTP code replay within the 30s–90s acceptance window.</li>
+          <li><strong>Envelope-Encrypted Secrets &amp; Hashed Backup Codes</strong>: Flags plaintext `totpSecret` and `backupCodes`.</li>
+          <li><strong>Bounded Clock-Drift Window</strong>: Rejects `window >= 3` brute-force multipliers.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="mfaguard.html" class="fs-btn fs-btn-primary">Audit MFA Ceremonies in Browser →</a>
+          <a href="downloads/MfaGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

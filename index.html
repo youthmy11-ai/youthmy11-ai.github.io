@@ -326,6 +326,8 @@
         <a href="logguard.html">LogGuard</a>
         <a href="bflaguard.html">BflaGuard</a>
         <a href="apitrustguard.html">ApiTrustGuard</a>
+        <a href="takeoverguard.html">TakeoverGuard</a>
+        <a href="mfaguard.html">MfaGuard</a>
         <a href="desktop-studios.html">Desktop Hub</a>
         <a href="mcp.html">MCP Server</a>
       </nav>
@@ -357,9 +359,9 @@
             <a href="cryptobill.html" class="fs-btn fs-btn-primary fs-btn-lg">Try CryptoBill Forge Free →</a>
             <a href="mcp.html" class="fs-btn fs-btn-secondary fs-btn-lg">Zero-Install MCP Server (v1.6.0) →</a>
             <button type="button" class="fs-btn fs-btn-secondary fs-btn-lg" data-checkout-sku="BUNDLE">
-              Get All-Access Bundle ($35 · Save $1,259)
+              Get All-Access Bundle ($35 · Save $1,289)
             </button>
-            <a href="desktop-studios.html" class="fs-btn fs-btn-ghost fs-btn-lg">85 Desktop ZIPs &amp; GIF Demos →</a>
+            <a href="desktop-studios.html" class="fs-btn fs-btn-ghost fs-btn-lg">87 Desktop ZIPs &amp; GIF Demos →</a>
           </div>
           <div class="fs-kpi-strip">
             <span><strong>15 Offerings + 8 Agents</strong> (Web · MCP · A2A)</span>
@@ -398,7 +400,7 @@
             <div class="fs-mini-row">
               <div>
                 <strong>All-Access Creator Bundle</strong>
-                <span>All 86 Pro Suites · Save $1,259</span>
+                <span>All 88 Pro Suites · Save $1,289</span>
               </div>
               <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">$35</button>
             </div>
@@ -3083,13 +3085,67 @@
               <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="AT">Buy Pro ($15)</button>
             </div>
           </article>
+
+          <!-- 99. TakeoverGuard & Subdomain Takeover / Custom-Domain Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-warn">WEB APP #94 · SUBDOMAIN TAKEOVER + CUSTOM DOMAIN · V1.0.0</span>
+                <span class="fs-badge fs-badge-muted">DANGLING CNAME · TXT CHALLENGE</span>
+              </div>
+              <h3>TakeoverGuard Domain Studio</h3>
+              <p class="fs-card-desc">
+                Audit DNS BIND/Route53 zones &amp; SaaS custom-domain onboarding offline to block dangling <code>s3.amazonaws.com</code> / <code>github.io</code> / <code>azurewebsites.net</code> CNAMEs &amp; unverified tenant <code>Host</code> hijacks.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Zone Lite · Pro 100-File Repo ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Flags takeover-prone cloud <code>CNAME</code> &amp; subzone <code>NS</code> targets</li>
+                <li>Enforces HMAC <code>_verify TXT</code> challenges before domain activation</li>
+                <li>100-file DNS &amp; Custom-Domain scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="takeoverguard.html" class="fs-btn fs-btn-primary">Open TakeoverGuard Web →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="TK">Buy Pro ($15)</button>
+            </div>
+          </article>
+
+          <!-- 100. MfaGuard & RFC 6238 TOTP Replay / Pre-MFA Session Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-success">LANDMARK WEB APP #95 · 50-ENGINE SARIF V3.1 · $1,324 BUNDLE</span>
+                <span class="fs-badge fs-badge-muted">RFC 6238 · REDIS NX · BACKUP HASH</span>
+              </div>
+              <h3>MfaGuard 2FA &amp; TOTP Studio</h3>
+              <p class="fs-card-desc">
+                Audit Node.js <code>speakeasy</code>/<code>otplib</code> &amp; Python <code>pyotp</code> 2FA ceremonies offline to block pre-MFA <code>req.session.userId</code> bypasses, RFC 6238 §5.2 TOTP replays, plaintext backup codes &amp; wide drift windows.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Service Lite · Pro 100-File Repo ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Locks <code>totp:used:${userId}:${step}</code> with Redis <code>NX EX 120</code></li>
+                <li>Isolates pre-MFA challenge tickets &amp; hashes backup codes</li>
+                <li>100-file MFA &amp; TOTP Security scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="mfaguard.html" class="fs-btn fs-btn-primary">Open MfaGuard Web →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="MF">Buy Pro ($15)</button>
+            </div>
+          </article>
         </div>
 
         <!-- TECHNICAL SECURITY, CREATOR MEDIA & STARTUP LAUNCH GUIDES -->
         <div class="cb-panel" id="technical-guides" style="margin-top:26px;">
           <div class="cb-panel-head">
             <div>
-              <span class="fs-badge fs-badge-accent">90 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
+              <span class="fs-badge fs-badge-accent">92 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
               <h3 style="margin-top:6px;">Creator Media, Security Forensics &amp; Startup Launch Playbooks</h3>
             </div>
             <a href="mcp.html" class="fs-btn fs-btn-sm fs-btn-secondary">Automate via MCP v1.6.0 →</a>
@@ -3548,6 +3604,16 @@
               <strong style="display:block;margin-top:8px;">OWASP API10 Upstream TLS, Timeout &amp; Schema Guide →</strong>
               <small class="inv-muted">Enforce 5s deadlines, <code>redirect:'error'</code> &amp; Zod.</small>
             </a>
+            <a href="subdomain-takeover-dangling-cname-custom-domain-txt-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-warn">TAKEOVERGUARD · SUBDOMAIN + CUSTOM DOMAIN</span>
+              <strong style="display:block;margin-top:8px;">Subdomain Takeover &amp; Custom-Domain TXT Guide →</strong>
+              <small class="inv-muted">Block dangling cloud <code>CNAME</code>s &amp; pre-claimed hosts.</small>
+            </a>
+            <a href="totp-rfc6238-replay-pre-mfa-session-backup-code-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-success">MFAGUARD · LANDMARK 95TH APP · 50-ENGINE V3.1</span>
+              <strong style="display:block;margin-top:8px;">RFC 6238 TOTP Replay &amp; Pre-MFA Session Guide →</strong>
+              <small class="inv-muted">Lock used steps in Redis &amp; hash recovery codes.</small>
+            </a>
           </div>
         </div>
       </div>
@@ -3819,20 +3885,20 @@
             <h2>Free / Community vs Pro Lifetime Editions</h2>
             <p>Start free with zero credit card required. Upgrade any tool once for permanent Pro capability.</p>
           </div>
-          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 86 Pro Suites for $35</button>
+          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 88 Pro Suites for $35</button>
         </div>
 
         <div class="cb-panel" id="bundleRoiCalculator" style="margin-bottom:20px;padding:16px 18px;">
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
             <div>
               <span class="fs-badge fs-badge-warn">INTERACTIVE STACK &amp; SAAS ROI CALCULATOR</span>
-              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 86 Pro Suites for $35 once:</strong>
+              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 88 Pro Suites for $35 once:</strong>
             </div>
-            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $1,259) →</button>
+            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $1,289) →</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;">
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> Zip-Slip, Path, DOM XSS, Crypto, SQLi &amp; SSTI (37 Suites · $555)</label>
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> A09 Log, API4 DoS, IAM/OIDC, Workers &amp; K8s (21 Suites · $315)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> MFA/TOTP, Zip-Slip, Path, DOM XSS &amp; SQLi (38 Suites · $570)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> Subdomain CNAME, A09 Log, API4 DoS &amp; K8s (22 Suites · $330)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="api_qa"> API5 BFLA, API10, Race, BOPLA, BOLA &amp; RateLimit (20 Suites · $300)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="creator_growth"> Shorts, Leads, WCAG, SEO &amp; Billing (8 Suites · $124)</label>
           </div>
@@ -4454,10 +4520,24 @@
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="AT">Checkout</button></td>
               </tr>
               <tr>
-                <td><strong>All-Access Bundle (86 Pro Suites)</strong></td>
-                <td>Access all 93 Free Web Apps &amp; 86 MIT Community ZIPs</td>
-                <td>All 86 Pro Licenses unlocked under one master lifetime key (Save $1,259)</td>
-                <td><strong>$35</strong> <span class="fs-price-compare">$1,294</span></td>
+                <td><strong>TakeoverGuard &amp; Subdomain Takeover / Custom-Domain Studio (v1.0.0)</strong></td>
+                <td>Single zone dangling cloud CNAME &amp; custom-domain TXT check</td>
+                <td>100-file Subdomain Takeover scanner &amp; HMAC TXT blueprints</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="TK">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>MfaGuard &amp; RFC 6238 TOTP Replay / Pre-MFA Session Studio (v1.0.0)</strong></td>
+                <td>Single 2FA handler pre-MFA session, TOTP replay &amp; drift check</td>
+                <td>100-file MFA scanner &amp; Redis NX step-lock + backup-hash blueprints</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="MF">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>All-Access Bundle (88 Pro Suites)</strong></td>
+                <td>Access all 95 Free Web Apps &amp; 88 MIT Community ZIPs</td>
+                <td>All 88 Pro Licenses unlocked under one master lifetime key (Save $1,289)</td>
+                <td><strong>$35</strong> <span class="fs-price-compare">$1,324</span></td>
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Get Bundle</button></td>
               </tr>
             </tbody>
@@ -4588,7 +4668,9 @@
                     <option value="LF">LogGuard OWASP A09 Log-Forging &amp; Redact Studio Pro ($15)</option>
                     <option value="BF">BflaGuard OWASP API5 Admin BFLA &amp; Actuator Studio Pro ($15)</option>
                     <option value="AT">ApiTrustGuard OWASP API10 Upstream TLS &amp; Timeout Studio Pro ($15)</option>
-                    <option value="BUNDLE">All-Access Bundle ($35 · Save $1,259)</option>
+                    <option value="TK">TakeoverGuard Subdomain Takeover &amp; Custom-Domain Studio Pro ($15)</option>
+                    <option value="MF">MfaGuard RFC 6238 TOTP Replay &amp; Pre-MFA Session Studio Pro ($15)</option>
+                    <option value="BUNDLE">All-Access Bundle ($35 · Save $1,289)</option>
                   </select>
                 </label>
                 <label class="fs-field">
@@ -4789,6 +4871,8 @@
         <a href="logguard.html">LogGuard</a>
         <a href="bflaguard.html">BflaGuard</a>
         <a href="apitrustguard.html">ApiTrustGuard</a>
+        <a href="takeoverguard.html">TakeoverGuard</a>
+        <a href="mfaguard.html">MfaGuard</a>
         <a href="desktop-studios.html">Desktop Hub</a>
         <a href="mcp.html">MCP Server</a>
         <a href="https://github.com/youthmy11-ai/autoshorts-studio" target="_blank" rel="noopener noreferrer">AutoShorts Studio</a>
