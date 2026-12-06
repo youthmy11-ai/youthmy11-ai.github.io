@@ -598,6 +598,22 @@ import {
   auditSbomCodeBrowser,
   isSbomGuardPro,
 } from "../assets/sbomguard.js";
+import {
+  auditKubeRbacCodeBrowser,
+  isKubeRbacGuardPro,
+} from "../assets/kuberbacguard.js";
+import {
+  auditTrpcCodeBrowser,
+  isTrpcGuardPro,
+} from "../assets/trpcguard.js";
+import {
+  auditCaddyCodeBrowser,
+  isCaddyGuardPro,
+} from "../assets/caddyguard.js";
+import {
+  auditPrismaCodeBrowser,
+  isPrismaGuardPro,
+} from "../assets/prismaguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -4255,6 +4271,10 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "nextjs-server-actions-authz-next-public-image-ssrf-guide.html",
     "elasticsearch-opensearch-painless-injection-xpack-oom-guide.html",
     "cyclonedx-slsa-provenance-cosign-eu-cra-attestation-guide.html",
+    "kubernetes-rbac-cluster-admin-escalation-verbs-webhook-guide.html",
+    "trpc-publicprocedure-mutation-zod-any-batch-dos-guide.html",
+    "caddy-traefik-admin-api-trusted-proxies-tls-security-guide.html",
+    "prisma-drizzle-ondelete-cascade-float-money-fk-index-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4263,7 +4283,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 104, "index.html #technical-guides must display exactly 104 guide cards");
+  assert.equal(railCards.length, 108, "index.html #technical-guides must display exactly 108 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5570,9 +5590,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 100);
-  assert.equal(roi.standaloneUsd, 1504);
-  assert.equal(roi.instantBundleSavingsUsd, 1469);
+  assert.equal(roi.suites, 104);
+  assert.equal(roi.standaloneUsd, 1564);
+  assert.equal(roi.instantBundleSavingsUsd, 1529);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6790,4 +6810,84 @@ test("SbomGuard Web App #107 (HISTORIC 100TH COMMERCIAL PRO SUITE!, 62-Engine SA
   assert.equal(validateLicenseKeyFormat(sbKey), true);
   assert.equal(isSbomGuardPro(sbKey), true);
   assert.equal(isSbomGuardPro(""), false);
+});
+
+test("KubeRbacGuard Web App #108 blocks cluster-admin bindings, escalate/impersonate/pods/exec verbs, automounted SA tokens & failurePolicy: Ignore webhooks, and validates KT Pro keys", () => {
+  const bad = auditKubeRbacCodeBrowser(
+    'kind: ClusterRoleBinding\nroleRef:\n  name: cluster-admin\nrules:\n  - verbs: ["*", "escalate"]\nautomountServiceAccountToken: true\nfailurePolicy: Ignore'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "KT_CLUSTER_ADMIN_OR_UNAUTHENTICATED_BINDING"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "KT_RBAC_ESCALATION_VERBS_OR_PODS_EXEC"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "KT_ADMISSION_WEBHOOK_FAILURE_POLICY_IGNORE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "KT_AUTOMOUNT_SERVICE_ACCOUNT_TOKEN_ENABLED"));
+
+  const good = auditKubeRbacCodeBrowser(bad.hardenedKubeRbac);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const ktKey = generateLicenseKey("KT", "kuberbacguard-order-1");
+  assert.equal(validateLicenseKeyFormat(ktKey), true);
+  assert.equal(isKubeRbacGuardPro(ktKey), true);
+  assert.equal(isKubeRbacGuardPro(""), false);
+});
+
+test("TrpcGuard Web App #109 blocks unauthenticated publicProcedure.mutation(), z.any() mass assignment, unbounded ?batch=1 DoS & errorFormatter stack leaks, and validates TR Pro keys", () => {
+  const bad = auditTrpcCodeBrowser(
+    'const t = initTRPC.create({ errorFormatter({ error }) { return { stack: error.stack }; } });\nexport const r = t.router({ m: publicProcedure.input(z.any()).mutation(() => {}) });\nfetchRequestHandler({ endpoint: "/api/trpc" });'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "TR_PUBLIC_PROCEDURE_UNAUTHENTICATED_MUTATION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "TR_UNVALIDATED_ZOD_ANY_INPUT_MASS_ASSIGNMENT"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "TR_UNBOUNDED_BATCH_REQUEST_AMPLIFICATION_DOS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "TR_ERROR_FORMATTER_LEAKS_SERVER_STACK_TRACE"));
+
+  const good = auditTrpcCodeBrowser(bad.hardenedTrpc);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const trKey = generateLicenseKey("TR", "trpcguard-order-1");
+  assert.equal(validateLicenseKeyFormat(trKey), true);
+  assert.equal(isTrpcGuardPro(trKey), true);
+  assert.equal(isTrpcGuardPro(""), false);
+});
+
+test("CaddyGuard Landmark 110th Browser Web App! (#110) blocks 0.0.0.0:2019 Admin APIs, trusted_proxies 0.0.0.0/0 SSO spoofing, tls_insecure_skip_verify & file_server browse, and validates CD Pro keys", () => {
+  const bad = auditCaddyCodeBrowser(
+    '{\n  admin 0.0.0.0:2019\n  servers {\n    trusted_proxies static 0.0.0.0/0\n  }\n}\napp.io {\n  file_server browse\n  reverse_proxy https://b:8443 {\n    transport http {\n      tls_insecure_skip_verify\n    }\n  }\n}'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "CD_PUBLIC_CADDY_ADMIN_2019_OR_TRAEFIK_INSECURE_API"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CD_TRUSTED_PROXIES_WILDCARD_IDENTITY_SPOOF"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CD_UPSTREAM_TLS_INSECURE_SKIP_VERIFY_MITM"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CD_FILE_SERVER_DIRECTORY_BROWSE_LEAK"));
+
+  const good = auditCaddyCodeBrowser(bad.hardenedCaddy);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const cdKey = generateLicenseKey("CD", "caddyguard-order-1");
+  assert.equal(validateLicenseKeyFormat(cdKey), true);
+  assert.equal(isCaddyGuardPro(cdKey), true);
+  assert.equal(isCaddyGuardPro(""), false);
+});
+
+test("PrismaGuard Web App #111 (HISTORIC WAVE 100!!, 104 Pro Suites, 66-Engine SARIF v3.6 & Crossing $1,500 Savings -> $1,564 / Save $1,529) blocks --accept-data-loss, onDelete: Cascade ledger wipes, Float money & missing FK @@index, and validates PR Pro keys", () => {
+  const bad = auditPrismaCodeBrowser(
+    'model Invoice {\n  id Int @id\n  userId String\n  amount Float\n  user User @relation(fields: [userId], references: [id], onDelete: Cascade)\n}\n// npx prisma db push --accept-data-loss'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "PR_DB_PUSH_ACCEPT_DATA_LOSS_OR_FORCE_RESET_IN_CI"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "PR_UNSAFE_ONDELETE_CASCADE_LEDGER_WIPE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "PR_IEEE754_FLOAT_MONETARY_COLUMN_DRIFT"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "PR_FOREIGN_KEY_MISSING_EXPLICIT_INDEX"));
+
+  const good = auditPrismaCodeBrowser(bad.hardenedPrisma);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const prKey = generateLicenseKey("PR", "prismaguard-order-1");
+  assert.equal(validateLicenseKeyFormat(prKey), true);
+  assert.equal(isPrismaGuardPro(prKey), true);
+  assert.equal(isPrismaGuardPro(""), false);
 });

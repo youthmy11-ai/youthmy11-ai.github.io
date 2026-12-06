@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrpcGuard &amp; tRPC v11 publicProcedure AuthZ, Zod Schema &amp; Batch-DoS Studio</title>
+  <meta name="description" content="Audit tRPC v11 routers &amp; HTTP adapters 100% locally in RAM to block unauthenticated publicProcedure.mutation() calls, z.any() mass assignment, unbounded ?batch=1 amplification DoS &amp; stack leaks.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/trpcguard.html">
+  <meta property="og:title" content="TrpcGuard & tRPC v11 publicProcedure AuthZ, Zod Schema & Batch-DoS Studio">
+  <meta property="og:description" content="Audit tRPC v11 routers, Zod input schemas & HTTP batching 100% offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/trpcguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TrpcGuard & tRPC v11 publicProcedure AuthZ, Zod Schema & Batch-DoS Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/trpcguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>TrpcGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All 111 Tools</a>
+        <a href="trpc-publicprocedure-mutation-zod-any-batch-dos-guide.html">tRPC Security Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/TrpcGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">TRPC V11 · ZOD STRICT SCHEMAS · BATCH AMPLIFICATION DOS GUARD</span>
+          <h1>TrpcGuard &amp; tRPC v11 AuthZ / Batch-DoS Studio</h1>
+          <p>Paste tRPC v11 <code>router.ts</code> &amp; <code>fetchRequestHandler</code> adapters in local RAM to catch <code>publicProcedure.mutation()</code> auth bypasses, <code>z.any()</code> schemas &amp; <code>?batch=1</code> DoS.</p>
+        </div>
+        <a href="downloads/TrpcGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste tRPC v11 Router &amp; HTTP Adapter</h3>
+          <textarea id="trInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">const t = initTRPC.context&lt;Context&gt;().create({
+  errorFormatter({ shape, error }) {
+    return { ...shape, stack: error.stack };
+  },
+});
+
+export const billingRouter = t.router({
+  issueRefund: publicProcedure
+    .input(z.any())
+    .mutation(async ({ ctx, input }) =&gt; {
+      return ctx.db.refund.create({ data: input });
+    }),
+});
+
+export const POST = (req: Request) =&gt;
+  fetchRequestHandler({ endpoint: "/api/trpc", req, router: billingRouter });</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. tRPC Audit &amp; Hardened Router Blueprint</h3>
+              <span id="trBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="trRunBtn" class="fs-btn fs-btn-primary">Audit tRPC Router</button>
+              <button type="button" id="trCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="trOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditTrpcCodeBrowser } from "./assets/trpcguard.js";
+
+    const inEl = document.getElementById("trInput");
+    const badgeEl = document.getElementById("trBadge");
+    const outEl = document.getElementById("trOut");
+    let latest = null;
+
+    function run() {
+      latest = auditTrpcCodeBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] protectedProcedure mutations, strict Zod schemas & capped tRPC batching verified!";
+      outEl.textContent = `${list}\n\n${latest.hardenedTrpc}`;
+    }
+
+    document.getElementById("trRunBtn").addEventListener("click", run);
+    document.getElementById("trCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedTrpc);
+      badgeEl.textContent = "COPIED HARDENED TRPC BLUEPRINT!";
+    });
+    run();
+  </script>
+</body>
+</html>

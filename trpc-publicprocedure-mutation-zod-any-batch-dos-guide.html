@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tRPC v11 publicProcedure AuthZ, Zod z.any() &amp; ?batch=1 DoS Guide (2026) — TrpcGuard</title>
+  <meta name="description" content="Harden tRPC v11 TypeScript APIs: gate mutations behind protectedProcedure, replace z.any() with .strict() Zod schemas, cap ?batch=1 HTTP batching, and scrub errorFormatter stack traces.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/trpc-publicprocedure-mutation-zod-any-batch-dos-guide.html">
+  <meta property="og:title" content="tRPC v11 publicProcedure AuthZ, Zod z.any() & ?batch=1 DoS Guide">
+  <meta property="og:description" content="Audit tRPC v11 routers, Zod input schemas & HTTP batching 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/trpc-publicprocedure-mutation-zod-any-batch-dos-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TrpcGuard & tRPC v11 publicProcedure AuthZ, Zod Schema & Batch-DoS Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/trpc-publicprocedure-mutation-zod-any-batch-dos-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Securing tRPC v11 Routers Against publicProcedure Mutations, z.any() Mass Assignment & Batch DoS",
+        "url": "https://youthmy11-ai.github.io/trpc-publicprocedure-mutation-zod-any-batch-dos-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does tRPC ?batch=1 request batching amplify API rate-limit bypass and DoS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When HTTP batching is unbounded, an attacker can pack hundreds of expensive procedure calls into one HTTP POST request, bypassing per-request IP rate limiters while exhausting DB connections."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>TrpcGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="trpcguard.html">Open TrpcGuard Web →</a>
+        <a href="downloads/TrpcGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #106 · TRPC V11 &amp; FULL-STACK TYPESCRIPT RPC SECURITY</span>
+      <h1 style="margin-top:10px;">Hardening tRPC v11 Routers, Zod `.strict()` Schemas &amp; HTTP Batching</h1>
+      <p class="fs-lead">Enforce `protectedProcedure` on mutations, reject `z.any()` / `z.unknown()`, cap or disable `?batch=1` amplification, and strip `error.stack` from `errorFormatter`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 tRPC v11 Security Guardrails Enforced by TrpcGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Authenticated Mutations</strong>: Flags `publicProcedure.mutation()` missing session/RBAC middleware.</li>
+          <li><strong>Strict Zod Validation</strong>: Rejects `z.any()` and `z.unknown()` mass-assignment inputs.</li>
+          <li><strong>Batch Amplification Cap</strong>: Requires `batching: { enabled: false }` or `maxBatchSize` on HTTP handlers.</li>
+          <li><strong>Safe `errorFormatter`</strong>: Prevents `error.stack` leakage in public RPC responses.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="trpcguard.html" class="fs-btn fs-btn-primary">Audit tRPC v11 Router in Browser →</a>
+          <a href="downloads/TrpcGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

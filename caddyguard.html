@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CaddyGuard &amp; Caddy v2 / Traefik Admin API, trusted_proxies &amp; TLS Studio (110th Web App!)</title>
+  <meta name="description" content="Audit Caddyfiles &amp; Traefik v3 configs 100% locally in RAM to block exposed 0.0.0.0:2019 Admin APIs, trusted_proxies 0.0.0.0/0 identity spoofing, tls_insecure_skip_verify MITM &amp; directory browse leaks.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/caddyguard.html">
+  <meta property="og:title" content="CaddyGuard & Caddy v2 / Traefik Admin API, trusted_proxies & TLS Studio">
+  <meta property="og:description" content="Audit Caddyfiles & Traefik v3 proxy configs 100% offline in RAM (Landmark 110th Browser Web App!).">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/caddyguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CaddyGuard & Caddy v2 / Traefik Admin API, trusted_proxies & TLS Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/caddyguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>CaddyGuard (#110 Web!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All 111 Tools</a>
+        <a href="caddy-traefik-admin-api-trusted-proxies-tls-security-guide.html">Caddy &amp; Traefik Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/CaddyGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">LANDMARK 110TH WEB APP! · CADDY V2 · TRAEFIK V3 · ZERO-TRUST PROXY</span>
+          <h1>CaddyGuard &amp; Caddy / Traefik Proxy Security Studio</h1>
+          <p>Paste <code>Caddyfile</code> or <code>traefik.yml</code> configs in local RAM to block <code>admin 0.0.0.0:2019</code>, <code>trusted_proxies 0.0.0.0/0</code> SSO spoofing, <code>tls_insecure_skip_verify</code> &amp; <code>file_server browse</code>.</p>
+        </div>
+        <a href="downloads/CaddyGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste Caddyfile / Traefik v3 Config</h3>
+          <textarea id="cdInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">{
+  admin 0.0.0.0:2019
+  servers {
+    trusted_proxies static 0.0.0.0/0
+  }
+}
+
+app.acme.io {
+  file_server browse
+  reverse_proxy https://backend.internal:8443 {
+    transport http {
+      tls_insecure_skip_verify
+    }
+  }
+}</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Proxy Audit &amp; Zero-Trust Caddyfile Blueprint</h3>
+              <span id="cdBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="cdRunBtn" class="fs-btn fs-btn-primary">Audit Proxy Config</button>
+              <button type="button" id="cdCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="cdOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditCaddyCodeBrowser } from "./assets/caddyguard.js";
+
+    const inEl = document.getElementById("cdInput");
+    const badgeEl = document.getElementById("cdBadge");
+    const outEl = document.getElementById("cdOut");
+    let latest = null;
+
+    function run() {
+      latest = auditCaddyCodeBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] Unix admin socket, pinned proxy CIDRs & verified upstream TLS verified!";
+      outEl.textContent = `${list}\n\n${latest.hardenedCaddy}`;
+    }
+
+    document.getElementById("cdRunBtn").addEventListener("click", run);
+    document.getElementById("cdCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedCaddy);
+      badgeEl.textContent = "COPIED HARDENED CADDYFILE!";
+    });
+    run();
+  </script>
+</body>
+</html>

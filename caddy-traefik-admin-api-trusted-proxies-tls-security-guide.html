@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caddy v2 &amp; Traefik v3 Admin API, trusted_proxies &amp; Upstream TLS Guide (2026) — CaddyGuard</title>
+  <meta name="description" content="Secure Caddy v2 &amp; Traefik v3 ingress proxies: lock down :2019 Admin API &amp; api.insecure, pin trusted_proxies CIDRs against forward_auth spoofing, verify upstream mTLS, and disable file_server browse.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/caddy-traefik-admin-api-trusted-proxies-tls-security-guide.html">
+  <meta property="og:title" content="Caddy v2 & Traefik v3 Admin API, trusted_proxies & Upstream TLS Guide">
+  <meta property="og:description" content="Audit Caddyfiles & Traefik v3 proxy configs 100% locally in RAM (Landmark 110th Browser Web App!).">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/caddy-traefik-admin-api-trusted-proxies-tls-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CaddyGuard & Caddy v2 / Traefik Admin API, trusted_proxies & TLS Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/caddy-traefik-admin-api-trusted-proxies-tls-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Hardening Caddy v2 & Traefik v3 Reverse Proxies Against :2019 Takeover & forward_auth Header Spoofing",
+        "url": "https://youthmy11-ai.github.io/caddy-traefik-admin-api-trusted-proxies-tls-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is trusted_proxies 0.0.0.0/0 fatal when paired with Caddy forward_auth or Authelia?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Trusting 0.0.0.0/0 causes the proxy to accept client-supplied X-Forwarded-For and X-Forwarded-User headers, allowing attackers to impersonate SSO users or bypass IP allowlists."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>CaddyGuard Guide (#110 Web!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="caddyguard.html">Open CaddyGuard Web →</a>
+        <a href="downloads/CaddyGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #107 · LANDMARK 110TH WEB APP · CADDY V2 &amp; TRAEFIK V3 SECURITY</span>
+      <h1 style="margin-top:10px;">Hardening Caddy v2 &amp; Traefik v3 Admin APIs, `trusted_proxies` &amp; Upstream TLS</h1>
+      <p class="fs-lead">Bind `:2019` to a Unix socket, pin `trusted_proxies` to private LB CIDRs, verify upstream CA certificates, and block dotfile / directory browsing.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Zero-Trust Proxy Guardrails Enforced by CaddyGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Admin API Lockdown</strong>: Blocks `admin 0.0.0.0:2019` and Traefik `api.insecure=true`.</li>
+          <li><strong>Pinned `trusted_proxies`</strong>: Rejects `0.0.0.0/0` wildcard header trust &amp; SSO spoofing.</li>
+          <li><strong>Verified Upstream TLS</strong>: Flags `tls_insecure_skip_verify` / `insecureSkipVerify: true`.</li>
+          <li><strong>Static Listing Block</strong>: Catches `file_server browse` directory disclosure.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="caddyguard.html" class="fs-btn fs-btn-primary">Audit Caddy / Traefik in Browser →</a>
+          <a href="downloads/CaddyGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
