@@ -33,7 +33,7 @@
   <div class="wrap">
     <div class="topbar">
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← Back to 44-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← Back to 46-App Studio Hub</a>
         <a class="btn" href="/android-studio/arcade-hall.html">🕹️ Arcade Hall</a>
         <a class="btn" href="/android-studio/puzzle-lab.html">🧩 Puzzle Lab</a>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <h1>🛠️ Offline Utility Lab — Interactive Browser Previews</h1>
-    <p class="sub">Test the core offline workflows behind twenty-one of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
+    <p class="sub">Test the core offline workflows behind twenty-two of our native 16 KB-aligned Android utilities right in your browser—100% client-side, zero sign-up, zero cloud tracking.</p>
 
     <div class="grid">
       <!-- 1. Daylarder Pantry -->
@@ -374,6 +374,18 @@
         </div>
         <div id="hv-out" class="statbox" style="font-family:monospace;font-size:11.5px;white-space:pre-wrap"></div>
         <a class="btn" href="/android-studio/apps/httpvault.html">View HTTP &amp; cURL Lab Android Specs →</a>
+      </section>
+
+      <!-- 22. ENV, INI & Secret Masker -->
+      <section class="card" id="envstudio">
+        <span class="badge">com.tungocnhan.envstudio · Air-Gapped .env Linter</span>
+        <h2 style="margin:0;font-size:20px">🛡️ .env Duplicate Linter &amp; Secret Masker</h2>
+        <div>
+          <label for="ev-in">.env / gradle.properties Lines (100% Local RAM)</label>
+          <input id="ev-in" value="PORT=8080 | OPENAI_API_KEY=sk-proj-demo1234567890abcd | DATABASE_URL=postgres://admin:S3cret99@db:5432/app | PORT=9000" oninput="evalEnvStudioLab()" />
+        </div>
+        <div id="ev-out" class="statbox" style="font-family:monospace;font-size:11.5px;white-space:pre-wrap"></div>
+        <a class="btn" href="/android-studio/apps/envstudio.html">View ENV &amp; Secret Masker Android Specs →</a>
       </section>
     </div>
 
@@ -1003,6 +1015,32 @@
       box.textContent = `HTTP ${code} ${st[0]} · Retry-Safe: ${st[1]}\n${st[2]}\nMIME (.${ext}) : ${HV_MIME[ext] || "application/octet-stream"}\n\n${ok}`;
     }
     evalHttpLab();
+
+    function evalEnvStudioLab() {
+      const box = document.getElementById("ev-out");
+      const lines = (document.getElementById("ev-in").value || "").split(/\s*\|\s*|\r?\n/).filter(Boolean);
+      const seen = new Set(), dups = [];
+      let secrets = 0;
+      const out = lines.map(raw => {
+        const t = raw.trim();
+        if (t.startsWith("#")) return t;
+        const eq = t.indexOf("=");
+        if (eq <= 0) return "# INVALID: " + t;
+        const k = t.slice(0, eq).trim(), v = t.slice(eq + 1).trim();
+        if (seen.has(k) && !dups.includes(k)) dups.push(k);
+        seen.add(k);
+        const dbM = v.match(/^(postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^/:\s]+:[^@\s]+@/i);
+        const isSec = /(SECRET|PASSWORD|TOKEN|API_KEY|PRIVATE_KEY|WEBHOOK)/i.test(k) || /^(sk-|gh[pousr]_|AIza|0x[0-9a-fA-F]{64})/.test(v) || Boolean(dbM);
+        if (isSec) {
+          secrets++;
+          return dbM ? `${k}=${dbM[1]}://<USER>:<PASSWORD>@localhost:5432/app` : `${k}=<YOUR_${k.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}>`;
+        }
+        return `${k}=${v}`;
+      });
+      box.style.color = dups.length ? "#f59e0b" : "#10b981";
+      box.textContent = `Masked Secrets: ${secrets} · Duplicate Keys: ${dups.length ? dups.join(", ") : "0"}\n\n` + out.join("\n");
+    }
+    evalEnvStudioLab();
   </script>
 </body>
 </html>

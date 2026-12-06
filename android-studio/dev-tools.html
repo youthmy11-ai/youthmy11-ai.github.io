@@ -23,15 +23,15 @@
   <div class="wrap">
     <nav>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← 44-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← 46-App Studio Hub</a>
         <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
-        <a class="btn" href="/android-studio/utility-lab.html">🛠️ 21-Tool Utility Lab</a>
+        <a class="btn" href="/android-studio/utility-lab.html">🛠️ 22-Tool Utility Lab</a>
       </div>
       <a class="btn primary" href="/vela-playtest/">🚀 Swap 14-Day Playtesting (Vela 1-Tap Pass)</a>
     </nav>
 
     <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
-    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>44 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>46 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
 
     <section class="card">
       <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
@@ -101,6 +101,20 @@ python3 play_store_listing_i18n_validator.py --self-test</pre>
       <p style="color:var(--muted)">Converts POSIX <code>curl -X/-H/-d</code> commands containing live <code>Authorization: Bearer</code> headers into clean Android OkHttp 4.x Kotlin snippets completely offline—zero credential leakage to online tools.</p>
       <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/curl_to_android_okhttp_cli.py
 python3 curl_to_android_okhttp_cli.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">11. <code>android_adaptive_icon_svg_checker.py</code> — Android 108dp Adaptive Icon Safe-Zone &amp; XML Entity Auditor</h2>
+      <p style="color:var(--muted)">Audits Android <code>res/drawable/*.xml</code> VectorDrawables and <code>strings.xml</code> for unescaped <code>&amp;</code> entities (which crash AAPT2 MergeResources) and foreground coordinates outside the <code>[18..90]</code> adaptive launcher mask safe zone.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_adaptive_icon_svg_checker.py
+python3 android_adaptive_icon_svg_checker.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">12. <code>dotenv_secret_leak_redactor.py</code> — Air-Gapped <code>.env</code> / <code>gradle.properties</code> Linter &amp; Redactor</h2>
+      <p style="color:var(--muted)">Audits <code>.env</code>, <code>local.properties</code>, and <code>gradle.properties</code> offline for duplicate key overrides, unclosed quotes, and leaked API/DB credentials—generating a commit-safe <code>.env.example</code> template.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/dotenv_secret_leak_redactor.py
+python3 dotenv_secret_leak_redactor.py --self-test</pre>
     </section>
 
     <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">
