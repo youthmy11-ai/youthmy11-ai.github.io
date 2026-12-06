@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14-Day Google Play Closed Testing Kit &amp; Badge Generator — Lucci Digital Studio</title>
+  <meta name="description" content="Free offline 14-day Google Play closed testing retention tracker, README badge generator, and Reddit test-for-test template builder for indie Android developers.">
+  <style>
+    :root{--bg:#090d1a;--panel:#131b33;--ink:#f4f7ff;--muted:#9fb1d8;--mint:#34d399;--cyan:#38bdf8;--border:#2b3b6b}
+    *{box-sizing:border-box}
+    body{margin:0;font:15px/1.6 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+    .wrap{max-width:1040px;margin:0 auto;padding:24px 18px 72px}
+    nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--border)}
+    nav a{color:var(--mint);text-decoration:none;font-weight:700}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+    @media(max-width:820px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px}
+    label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+    input,textarea{width:100%;background:#0b1020;color:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font:13px/1.5 ui-monospace,Consolas,monospace}
+    textarea{min-height:165px}
+    .days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px}
+    .day{padding:10px 6px;border-radius:10px;border:1px solid var(--border);background:#0b1020;color:var(--ink);font-weight:800;cursor:pointer;text-align:center}
+    .day.done{background:rgba(52,211,153,.2);border-color:var(--mint);color:var(--mint)}
+    .cta{display:inline-flex;padding:10px 15px;border-radius:10px;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.16);color:var(--mint);font-weight:700;text-decoration:none;cursor:pointer;margin-top:10px;margin-right:8px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="./index.html">← Lucci Android Studio Hub</a>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="./play-preflight-bench.html">🛡 Play Preflight Workbench</a>
+      <a href="./playlaunch-tracker.html">📊 Cohort Tracker</a>
+      <a href="/vela-playtest/">🚀 Vela 1-Tap Playtest</a>
+    </div>
+  </nav>
+
+  <h1 style="margin:20px 0 6px">🤝 14-Day Google Play Closed Testing Retention Kit &amp; Badge Generator</h1>
+  <p style="margin:0;color:var(--muted)">Generate clean Markdown swap templates + README badges for your Android app in 1 second, track your 14 consecutive check-in days locally (<code>localStorage</code>), and swap 14-day testing with <strong>Vela Mini Games (<code>com.vela.arcade</code>)</strong>!</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:18px">1. Generate Your Swap Markdown &amp; README Badge</h2>
+      <label>Your App Name</label>
+      <input id="appName" value="My Indie Android App">
+      <label>Package ID (applicationId)</label>
+      <input id="pkgId" value="com.example.indieapp">
+      <label>Google Group URL (or Self-Service Invite URL)</label>
+      <input id="grpUrl" value="https://groups.google.com/g/my-app-testers">
+      <label>Generated Markdown (Copy &amp; Paste for GitHub / Reddit)</label>
+      <textarea id="mdOut" readonly></textarea>
+      <button class="cta" id="copyBtn">📋 Copy Markdown</button>
+      <a class="cta" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml">🔄 Submit 1-Click Swap With Us</a>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:18px">2. Local 14-Day Mutual Check-In Board</h2>
+      <p style="margin:0;font-size:13px;color:var(--muted)">Tap each day after opening your mutual testing cohort apps (including <strong>Vela Mini Games</strong>) so nobody drops before Day 14!</p>
+      <div class="days" id="daysGrid"></div>
+      <p id="progTxt" style="font-weight:700;color:var(--mint);margin:12px 0 4px"></p>
+      <div style="margin-top:14px;padding:14px;border-radius:12px;background:#0b1020;border:1px solid var(--border)">
+        <strong>🎮 Step 1 for Mutual Swap Partners:</strong>
+        <p style="margin:6px 0 10px;font-size:13px;color:var(--muted)">Grab a free 1-Tap Pre-Filled Google Play Promo Code for <strong>Vela Mini Games (<code>com.vela.arcade</code>, 8.8 MB offline 3-in-1 arcade)</strong>—no Gmail form required:</p>
+        <a class="cta" href="/vela-playtest/">🚀 Claim 1-Tap Google Play Pass</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "lucci_14day_tester_kit_v1";
+let state = { days: [] };
+try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"days":[]}'); } catch (_) {}
+
+function updateMd() {
+  const name = document.getElementById("appName").value.trim() || "My App";
+  const pkg = document.getElementById("pkgId").value.trim() || "com.example.app";
+  const grp = document.getElementById("grpUrl").value.trim();
+  const playWeb = `https://play.google.com/apps/testing/${pkg}`;
+  const playStore = `https://play.google.com/store/apps/details?id=${pkg}`;
+  document.getElementById("mdOut").value =
+`[![Google Play Closed Beta](https://img.shields.io/badge/Google_Play-14_Day_Closed_Test-34D399?logo=googleplay&logoColor=white)](${playWeb})
+
+### 🚀 [12 Testers Needed · 14 Days] ${name} (\`${pkg}\`)
+1. **Join Tester Group / Invite:** ${grp}
+2. **Web Opt-In:** ${playWeb}
+3. **Android Play Store:** ${playStore}
+
+Drop your Google Group + Play Store testing link below—happy to install and stay active for all 14+ consecutive days!`;
+}
+
+function renderDays() {
+  const host = document.getElementById("daysGrid");
+  host.innerHTML = "";
+  for (let d = 1; d <= 14; d++) {
+    const done = state.days.includes(d);
+    const b = document.createElement("button");
+    b.className = "day" + (done ? " done" : "");
+    b.textContent = (done ? "✔ D" : "D") + d;
+    b.onclick = () => {
+      state.days = done ? state.days.filter((x) => x !== d) : [...state.days, d];
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      renderDays();
+    };
+    host.appendChild(b);
+  }
+  document.getElementById("progTxt").textContent = `Completed: ${state.days.length}/14 consecutive days (${Math.round(state.days.length*100/14)}%)`;
+}
+
+["appName", "pkgId", "grpUrl"].forEach((id) => document.getElementById(id).addEventListener("input", updateMd));
+document.getElementById("copyBtn").onclick = () => {
+  navigator.clipboard?.writeText(document.getElementById("mdOut").value);
+  document.getElementById("copyBtn").textContent = "✔ Copied!";
+  setTimeout(() => { document.getElementById("copyBtn").textContent = "📋 Copy Markdown"; }, 1800);
+};
+updateMd();
+renderDays();
+</script>
+</body>
+</html>
