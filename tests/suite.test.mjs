@@ -191,6 +191,17 @@ import {
   runPromptBatchMatrix,
 } from "../assets/promptvault.js";
 
+import {
+  SNAPPRESS_PRESETS,
+  checkSnapPressTier,
+  computeCoverLayout,
+  scanImageMetadataSegments,
+} from "../assets/snappress.js";
+import {
+  renderClientReportBody,
+  sanitizeReportMarkdown,
+} from "../assets/docuclean.js";
+
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
     transaction: {
@@ -1219,6 +1230,9 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "promptvault.html", url: "https://youthmy11-ai.github.io/promptvault.html", category: "DeveloperApplication" },
     { file: "google-play-16kb-page-size-12-tester-guide.html", url: "https://youthmy11-ai.github.io/google-play-16kb-page-size-12-tester-guide.html", category: "DeveloperApplication" },
     { file: "cursorrules-claude-md-agents-md-prompt-compiler-guide.html", url: "https://youthmy11-ai.github.io/cursorrules-claude-md-agents-md-prompt-compiler-guide.html", category: "DeveloperApplication" },
+    { file: "snappress.html", url: "https://youthmy11-ai.github.io/snappress.html", category: "MultimediaApplication" },
+    { file: "whop-gumroad-payhip-product-cover-size-exif-stripper-guide.html", url: "https://youthmy11-ai.github.io/whop-gumroad-payhip-product-cover-size-exif-stripper-guide.html", category: "MultimediaApplication" },
+    { file: "docuclean.html", url: "https://youthmy11-ai.github.io/docuclean.html", category: "BusinessApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3620,6 +3634,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "evm-proxy-honeypot-scanner.html",
     "google-play-16kb-page-size-12-tester-guide.html",
     "cursorrules-claude-md-agents-md-prompt-compiler-guide.html",
+    "whop-gumroad-payhip-product-cover-size-exif-stripper-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3628,7 +3643,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 9, "index.html #technical-guides must display exactly 9 guide cards");
+  assert.equal(railCards.length, 10, "index.html #technical-guides must display exactly 10 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4145,4 +4160,42 @@ test("PromptVault Web App #12 and PL/PV Pro SKUs compile templates, redact secre
   assert.match(pvHtml, /"@type":\s*"SoftwareApplication"/);
   const sitemap = fs.readFileSync(path.join(repoRoot, "sitemap.xml"), "utf8");
   assert.match(sitemap, /https:\/\/youthmy11-ai\.github\.io\/promptvault\.html/);
+});
+
+test("SnapPress Web App #13 & DocuClean Web App #14 compute cover geometry, detect EXIF segments, redact secrets, and validate DC/SP Pro keys", () => {
+  assert.ok(SNAPPRESS_PRESETS.whop_gumroad_1280x769.width === 1280);
+  const padLayout = computeCoverLayout(1000, 1000, "whop_gumroad_1280x769", "blur_pad");
+  assert.equal(padLayout.canvasWidth, 1280);
+  assert.equal(padLayout.canvasHeight, 769);
+  assert.ok(padLayout.dw <= 1280 * 0.92 + 1);
+
+  // Synthetic JPEG header with APP1 Exif segment: FF D8 FF E1 00 0C 'Exif\0\0' ... FF D9
+  const jpegWithExif = new Uint8Array([
+    0xff, 0xd8, 0xff, 0xe1, 0x00, 0x0a, 0x45, 0x78, 0x69, 0x66, 0x00, 0x00, 0x00, 0x00, 0xff, 0xd9,
+  ]);
+  const meta = scanImageMetadataSegments(jpegWithExif);
+  assert.equal(meta.format, "jpeg");
+  assert.equal(meta.metadataSegments, 1);
+  assert.deepEqual(meta.labels, ["JPEG_APP1_EXIF"]);
+
+  const spKey = generateLicenseKey("SP", "snappress-tx-9");
+  const dcKey = generateLicenseKey("DC", "docuclean-tx-9");
+  assert.equal(checkSnapPressTier(spKey).isPro, true);
+  assert.equal(checkSnapPressTier("").isPro, false);
+
+  const mdSample = "## Audit\n\nSecret `sk-proj-1234567890abcdefghijklmnop`\n\n| A | B |\n| - | - |\n| 1 | 2 |";
+  const freeDoc = renderClientReportBody(mdSample, { whiteLabel: true, agencyName: "Apex" });
+  assert.equal(freeDoc.isPro, false);
+  assert.match(freeDoc.bodyHtml, /\[REDACTED_OPENAI_KEY\]/);
+  assert.match(freeDoc.bodyHtml, /<table>/);
+  assert.equal(freeDoc.footerText, "Prepared with ForgeSuite DocuClean Studio");
+
+  const proDoc = renderClientReportBody(mdSample, {
+    licenseKey: dcKey,
+    whiteLabel: true,
+    agencyName: "Apex Security Advisory",
+  });
+  assert.equal(proDoc.isPro, true);
+  assert.equal(proDoc.footerText, "Apex Security Advisory");
+  assert.equal(sanitizeReportMarkdown("clean").findings.length, 0);
 });

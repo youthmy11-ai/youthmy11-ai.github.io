@@ -52,10 +52,10 @@ export const PRODUCTS = Object.freeze({
     billing: "Lifetime License",
     tagline:
       "Automated 9:16/16:9/1:1 batch short-form video creator with SHA-256 deduplication & beat-milestone audio trimming.",
-    launchUrl: "https://github.com/youthmy11-ai/autoshorts-studio",
+    launchUrl: "downloads/AutoShorts-Studio-v1.1.0.zip",
     repoUrl: "https://github.com/youthmy11-ai/autoshorts-studio",
     deliveryHint:
-      "Download Community Edition from GitHub and email your TxHash/License Key to youthmy11@gmail.com for Pro build access.",
+      "Instant self-serve unlock: download AutoShorts Studio v1.1.0 ZIP and paste your FS-PRO key into the Pro License tab (zero wait).",
   },
   WL: {
     sku: "WL",
@@ -100,10 +100,22 @@ export const PRODUCTS = Object.freeze({
     billing: "Lifetime License",
     tagline:
       "Offline EXIF GPS stripper, WebP/PNG compressor & simultaneous multi-marketplace cover exporter (500 images/batch).",
-    launchUrl: "downloads/SnapPress-Studio-v1.0.0.zip",
-    repoUrl: "https://youthmy11-ai.github.io/#products",
+    launchUrl: "snappress.html",
+    repoUrl: "https://youthmy11-ai.github.io/snappress.html",
     deliveryHint:
-      "Download SnapPress Studio ZIP and unlock 500-image multi-preset exports + badge overlays offline.",
+      "Unlocks SnapPress Web Pro + 500-image Desktop SnapPress Studio Pro immediately.",
+  },
+  DC: {
+    sku: "DC",
+    name: "DocuClean & Client Report Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Markdown-to-A4 PDF client report builder with secret redaction, 200-doc batch export & 100% white-label agency branding.",
+    launchUrl: "docuclean.html",
+    repoUrl: "https://youthmy11-ai.github.io/docuclean.html",
+    deliveryHint:
+      "Unlocks 100% white-label agency headers in DocuClean Web + 200-doc Desktop Studio Pro.",
   },
   BUNDLE: {
     sku: "BUNDLE",
@@ -121,9 +133,9 @@ export const PRODUCTS = Object.freeze({
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|SP|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 

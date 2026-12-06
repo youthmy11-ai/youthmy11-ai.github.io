@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocuClean Studio — Markdown to A4 PDF Client Report &amp; White-Label Deliverable Builder</title>
+  <meta name="description" content="Convert raw AI & engineering Markdown into executive A4 PDF-ready client reports with auto Table of Contents, GFM tables, secret redaction, and Pro white-label branding.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/docuclean.html">
+  <meta property="og:title" content="DocuClean Studio — Markdown to A4 PDF Client Report Builder">
+  <meta property="og:description" content="Turn raw Markdown audits & SOWs into print-ready A4 client reports with secret redaction in 1 click.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/docuclean.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DocuClean & Client Report Studio",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/docuclean.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>DocuClean</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="sowbuilder.html">ScopeGuard SOW</a>
+        <a href="cryptobill.html">CryptoBill Invoice</a>
+        <a href="downloads/DocuClean-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #14 · MARKDOWN TO A4 PDF · SECRET SHIELD</span>
+          <h1>DocuClean Client Report Studio</h1>
+          <p>Paste raw ChatGPT, Claude, or Cursor Markdown audits to auto-redact leaked API keys and export crisp, client-ready A4 PDFs or standalone HTML portals.</p>
+        </div>
+        <a href="downloads/DocuClean-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">200-Doc Desktop App (Free ZIP) ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:20px;align-items:start;">
+        <div class="cb-panel">
+          <h3>1. Markdown Source &amp; Client Metadata</h3>
+          <div class="cb-grid-2" style="margin-top:10px;">
+            <input id="dcTitle" class="fs-input" value="Security &amp; Architecture Audit">
+            <input id="dcClient" class="fs-input" value="Northstar Labs">
+          </div>
+          <textarea id="dcMd" class="fs-input" rows="11" style="margin-top:10px;font-family:monospace;">## 1. Executive Summary
+
+All production endpoints passed zero-regression verification.
+
+| Component | Result | Notes |
+| --- | --- | --- |
+| Auth &amp; RBAC | **PASS** | Strict tenant boundary |
+| Secret Hygiene | **PASS** | Zero hardcoded keys |
+
+## 2. Recommended Next Sprint
+> Upgrade webhook retry worker to idempotent SHA-256 keys.</textarea>
+          <div id="dcStatus" class="inv-muted" style="margin-top:8px;"></div>
+          <div class="fs-card-actions" style="margin-top:12px;">
+            <button type="button" id="dcPrintBtn" class="fs-btn fs-btn-primary">Print / Save A4 PDF</button>
+            <a href="cryptobill.html" class="fs-btn fs-btn-secondary">Bill Client in CryptoBill →</a>
+            <a href="index.html#pricing" class="fs-btn fs-btn-secondary">White-Label Pro ($15)</a>
+          </div>
+        </div>
+
+        <div class="cb-panel" style="background:#ffffff;color:#0f172a;">
+          <div id="dcPreview"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { renderClientReportBody } from "./assets/docuclean.js";
+
+    const titleEl = document.getElementById("dcTitle");
+    const clientEl = document.getElementById("dcClient");
+    const mdEl = document.getElementById("dcMd");
+    const previewEl = document.getElementById("dcPreview");
+    const statusEl = document.getElementById("dcStatus");
+
+    function sync() {
+      const res = renderClientReportBody(mdEl.value);
+      previewEl.innerHTML = `
+        <div style="border-bottom:3px solid #0284c7;padding-bottom:10px;margin-bottom:14px;">
+          <div style="font-size:11px;font-weight:700;color:#0284c7;text-transform:uppercase;">${res.footerText}</div>
+          <h2 style="margin:4px 0;color:#0f172a;">${titleEl.value}</h2>
+          <div style="font-size:13px;color:#475569;">Prepared for: <strong>${clientEl.value}</strong></div>
+        </div>
+        <div>${res.bodyHtml}</div>
+      `;
+      statusEl.textContent = `Sections indexed: ${res.toc.length} | Redacted secrets: ${res.secretFindings.join(", ") || "None"}`;
+    }
+
+    [titleEl, clientEl, mdEl].forEach((el) => el.addEventListener("input", sync));
+    document.getElementById("dcPrintBtn").addEventListener("click", () => window.print());
+    sync();
+  </script>
+</body>
+</html>

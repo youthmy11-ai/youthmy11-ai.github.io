@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnapPress Studio — Browser EXIF Privacy Stripper &amp; Whop/Gumroad/Payhip Cover Resizer</title>
+  <meta name="description" content="100% client-side EXIF GPS metadata stripper, WebP/PNG compressor, and pixel-exact cover framing studio for Whop (1280x769), Gumroad, Payhip (1280x800), YouTube, and Play Store.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/snappress.html">
+  <meta property="og:title" content="SnapPress Studio — Browser EXIF Stripper & Marketplace Cover Resizer">
+  <meta property="og:description" content="Strip private EXIF metadata locally and frame crisp 1280x769 / 1280x800 product covers in browser.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/snappress.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SnapPress & Storefront Asset Studio",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/snappress.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>SnapPress</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="whop-gumroad-payhip-product-cover-size-exif-stripper-guide.html">Cover Size Guide</a>
+        <a href="downloads/SnapPress-Studio-v1.0.0.zip">Desktop App ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #13 · HTML5 CANVAS · ZERO SERVER UPLOAD</span>
+          <h1>SnapPress Cover &amp; EXIF Privacy Studio</h1>
+          <p>Drop any screenshot or product photo to strip private camera/GPS EXIF segments in browser memory and export crisp <code>1280&times;769</code> (Whop/Gumroad), <code>1280&times;800</code> (Payhip/itch.io), YouTube, or Play Store covers.</p>
+        </div>
+        <a href="downloads/SnapPress-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">500-Image Desktop App (Free ZIP) ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:20px;align-items:start;">
+        <div class="cb-panel">
+          <h3>1. Upload Image &amp; Choose Marketplace Frame</h3>
+          <label class="fs-field" style="margin-top:10px;">
+            <span class="fs-field-label">Select Screenshot / Photo (Processed 100% Locally)</span>
+            <input type="file" id="spFile" accept="image/*" class="fs-input">
+          </label>
+          <div class="cb-grid-2" style="margin-top:12px;">
+            <label class="fs-field">
+              <span class="fs-field-label">Marketplace Preset</span>
+              <select id="spPreset" class="fs-select"></select>
+            </label>
+            <label class="fs-field">
+              <span class="fs-field-label">Framing Mode</span>
+              <select id="spFit" class="fs-select">
+                <option value="blur_pad" selected>Blurred-Glass Pad (No Crop)</option>
+                <option value="center_crop">Smart Center Crop</option>
+              </select>
+            </label>
+          </div>
+          <div class="cb-grid-2" style="margin-top:12px;">
+            <label class="fs-field">
+              <span class="fs-field-label">Export Format</span>
+              <select id="spFormat" class="fs-select">
+                <option value="image/webp" selected>WebP (Smallest)</option>
+                <option value="image/png">PNG (Lossless)</option>
+                <option value="image/jpeg">JPEG</option>
+              </select>
+            </label>
+            <label class="fs-field">
+              <span class="fs-field-label">Corner Badge (Optional)</span>
+              <input type="text" id="spBadge" class="fs-input" placeholder="e.g. $15 LIFETIME">
+            </label>
+          </div>
+          <div id="spExifReport" class="inv-muted" style="margin-top:12px;">Loaded built-in sample canvas. Drop your own screenshot above!</div>
+          <div class="fs-card-actions" style="margin-top:14px;">
+            <button type="button" id="spDownloadBtn" class="fs-btn fs-btn-primary">Download Clean Cover ↓</button>
+            <a href="index.html#pricing" class="fs-btn fs-btn-secondary">Unlock 6-Preset Batch Pro ($15) →</a>
+          </div>
+        </div>
+
+        <div class="cb-panel">
+          <h3>2. Live Pixel-Exact Preview (100% EXIF-Free)</h3>
+          <canvas id="spCanvas" width="1280" height="769" style="width:100%;height:auto;border-radius:12px;border:1px solid #334155;background:#0b1222;"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import {
+      SNAPPRESS_PRESETS,
+      computeCoverLayout,
+      scanImageMetadataSegments,
+    } from "./assets/snappress.js";
+
+    const presetSel = document.getElementById("spPreset");
+    const fitSel = document.getElementById("spFit");
+    const fmtSel = document.getElementById("spFormat");
+    const badgeInput = document.getElementById("spBadge");
+    const fileInput = document.getElementById("spFile");
+    const reportEl = document.getElementById("spExifReport");
+    const canvas = document.getElementById("spCanvas");
+    const ctx = canvas.getContext("2d");
+
+    Object.entries(SNAPPRESS_PRESETS).forEach(([k, v]) => {
+      const opt = document.createElement("option");
+      opt.value = k;
+      opt.textContent = v.label;
+      presetSel.appendChild(opt);
+    });
+
+    let activeSource = null;
+
+    function createDemoSource() {
+      const off = document.createElement("canvas");
+      off.width = 960;
+      off.height = 640;
+      const c = off.getContext("2d");
+      c.fillStyle = "#1e293b";
+      c.fillRect(0, 0, 960, 640);
+      c.fillStyle = "#38bdf8";
+      c.font = "bold 46px system-ui, sans-serif";
+      c.fillText("Your App Screenshot", 80, 260);
+      c.fillStyle = "#94a3b8";
+      c.font = "26px system-ui, sans-serif";
+      c.fillText("Auto-framed to 1280×769 with zero EXIF leaks", 80, 320);
+      return off;
+    }
+
+    function renderCanvas() {
+      const src = activeSource || createDemoSource();
+      const sw = src.naturalWidth || src.width;
+      const sh = src.naturalHeight || src.height;
+      const layout = computeCoverLayout(sw, sh, presetSel.value, fitSel.value);
+      canvas.width = layout.canvasWidth;
+      canvas.height = layout.canvasHeight;
+
+      if (layout.mode === "blur_pad") {
+        ctx.save();
+        ctx.filter = "blur(22px) brightness(0.55)";
+        ctx.drawImage(src, -24, -24, layout.canvasWidth + 48, layout.canvasHeight + 48);
+        ctx.restore();
+        ctx.drawImage(src, 0, 0, sw, sh, layout.dx, layout.dy, layout.dw, layout.dh);
+      } else {
+        ctx.drawImage(src, layout.sx, layout.sy, layout.sw, layout.sh, 0, 0, layout.dw, layout.dh);
+      }
+
+      const bText = badgeInput.value.trim();
+      if (bText) {
+        ctx.font = "bold 24px system-ui, sans-serif";
+        const tw = ctx.measureText(bText).width + 32;
+        const x = layout.canvasWidth - tw - 24;
+        ctx.fillStyle = "#10b981";
+        ctx.fillRect(x, 24, tw, 44);
+        ctx.fillStyle = "#082f49";
+        ctx.fillText(bText, x + 16, 54);
+      }
+    }
+
+    fileInput.addEventListener("change", async () => {
+      const f = fileInput.files?.[0];
+      if (!f) return;
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      const meta = scanImageMetadataSegments(bytes);
+      reportEl.textContent = `Scanned ${f.name} (${(f.size / 1024).toFixed(1)} KB): stripped ${meta.metadataSegments} metadata segment(s) [${meta.labels.join(", ") || "clean"}].`;
+      const img = new Image();
+      img.onload = () => {
+        activeSource = img;
+        renderCanvas();
+      };
+      img.src = URL.createObjectURL(f);
+    });
+
+    [presetSel, fitSel, fmtSel, badgeInput].forEach((el) => el.addEventListener("input", renderCanvas));
+    document.getElementById("spDownloadBtn").addEventListener("click", () => {
+      const mime = fmtSel.value;
+      const ext = mime === "image/png" ? "png" : mime === "image/jpeg" ? "jpg" : "webp";
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `snappress-${presetSel.value}.${ext}`;
+        a.click();
+      }, mime, 0.88);
+    });
+
+    renderCanvas();
+  </script>
+</body>
+</html>
