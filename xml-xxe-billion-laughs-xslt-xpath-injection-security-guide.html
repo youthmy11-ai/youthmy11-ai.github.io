@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XML External Entity (XXE), Billion-Laughs DoS, XSLT RCE &amp; XPath-Injection Guide (2026) — XxeGuard</title>
+  <meta name="description" content="Harden Python lxml / ElementTree, Java DocumentBuilderFactory &amp; PHP XML/SOAP/DOCX parsers against XXE /etc/passwd &amp; IMDS leaks, Billion-Laughs OOM, XSLT RCE &amp; XPath injection.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/xml-xxe-billion-laughs-xslt-xpath-injection-security-guide.html">
+  <meta property="og:title" content="XML External Entity (XXE), Billion-Laughs, XSLT RCE & XPath Security Guide">
+  <meta property="og:description" content="Audit XML, SOAP, DOCX & XPath parsers 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/xml-xxe-billion-laughs-xslt-xpath-injection-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "XxeGuard & XML External Entity, XSLT RCE, XPath & Billion-Laughs Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/xml-xxe-billion-laughs-xslt-xpath-injection-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Eliminating XML External Entity (XXE) Leaks, Billion-Laughs Entity OOM, XSLT File Writes & XPath Injection",
+        "url": "https://youthmy11-ai.github.io/xml-xxe-billion-laughs-xslt-xpath-injection-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is Python's built-in xml.etree.ElementTree still dangerous even though it ignores external file entities?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Python's stdlib Expat wrapper expands internal DTD general entities without an expansion cap by default on older/misconfigured builds, allowing a 1 KB Billion-Laughs payload (<!ENTITY lol9 ...>) to expand into gigabytes of RAM unless defusedxml with forbid_dtd=True is used."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>XxeGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="xxeguard.html">Open XxeGuard Web →</a>
+        <a href="downloads/XxeGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #74 · XXE · DEFUSEDXML · XSLT SANDBOX · XPATH VARIABLES</span>
+      <h1 style="margin-top:10px;">Hardening Enterprise XML, SOAP, e-Invoice &amp; DOCX Parsers Against XXE, Billion-Laughs &amp; XPath Injection</h1>
+      <p class="fs-lead">Disable DTDs (`forbid_dtd=True` / `disallow-doctype-decl`), set `resolve_entities=False, no_network=True` in `lxml`, ban untrusted `XSLT` stylesheets, and bind `$var` parameters in `.xpath()`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 XML Security Guardrails Enforced by XxeGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Zero External Entities &amp; Network DTDs</strong>: Blocks `file:///etc/passwd` reads and `http://169.254.169.254` Cloud IMDS SSRF.</li>
+          <li><strong>`defusedxml` Billion-Laughs Protection</strong>: Rejects nested `<!ENTITY>` bombs before Expat allocates gigabytes of RAM.</li>
+          <li><strong>Locked-Down XSLT Processing</strong>: Prevents `exsl:document` arbitrary file writes and Java `XSLTC` bytecode execution.</li>
+          <li><strong>Parameterized `$variable` XPath Queries</strong>: Eliminates `' or '1'='1` XPath login and tenant-filter bypasses.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="xxeguard.html" class="fs-btn fs-btn-primary">Audit XML / SOAP Code in Browser →</a>
+          <a href="downloads/XxeGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

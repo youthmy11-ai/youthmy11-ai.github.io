@@ -470,6 +470,14 @@ import {
   auditRateLimitCodeBrowser,
   isRateLimitGuardPro,
 } from "../assets/ratelimitguard.js";
+import {
+  auditDeserializeCodeBrowser,
+  isDeserializeGuardPro,
+} from "../assets/deserializeguard.js";
+import {
+  auditXxeCodeBrowser,
+  isXxeGuardPro,
+} from "../assets/xxeguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1583,6 +1591,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "mongodb-mongoose-nosql-operator-injection-where-collscan-guide.html", url: "https://youthmy11-ai.github.io/mongodb-mongoose-nosql-operator-injection-where-collscan-guide.html", category: "SecurityApplication" },
     { file: "ratelimitguard.html", url: "https://youthmy11-ai.github.io/ratelimitguard.html", category: "SecurityApplication" },
     { file: "api-rate-limit-token-bucket-xff-spoof-otp-lockout-security-guide.html", url: "https://youthmy11-ai.github.io/api-rate-limit-token-bucket-xff-spoof-otp-lockout-security-guide.html", category: "SecurityApplication" },
+    { file: "deserializeguard.html", url: "https://youthmy11-ai.github.io/deserializeguard.html", category: "SecurityApplication" },
+    { file: "python-pickle-yaml-prototype-pollution-deserialization-rce-guide.html", url: "https://youthmy11-ai.github.io/python-pickle-yaml-prototype-pollution-deserialization-rce-guide.html", category: "SecurityApplication" },
+    { file: "xxeguard.html", url: "https://youthmy11-ai.github.io/xxeguard.html", category: "SecurityApplication" },
+    { file: "xml-xxe-billion-laughs-xslt-xpath-injection-security-guide.html", url: "https://youthmy11-ai.github.io/xml-xxe-billion-laughs-xslt-xpath-injection-security-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -4041,6 +4053,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "cookie-samesite-server-actions-allowedorigins-host-prefix-csrf-guide.html",
     "mongodb-mongoose-nosql-operator-injection-where-collscan-guide.html",
     "api-rate-limit-token-bucket-xff-spoof-otp-lockout-security-guide.html",
+    "python-pickle-yaml-prototype-pollution-deserialization-rce-guide.html",
+    "xml-xxe-billion-laughs-xslt-xpath-injection-security-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4049,7 +4063,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 72, "index.html #technical-guides must display exactly 72 guide cards");
+  assert.equal(railCards.length, 74, "index.html #technical-guides must display exactly 74 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5356,9 +5370,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 68);
-  assert.equal(roi.standaloneUsd, 1024);
-  assert.equal(roi.instantBundleSavingsUsd, 989);
+  assert.equal(roi.suites, 70);
+  assert.equal(roi.standaloneUsd, 1054);
+  assert.equal(roi.instantBundleSavingsUsd, 1019);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -5947,4 +5961,42 @@ test("RateLimitGuard Landmark Web App #75 (Landmark 130th Node Test & $1,024 Bun
   assert.equal(validateLicenseKeyFormat(rtKey), true);
   assert.equal(isRateLimitGuardPro(rtKey), true);
   assert.equal(isRateLimitGuardPro(""), false);
+});
+
+test("DeserializeGuard Web App #76 blocks Python pickle.loads / torch.load RCE, yaml.load missing SafeLoader & JS __proto__ pollution, and validates DS Pro keys", () => {
+  const bad = auditDeserializeCodeBrowser(
+    'const c = yaml.load(raw);\nconst m = pickle.loads(buf);\nconst t = torch.load("m.pt");\nconst o = new ObjectInputStream(s);\nfunction merge(a, b) { for (const k in b) { a[k] = b[k]; } }'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "DS_UNSAFE_PYTHON_PICKLE_OR_TORCH_LOAD_RCE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DS_UNSAFE_YAML_LOAD_WITHOUT_SAFELOADER"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DS_JS_PROTOTYPE_POLLUTION_UNSAFE_DEEP_MERGE"));
+
+  const good = auditDeserializeCodeBrowser(bad.hardenedDeserialize);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const dsKey = generateLicenseKey("DS", "deserializeguard-order-1");
+  assert.equal(validateLicenseKeyFormat(dsKey), true);
+  assert.equal(isDeserializeGuardPro(dsKey), true);
+  assert.equal(isDeserializeGuardPro(""), false);
+});
+
+test("XxeGuard Web App #77 (Landmark 70th Commercial Pro Suite & Save $1,019 Bundle) blocks XML XXE, Billion-Laughs OOM, XSLT RCE & XPath injection, and validates XX Pro keys", () => {
+  const bad = auditXxeCodeBrowser(
+    'import xml.etree.ElementTree as ET\np = etree.XMLParser(resolve_entities=True)\nd = etree.fromstring(x, p)\nt = etree.XSLT(d)\nd.xpath(f"//Account[email=\'{req_email}\']")'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "XX_EXTERNAL_ENTITY_RESOLUTION_OR_LIBXML_NOENT"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "XX_XSLT_ARBITRARY_FILE_OR_CODE_EXECUTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "XX_XPATH_STRING_INTERPOLATION_INJECTION"));
+
+  const good = auditXxeCodeBrowser(bad.hardenedXxe);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const xxKey = generateLicenseKey("XX", "xxeguard-order-1");
+  assert.equal(validateLicenseKeyFormat(xxKey), true);
+  assert.equal(isXxeGuardPro(xxKey), true);
+  assert.equal(isXxeGuardPro(""), false);
 });
