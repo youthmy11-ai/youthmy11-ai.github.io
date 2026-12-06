@@ -705,25 +705,49 @@ export const PRODUCTS = Object.freeze({
     deliveryHint:
       "Unlocks 100-chart GitOps repository scanning & sha256 AppProject blueprints immediately.",
   },
+  SM: {
+    sku: "SM",
+    name: "SamlGuard & Enterprise SAML 2.0 SSO Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline Okta/Entra/Google SAML 2.0 SP auditor blocking XML Signature Wrapping (XSW), XXE, NameID comment truncation & replay.",
+    launchUrl: "samlguard.html",
+    repoUrl: "https://youthmy11-ai.github.io/samlguard.html",
+    deliveryHint:
+      "Unlocks 50-tenant SAML SSO repository scanning & dual-signed SP blueprints immediately.",
+  },
+  PB: {
+    sku: "PB",
+    name: "PoolGuard & PgBouncer / Prisma Pool Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline PgBouncer/Supavisor/Prisma pool auditor blocking max_connections exhaustion, 42P05 prepared-statement crashes & idle-tx locks.",
+    launchUrl: "poolguard.html",
+    repoUrl: "https://youthmy11-ai.github.io/poolguard.html",
+    deliveryHint:
+      "Unlocks 50-service database pool fleet scanning & tuned transaction-mode pgbouncer.ini exports immediately.",
+  },
   BUNDLE: {
     sku: "BUNDLE",
     name: "All-Access Creator & Freelancer Bundle",
     priceUsd: 35,
-    compareAtUsd: 844,
-    savingsUsd: 809,
+    compareAtUsd: 874,
+    savingsUsd: 839,
     billing: "Lifetime All-Access",
     tagline:
-      "Unlocks ALL 56 Pro Licenses + 63 Web Apps ($844 combined value): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard, RegexBench, EnvSync, PiiMask, MockApi, GitAudit, KubeGuard, GraphqlGuard, TerraGuard, CertWatch, GhActionsGuard, CostGuard, SloGuard, A11yGuard, CurlTest, RedisGuard, PgMigrate, NginxGuard, OAuthGuard, KafkaPulse, SshGuard, TypeForge, OtelGuard, McpGuard, CacheGuard, RagGuard, BillingGuard, ParquetGuard, CorsGuard, PasskeyGuard, GrpcGuard, SsrfGuard, QueueGuard, KmsGuard, HelmGuard & CryptoBill Pro.",
+      "Unlocks ALL 58 Pro Licenses + 65 Web Apps ($874 combined value): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard, RegexBench, EnvSync, PiiMask, MockApi, GitAudit, KubeGuard, GraphqlGuard, TerraGuard, CertWatch, GhActionsGuard, CostGuard, SloGuard, A11yGuard, CurlTest, RedisGuard, PgMigrate, NginxGuard, OAuthGuard, KafkaPulse, SshGuard, TypeForge, OtelGuard, McpGuard, CacheGuard, RagGuard, BillingGuard, ParquetGuard, CorsGuard, PasskeyGuard, GrpcGuard, SsrfGuard, QueueGuard, KmsGuard, HelmGuard, SamlGuard, PoolGuard & CryptoBill Pro.",
     launchUrl: "desktop-studios.html",
     repoUrl: "https://github.com/youthmy11-ai",
     deliveryHint:
-      "Instantly unlocks every ForgeSuite Web Pro app AND all 55 Desktop/MV3 Pro Suites ($844 combined value)!",
+      "Instantly unlocks every ForgeSuite Web Pro app AND all 57 Desktop/MV3 Pro Suites ($874 combined value)!",
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "LS", "LA", "SE", "HG", "CG", "LP", "JA", "DG", "RB", "ES", "PM", "MA", "GA", "KG", "GG", "TG", "CW", "GH", "CF", "SL", "AY", "CT", "RG", "PG", "NG", "OA", "KP", "SH", "TF", "OT", "MG", "CH", "RV", "BG", "PQ", "CR", "PK", "GP", "SF", "QG", "KM", "HM", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "LS", "LA", "SE", "HG", "CG", "LP", "JA", "DG", "RB", "ES", "PM", "MA", "GA", "KG", "GG", "TG", "CW", "GH", "CF", "SL", "AY", "CT", "RG", "PG", "NG", "OA", "KP", "SH", "TF", "OT", "MG", "CH", "RV", "BG", "PQ", "CR", "PK", "GP", "SF", "QG", "KM", "HM", "SM", "PB", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|LS|LA|SE|HG|CG|LP|JA|DG|RB|ES|PM|MA|GA|KG|GG|TG|CW|GH|CF|SL|AY|CT|RG|PG|NG|OA|KP|SH|TF|OT|MG|CH|RV|BG|PQ|CR|PK|GP|SF|QG|KM|HM|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|LS|LA|SE|HG|CG|LP|JA|DG|RB|ES|PM|MA|GA|KG|GG|TG|CW|GH|CF|SL|AY|CT|RG|PG|NG|OA|KP|SH|TF|OT|MG|CH|RV|BG|PQ|CR|PK|GP|SF|QG|KM|HM|SM|PB|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 

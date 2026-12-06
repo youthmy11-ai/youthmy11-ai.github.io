@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise SAML 2.0 XML Signature Wrapping (XSW), XXE &amp; SSO Security Guide (2026) — SamlGuard</title>
+  <meta name="description" content="Harden Okta, Microsoft Entra ID &amp; Google Workspace SAML 2.0 Service Providers against XML Signature Wrapping (XSW), XXE entity expansion, NameID comment truncation &amp; assertion replay.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/saml-2-0-xml-signature-wrapping-xxe-sso-security-guide.html">
+  <meta property="og:title" content="Enterprise SAML 2.0 XSW, XXE & SSO Security Guide">
+  <meta property="og:description" content="Audit B2B SAML 2.0 Service Provider configs & XML assertions 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/saml-2-0-xml-signature-wrapping-xxe-sso-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SamlGuard & Enterprise SAML 2.0 SSO Security Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/saml-2-0-xml-signature-wrapping-xxe-sso-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Hardening Enterprise SAML 2.0 SSO: Dual Response+Assertion Signatures, XXE Rejection & InResponseTo Replay Caches",
+        "url": "https://youthmy11-ai.github.io/saml-2-0-xml-signature-wrapping-xxe-sso-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is signing only the outer SAML Response without wantAssertionsSigned: true vulnerable to XML Signature Wrapping?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When wantAssertionsSigned is false, an attacker can inject an unsigned Assertion sibling before the legitimately signed Assertion inside the Response envelope, causing naive XPath lookups to authenticate the forged NameID."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>SamlGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="samlguard.html">Open SamlGuard Web →</a>
+        <a href="downloads/SamlGuard-Studio-v1.0.0.zip">Desktop 50-Tenant ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">ENTERPRISE B2B SSO PLAYBOOK · OKTA · MICROSOFT ENTRA ID · GOOGLE WORKSPACE</span>
+      <h1 style="margin-top:10px;">Eliminating SAML 2.0 XML Signature Wrapping &amp; XXE Bypasses Offline</h1>
+      <p class="fs-lead">Verify dual signature enforcement, strict DTD rejection, canonical NameID extraction, and Audience + InResponseTo bindings before onboarding enterprise customers.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Enterprise SSO Defenses Enforced by SamlGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>`wantAssertionsSigned` + `wantAuthnResponseSigned`</strong>: Neutralizes `XSW1–XSW8` assertion injection attacks.</li>
+          <li><strong>Zero `<!DOCTYPE` / `<!ENTITY` Tolerance</strong>: Blocks `/etc/passwd` XXE &amp; Billion-Laughs XML bombs at the ACS boundary.</li>
+          <li><strong>Canonical `NameID` Comment Stripping</strong>: Prevents `ceo@acme.io<!-- -->.evil.com` truncation spoofing.</li>
+          <li><strong>Pinned `Audience` + Redis `InResponseTo` Cache</strong>: Stops cross-SP forwarding and SAML response replay.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="samlguard.html" class="fs-btn fs-btn-primary">Audit SAML Config in Browser →</a>
+          <a href="downloads/SamlGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 50-Tenant Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

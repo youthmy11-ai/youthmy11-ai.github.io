@@ -422,6 +422,14 @@ import {
   auditHelmGitopsBrowser,
   isHelmGuardPro,
 } from "../assets/helmguard.js";
+import {
+  auditSamlConfigBrowser,
+  isSamlGuardPro,
+} from "../assets/samlguard.js";
+import {
+  auditPoolConfigBrowser,
+  isPoolGuardPro,
+} from "../assets/poolguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -3971,7 +3979,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 60, "index.html #technical-guides must display exactly 60 guide cards");
+  assert.equal(railCards.length, 62, "index.html #technical-guides must display exactly 62 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5278,9 +5286,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 56);
-  assert.equal(roi.standaloneUsd, 844);
-  assert.equal(roi.instantBundleSavingsUsd, 809);
+  assert.equal(roi.suites, 58);
+  assert.equal(roi.standaloneUsd, 874);
+  assert.equal(roi.instantBundleSavingsUsd, 839);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -5640,4 +5648,42 @@ test("HelmGuard Web App #63 (Landmark 60th SEO Guide) blocks unquoted .Values YA
   assert.equal(validateLicenseKeyFormat(hmKey), true);
   assert.equal(isHelmGuardPro(hmKey), true);
   assert.equal(isHelmGuardPro(""), false);
+});
+
+test("SamlGuard Web App #64 blocks XML Signature Wrapping (wantAssertionsSigned:false), XXE & NameID comment truncation, and validates SM Pro keys", () => {
+  const bad = auditSamlConfigBrowser(
+    'export const sp = { wantAssertionsSigned: false, audience: false, validateInResponseTo: "never", signatureAlgorithm: "sha1" };\n/* <!DOCTYPE x [ <!ENTITY e SYSTEM "file:///etc/passwd"> ]>\n<saml:NameID>ceo@acme.io<!-- -->.evil.com</saml:NameID> */'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "SM_UNSIGNED_ASSERTION_XSW_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SM_XML_DOCTYPE_XXE_ENTITY_EXPANSION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SM_NAMEID_XML_COMMENT_TRUNCATION_SPOOF"));
+
+  const good = auditSamlConfigBrowser(bad.hardenedSaml);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const smKey = generateLicenseKey("SM", "samlguard-order-1");
+  assert.equal(validateLicenseKeyFormat(smKey), true);
+  assert.equal(isSamlGuardPro(smKey), true);
+  assert.equal(isSamlGuardPro(""), false);
+});
+
+test("PoolGuard Web App #65 (Landmark 120th Node Test) catches max_connections exhaustion, missing pgbouncer=true 42P05 crashes & session mode, and validates PB Pro keys", () => {
+  const bad = auditPoolConfigBrowser(
+    'app_replicas = 40\nconnection_limit = 10\nmax_connections = 100\npool_mode = session\nidle_in_transaction_session_timeout = 0\nDATABASE_URL="postgresql://app:pass@pgbouncer:6432/prod"'
+  );
+  assert.equal(bad.grade, "F");
+  assert.equal(bad.peakClientConnections, 400);
+  assert.ok(bad.findings.some((f) => f.ruleId === "PB_CONNECTION_POOL_EXHAUSTS_MAX_CONNECTIONS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "PB_MISSING_PGBOUNCER_PREPARED_STATEMENT_FLAG"));
+
+  const good = auditPoolConfigBrowser(bad.hardenedPool);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const pbKey = generateLicenseKey("PB", "poolguard-order-1");
+  assert.equal(validateLicenseKeyFormat(pbKey), true);
+  assert.equal(isPoolGuardPro(pbKey), true);
+  assert.equal(isPoolGuardPro(""), false);
 });

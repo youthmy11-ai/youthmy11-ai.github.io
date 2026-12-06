@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PgBouncer, Prisma &amp; Serverless Postgres Connection-Pool Exhaustion Guide (2026) — PoolGuard</title>
+  <meta name="description" content="Eliminate PostgreSQL max_connections exhaustion, Prisma 42P05 prepared-statement errors, session-mode bottlenecks &amp; idle-in-transaction autovacuum freezes across RDS, Supabase &amp; Neon.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/pgbouncer-prisma-serverless-connection-pool-exhaustion-guide.html">
+  <meta property="og:title" content="PgBouncer, Prisma & Serverless Postgres Connection-Pool Guide">
+  <meta property="og:description" content="Audit Postgres connection pool math & Prisma URLs 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/pgbouncer-prisma-serverless-connection-pool-exhaustion-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PoolGuard & PgBouncer / Prisma Connection-Pool Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/pgbouncer-prisma-serverless-connection-pool-exhaustion-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Sizing PgBouncer Transaction Pools for Serverless Next.js, Prisma & RDS PostgreSQL Without 42P05 Crashes",
+        "url": "https://youthmy11-ai.github.io/pgbouncer-prisma-serverless-connection-pool-exhaustion-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does Prisma throw error 42P05 prepared statement s0 already exists behind PgBouncer or Supabase?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In transaction pool mode, PgBouncer reassigns backend PostgreSQL connections across clients after each transaction. Without ?pgbouncer=true in DATABASE_URL, Prisma reuses named prepared statements across shared backend sockets."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>PoolGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="poolguard.html">Open PoolGuard Web →</a>
+        <a href="downloads/PoolGuard-Studio-v1.0.0.zip">Desktop 50-Service ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">POSTGRESQL &amp; SERVERLESS SRE PLAYBOOK · PGBOUNCER · SUPAVISOR · PRISMA · RDS</span>
+      <h1 style="margin-top:10px;">Preventing PostgreSQL `max_connections` Outages &amp; `42P05` Crashes Offline</h1>
+      <p class="fs-lead">Verify replica × pool headroom, `transaction` multiplexing, `?pgbouncer=true` flags, and `idle_in_transaction` timeouts before traffic spikes.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Postgres Pool Controls Enforced by PoolGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>`replicas × connection_limit <= 85% max_connections`</strong>: Reserves safe headroom for migrations &amp; superuser admin access.</li>
+          <li><strong>`pool_mode = transaction` + `?pgbouncer=true`</strong>: Enables 10x socket multiplexing without `42P05` prepared-statement collisions.</li>
+          <li><strong>`idle_in_transaction_session_timeout = 15000`</strong>: Evicts hung transactions before they stall `autovacuum` or lock hot rows.</li>
+          <li><strong>`query_wait_timeout = 5`</strong>: Fast-fails overloaded queues instead of cascading 60-second API pileups.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="poolguard.html" class="fs-btn fs-btn-primary">Audit Pool Config in Browser →</a>
+          <a href="downloads/PoolGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 50-Service Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -296,6 +296,8 @@
         <a href="queueguard.html">QueueGuard</a>
         <a href="kmsguard.html">KmsGuard</a>
         <a href="helmguard.html">HelmGuard</a>
+        <a href="samlguard.html">SamlGuard</a>
+        <a href="poolguard.html">PoolGuard</a>
         <a href="desktop-studios.html">Desktop Hub</a>
         <a href="mcp.html">MCP Server</a>
       </nav>
@@ -2243,13 +2245,67 @@
               <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="HM">Buy Pro ($15)</button>
             </div>
           </article>
+
+          <!-- 69. SamlGuard & Enterprise SAML 2.0 SSO Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-accent">NEW B2B ENTERPRISE SAML 2.0 SSO · V1.0.0</span>
+                <span class="fs-badge fs-badge-muted">XSW · XXE · OKTA/ENTRA</span>
+              </div>
+              <h3>SamlGuard SSO Studio</h3>
+              <p class="fs-card-desc">
+                Audit Okta, Microsoft Entra ID &amp; Google Workspace SAML 2.0 SP configs offline to block XML Signature Wrapping (<code>XSW</code>), <code>XXE</code> &amp; <code>NameID</code> truncation.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-SP Lite · Pro 50-Tenant Repo ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Enforces dual Response + Assertion <code>SHA-256</code> signatures</li>
+                <li>Blocks <code>&lt;!DOCTYPE</code> XXE &amp; <code>NameID</code> comment spoofing</li>
+                <li>50-tenant SAML SSO repository scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="samlguard.html" class="fs-btn fs-btn-primary">Open SamlGuard Web →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="SM">Buy Pro ($15)</button>
+            </div>
+          </article>
+
+          <!-- 70. PoolGuard & PgBouncer / Prisma Pool Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-success">NEW PGBOUNCER + PRISMA + RDS SRE · V1.0.0</span>
+                <span class="fs-badge fs-badge-muted">MAX_CONN · 42P05 · TX</span>
+              </div>
+              <h3>PoolGuard Postgres Studio</h3>
+              <p class="fs-card-desc">
+                Audit PgBouncer, Supavisor, Prisma &amp; RDS PostgreSQL configs offline to eliminate <code>max_connections</code> exhaustion, <code>42P05</code> crashes &amp; hung <code>idle in transaction</code> locks.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Pool Lite · Pro 50-Service Fleet ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Validates <code>replicas &times; pool &lt;= 85% max_connections</code></li>
+                <li>Enforces <code>transaction</code> mode + <code>?pgbouncer=true</code></li>
+                <li>50-service database pool fleet scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="poolguard.html" class="fs-btn fs-btn-primary">Open PoolGuard Web →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="PB">Buy Pro ($15)</button>
+            </div>
+          </article>
         </div>
 
         <!-- TECHNICAL SECURITY, CREATOR MEDIA & STARTUP LAUNCH GUIDES -->
         <div class="cb-panel" id="technical-guides" style="margin-top:26px;">
           <div class="cb-panel-head">
             <div>
-              <span class="fs-badge fs-badge-accent">60 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
+              <span class="fs-badge fs-badge-accent">62 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
               <h3 style="margin-top:6px;">Creator Media, Security Forensics &amp; Startup Launch Playbooks</h3>
             </div>
             <a href="mcp.html" class="fs-btn fs-btn-sm fs-btn-secondary">Automate via MCP v1.6.0 →</a>
@@ -2474,9 +2530,9 @@
               <small class="inv-muted">Eliminate Implicit leaks, wildcard callbacks &amp; weak CSRF state.</small>
             </a>
             <a href="sarif-github-code-scanning-offline-devsecops-action-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
-              <span class="fs-badge fs-badge-warn">CI GUARD · 18-ENGINE SARIF 2.1.0</span>
-              <strong style="display:block;margin-top:8px;">18-Engine GitHub SARIF Code Scanning Guide →</strong>
-              <small class="inv-muted">Unify Actions, Terraform, Helm/ArgoCD, K8s, SQL, Redis, SSH, MCP, Stripe, Passkey, SSRF, Queues &amp; KMS.</small>
+              <span class="fs-badge fs-badge-warn">CI GUARD · 20-ENGINE SARIF 2.1.0</span>
+              <strong style="display:block;margin-top:8px;">20-Engine GitHub SARIF Code Scanning Guide →</strong>
+              <small class="inv-muted">Unify Actions, Terraform, Helm, K8s, SQL, PgBouncer, Redis, SSH, MCP, Stripe, SAML, Passkey, SSRF &amp; KMS.</small>
             </a>
             <a href="kafka-redpanda-rebalance-storm-partition-sizing-dlq-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
               <span class="fs-badge fs-badge-warn">KAFKAPULSE · REBALANCE + DLQ</span>
@@ -2557,6 +2613,16 @@
               <span class="fs-badge fs-badge-warn">HELMGUARD · HELM 3 + ARGOCD</span>
               <strong style="display:block;margin-top:8px;">Helm Template-Injection &amp; ArgoCD Prune Guide →</strong>
               <small class="inv-muted">Pipe <code>.Values</code> through <code>quote</code>, pin <code>sha256</code> &amp; scope <code>AppProject</code>.</small>
+            </a>
+            <a href="saml-2-0-xml-signature-wrapping-xxe-sso-security-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-accent">SAMLGUARD · SAML 2.0 + XSW/XXE</span>
+              <strong style="display:block;margin-top:8px;">Enterprise SAML 2.0 XSW &amp; XXE Guide →</strong>
+              <small class="inv-muted">Enforce signed assertions, reject DTDs &amp; block <code>NameID</code> spoofs.</small>
+            </a>
+            <a href="pgbouncer-prisma-serverless-connection-pool-exhaustion-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-success">POOLGUARD · PGBOUNCER + PRISMA</span>
+              <strong style="display:block;margin-top:8px;">PgBouncer &amp; Prisma Pool Exhaustion Guide →</strong>
+              <small class="inv-muted">Stop <code>max_connections</code> outages &amp; <code>42P05</code> statement crashes.</small>
             </a>
           </div>
         </div>
@@ -2829,20 +2895,20 @@
             <h2>Free / Community vs Pro Lifetime Editions</h2>
             <p>Start free with zero credit card required. Upgrade any tool once for permanent Pro capability.</p>
           </div>
-          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 56 Pro Suites for $35</button>
+          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 58 Pro Suites for $35</button>
         </div>
 
         <div class="cb-panel" id="bundleRoiCalculator" style="margin-bottom:20px;padding:16px 18px;">
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
             <div>
               <span class="fs-badge fs-badge-warn">INTERACTIVE STACK &amp; SAAS ROI CALCULATOR</span>
-              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 56 Pro Suites for $35 once:</strong>
+              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 58 Pro Suites for $35 once:</strong>
             </div>
-            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $809) →</button>
+            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $839) →</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;">
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> KMS, SSRF, Passkey, CORS, Billing &amp; MCP (22 Suites · $330)</label>
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> Helm/ArgoCD, Queue, Parquet, RAG &amp; K8s (16 Suites · $240)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> SAML, KMS, SSRF, Passkey, CORS &amp; Billing (23 Suites · $345)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> PgBouncer, Helm, Queue, Parquet &amp; K8s (17 Suites · $255)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="api_qa"> gRPC/Proto, TypeForge, Postgres DDL &amp; k6 (10 Suites · $150)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="creator_growth"> Shorts, Leads, WCAG, SEO &amp; Billing (8 Suites · $124)</label>
           </div>
@@ -3254,10 +3320,24 @@
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="HM">Checkout</button></td>
               </tr>
               <tr>
-                <td><strong>All-Access Bundle (56 Pro Suites)</strong></td>
-                <td>Access all 63 Free Web Apps &amp; 56 MIT Community ZIPs</td>
-                <td>All 56 Pro Licenses unlocked under one master lifetime key (Save $809)</td>
-                <td><strong>$35</strong> <span class="fs-price-compare">$844</span></td>
+                <td><strong>SamlGuard &amp; Enterprise SAML 2.0 SSO Studio (v1.0.0)</strong></td>
+                <td>Single SAML 2.0 SP config XSW, XXE &amp; NameID check</td>
+                <td>50-tenant SSO repo scanner &amp; dual-signed SP blueprint</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="SM">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>PoolGuard &amp; PgBouncer / Prisma Pool Studio (v1.0.0)</strong></td>
+                <td>Single PgBouncer / Prisma max_connections &amp; 42P05 check</td>
+                <td>50-service DB pool fleet scanner &amp; tuned pgbouncer.ini</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="PB">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>All-Access Bundle (58 Pro Suites)</strong></td>
+                <td>Access all 65 Free Web Apps &amp; 58 MIT Community ZIPs</td>
+                <td>All 58 Pro Licenses unlocked under one master lifetime key (Save $839)</td>
+                <td><strong>$35</strong> <span class="fs-price-compare">$874</span></td>
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Get Bundle</button></td>
               </tr>
             </tbody>
@@ -3358,7 +3438,9 @@
                     <option value="QG">QueueGuard Worker Reliability Studio Pro ($15)</option>
                     <option value="KM">KmsGuard Envelope-Encryption Studio Pro ($15)</option>
                     <option value="HM">HelmGuard ArgoCD GitOps Studio Pro ($15)</option>
-                    <option value="BUNDLE">All-Access Bundle ($35 · Save $809)</option>
+                    <option value="SM">SamlGuard Enterprise SAML 2.0 SSO Studio Pro ($15)</option>
+                    <option value="PB">PoolGuard PgBouncer / Prisma Pool Studio Pro ($15)</option>
+                    <option value="BUNDLE">All-Access Bundle ($35 · Save $839)</option>
                   </select>
                 </label>
                 <label class="fs-field">
@@ -3529,6 +3611,8 @@
         <a href="queueguard.html">QueueGuard</a>
         <a href="kmsguard.html">KmsGuard</a>
         <a href="helmguard.html">HelmGuard</a>
+        <a href="samlguard.html">SamlGuard</a>
+        <a href="poolguard.html">PoolGuard</a>
         <a href="desktop-studios.html">Desktop Hub</a>
         <a href="mcp.html">MCP Server</a>
         <a href="https://github.com/youthmy11-ai/autoshorts-studio" target="_blank" rel="noopener noreferrer">AutoShorts Studio</a>
