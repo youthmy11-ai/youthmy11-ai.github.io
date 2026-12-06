@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>Google Play 1080×1920 Store Screenshot &amp; Bezel Composer | Lucci Digital Studio</title>
+  <meta name="description" content="Free air-gapped Google Play Store 1080x1920 (16:9) screenshot generator: drop in a raw Android screenshot, add crisp headline/subcaption &amp; Pixel 9 frame, and export zero-watermark PNGs.">
+  <meta property="og:title" content="Google Play 1080×1920 Store Screenshot &amp; Bezel Composer">
+  <meta property="og:description" content="Create policy-compliant 1080x1920 Play Console store listing screenshots in RAM—zero upload, zero watermarks.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/google-play-screenshot-device-frame-composer.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1150px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .grid { display:grid; grid-template-columns:1fr 380px; gap:20px; margin:20px 0 34px; align-items:start; }
+    @media (max-width:920px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:11px; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    input, select { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-size:13.5px; }
+    canvas { width:100%; max-width:320px; aspect-ratio:9/16; border-radius:14px; border:1px solid var(--border); margin:0 auto; display:block; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Play Screenshot Composer</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/play-listing-studio.html">Listing Studio</a>
+        <a href="/android-studio/adaptive-icon-studio.html">108dp Icon Studio</a>
+        <a href="/android-studio/lucci-wave-100-centennial-550-hub.html">🏛️ Wave #100 (550 Apps)</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="box">
+        <h1 style="margin:0;font-size:26px">1080×1920 Google Play Store Screenshot Studio</h1>
+        <p style="margin:0;color:var(--muted);font-size:13.5px">Drop any raw Android phone capture (or use the built-in Vela 60fps mockup), customize your headline &amp; gradient theme, and export crisp <code>1080×1920</code> (9:16) PNGs with zero watermarks.</p>
+        <div>
+          <label for="shotFile">Optional Raw Screenshot (PNG/JPG/WebP — Processed 100% Locally)</label>
+          <input id="shotFile" type="file" accept="image/*">
+        </div>
+        <div>
+          <label for="headIn">Top Marketing Headline (&le; 36 chars)</label>
+          <input id="headIn" value="3 Tactile 60fps Arcade Games" maxlength="44">
+        </div>
+        <div>
+          <label for="subIn">Subtitle Pill / Privacy Badge</label>
+          <input id="subIn" value="8.8 MB Offline · Zero Ads · 16 KB Ready" maxlength="56">
+        </div>
+        <div>
+          <label for="themeSel">Backdrop Theme</label>
+          <select id="themeSel">
+            <option value="cosmic">Cosmic Indigo &amp; Emerald</option>
+            <option value="ocean">Midnight Teal &amp; Cyan</option>
+            <option value="ember">Obsidian &amp; Warm Amber</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+          <button class="btn btn-mint" id="dlPngBtn" type="button">⬇️ Download 1080×1920 PNG</button>
+          <a class="btn" href="/vela-playtest/">🎟️ Swap 14-Day Testing With Vela</a>
+        </div>
+      </section>
+
+      <aside class="box" style="align-items:center">
+        <strong style="color:var(--amber);font-size:13px">Live 1080×1920 Preview</strong>
+        <canvas id="shotCv" width="1080" height="1920"></canvas>
+      </aside>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · 550+ Live Signed 16 KB Apps</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const cv = document.getElementById('shotCv');
+    const ctx = cv.getContext('2d');
+    const headIn = document.getElementById('headIn');
+    const subIn = document.getElementById('subIn');
+    const themeSel = document.getElementById('themeSel');
+    let userImg = null;
+
+    const THEMES = {
+      cosmic: ['#1d124a', '#070616', '#3fe0b5'],
+      ocean:  ['#0b3948', '#05131d', '#38bdf8'],
+      ember:  ['#3b182e', '#0d0714', '#ffc861']
+    };
+
+    function render() {
+      const [c1, c2, acc] = THEMES[themeSel.value] || THEMES.cosmic;
+      const g = ctx.createLinearGradient(0, 0, 0, 1920);
+      g.addColorStop(0, c1); g.addColorStop(1, c2);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Pill badge
+      ctx.fillStyle = 'rgba(255,255,255,0.10)';
+      ctx.beginPath(); ctx.roundRect(140, 110, 800, 68, 34); ctx.fill();
+      ctx.fillStyle = acc;
+      ctx.font = '800 30px system-ui,Segoe UI,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(subIn.value || '', 540, 155);
+
+      // Headline
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 62px system-ui,Segoe UI,sans-serif';
+      ctx.fillText(headIn.value || '', 540, 275);
+
+      // Phone Bezel
+      const px = 130, py = 360, pw = 820, ph = 1460;
+      ctx.fillStyle = '#090818';
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 72); ctx.fill(); ctx.stroke();
+
+      // Inner screen
+      const sx = px + 28, sy = py + 36, sw = pw - 56, sh = ph - 72;
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 48); ctx.clip();
+      if (userImg) {
+        ctx.drawImage(userImg, sx, sy, sw, sh);
+      } else {
+        ctx.fillStyle = '#110e2b';
+        ctx.fillRect(sx, sy, sw, sh);
+        ctx.strokeStyle = acc;
+        ctx.lineWidth = 12;
+        ctx.beginPath(); ctx.arc(540, sy + sh * 0.44, 190, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#ffc861';
+        ctx.beginPath(); ctx.arc(540, sy + sh * 0.44 - 190, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 44px system-ui,sans-serif';
+        ctx.fillText('VELA MINI GAMES', 540, sy + sh * 0.76);
+        ctx.fillStyle = '#b3abd6';
+        ctx.font = '600 28px system-ui,sans-serif';
+        ctx.fillText('Rhythm Ring · Bloom Grid · Star Drift', 540, sy + sh * 0.82);
+      }
+      ctx.restore();
+
+      // Camera punch-hole
+      ctx.fillStyle = '#000';
+      ctx.beginPath(); ctx.arc(540, py + 72, 16, 0, Math.PI * 2); ctx.fill();
+    }
+
+    document.getElementById('shotFile').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => { userImg = img; render(); };
+      img.src = URL.createObjectURL(f);
+    });
+    [headIn, subIn, themeSel].forEach(el => el.addEventListener('input', render));
+    document.getElementById('dlPngBtn').addEventListener('click', () => {
+      cv.toBlob((blob) => {
+        if (!blob) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'play-store-screenshot-1080x1920.png';
+        a.click();
+      }, 'image/png');
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>
