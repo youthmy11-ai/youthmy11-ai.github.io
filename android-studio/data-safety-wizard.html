@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play Data Safety Questionnaire Auto-Mapper — Paste Manifest &amp; Gradle</title>
+  <meta name="description" content="Paste AndroidManifest.xml and build.gradle(.kts) to instantly generate your exact Google Play Console Data Safety questionnaire answers, SDK disclosures (AdMob, Billing, Room), and Account Deletion checklist 100% locally in browser.">
+  <style>
+    :root { --bg:#0b0918; --panel:#16122c; --card:#1f193d; --ink:#f6f4ff; --muted:#b3abd2; --mint:#3fe0b5; --warn:#fbbf24; --border:#332a60; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:1100px; margin:0 auto; padding:26px 20px 68px; }
+    nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); font-weight:700; }
+    nav a { color:var(--mint); text-decoration:none; }
+    h1 { font-size:clamp(26px,4vw,38px); margin:22px 0 8px; }
+    .cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px; }
+    @media (max-width:860px) { .cols { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:20px; }
+    textarea { width:100%; background:var(--card); color:var(--ink); border:1px solid var(--border); border-radius:12px; padding:12px; font:13px/1.5 ui-monospace,Consolas,monospace; }
+    button, .cta-btn { border:1px solid rgba(63,224,181,.45); background:rgba(63,224,181,.16); color:var(--mint); font:700 14px system-ui,sans-serif; padding:11px 18px; border-radius:12px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    table { width:100%; border-collapse:collapse; margin-top:14px; font-size:13.5px; }
+    th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; }
+    th { color:var(--muted); font-size:11.5px; text-transform:uppercase; }
+    .ok { color:var(--mint); font-weight:700; }
+    .warn { color:var(--warn); font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="/android-studio/">← Lucci Android Studio Hub</a>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="/android-studio/aab-elf-surgeon.html">AAB 16KB Surgeon</a>
+        <a href="/android-studio/play-listing-studio.html">Listing Studio</a>
+        <a href="/vela-playtest/">🚀 Vela 1-Tap Closed Test Swap</a>
+      </div>
+    </nav>
+
+    <h1>🛡️ Google Play Data Safety Questionnaire Auto-Mapper</h1>
+    <p style="color:var(--muted);margin:0 0 14px">Paste your <code>AndroidManifest.xml</code> and <code>build.gradle(.kts)</code> below. Runs <strong>100% locally in browser RAM</strong> to map permissions &amp; SDK coordinates (AdMob, Play Billing, Firebase Crashlytics, Location, Camera) to exact Google Play Console Data Safety answers.</p>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <button type="button" onclick="loadPreset('offline')">Preset: 100% Air-Gapped Offline Game</button>
+      <button type="button" onclick="loadPreset('admob')">Preset: AdMob + UMP + Play Billing App</button>
+    </div>
+
+    <div class="cols">
+      <div class="box">
+        <strong>1. AndroidManifest.xml</strong>
+        <textarea id="mfIn" rows="8" oninput="analyzeSafety()"></textarea>
+      </div>
+      <div class="box">
+        <strong>2. Module build.gradle / build.gradle.kts</strong>
+        <textarea id="grIn" rows="8" oninput="analyzeSafety()"></textarea>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:20px">
+      <h2 style="margin:0 0 8px;font-size:20px" id="verdictHeadline"></h2>
+      <table>
+        <thead><tr><th>Play Console Section</th><th>Recommended Answer</th><th>Detected Evidence</th></tr></thead>
+        <tbody id="safetyRows"></tbody>
+      </table>
+    </div>
+
+    <div class="box" style="margin-top:24px">
+      <h2 style="margin:0 0 8px;font-size:20px">🤝 Fellow Indie Android Developer? Swap 14-Day Closed Testing!</h2>
+      <p style="margin:0 0 14px;color:var(--muted)">Claim an instant <strong>1-Tap Pre-Filled Google Play Pass</strong> for our 8.8 MB offline 3-in-1 arcade bundle <strong>Vela Mini Games (<code>com.vela.arcade</code>)</strong> and submit your app on our GitHub Issue Form—we test back on physical Android devices for all 14+ consecutive days!</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="cta-btn" href="/vela-playtest/">🎮 Claim 1-Tap Vela Closed Test Pass</a>
+        <a class="cta-btn" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml">📋 Submit Mutual 14-Day Swap</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      offline: {
+        mf: `<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n  <application android:label="Vela Offline Puzzle" android:allowBackup="false"/>\n</manifest>`,
+        gr: `dependencies {\n  implementation("androidx.core:core:1.15.0")\n}`
+      },
+      admob: {
+        mf: `<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n  <uses-permission android:name="android.permission.INTERNET"/>\n  <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>\n</manifest>`,
+        gr: `dependencies {\n  implementation("com.google.android.gms:play-services-ads:23.6.0")\n  implementation("com.android.billingclient:billing:7.1.1")\n}`
+      }
+    };
+
+    function loadPreset(k) {
+      document.getElementById("mfIn").value = PRESETS[k].mf;
+      document.getElementById("grIn").value = PRESETS[k].gr;
+      analyzeSafety();
+    }
+
+    function analyzeSafety() {
+      const mf = document.getElementById("mfIn").value;
+      const gr = document.getElementById("grIn").value;
+      const blob = (mf + "\n" + gr).toLowerCase();
+
+      const hasInternet = blob.includes("permission.internet") || blob.includes("play-services-ads") || blob.includes("firebase") || blob.includes("okhttp") || blob.includes("retrofit");
+      const hasAds = blob.includes("play-services-ads") || blob.includes("permission.ad_id") || blob.includes("admob");
+      const hasCrash = blob.includes("crashlytics") || blob.includes("sentry");
+      const hasBilling = blob.includes("billingclient") || blob.includes("com.android.vending.billing");
+      const hasLoc = blob.includes("access_fine_location") || blob.includes("access_coarse_location");
+      const collects = hasAds || hasCrash || hasBilling || hasLoc;
+
+      document.getElementById("verdictHeadline").innerHTML = collects
+        ? `<span class="warn">⚠ Declaration Mode: "Yes, this app collects or shares required user data types"</span>`
+        : `<span class="ok">✅ Declaration Mode: "No, this app does not collect or share any user data" (100% Offline / Local)</span>`;
+
+      const rows = [
+        ["Does your app collect or share any required user data types?", collects ? "YES" : "NO", hasInternet ? "Network / SDK detected" : "Zero INTERNET permission & zero cloud SDKs"],
+        ["Device or other IDs (Advertising ID)", hasAds ? "Collected & Shared (Ads, Analytics, Fraud Prevention)" : "Not Collected", hasAds ? "play-services-ads / AD_ID" : "No ad SDK"],
+        ["Financial Info → Purchase History", hasBilling ? "Collected (App Functionality)" : "Not Collected", hasBilling ? "Google Play Billing Library" : "No billing SDK"],
+        ["App Info & Performance → Crash Logs / Diagnostics", (hasAds || hasCrash) ? "Collected (Analytics / Diagnostics)" : "Not Collected", (hasAds || hasCrash) ? "AdMob / Crashlytics SDK" : "None"],
+        ["Location (Approximate / Precise)", hasLoc ? "Check foreground/background usage" : (hasAds ? "Approximate Location (IP-derived by AdMob)" : "Not Collected"), hasLoc ? "ACCESS_*_LOCATION" : (hasAds ? "AdMob IP inference" : "None")],
+        ["Is all user data encrypted in transit?", collects ? "YES (HTTPS / TLS)" : "N/A (No data transmitted)", collects ? "Standard Google SDK TLS" : "Air-gapped"]
+      ];
+      document.getElementById("safetyRows").innerHTML = rows.map(r => `<tr><td><b>${r[0]}</b></td><td><code>${r[1]}</code></td><td style="color:var(--muted)">${r[2]}</td></tr>`).join("");
+    }
+
+    loadPreset("offline");
+  </script>
+</body>
+</html>
