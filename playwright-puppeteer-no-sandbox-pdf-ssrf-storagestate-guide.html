@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playwright &amp; Puppeteer Security Guide: OS Sandbox, HTML-to-PDF SSRF &amp; storageState | ForgeSuite</title>
+  <meta name="description" content="Landmark 115th Technical SEO Guide: hardening Playwright &amp; Puppeteer PDF/screenshot workers against --no-sandbox escapes, file:// &amp; 169.254.169.254 IMDS SSRF, ignoreHTTPSErrors, and storageState leaks." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/playwright-puppeteer-no-sandbox-pdf-ssrf-storagestate-guide.html" />
+  <meta property="og:title" content="Playwright &amp; Puppeteer Security Guide: OS Sandbox, HTML-to-PDF SSRF &amp; storageState" />
+  <meta property="og:description" content="Eliminate --no-sandbox container escapes and intercept subrequests via context.route('**/*') in PDF workers." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/playwright-puppeteer-no-sandbox-pdf-ssrf-storagestate-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Playwright & Puppeteer Security Guide: OS Sandbox, HTML-to-PDF SSRF & storageState",
+        "url": "https://youthmy11-ai.github.io/playwright-puppeteer-no-sandbox-pdf-ssrf-storagestate-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do HTML-to-PDF workers get exploited via SSRF even when page.setContent() is used?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Attackers inject <iframe src='http://169.254.169.254/latest/meta-data/'> or <script>fetch('file:///etc/passwd')</script> inside HTML templates. Without context.route('**/*') aborting non-allowlisted origins, Chromium renders internal metadata straight into the returned PDF."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>PlaywrightGuard Guide (#115!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="playwrightguard.html">Open PlaywrightGuard Web →</a>
+        <a href="downloads/PlaywrightGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">LANDMARK 115TH TECHNICAL SEO GUIDE! · HEADLESS BROWSER &amp; PDF WORKER SECOPS</span>
+      <h1 style="margin-top:10px;">Hardening Playwright &amp; Puppeteer: OS Sandboxing, `context.route` SSRF &amp; `storageState`</h1>
+      <p class="fs-lead">Keep `chromiumSandbox: true` under a non-root container user, firewall every subrequest via `context.route('**/*')`, enforce `ignoreHTTPSErrors: false`, and isolate `storageState` cookies.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Headless Browser Guardrails Enforced by PlaywrightGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Kernel-Enforced Chromium Sandbox</strong>: Blocks `--no-sandbox` and `chromiumSandbox: false` renderer escapes.</li>
+          <li><strong>Subrequest SSRF Firewall</strong>: Requires `context.route('**/*')` host/scheme allowlisting before `page.goto()` / `page.pdf()`.</li>
+          <li><strong>Strict TLS Verification</strong>: Rejects `ignoreHTTPSErrors: true` and `--ignore-certificate-errors`.</li>
+          <li><strong>Ephemeral Auth State Hygiene</strong>: Flags unignored plaintext `storageState` `.json` cookie dumps.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="playwrightguard.html" class="fs-btn fs-btn-primary">Audit Playwright Worker in Browser →</a>
+          <a href="downloads/PlaywrightGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

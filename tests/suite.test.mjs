@@ -630,6 +630,22 @@ import {
   auditCloudRunCodeBrowser,
   isCloudRunGuardPro,
 } from "../assets/cloudrunguard.js";
+import {
+  auditDenoCodeBrowser,
+  isDenoGuardPro,
+} from "../assets/denoguard.js";
+import {
+  auditSnowflakeCodeBrowser,
+  isSnowflakeGuardPro,
+} from "../assets/snowflakeguard.js";
+import {
+  auditPlaywrightCodeBrowser,
+  isPlaywrightGuardPro,
+} from "../assets/playwrightguard.js";
+import {
+  auditAirflowCodeBrowser,
+  isAirflowGuardPro,
+} from "../assets/airflowguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -4295,6 +4311,10 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "clickhouse-url-table-function-ssrf-query-params-mutation-guide.html",
     "fastapi-pydantic-uvloop-blocking-response-model-docs-guide.html",
     "google-cloud-run-allusers-compute-sa-maxscale-secret-guide.html",
+    "deno-supabase-edge-functions-allow-all-verify-jwt-cors-guide.html",
+    "snowflake-accountadmin-rbac-execute-immediate-finops-guide.html",
+    "playwright-puppeteer-no-sandbox-pdf-ssrf-storagestate-guide.html",
+    "apache-airflow-bashoperator-jinja-rce-variable-dos-xcom-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4303,7 +4323,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 112, "index.html #technical-guides must display exactly 112 guide cards");
+  assert.equal(railCards.length, 116, "index.html #technical-guides must display exactly 116 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5610,9 +5630,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 108);
-  assert.equal(roi.standaloneUsd, 1624);
-  assert.equal(roi.instantBundleSavingsUsd, 1589);
+  assert.equal(roi.suites, 112);
+  assert.equal(roi.standaloneUsd, 1684);
+  assert.equal(roi.instantBundleSavingsUsd, 1649);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6990,4 +7010,84 @@ test("CloudRunGuard Landmark 115th Browser Web App! (#115, Landmark 170th Node T
   assert.equal(validateLicenseKeyFormat(cnKey), true);
   assert.equal(isCloudRunGuardPro(cnKey), true);
   assert.equal(isCloudRunGuardPro(""), false);
+});
+
+test("DenoGuard Web App #116 blocks -A / --allow-all sandbox bypasses, verify_jwt=false unauthenticated functions, SUPABASE_SERVICE_ROLE_KEY wildcard CORS & floating @latest imports, and validates DN Pro keys", () => {
+  const bad = auditDenoCodeBrowser(
+    '// verify_jwt = false\n// deno run -A index.ts\nimport { createClient } from "https://esm.sh/@supabase/supabase-js@latest";\nDeno.serve(async () => {\n  const k = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");\n  return new Response(k, { headers: { "Access-Control-Allow-Origin": "*" } });\n});'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "DN_ALLOW_ALL_SANDBOX_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DN_VERIFY_JWT_FALSE_WITHOUT_HMAC_SIGNATURE_GUARD"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DN_SERVICE_ROLE_KEY_WITH_WILDCARD_CORS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DN_FLOATING_REMOTE_OR_NPM_LATEST_IMPORT"));
+
+  const good = auditDenoCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const dnKey = generateLicenseKey("DN", "denoguard-order-1");
+  assert.equal(validateLicenseKeyFormat(dnKey), true);
+  assert.equal(isDenoGuardPro(dnKey), true);
+  assert.equal(isDenoGuardPro(""), false);
+});
+
+test("SnowflakeGuard Web App #117 (Landmark 110th Commercial Pro Suite!) blocks ACCOUNTADMIN grants, EXECUTE IMMEDIATE || SQLi, AUTO_SUSPEND=0 credit burn & wildcard egress, and validates SW Pro keys", () => {
+  const bad = auditSnowflakeCodeBrowser(
+    "GRANT ROLE ACCOUNTADMIN TO USER etl;\nCREATE USER etl PASSWORD = 'x';\nCREATE WAREHOUSE W WITH AUTO_SUSPEND = 0;\nCREATE OR REPLACE PROCEDURE p(T VARCHAR) RETURNS VARCHAR LANGUAGE SQL EXECUTE AS OWNER AS $$ BEGIN EXECUTE IMMEDIATE 'SELECT ' || :T; END; $$;"
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "SW_ACCOUNTADMIN_GRANT_OR_EXECUTE_AS_OWNER_ESCALATION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SW_EXECUTE_IMMEDIATE_STRING_CONCAT_SQL_INJECTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SW_WAREHOUSE_DISABLE_AUTO_SUSPEND_OR_NO_RESOURCE_MONITOR"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SW_WILDCARD_NETWORK_EGRESS_OR_LEGACY_PASSWORD_USER"));
+
+  const good = auditSnowflakeCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const swKey = generateLicenseKey("SW", "snowflakeguard-order-1");
+  assert.equal(validateLicenseKeyFormat(swKey), true);
+  assert.equal(isSnowflakeGuardPro(swKey), true);
+  assert.equal(isSnowflakeGuardPro(""), false);
+});
+
+test("PlaywrightGuard Web App #118 (Landmark 115th Technical SEO Guide!) blocks --no-sandbox escapes, page.goto() IMDS/file:// SSRF, ignoreHTTPSErrors TLS MITM & storageState cookie leaks, and validates PW Pro keys", () => {
+  const bad = auditPlaywrightCodeBrowser(
+    'const b = await chromium.launch({ chromiumSandbox: false, args: ["--no-sandbox"] });\nconst c = await b.newContext({ ignoreHTTPSErrors: true, storageState: "s.json" });\nawait page.goto(targetUrl);'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "PW_NO_SANDBOX_CHROMIUM_CONTAINER_ESCAPE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "PW_UNFILTERED_PAGE_GOTO_OR_PDF_IMDS_FILE_SSRF"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "PW_IGNORE_HTTPS_ERRORS_TLS_MITM"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "PW_PLAINTEXT_STORAGE_STATE_COOKIE_ARTIFACT_LEAK"));
+
+  const good = auditPlaywrightCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const pwKey = generateLicenseKey("PW", "playwrightguard-order-1");
+  assert.equal(validateLicenseKeyFormat(pwKey), true);
+  assert.equal(isPlaywrightGuardPro(pwKey), true);
+  assert.equal(isPlaywrightGuardPro(""), false);
+});
+
+test("AirflowGuard Web App #119 (112 Pro Suites, 74-Engine SARIF v3.8 & $1,684 Bundle / Save $1,649) blocks BashOperator Jinja RCE, expose_config=True, top-level Variable.get() DB DoS & plaintext XCom secrets, and validates AF Pro keys", () => {
+  const bad = auditAirflowCodeBrowser(
+    '# expose_config = True\nAPI_SECRET = Variable.get("K")\ncontext["ti"].xcom_push(key="api_secret", value=API_SECRET)\nBashOperator(task_id="t", bash_command="run {{ dag_run.conf[\'x\'] }}")'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "AF_BASHOPERATOR_JINJA_DAG_RUN_CONF_INJECTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AF_WEBSERVER_EXPOSE_CONFIG_OR_PUBLIC_ADMIN_ROLE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AF_TOP_LEVEL_VARIABLE_GET_METADATA_DB_DOS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AF_PLAINTEXT_SECRET_TOKEN_IN_XCOM_PUSH"));
+
+  const good = auditAirflowCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const afKey = generateLicenseKey("AF", "airflowguard-order-1");
+  assert.equal(validateLicenseKeyFormat(afKey), true);
+  assert.equal(isAirflowGuardPro(afKey), true);
+  assert.equal(isAirflowGuardPro(""), false);
 });

@@ -1329,25 +1329,73 @@ export const PRODUCTS = Object.freeze({
     deliveryHint:
       "Unlocks 100-file Google Cloud Run scanning & Secret Manager + internal ingress blueprints immediately.",
   },
+  DN: {
+    sku: "DN",
+    name: "DenoGuard & Deno 2 / Supabase Edge Functions Sandbox / verify_jwt Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline Deno 2 & Supabase Edge Functions auditor blocking -A / --allow-all sandbox bypasses, verify_jwt=false unauthenticated endpoints, SUPABASE_SERVICE_ROLE_KEY wildcard CORS & floating imports.",
+    launchUrl: "denoguard.html",
+    repoUrl: "https://youthmy11-ai.github.io/denoguard.html",
+    deliveryHint:
+      "Unlocks 100-file Deno & Supabase Edge Functions scanning & Zero-Trust RLS blueprints immediately.",
+  },
+  SW: {
+    sku: "SW",
+    name: "SnowflakeGuard & Snowflake ACCOUNTADMIN RBAC / SQLi / FinOps Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline Snowflake Data Cloud auditor blocking ACCOUNTADMIN grants & EXECUTE AS OWNER escalation, EXECUTE IMMEDIATE SQLi, AUTO_SUSPEND=0 credit burn & wildcard egress.",
+    launchUrl: "snowflakeguard.html",
+    repoUrl: "https://youthmy11-ai.github.io/snowflakeguard.html",
+    deliveryHint:
+      "Unlocks 100-file Snowflake DDL/dbt scanning & Resource Monitor + RSA Service User blueprints immediately.",
+  },
+  PW: {
+    sku: "PW",
+    name: "PlaywrightGuard & Playwright / Puppeteer Sandbox / PDF SSRF Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline Playwright & Puppeteer auditor blocking --no-sandbox container escapes, page.goto() IMDS/file:// PDF SSRF, ignoreHTTPSErrors TLS MITM & storageState cookie leaks.",
+    launchUrl: "playwrightguard.html",
+    repoUrl: "https://youthmy11-ai.github.io/playwrightguard.html",
+    deliveryHint:
+      "Unlocks 100-file Playwright/Puppeteer worker scanning & context.route SSRF firewall blueprints immediately.",
+  },
+  AF: {
+    sku: "AF",
+    name: "AirflowGuard & Apache Airflow BashOperator RCE / Variable DoS / XCom Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline Apache Airflow, Composer & MWAA auditor blocking BashOperator Jinja dag_run.conf RCE, expose_config=True, top-level Variable.get() DB DoS & plaintext XCom secrets.",
+    launchUrl: "airflowguard.html",
+    repoUrl: "https://youthmy11-ai.github.io/airflowguard.html",
+    deliveryHint:
+      "Unlocks 100-file Airflow DAG scanning & env-isolated BashOperator + Secrets Backend blueprints immediately.",
+  },
   BUNDLE: {
     sku: "BUNDLE",
     name: "All-Access Creator & Freelancer Bundle",
     priceUsd: 35,
-    compareAtUsd: 1624,
-    savingsUsd: 1589,
+    compareAtUsd: 1684,
+    savingsUsd: 1649,
     billing: "Lifetime All-Access",
     tagline:
-      "Unlocks ALL 108 Commercial Pro Suites + 115 Web Apps ($1,624 combined value — Save $1,589!): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard, RegexBench, EnvSync, PiiMask, MockApi, GitAudit, KubeGuard, GraphqlGuard, TerraGuard, CertWatch, GhActionsGuard, CostGuard, SloGuard, A11yGuard, CurlTest, RedisGuard, PgMigrate, NginxGuard, OAuthGuard, KafkaPulse, SshGuard, TypeForge, OtelGuard, McpGuard, CacheGuard, RagGuard, BillingGuard, ParquetGuard, CorsGuard, PasskeyGuard, GrpcGuard, SsrfGuard, QueueGuard, KmsGuard, HelmGuard, SamlGuard, PoolGuard, RlsGuard, EdgeGuard, LlmGuard, DepGuard, WsGuard, IamGuard, UploadGuard, CsrfGuard, NosqlGuard, RateLimitGuard, DeserializeGuard, XxeGuard, SstiGuard, RedirectGuard, CmdGuard, CsvGuard, SqliGuard, AbacGuard, DomGuard, CryptoGuard, RaceGuard, BoplaGuard, PathGuard, DosGuard, ZipGuard, LogGuard, BflaGuard, ApiTrustGuard, TakeoverGuard, MfaGuard, ClickjackGuard, LdapGuard, SmuggleGuard, SmtpGuard, Web3Guard, AndroidGuard, IosGuard, LambdaGuard, VaultGuard, NextGuard, ElasticGuard, SbomGuard, KubeRbacGuard, TrpcGuard, CaddyGuard, PrismaGuard, TemporalGuard, ClickHouseGuard, FastApiGuard, CloudRunGuard & CryptoBill Pro.",
+      "Unlocks ALL 112 Commercial Pro Suites + 119 Web Apps ($1,684 combined value — Save $1,649!): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard, RegexBench, EnvSync, PiiMask, MockApi, GitAudit, KubeGuard, GraphqlGuard, TerraGuard, CertWatch, GhActionsGuard, CostGuard, SloGuard, A11yGuard, CurlTest, RedisGuard, PgMigrate, NginxGuard, OAuthGuard, KafkaPulse, SshGuard, TypeForge, OtelGuard, McpGuard, CacheGuard, RagGuard, BillingGuard, ParquetGuard, CorsGuard, PasskeyGuard, GrpcGuard, SsrfGuard, QueueGuard, KmsGuard, HelmGuard, SamlGuard, PoolGuard, RlsGuard, EdgeGuard, LlmGuard, DepGuard, WsGuard, IamGuard, UploadGuard, CsrfGuard, NosqlGuard, RateLimitGuard, DeserializeGuard, XxeGuard, SstiGuard, RedirectGuard, CmdGuard, CsvGuard, SqliGuard, AbacGuard, DomGuard, CryptoGuard, RaceGuard, BoplaGuard, PathGuard, DosGuard, ZipGuard, LogGuard, BflaGuard, ApiTrustGuard, TakeoverGuard, MfaGuard, ClickjackGuard, LdapGuard, SmuggleGuard, SmtpGuard, Web3Guard, AndroidGuard, IosGuard, LambdaGuard, VaultGuard, NextGuard, ElasticGuard, SbomGuard, KubeRbacGuard, TrpcGuard, CaddyGuard, PrismaGuard, TemporalGuard, ClickHouseGuard, FastApiGuard, CloudRunGuard, DenoGuard, SnowflakeGuard, PlaywrightGuard, AirflowGuard & CryptoBill Pro.",
     launchUrl: "desktop-studios.html",
     repoUrl: "https://github.com/youthmy11-ai",
     deliveryHint:
-      "Instantly unlocks every ForgeSuite Web Pro app AND all 107 Desktop/MV3 Pro Suites (108 Pro Suites · $1,624 combined value — Save $1,589)!",
+      "Instantly unlocks every ForgeSuite Web Pro app AND all 111 Desktop/MV3 Pro Suites (112 Pro Suites · $1,684 combined value — Save $1,649)!",
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "LS", "LA", "SE", "HG", "CG", "LP", "JA", "DG", "RB", "ES", "PM", "MA", "GA", "KG", "GG", "TG", "CW", "GH", "CF", "SL", "AY", "CT", "RG", "PG", "NG", "OA", "KP", "SH", "TF", "OT", "MG", "CH", "RV", "BG", "PQ", "CR", "PK", "GP", "SF", "QG", "KM", "HM", "SM", "PB", "RL", "EG", "LG", "DP", "WS", "IM", "UP", "CS", "NS", "RT", "DS", "XX", "ST", "RD", "CM", "CV", "SQ", "AB", "DM", "CY", "RC", "BP", "PT", "DO", "ZP", "LF", "BF", "AT", "TK", "MF", "CJ", "LD", "SG", "EM", "WC", "AD", "IO", "FN", "VA", "NX", "EL", "SB", "KT", "TR", "CD", "PR", "TM", "CK", "FA", "CN", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "LS", "LA", "SE", "HG", "CG", "LP", "JA", "DG", "RB", "ES", "PM", "MA", "GA", "KG", "GG", "TG", "CW", "GH", "CF", "SL", "AY", "CT", "RG", "PG", "NG", "OA", "KP", "SH", "TF", "OT", "MG", "CH", "RV", "BG", "PQ", "CR", "PK", "GP", "SF", "QG", "KM", "HM", "SM", "PB", "RL", "EG", "LG", "DP", "WS", "IM", "UP", "CS", "NS", "RT", "DS", "XX", "ST", "RD", "CM", "CV", "SQ", "AB", "DM", "CY", "RC", "BP", "PT", "DO", "ZP", "LF", "BF", "AT", "TK", "MF", "CJ", "LD", "SG", "EM", "WC", "AD", "IO", "FN", "VA", "NX", "EL", "SB", "KT", "TR", "CD", "PR", "TM", "CK", "FA", "CN", "DN", "SW", "PW", "AF", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|LS|LA|SE|HG|CG|LP|JA|DG|RB|ES|PM|MA|GA|KG|GG|TG|CW|GH|CF|SL|AY|CT|RG|PG|NG|OA|KP|SH|TF|OT|MG|CH|RV|BG|PQ|CR|PK|GP|SF|QG|KM|HM|SM|PB|RL|EG|LG|DP|WS|IM|UP|CS|NS|RT|DS|XX|ST|RD|CM|CV|SQ|AB|DM|CY|RC|BP|PT|DO|ZP|LF|BF|AT|TK|MF|CJ|LD|SG|EM|WC|AD|IO|FN|VA|NX|EL|SB|KT|TR|CD|PR|TM|CK|FA|CN|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|LS|LA|SE|HG|CG|LP|JA|DG|RB|ES|PM|MA|GA|KG|GG|TG|CW|GH|CF|SL|AY|CT|RG|PG|NG|OA|KP|SH|TF|OT|MG|CH|RV|BG|PQ|CR|PK|GP|SF|QG|KM|HM|SM|PB|RL|EG|LG|DP|WS|IM|UP|CS|NS|RT|DS|XX|ST|RD|CM|CV|SQ|AB|DM|CY|RC|BP|PT|DO|ZP|LF|BF|AT|TK|MF|CJ|LD|SG|EM|WC|AD|IO|FN|VA|NX|EL|SB|KT|TR|CD|PR|TM|CK|FA|CN|DN|SW|PW|AF|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 

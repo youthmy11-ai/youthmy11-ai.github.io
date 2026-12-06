@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardening Deno 2 &amp; Supabase Edge Functions: Sandbox Flags, verify_jwt &amp; RLS CORS | ForgeSuite</title>
+  <meta name="description" content="Production security guide for Deno 2.x &amp; Supabase Edge Functions: replacing deno run -A, enforcing verify_jwt or HMAC signatures, avoiding SUPABASE_SERVICE_ROLE_KEY RLS bypasses, and pinning npm: imports." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/deno-supabase-edge-functions-allow-all-verify-jwt-cors-guide.html" />
+  <meta property="og:title" content="Hardening Deno 2 &amp; Supabase Edge Functions: Sandbox Flags, verify_jwt &amp; RLS CORS" />
+  <meta property="og:description" content="Stop -A sandbox escapes, unauthenticated verify_jwt=false functions, and Service-Role CORS data leaks." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/deno-supabase-edge-functions-allow-all-verify-jwt-cors-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Hardening Deno 2 & Supabase Edge Functions: Sandbox Flags, verify_jwt & RLS CORS",
+        "url": "https://youthmy11-ai.github.io/deno-supabase-edge-functions-allow-all-verify-jwt-cors-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is SUPABASE_SERVICE_ROLE_KEY dangerous inside browser-callable Edge Functions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The service_role key bypasses all PostgreSQL Row-Level Security (RLS) policies. Pairing it with client-supplied userId parameters and wildcard CORS turns any missing tenant check into a full cross-tenant data breach."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>DenoGuard Guide (#113)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="denoguard.html">Open DenoGuard Web →</a>
+        <a href="downloads/DenoGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #113 · DENO 2.X &amp; SUPABASE EDGE FUNCTIONS SECOPS</span>
+      <h1 style="margin-top:10px;">Hardening Deno 2 &amp; Supabase Edge Functions: Sandbox Flags, `verify_jwt` &amp; RLS</h1>
+      <p class="fs-lead">Eliminate `-A` / `--allow-all` flags, enforce `verify_jwt = true` (or cryptographic webhook HMAC checks), forward user JWTs to `SUPABASE_ANON_KEY` clients, and pin exact `npm:` semver versions.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Deno &amp; Edge Function Guardrails Enforced by DenoGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Capability-Scoped Sandbox</strong>: Replaces `deno run -A` with explicit `--allow-net` &amp; `--allow-env` allowlists.</li>
+          <li><strong>Authenticated Edge Gateways</strong>: Rejects `verify_jwt = false` unless paired with HMAC signature verification.</li>
+          <li><strong>User-Scoped RLS Enforcement</strong>: Flags `SUPABASE_SERVICE_ROLE_KEY` combined with `Access-Control-Allow-Origin: *`.</li>
+          <li><strong>Immutable Dependency Pinning</strong>: Blocks floating `@latest` and unversioned `esm.sh` / `deno.land` URLs.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="denoguard.html" class="fs-btn fs-btn-primary">Audit Edge Function in Browser →</a>
+          <a href="downloads/DenoGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

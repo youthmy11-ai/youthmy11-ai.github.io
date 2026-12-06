@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DenoGuard — Offline Deno 2 &amp; Supabase Edge Functions Sandbox, verify_jwt &amp; Service-Role CORS Auditor | ForgeSuite</title>
+  <meta name="description" content="Free 100% offline Deno 2 &amp; Supabase Edge Functions security auditor. Block --allow-all (-A) sandbox bypasses, verify_jwt = false unauthenticated endpoints, SUPABASE_SERVICE_ROLE_KEY wildcard CORS &amp; floating imports in browser RAM." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/denoguard.html" />
+  <meta property="og:title" content="DenoGuard — Offline Deno 2 &amp; Supabase Edge Functions Security Studio" />
+  <meta property="og:description" content="Audit Deno.serve, deno.json &amp; supabase/config.toml offline in local RAM with Zero-Trust Edge Function blueprints." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/denoguard.html" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DenoGuard & Deno 2 / Supabase Edge Functions Security Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/denoguard.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>DenoGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All 119 Web Apps</a>
+        <a href="deno-supabase-edge-functions-allow-all-verify-jwt-cors-guide.html">Edge Functions Guide</a>
+        <a href="downloads/DenoGuard-Studio-v1.0.0.zip">Desktop CLI/GUI ZIP ↓</a>
+        <a href="index.html#pricing">Unlock Pro ($15 / $35 Bundle)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #116 · DENO 2 · SUPABASE EDGE FUNCTIONS · SANDBOX &amp; RLS</span>
+          <h1>DenoGuard &amp; Supabase Edge Functions Security Studio</h1>
+          <p>Paste <code>Deno.serve</code> handlers, <code>deno.json</code> tasks &amp; <code>supabase/config.toml</code> in local RAM to block <code>-A / --allow-all</code> escapes, <code>verify_jwt = false</code> bypasses, <code>SUPABASE_SERVICE_ROLE_KEY</code> CORS leaks &amp; floating <code>@latest</code> imports.</p>
+        </div>
+        <a href="downloads/DenoGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste Deno / Supabase Edge Function &amp; config.toml</h3>
+          <textarea id="dnInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">// supabase/config.toml: [functions.billing-sync] verify_jwt = false
+// deno task start: deno run -A supabase/functions/billing-sync/index.ts
+import { createClient } from "https://esm.sh/@supabase/supabase-js@latest";
+
+Deno.serve(async (req: Request) => {
+  const admin = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+  );
+  const { userId } = await req.json();
+  const { data } = await admin.from("invoices").select("*").eq("user_id", userId);
+  return new Response(JSON.stringify(data), {
+    headers: { "Access-Control-Allow-Origin": "*", "Content-Type": "application/json" },
+  });
+});</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Edge Function Audit &amp; Zero-Trust Blueprint</h3>
+              <span id="dnBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="dnRunBtn" class="fs-btn fs-btn-primary">Audit Edge Function</button>
+              <button type="button" id="dnCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="dnOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditDenoCodeBrowser } from "./assets/denoguard.js";
+
+    const inEl = document.getElementById("dnInput");
+    const badgeEl = document.getElementById("dnBadge");
+    const outEl = document.getElementById("dnOut");
+    let latest = null;
+
+    function run() {
+      latest = auditDenoCodeBrowser(inEl.value);
+      badgeEl.textContent = `SCORE ${latest.score}/100 (${latest.grade}) · ${latest.findings.length} FINDINGS`;
+      badgeEl.className = latest.score >= 85 ? "fs-badge fs-badge-success" : "fs-badge fs-badge-warn";
+      outEl.textContent = JSON.stringify(latest.findings, null, 2) + "\n\n" + latest.safeBlueprint;
+    }
+
+    document.getElementById("dnRunBtn").addEventListener("click", run);
+    document.getElementById("dnCopyBtn").addEventListener("click", () => {
+      if (latest) navigator.clipboard?.writeText(latest.safeBlueprint);
+    });
+    run();
+  </script>
+</body>
+</html>

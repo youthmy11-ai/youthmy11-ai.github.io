@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirflowGuard — Offline Apache Airflow BashOperator Jinja RCE, Variable DB DoS &amp; XCom Secret Auditor | ForgeSuite</title>
+  <meta name="description" content="Free 100% offline Apache Airflow, Cloud Composer &amp; MWAA security auditor. Block BashOperator Jinja dag_run.conf RCE, expose_config=True, top-level Variable.get() Metadata DB DoS &amp; plaintext XCom secrets in browser RAM." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/airflowguard.html" />
+  <meta property="og:title" content="AirflowGuard — Offline Apache Airflow DAG Security &amp; Scheduler Reliability Studio" />
+  <meta property="og:description" content="Audit Airflow 2.x DAGs &amp; airflow.cfg offline in local RAM with Zero-Trust Composer/MWAA blueprints." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/airflowguard.html" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AirflowGuard & Apache Airflow DAG Security / Scheduler Reliability Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/airflowguard.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>AirflowGuard (#119 Web!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All 119 Web Apps</a>
+        <a href="apache-airflow-bashoperator-jinja-rce-variable-dos-xcom-guide.html">Airflow Guide</a>
+        <a href="downloads/AirflowGuard-Studio-v1.0.0.zip">Desktop CLI/GUI ZIP ↓</a>
+        <a href="index.html#pricing">Unlock Pro ($15 / $35 Bundle)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #119 · 112 PRO SUITES · 74-ENGINE SARIF V3.8 · APACHE AIRFLOW &amp; COMPOSER</span>
+          <h1>AirflowGuard &amp; Apache Airflow Security Studio</h1>
+          <p>Paste Airflow 2.x Python DAGs &amp; <code>airflow.cfg</code> in local RAM to block <code>BashOperator</code> Jinja RCE, <code>expose_config = True</code>, top-level <code>Variable.get()</code> DB DoS &amp; plaintext <code>xcom_push</code> secrets.</p>
+        </div>
+        <a href="downloads/AirflowGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste Airflow Python DAG / airflow.cfg</h3>
+          <textarea id="afInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;"># [webserver] expose_config = True
+# AUTH_ROLE_PUBLIC = 'Admin'
+from airflow import DAG
+from airflow.models import Variable
+from airflow.operators.bash import BashOperator
+from airflow.operators.python import PythonOperator
+
+API_SECRET = Variable.get("PROD_BILLING_API_SECRET")
+
+def push_creds(**context):
+    context["ti"].xcom_push(key="api_secret_token", value=API_SECRET)
+
+with DAG("tenant_export") as dag:
+    run_export = BashOperator(
+        task_id="run_export",
+        bash_command="python export.py --tenant {{ dag_run.conf['tenant'] }}",
+    )
+    leak_xcom = PythonOperator(task_id="leak_xcom", python_callable=push_creds)</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Airflow DAG Audit &amp; Zero-Trust Blueprint</h3>
+              <span id="afBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="afRunBtn" class="fs-btn fs-btn-primary">Audit Airflow DAG</button>
+              <button type="button" id="afCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="afOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditAirflowCodeBrowser } from "./assets/airflowguard.js";
+
+    const inEl = document.getElementById("afInput");
+    const badgeEl = document.getElementById("afBadge");
+    const outEl = document.getElementById("afOut");
+    let latest = null;
+
+    function run() {
+      latest = auditAirflowCodeBrowser(inEl.value);
+      badgeEl.textContent = `SCORE ${latest.score}/100 (${latest.grade}) · ${latest.findings.length} FINDINGS`;
+      badgeEl.className = latest.score >= 85 ? "fs-badge fs-badge-success" : "fs-badge fs-badge-warn";
+      outEl.textContent = JSON.stringify(latest.findings, null, 2) + "\n\n" + latest.safeBlueprint;
+    }
+
+    document.getElementById("afRunBtn").addEventListener("click", run);
+    document.getElementById("afCopyBtn").addEventListener("click", () => {
+      if (latest) navigator.clipboard?.writeText(latest.safeBlueprint);
+    });
+    run();
+  </script>
+</body>
+</html>
