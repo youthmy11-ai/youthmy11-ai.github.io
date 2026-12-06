@@ -294,6 +294,8 @@
         <a href="grpcguard.html">GrpcGuard</a>
         <a href="ssrfguard.html">SsrfGuard</a>
         <a href="queueguard.html">QueueGuard</a>
+        <a href="kmsguard.html">KmsGuard</a>
+        <a href="helmguard.html">HelmGuard</a>
         <a href="desktop-studios.html">Desktop Hub</a>
         <a href="mcp.html">MCP Server</a>
       </nav>
@@ -2187,13 +2189,67 @@
               <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="QG">Buy Pro ($15)</button>
             </div>
           </article>
+
+          <!-- 67. KmsGuard & Envelope-Encryption Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-success">NEW AWS KMS + VAULT AEAD SECOPS · V1.0.0</span>
+                <span class="fs-badge fs-badge-muted">AES-GCM · NONCE · AAD</span>
+              </div>
+              <h3>KmsGuard Envelope Studio</h3>
+              <p class="fs-card-desc">
+                Audit AWS KMS, HashiCorp Vault &amp; AEAD code offline to block static <code>AES-GCM</code> nonces, missing <code>setAuthTag</code> &amp; cross-tenant ciphertext swaps.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-File Lite · Pro 50-File Repo ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Enforces CSPRNG 12B nonces &amp; 16B GCM <code>authTag</code></li>
+                <li>Binds <code>tenant_id</code> into KMS <code>EncryptionContext</code> + AAD</li>
+                <li>50-file crypto &amp; KMS repository scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="kmsguard.html" class="fs-btn fs-btn-primary">Open KmsGuard Web →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="KM">Buy Pro ($15)</button>
+            </div>
+          </article>
+
+          <!-- 68. HelmGuard & ArgoCD GitOps Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-warn">NEW HELM 3 + ARGOCD GITOPS · V1.0.0</span>
+                <span class="fs-badge fs-badge-muted">QUOTE · SHA256 · PRUNE</span>
+              </div>
+              <h3>HelmGuard GitOps Studio</h3>
+              <p class="fs-card-desc">
+                Audit Helm <code>values.yaml</code>, templates &amp; ArgoCD <code>Application</code> specs offline to stop unquoted <code>.Values</code> YAML injection, Git secrets &amp; auto-prune wipes.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Chart Lite · Pro 100-Chart Repo ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Blocks unquoted <code>{{ .Values.* }}</code> YAML structure injection</li>
+                <li>Flags <code>project: default</code> + <code>prune: true</code> cluster wipes</li>
+                <li>100-chart GitOps repository scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="helmguard.html" class="fs-btn fs-btn-primary">Open HelmGuard Web →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="HM">Buy Pro ($15)</button>
+            </div>
+          </article>
         </div>
 
         <!-- TECHNICAL SECURITY, CREATOR MEDIA & STARTUP LAUNCH GUIDES -->
         <div class="cb-panel" id="technical-guides" style="margin-top:26px;">
           <div class="cb-panel-head">
             <div>
-              <span class="fs-badge fs-badge-accent">58 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
+              <span class="fs-badge fs-badge-accent">60 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
               <h3 style="margin-top:6px;">Creator Media, Security Forensics &amp; Startup Launch Playbooks</h3>
             </div>
             <a href="mcp.html" class="fs-btn fs-btn-sm fs-btn-secondary">Automate via MCP v1.6.0 →</a>
@@ -2418,9 +2474,9 @@
               <small class="inv-muted">Eliminate Implicit leaks, wildcard callbacks &amp; weak CSRF state.</small>
             </a>
             <a href="sarif-github-code-scanning-offline-devsecops-action-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
-              <span class="fs-badge fs-badge-warn">CI GUARD · 16-ENGINE SARIF 2.1.0</span>
-              <strong style="display:block;margin-top:8px;">16-Engine GitHub SARIF Code Scanning Guide →</strong>
-              <small class="inv-muted">Unify Actions, Terraform, K8s, SQL, ClickHouse, Redis, SSH, MCP, Stripe, CORS, Passkey, SSRF &amp; Queues.</small>
+              <span class="fs-badge fs-badge-warn">CI GUARD · 18-ENGINE SARIF 2.1.0</span>
+              <strong style="display:block;margin-top:8px;">18-Engine GitHub SARIF Code Scanning Guide →</strong>
+              <small class="inv-muted">Unify Actions, Terraform, Helm/ArgoCD, K8s, SQL, Redis, SSH, MCP, Stripe, Passkey, SSRF, Queues &amp; KMS.</small>
             </a>
             <a href="kafka-redpanda-rebalance-storm-partition-sizing-dlq-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
               <span class="fs-badge fs-badge-warn">KAFKAPULSE · REBALANCE + DLQ</span>
@@ -2491,6 +2547,16 @@
               <span class="fs-badge fs-badge-accent">QUEUEGUARD · BULLMQ + CELERY + SQS</span>
               <strong style="display:block;margin-top:8px;">BullMQ, Celery &amp; SQS Visibility-Lock Guide →</strong>
               <small class="inv-muted">Eliminate duplicate runs, early-ack OOM loss &amp; DLQ deletion.</small>
+            </a>
+            <a href="aws-kms-envelope-encryption-aes-gcm-nonce-reuse-security-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-success">KMSGUARD · AES-GCM + KMS AAD</span>
+              <strong style="display:block;margin-top:8px;">AWS KMS Envelope &amp; Nonce-Reuse Guide →</strong>
+              <small class="inv-muted">Enforce CSPRNG 12B nonces, 16B tags &amp; tenant <code>EncryptionContext</code>.</small>
+            </a>
+            <a href="helm-chart-template-injection-argocd-prune-gitops-security-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-warn">HELMGUARD · HELM 3 + ARGOCD</span>
+              <strong style="display:block;margin-top:8px;">Helm Template-Injection &amp; ArgoCD Prune Guide →</strong>
+              <small class="inv-muted">Pipe <code>.Values</code> through <code>quote</code>, pin <code>sha256</code> &amp; scope <code>AppProject</code>.</small>
             </a>
           </div>
         </div>
@@ -2763,20 +2829,20 @@
             <h2>Free / Community vs Pro Lifetime Editions</h2>
             <p>Start free with zero credit card required. Upgrade any tool once for permanent Pro capability.</p>
           </div>
-          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 54 Pro Suites for $35</button>
+          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 56 Pro Suites for $35</button>
         </div>
 
         <div class="cb-panel" id="bundleRoiCalculator" style="margin-bottom:20px;padding:16px 18px;">
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
             <div>
               <span class="fs-badge fs-badge-warn">INTERACTIVE STACK &amp; SAAS ROI CALCULATOR</span>
-              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 54 Pro Suites for $35 once:</strong>
+              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 56 Pro Suites for $35 once:</strong>
             </div>
-            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $779) →</button>
+            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $809) →</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;">
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> SSRF, Passkey, CORS, Billing, MCP &amp; SSH (21 Suites · $315)</label>
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> QueueGuard, Parquet, RAG, OTel, Kafka &amp; K8s (15 Suites · $225)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> KMS, SSRF, Passkey, CORS, Billing &amp; MCP (22 Suites · $330)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> Helm/ArgoCD, Queue, Parquet, RAG &amp; K8s (16 Suites · $240)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="api_qa"> gRPC/Proto, TypeForge, Postgres DDL &amp; k6 (10 Suites · $150)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="creator_growth"> Shorts, Leads, WCAG, SEO &amp; Billing (8 Suites · $124)</label>
           </div>
@@ -3174,10 +3240,24 @@
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="QG">Checkout</button></td>
               </tr>
               <tr>
-                <td><strong>All-Access Bundle (54 Pro Suites)</strong></td>
-                <td>Access all 61 Free Web Apps &amp; 54 MIT Community ZIPs</td>
-                <td>All 54 Pro Licenses unlocked under one master lifetime key (Save $779)</td>
-                <td><strong>$35</strong> <span class="fs-price-compare">$814</span></td>
+                <td><strong>KmsGuard &amp; Envelope-Encryption Studio (v1.0.0)</strong></td>
+                <td>Single KMS / AES-GCM nonce-reuse &amp; AAD check</td>
+                <td>50-file repo scanner &amp; CSPRNG envelope blueprint</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="KM">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>HelmGuard &amp; ArgoCD GitOps Studio (v1.0.0)</strong></td>
+                <td>Single Helm chart .Values injection &amp; ArgoCD prune check</td>
+                <td>100-chart GitOps repo scanner &amp; sha256 AppProject blueprint</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="HM">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>All-Access Bundle (56 Pro Suites)</strong></td>
+                <td>Access all 63 Free Web Apps &amp; 56 MIT Community ZIPs</td>
+                <td>All 56 Pro Licenses unlocked under one master lifetime key (Save $809)</td>
+                <td><strong>$35</strong> <span class="fs-price-compare">$844</span></td>
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Get Bundle</button></td>
               </tr>
             </tbody>
@@ -3276,7 +3356,9 @@
                     <option value="GP">GrpcGuard Protobuf Wire-Safety Studio Pro ($15)</option>
                     <option value="SF">SsrfGuard Outbound URL Security Studio Pro ($15)</option>
                     <option value="QG">QueueGuard Worker Reliability Studio Pro ($15)</option>
-                    <option value="BUNDLE">All-Access Bundle ($35 · Save $779)</option>
+                    <option value="KM">KmsGuard Envelope-Encryption Studio Pro ($15)</option>
+                    <option value="HM">HelmGuard ArgoCD GitOps Studio Pro ($15)</option>
+                    <option value="BUNDLE">All-Access Bundle ($35 · Save $809)</option>
                   </select>
                 </label>
                 <label class="fs-field">
@@ -3445,6 +3527,8 @@
         <a href="grpcguard.html">GrpcGuard</a>
         <a href="ssrfguard.html">SsrfGuard</a>
         <a href="queueguard.html">QueueGuard</a>
+        <a href="kmsguard.html">KmsGuard</a>
+        <a href="helmguard.html">HelmGuard</a>
         <a href="desktop-studios.html">Desktop Hub</a>
         <a href="mcp.html">MCP Server</a>
         <a href="https://github.com/youthmy11-ai/autoshorts-studio" target="_blank" rel="noopener noreferrer">AutoShorts Studio</a>

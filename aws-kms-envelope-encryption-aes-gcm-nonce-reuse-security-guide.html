@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS KMS Envelope Encryption, AES-GCM Nonce-Reuse &amp; AAD Security Guide (2026) — KmsGuard</title>
+  <meta name="description" content="Harden SaaS envelope encryption across AWS KMS, HashiCorp Vault &amp; Node/Python/Go against AES-GCM nonce reuse, missing setAuthTag, CBC padding oracles &amp; cross-tenant ciphertext swapping.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/aws-kms-envelope-encryption-aes-gcm-nonce-reuse-security-guide.html">
+  <meta property="og:title" content="AWS KMS Envelope Encryption & AES-GCM Nonce-Reuse Security Guide">
+  <meta property="og:description" content="Audit envelope encryption & KMS configs 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/aws-kms-envelope-encryption-aes-gcm-nonce-reuse-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KmsGuard & Envelope-Encryption / KMS Security Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/aws-kms-envelope-encryption-aes-gcm-nonce-reuse-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Hardening Multi-Tenant SaaS Envelope Encryption: CSPRNG 96-Bit Nonces, 16-Byte GCM Tags & KMS EncryptionContext AAD",
+        "url": "https://youthmy11-ai.github.io/aws-kms-envelope-encryption-aes-gcm-nonce-reuse-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why must multi-tenant SaaS apps pass tenant_id inside AWS KMS EncryptionContext and AES-GCM setAAD?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Without EncryptionContext and AEAD Additional Authenticated Data (AAD), an attacker with write access to their own encrypted column can copy another tenant's wrapped DEK + ciphertext into their row and trick the app into decrypting it (confused-deputy ciphertext swap)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>KmsGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="kmsguard.html">Open KmsGuard Web →</a>
+        <a href="downloads/KmsGuard-Studio-v1.0.0.zip">Desktop 50-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">CRYPTOGRAPHY &amp; CLOUD KMS PLAYBOOK · AES-256-GCM · VAULT TRANSIT · AAD</span>
+      <h1 style="margin-top:10px;">Preventing Catastrophic AES-GCM Nonce Reuse &amp; Confused-Deputy KMS Swaps Offline</h1>
+      <p class="fs-lead">Verify AEAD authentication tags, CSPRNG nonces, tenant AAD bindings, and automatic CMK key rotation before storing customer API keys or PII.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Cryptographic Controls Enforced by KmsGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Authenticated AEAD (`aes-256-gcm` + `16B` Tag)</strong>: Replaces malleable `AES-CBC` / `AES-ECB` modes and verifies `setAuthTag`.</li>
+          <li><strong>Fresh 96-Bit CSPRNG Nonce (`crypto.randomBytes(12)`)</strong>: Eliminates `Buffer.alloc(12)` key-recovery attacks.</li>
+          <li><strong>`EncryptionContext` + `setAAD` Tenant Binding</strong>: Blocks cross-tenant ciphertext transplantation.</li>
+          <li><strong>Automatic CMK Rotation (`enable_key_rotation = true`)</strong>: Meets SOC2 &amp; PCI-DSS annual key rotation mandates cleanly.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="kmsguard.html" class="fs-btn fs-btn-primary">Audit Crypto &amp; KMS Code in Browser →</a>
+          <a href="downloads/KmsGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 50-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
