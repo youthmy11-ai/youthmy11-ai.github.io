@@ -183,6 +183,14 @@ import {
   scanMediaRightsAndConsent,
 } from "../assets/mediastudio.js";
 
+import {
+  PROMPTVAULT_BLUEPRINTS,
+  buildIdeRulesBundle,
+  compilePromptTemplate,
+  extractPromptVariables,
+  runPromptBatchMatrix,
+} from "../assets/promptvault.js";
+
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
     transaction: {
@@ -4094,4 +4102,40 @@ test("smithery.yaml and /.well-known/agent.json are valid, LF-normalized, and sy
   const agentCard = JSON.parse(fs.readFileSync(path.join(repoRoot, ".well-known", "agent-card.json"), "utf8"));
   assert.deepEqual(agentJson, agentCard);
   assert.ok(agentJson.skills.some((s) => s.id === "wurk-store-forge-ai-studio" && s.description.includes("38fafaa6-7c63-4010-9ab7-489957237b7b")));
+});
+
+test("PromptVault Web App #12 and PL/PV Pro SKUs compile templates, redact secrets, enforce CSV tiers, and ship valid JSON-LD", () => {
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  assert.ok(PROMPTVAULT_BLUEPRINTS.length >= 6);
+  const vars = extractPromptVariables("Hello {{name}} from {{company}} ({{name}})");
+  assert.deepEqual(vars, ["name", "company"]);
+
+  const leaked = "sk-proj-1234567890abcdefghijklmnop";
+  const comp = compilePromptTemplate("Key={{secret}} User={{user}}", { secret: leaked }, true);
+  assert.match(comp.compiled, /\[REDACTED_OPENAI_KEY\]/);
+  assert.deepEqual(comp.missingVariables, ["user"]);
+
+  const csv10 = "company,contact\n" + Array.from({ length: 10 }, (_, i) => `Acme${i},Lead${i}`).join("\n");
+  const freeBatch = runPromptBatchMatrix("Hi {{contact}} at {{company}}", csv10, "");
+  assert.equal(freeBatch.isPro, false);
+  assert.equal(freeBatch.exportedCount, 5);
+  assert.equal(freeBatch.truncated, true);
+
+  const pvKey = generateLicenseKey("PV", "promptvault-order-1");
+  const plKey = generateLicenseKey("PL", "playlaunch-order-1");
+  assert.equal(validateLicenseKeyFormat(pvKey), true);
+  assert.equal(validateLicenseKeyFormat(plKey), true);
+
+  const proBatch = runPromptBatchMatrix("Hi {{contact}} at {{company}}", csv10, pvKey);
+  assert.equal(proBatch.isPro, true);
+  assert.equal(proBatch.exportedCount, 10);
+  assert.equal(proBatch.truncated, false);
+
+  const rules = buildIdeRulesBundle("ForgeDemo", "TypeScript", "node --test");
+  assert.ok(rules["AGENTS.md"].includes("ForgeDemo"));
+
+  const pvHtml = fs.readFileSync(path.join(repoRoot, "promptvault.html"), "utf8");
+  assert.match(pvHtml, /"@type":\s*"SoftwareApplication"/);
+  const sitemap = fs.readFileSync(path.join(repoRoot, "sitemap.xml"), "utf8");
+  assert.match(sitemap, /https:\/\/youthmy11-ai\.github\.io\/promptvault\.html/);
 });

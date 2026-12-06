@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PromptVault &amp; Agent Rules Studio — Offline AI Prompt Compiler &amp; .cursorrules Generator</title>
+  <meta name="description" content="Client-side AI prompt manager, {{variable}} CSV batch compiler, secret pre-flight redactor, and 1-click .cursorrules / CLAUDE.md / AGENTS.md exporter." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/promptvault.html" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PromptVault & Agent Rules Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/promptvault.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>PromptVault</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="tokencalc.html">TokenCost Lab</a>
+        <a href="envshield.html">EnvShield</a>
+        <a href="index.html#pricing">Pro ($15 / $35 Bundle)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #12 · 100% CLIENT-SIDE · ZERO UPLOAD</span>
+          <h1>PromptVault &amp; Agent Rules Studio</h1>
+          <p>Compile parameterized <code>{{variable}}</code> prompts, redact leaked API keys automatically, batch-merge CSV lead lists, and export synchronized <code>.cursorrules</code>, <code>CLAUDE.md</code> &amp; <code>AGENTS.md</code> guardrails.</p>
+        </div>
+        <a href="downloads/PromptVault-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download Desktop App (Free ZIP) ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:20px;align-items:start;">
+        <div class="cb-panel">
+          <h3>1. Blueprint &amp; Variable Compiler</h3>
+          <label class="fs-field" style="margin-top:10px;">
+            <span class="fs-field-label">Select Built-In Blueprint</span>
+            <select id="pvSelect" class="fs-select"></select>
+          </label>
+          <label class="fs-field" style="margin-top:12px;">
+            <span class="fs-field-label">Prompt Template (<code>{{variable}}</code>)</span>
+            <textarea id="pvTemplate" class="fs-input" rows="7" style="font-family:monospace;"></textarea>
+          </label>
+          <label class="fs-field" style="margin-top:12px;">
+            <span class="fs-field-label">Variables JSON</span>
+            <textarea id="pvVars" class="fs-input" rows="3" style="font-family:monospace;"></textarea>
+          </label>
+          <div class="fs-card-actions" style="margin-top:12px;">
+            <button type="button" id="pvCompileBtn" class="fs-btn fs-btn-primary">Compile &amp; Redact Secrets</button>
+            <button type="button" id="pvCopyBtn" class="fs-btn fs-btn-secondary">Copy Output</button>
+          </div>
+        </div>
+
+        <div class="cb-panel">
+          <h3>2. Sanitized Output &amp; IDE Agent Guardrails</h3>
+          <pre id="pvOutput" style="background:#090e1a;color:#e2e8f0;padding:14px;border-radius:10px;white-space:pre-wrap;min-height:180px;border:1px solid #334155;"></pre>
+          <div id="pvMeta" class="inv-muted" style="margin-top:8px;"></div>
+
+          <hr style="border:0;border-top:1px solid #334155;margin:18px 0;" />
+          <h4>1-Click <code>.cursorrules</code> / <code>CLAUDE.md</code> / <code>AGENTS.md</code> Generator</h4>
+          <div class="cb-grid-2" style="margin-top:8px;">
+            <input id="pvProj" class="fs-input" value="MySaaS" placeholder="Project name" />
+            <input id="pvStack" class="fs-input" value="Next.js, TypeScript, Python" placeholder="Stack" />
+          </div>
+          <div class="fs-card-actions" style="margin-top:10px;">
+            <button type="button" id="pvRulesBtn" class="fs-btn fs-btn-secondary">Generate AGENTS.md Rules</button>
+            <a href="index.html#pricing" class="fs-btn fs-btn-primary">Unlock 250-Row CSV Batch Pro ($15) →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import {
+      PROMPTVAULT_BLUEPRINTS,
+      buildIdeRulesBundle,
+      compilePromptTemplate,
+      extractPromptVariables,
+    } from "./assets/promptvault.js";
+
+    const sel = document.getElementById("pvSelect");
+    const tpl = document.getElementById("pvTemplate");
+    const varsEl = document.getElementById("pvVars");
+    const outEl = document.getElementById("pvOutput");
+    const metaEl = document.getElementById("pvMeta");
+
+    PROMPTVAULT_BLUEPRINTS.forEach((b, i) => {
+      const opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = `[${b.category}] ${b.title}`;
+      sel.appendChild(opt);
+    });
+
+    function loadBlueprint(idx) {
+      const item = PROMPTVAULT_BLUEPRINTS[idx] || PROMPTVAULT_BLUEPRINTS[0];
+      tpl.value = item.template;
+      const sample = {};
+      for (const k of extractPromptVariables(item.template)) {
+        sample[k] = `<${k}>`;
+      }
+      varsEl.value = JSON.stringify(sample, null, 2);
+      runCompile();
+    }
+
+    function runCompile() {
+      try {
+        const kv = JSON.parse(varsEl.value || "{}");
+        const res = compilePromptTemplate(tpl.value, kv, true);
+        outEl.textContent = res.compiled;
+        metaEl.textContent = `Estimated Input: ~${res.estimatedInputTokens} tokens | Missing vars: ${res.missingVariables.length} | Redacted secrets: ${res.secretFindings.join(", ") || "None"}`;
+      } catch (err) {
+        metaEl.textContent = `JSON Parse Error: ${err.message}`;
+      }
+    }
+
+    sel.addEventListener("change", () => loadBlueprint(Number(sel.value)));
+    document.getElementById("pvCompileBtn").addEventListener("click", runCompile);
+    document.getElementById("pvCopyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(outEl.textContent || "");
+      metaEl.textContent = "Copied compiled prompt to clipboard!";
+    });
+    document.getElementById("pvRulesBtn").addEventListener("click", () => {
+      const bundle = buildIdeRulesBundle(
+        document.getElementById("pvProj").value,
+        document.getElementById("pvStack").value,
+        "npm test"
+      );
+      outEl.textContent = bundle["AGENTS.md"];
+      metaEl.textContent = "Generated synchronized .cursorrules / CLAUDE.md / AGENTS.md ruleset.";
+    });
+
+    loadBlueprint(0);
+  </script>
+</body>
+</html>

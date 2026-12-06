@@ -63,11 +63,35 @@ export const PRODUCTS = Object.freeze({
     priceUsd: 15,
     billing: "Lifetime License",
     tagline:
-      "Chrome MV3 Extension to extract web tables, emails & structured lists cleanly to CSV/JSON.",
+      "Chrome MV3 Extension v1.1.0 to extract web tables, ARIA grids, JSON-LD, emails & lists to CSV/JSON/Markdown.",
     launchUrl: "https://github.com/youthmy11-ai/weblead-extractor",
     repoUrl: "https://github.com/youthmy11-ai/weblead-extractor",
     deliveryHint:
-      "Install Lite Edition from GitHub and activate Pro exports with your License Key.",
+      "Install v1.1.0 Edition from GitHub and activate Pro exports with your License Key.",
+  },
+  PL: {
+    sku: "PL",
+    name: "PlayLaunch & Android 16KB Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Desktop GUI & CLI for Google Play 16 KB ELF preflight, Manifest privacy audits & 500-code 4-lang promo portals.",
+    launchUrl: "android-studio/playlaunch-tracker.html",
+    repoUrl: "https://youthmy11-ai.github.io/android-studio/playlaunch-tracker.html",
+    deliveryHint:
+      "Download PlayLaunch Studio ZIP and activate 500-code portals & batch Release Dossiers offline.",
+  },
+  PV: {
+    sku: "PV",
+    name: "PromptVault & Agent Rules Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline SQLite AI prompt vault, 500-row CSV lead-to-prompt batch compiler & .cursorrules / AGENTS.md generator.",
+    launchUrl: "promptvault.html",
+    repoUrl: "https://youthmy11-ai.github.io/promptvault.html",
+    deliveryHint:
+      "Unlocks 250-row browser CSV batching + 500-row Desktop PromptVault Studio Pro.",
   },
   BUNDLE: {
     sku: "BUNDLE",
@@ -85,9 +109,9 @@ export const PRODUCTS = Object.freeze({
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 
