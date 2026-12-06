@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client-Side DOM XSS (dangerouslySetInnerHTML), postMessage Origin &amp; W3C Trusted Types Guide (2026) — DomGuard</title>
+  <meta name="description" content="Harden React, Vue, Svelte &amp; Vanilla JS apps against dangerouslySetInnerHTML / innerHTML DOM XSS, wildcard postMessage('*') token leaks, javascript: href injection &amp; clickjacking.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/dom-xss-dangerouslysetinnerhtml-postmessage-trusted-types-guide.html">
+  <meta property="og:title" content="Client-Side DOM XSS, postMessage Origin & W3C Trusted Types Guide">
+  <meta property="og:description" content="Audit React, Vue & JS frontend code 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/dom-xss-dangerouslysetinnerhtml-postmessage-trusted-types-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DomGuard & Client-Side DOM XSS, postMessage('*') & Trusted Types Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/dom-xss-dangerouslysetinnerhtml-postmessage-trusted-types-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Eliminating Client-Side DOM XSS, Wildcard postMessage Leaks & javascript: URL Injection with W3C Trusted Types",
+        "url": "https://youthmy11-ai.github.io/dom-xss-dangerouslysetinnerhtml-postmessage-trusted-types-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does React JSX auto-escaping still allow XSS through href={websiteUrl} and dangerouslySetInnerHTML?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "React escapes text children inside HTML elements, but binding user-controlled strings to href or src attributes permits javascript: URI execution on click, and dangerouslySetInnerHTML bypasses virtual-DOM escaping entirely unless sanitized with DOMPurify and locked down via CSP require-trusted-types-for 'script'."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>DomGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="domguard.html">Open DomGuard Web →</a>
+        <a href="downloads/DomGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #81 · DOM XSS · POSTMESSAGE ALLOWLIST · W3C TRUSTED TYPES</span>
+      <h1 style="margin-top:10px;">Hardening Frontend Apps Against `dangerouslySetInnerHTML` DOM XSS, `postMessage("*")` Leaks &amp; `javascript:` Sinks</h1>
+      <p class="fs-lead">Enforce DOMPurify + W3C Trusted Types on HTML sinks, verify `ALLOWED_ORIGINS.has(event.origin)` on every cross-window message bridge, allowlist `https:`/`http:` protocols on dynamic links, and deploy `frame-ancestors 'none'`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Frontend Browser Guardrails Enforced by DomGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>DOMPurify + Trusted Types Policies</strong>: Blocks raw `dangerouslySetInnerHTML`, `v-html`, `[innerHTML]`, and `.innerHTML =` DOM XSS sinks.</li>
+          <li><strong>Strict `postMessage` Origin Verification</strong>: Stops wildcard `postMessage(payload, "*")` token exfiltration and unverified `message` event listeners.</li>
+          <li><strong>`https:` / `http:` URL Protocol Allowlists</strong>: Neutralizes `javascript:` and `data:text/html` payloads inside dynamic `href` and `src` attributes.</li>
+          <li><strong>Eval Ban &amp; Clickjacking Defense</strong>: Flags `eval()` / `new Function()`, missing `noopener,noreferrer`, and missing `CSP frame-ancestors 'none'`.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="domguard.html" class="fs-btn fs-btn-primary">Audit Frontend Code in Browser →</a>
+          <a href="downloads/DomGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

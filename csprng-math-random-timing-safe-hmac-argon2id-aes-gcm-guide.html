@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSPRNG vs Math.random(), Constant-Time HMAC (timingSafeEqual), Argon2id &amp; AES-256-GCM Guide (2026) — CryptoGuard</title>
+  <meta name="description" content="Eliminate OWASP A02 cryptographic failures across Node.js, Python &amp; Go: replace Math.random() OTPs with CSPRNG, prevent === HMAC timing attacks, migrate MD5/SHA1 to Argon2id/scrypt &amp; stop AES-GCM IV reuse.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/csprng-math-random-timing-safe-hmac-argon2id-aes-gcm-guide.html">
+  <meta property="og:title" content="CSPRNG vs Math.random(), Constant-Time HMAC & AES-256-GCM Guide">
+  <meta property="og:description" content="Audit Node.js & Python cryptographic code 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/csprng-math-random-timing-safe-hmac-argon2id-aes-gcm-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CryptoGuard & CSPRNG Token, Constant-Time HMAC, Argon2id & AES-GCM Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/csprng-math-random-timing-safe-hmac-argon2id-aes-gcm-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Preventing V8 Math.random() OTP Prediction, Remote === HMAC Timing Forgery & AES-GCM Nonce Reuse",
+        "url": "https://youthmy11-ai.github.io/csprng-math-random-timing-safe-hmac-argon2id-aes-gcm-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can attackers predict password-reset OTPs generated with JavaScript Math.random()?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "V8 implements Math.random() using unseeded XorShift128+, which is not cryptographically secure. Observing just 3 to 5 sequential outputs (such as public request IDs or OTPs) allows a Z3 SMT solver to recover the full 128-bit internal state and predict every past and future token."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>CryptoGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="cryptoguard.html">Open CryptoGuard Web →</a>
+        <a href="downloads/CryptoGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #82 · LANDMARK 85TH WEB APP · CSPRNG · TIMINGSAFEEQUAL · AES-256-GCM</span>
+      <h1 style="margin-top:10px;">Eliminating `Math.random()` Token Prediction, `===` HMAC Timing Attacks &amp; Broken Ciphers</h1>
+      <p class="fs-lead">Generate OTPs and session secrets via `crypto.randomInt()` / `crypto.randomBytes()`, verify MACs with `crypto.timingSafeEqual()`, hash passwords using `Argon2id` / `scrypt`, and encrypt fields with fresh 96-bit `AES-256-GCM` nonces.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 OWASP A02 Cryptographic Guardrails Enforced by CryptoGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>OS-Seeded CSPRNG Enforcement</strong>: Blocks `Math.random()` and Python `random.randint()` inside OTP, reset-link, and API-key generators.</li>
+          <li><strong>Constant-Time MAC Verification</strong>: Flags short-circuiting `===` / `==` string checks on webhook signatures and HMAC digests.</li>
+          <li><strong>Memory-Hard KDFs &amp; AEAD Ciphers</strong>: Rejects `MD5`, `SHA-1`, and `AES-ECB` in favor of `Argon2id` / `scrypt` and `AES-256-GCM`.</li>
+          <li><strong>Fresh 96-bit Nonces &amp; KMS DEKs</strong>: Catches `Buffer.alloc(16, 0)` zero IVs and hardcoded string cipher keys.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="cryptoguard.html" class="fs-btn fs-btn-primary">Audit Crypto Code in Browser →</a>
+          <a href="downloads/CryptoGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

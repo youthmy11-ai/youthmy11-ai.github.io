@@ -502,6 +502,14 @@ import {
   auditAbacCodeBrowser,
   isAbacGuardPro,
 } from "../assets/abacguard.js";
+import {
+  auditDomCodeBrowser,
+  isDomGuardPro,
+} from "../assets/domguard.js";
+import {
+  auditCryptoCodeBrowser,
+  isCryptoGuardPro,
+} from "../assets/cryptoguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -4097,6 +4105,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "csv-formula-injection-dde-rfc4180-streaming-export-guide.html",
     "orm-raw-query-sqli-order-by-identifier-least-privilege-guide.html",
     "owasp-api1-bola-idor-multi-tenant-abac-header-spoof-guide.html",
+    "dom-xss-dangerouslysetinnerhtml-postmessage-trusted-types-guide.html",
+    "csprng-math-random-timing-safe-hmac-argon2id-aes-gcm-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4105,7 +4115,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 80, "index.html #technical-guides must display exactly 80 guide cards");
+  assert.equal(railCards.length, 82, "index.html #technical-guides must display exactly 82 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5412,9 +5422,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 76);
-  assert.equal(roi.standaloneUsd, 1144);
-  assert.equal(roi.instantBundleSavingsUsd, 1109);
+  assert.equal(roi.suites, 78);
+  assert.equal(roi.standaloneUsd, 1174);
+  assert.equal(roi.instantBundleSavingsUsd, 1139);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6155,4 +6165,43 @@ test("AbacGuard Web App #83 (Landmark 80th SEO Guide & Save $1,109 Bundle) block
   assert.equal(validateLicenseKeyFormat(abKey), true);
   assert.equal(isAbacGuardPro(abKey), true);
   assert.equal(isAbacGuardPro(""), false);
+});
+
+test("DomGuard Web App #84 blocks dangerouslySetInnerHTML DOM XSS, wildcard postMessage('*') leaks, javascript: href sinks & eval(), and validates DM Pro keys", () => {
+  const bad = auditDomCodeBrowser(
+    'window.addEventListener("message", (event) => { eval(event.data); window.parent.postMessage(event.data, "*"); });\nexport const C = ({ h, u }) => <div dangerouslySetInnerHTML={{ __html: h }}><a href={u}>x</a></div>;'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "DM_RAW_HTML_DOM_SINK_XSS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DM_UNVERIFIED_POSTMESSAGE_ORIGIN_OR_WILDCARD"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DM_JAVASCRIPT_OR_UNVALIDATED_URL_SCHEME_SINK"));
+
+  const good = auditDomCodeBrowser(bad.hardenedDom);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const dmKey = generateLicenseKey("DM", "domguard-order-1");
+  assert.equal(validateLicenseKeyFormat(dmKey), true);
+  assert.equal(isDomGuardPro(dmKey), true);
+  assert.equal(isDomGuardPro(""), false);
+});
+
+test("CryptoGuard Landmark Web App #85 (Landmark 140th Node Test, 40-Engine SARIF v2.6 & Save $1,139 Bundle) blocks Math.random() OTPs, === HMAC timing leaks, MD5/AES-ECB & zero IVs, and validates CY Pro keys", () => {
+  const bad = auditCryptoCodeBrowser(
+    'const o = Math.floor(Math.random() * 999999);\nif (sig === expectedSig) { crypto.createHash("md5").update(pw); }\nconst iv = Buffer.alloc(16, 0);'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "CY_INSECURE_PRNG_TOKEN_OR_OTP"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CY_NON_CONSTANT_TIME_MAC_COMPARISON"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CY_BROKEN_PASSWORD_HASH_OR_ECB_CIPHER"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CY_HARDCODED_KEY_OR_STATIC_ZERO_IV"));
+
+  const good = auditCryptoCodeBrowser(bad.hardenedCrypto);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const cyKey = generateLicenseKey("CY", "cryptoguard-order-1");
+  assert.equal(validateLicenseKeyFormat(cyKey), true);
+  assert.equal(isCryptoGuardPro(cyKey), true);
+  assert.equal(isCryptoGuardPro(""), false);
 });
