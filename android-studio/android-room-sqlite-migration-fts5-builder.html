@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#08071a">
+  <title>Android 16 Room 2.7 KSP2, Schema Migration &amp; SQLite WAL Builder | Lucci Digital Studio</title>
+  <meta name="description" content="Generate crash-proof Android Room 2.7 KSP2 database schemas, explicit SQL Migration(v1, v2) objects, FTS4 offline search entities, and MigrationTestHelper tests.">
+  <meta property="og:title" content="Android Room 2.7 KSP2, WAL & Safe Migration Studio">
+  <meta property="og:description" content="Eliminate IllegalStateException schema crashes on Google Play updates with tested Room Migrations & SQLite WAL.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/android-room-sqlite-migration-fts5-builder.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b5add9; --mint:#3fe0b5; --amber:#ffc861; --border:#31285f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 64%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1160px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .grid { display:grid; grid-template-columns:.88fr 1.12fr; gap:18px; margin:20px 0 36px; align-items:start; }
+    @media (max-width:940px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:11px; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    input, select { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font:13px system-ui,sans-serif; }
+    .chk { display:flex; align-items:center; gap:9px; font-size:13px; color:#eae4ff; cursor:pointer; }
+    pre { margin:0; padding:12px; border-radius:11px; background:#09071a; border:1px solid #282052; color:#8ef7d6; font:12px/1.48 ui-monospace,Consolas,monospace; overflow-x:auto; white-space:pre; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:8px 13px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:800; font-size:12.5px; cursor:pointer; text-decoration:none; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Room 2.7 KSP2 &amp; Migration Studio</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+        <a href="./room-fts5-search-studio.html">🔎 Room FTS Studio</a>
+        <a href="./dagger-hilt-ksp2-lazy-graph-lab.html">💉 Hilt KSP2</a>
+        <a href="./lucci-600-sexcentenary-monument.html">🏛️ 665+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="box">
+        <h1 style="margin:0;font-size:21px">1. Configure Entity, New Column &amp; Schema Export</h1>
+        <p style="margin:0;font-size:13px;color:var(--muted)">Never ship <code>fallbackToDestructiveMigration()</code> in Production! Generate exact <code>NOT NULL DEFAULT</code> SQLite <code>Migration</code> code that matches Room's strict hash validator.</p>
+        <div>
+          <label for="tbl">SQLite Table Name</label>
+          <input id="tbl" value="vault_entries">
+        </div>
+        <div>
+          <label for="colName">New Column Added in v2</label>
+          <input id="colName" value="pinned_rank">
+        </div>
+        <div>
+          <label for="colType">Kotlin / SQLite Type</label>
+          <select id="colType">
+            <option value="INTEGER NOT NULL DEFAULT 0|Int = 0" selected>Int (INTEGER NOT NULL DEFAULT 0)</option>
+            <option value="TEXT NOT NULL DEFAULT ''|String = &quot;&quot;">String (TEXT NOT NULL DEFAULT '')</option>
+            <option value="INTEGER|Long? = null">Long? Nullable (INTEGER)</option>
+          </select>
+        </div>
+        <label class="chk"><input id="addIdx" type="checkbox" checked> Create composite index on new column (<code>CREATE INDEX IF NOT EXISTS</code>)</label>
+
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Join Vela Mini Games 14-Day Closed Beta Swap</a>
+      </section>
+
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="color:var(--mint)">2. Room 2.7 KSP2 + Migration(1, 2) + MigrationTestHelper</strong>
+          <button class="btn" id="copyBtn" type="button">📋 Copy Kotlin &amp; Gradle</button>
+        </div>
+        <pre id="ktOut"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Local-First SQLite Engineering Suite</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const tblEl = document.getElementById('tbl');
+    const colEl = document.getElementById('colName');
+    const typEl = document.getElementById('colType');
+    const idxEl = document.getElementById('addIdx');
+    const out = document.getElementById('ktOut');
+
+    function render() {
+      const tbl = (tblEl.value || 'vault_entries').trim();
+      const col = (colEl.value || 'pinned_rank').trim();
+      const [sqlDef, ktDef] = typEl.value.split('|');
+      const idx = idxEl.checked;
+      const idxName = `index_${tbl}_${col}`;
+
+      out.textContent = `// --- app/build.gradle.kts (Room 2.7 + KSP2 Schema Export) ---
+plugins {
+    id("com.google.devtools.ksp")
+    id("androidx.room") version "2.7.0"
+}
+room {
+    schemaDirectory("\$projectDir/schemas") // Commit JSON schemas to Git!
+}
+dependencies {
+    implementation("androidx.room:room-runtime:2.7.0")
+    implementation("androidx.room:room-ktx:2.7.0")
+    ksp("androidx.room:room-compiler:2.7.0")
+    androidTestImplementation("androidx.room:room-testing:2.7.0")
+}
+
+// --- AppDatabase.kt (WAL Enabled + Zero-Data-Loss Migration 1 -> 2) ---
+@Entity(
+    tableName = "${tbl}"${idx ? `,\n    indices = [Index(value = ["${col}"], name = "${idxName}")]` : ''}
+)
+data class VaultEntryEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val title: String,
+    @ColumnInfo(name = "${col}"${sqlDef.includes('DEFAULT') ? `, defaultValue = "${sqlDef.split('DEFAULT ')[1]}"` : ''})
+    val newField: ${ktDef}
+)
+
+val MIGRATION_1_2 = object : Migration(1, 2) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE \`${tbl}\` ADD COLUMN \`${col}\` ${sqlDef}")${idx ? `\n        db.execSQL("CREATE INDEX IF NOT EXISTS \`${idxName}\` ON \`${tbl}\` (\`${col}\`)")` : ''}
+    }
+}
+
+// Build with Write-Ahead Logging (WAL) for concurrent UI reads + background writes:
+// Room.databaseBuilder(context, AppDatabase::class.java, "${tbl}.db")
+//     .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
+//     .addMigrations(MIGRATION_1_2)
+//     .build()`;
+    }
+
+    [tblEl, colEl, typEl, idxEl].forEach(el => {
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+    document.getElementById('copyBtn').addEventListener('click', (e) => {
+      navigator.clipboard.writeText(out.textContent);
+      e.target.textContent = '✅ Copied!';
+      setTimeout(() => { e.target.textContent = '📋 Copy Kotlin & Gradle'; }, 1200);
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>

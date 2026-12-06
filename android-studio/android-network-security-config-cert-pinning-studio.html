@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#08071a">
+  <title>Android 16 network_security_config.xml &amp; SPKI SHA-256 Pinning Studio (OWASP MASVS) | Lucci Digital Studio</title>
+  <meta name="description" content="Generate OWASP MASVS-compliant Android res/xml/network_security_config.xml with zero cleartext traffic, debug-overrides for 10.0.2.2, and dual SPKI SHA-256 backup pins.">
+  <meta property="og:title" content="Android 16 Network Security Config & Certificate Pinning Studio">
+  <meta property="og:description" content="Generate production-safe network_security_config.xml with dual SPKI SHA-256 pins and OpenSSL extraction commands.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/android-network-security-config-cert-pinning-studio.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b5add9; --mint:#3fe0b5; --amber:#ffc861; --border:#31285f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 64%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1160px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .grid { display:grid; grid-template-columns:.88fr 1.12fr; gap:18px; margin:20px 0 36px; align-items:start; }
+    @media (max-width:940px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:11px; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    input { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font:13px system-ui,sans-serif; }
+    .chk { display:flex; align-items:center; gap:9px; font-size:13px; color:#eae4ff; cursor:pointer; }
+    pre { margin:0; padding:12px; border-radius:11px; background:#09071a; border:1px solid #282052; color:#8ef7d6; font:12px/1.48 ui-monospace,Consolas,monospace; overflow-x:auto; white-space:pre; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:8px 13px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:800; font-size:12.5px; cursor:pointer; text-decoration:none; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Network Security &amp; TLS Pinning Studio</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+        <a href="./android-security-owasp-masvs.html">🛡️ OWASP MASVS v2</a>
+        <a href="./android-keystore-biometricprompt-crypto-studio.html">🔐 Keystore AES-GCM</a>
+        <a href="./lucci-600-sexcentenary-monument.html">🏛️ 675+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="box">
+        <h1 style="margin:0;font-size:21px">1. Configure Domain &amp; Dual SPKI Backup Pins</h1>
+        <p style="margin:0;font-size:13px;color:var(--muted)">Always include an offline <strong>Backup SPKI Pin</strong> + explicit <code>expiration</code> date so CA leaf renewals never brick live Play Store installations!</p>
+        <div>
+          <label for="dom">API Domain</label>
+          <input id="dom" value="api.example.com">
+        </div>
+        <div>
+          <label for="pin1">Primary SPKI SHA-256 (Base64)</label>
+          <input id="pin1" value="7HIpactkIAq2Y49orFOOQKurWxmmSFZhBCoQYcRhJ3Y=">
+        </div>
+        <div>
+          <label for="pin2">Backup Root/Intermediate SPKI SHA-256 (Base64)</label>
+          <input id="pin2" value="fwza0LRMXouZHRC8Ei+4PyuldPDcf3UKgO/04cDM1oE=">
+        </div>
+        <div>
+          <label for="exp">Pin Expiration Date (YYYY-MM-DD)</label>
+          <input id="exp" value="2027-06-30">
+        </div>
+        <label class="chk"><input id="emuDebug" type="checkbox" checked> Allow <code>10.0.2.2</code> &amp; user CAs ONLY inside debug builds</label>
+
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Swap 14-Day Closed Testing With Vela Mini Games</a>
+      </section>
+
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="color:var(--mint)">2. res/xml/network_security_config.xml + OpenSSL SPKI Command</strong>
+          <button class="btn" id="copyBtn" type="button">📋 Copy XML</button>
+        </div>
+        <pre id="xmlOut"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · OWASP MASVS-NETWORK-1 &amp; 2 Hardening Suite</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const domEl = document.getElementById('dom');
+    const p1El = document.getElementById('pin1');
+    const p2El = document.getElementById('pin2');
+    const expEl = document.getElementById('exp');
+    const dbgEl = document.getElementById('emuDebug');
+    const out = document.getElementById('xmlOut');
+
+    function render() {
+      const dom = domEl.value.trim() || 'api.example.com';
+      const p1 = p1El.value.trim();
+      const p2 = p2El.value.trim();
+      const exp = expEl.value.trim() || '2027-06-30';
+      const dbg = dbgEl.checked;
+
+      out.textContent = `<!-- AndroidManifest.xml: <application android:networkSecurityConfig="@xml/network_security_config" ...> -->
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Strict Production baseline: block all cleartext HTTP & untrusted user CAs -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">${dom}</domain>
+        <pin-set expiration="${exp}">
+            <pin digest="SHA-256">${p1}</pin>
+            <!-- Mandatory backup pin prevents app outages during leaf cert rotation -->
+            <pin digest="SHA-256">${p2}</pin>
+        </pin-set>
+    </domain-config>${dbg ? `
+
+    <!-- Active ONLY when android:debuggable="true" (stripped from Play Store release AAB) -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>` : ''}
+</network-security-config>
+
+<!-- Extract live SPKI SHA-256 pin via OpenSSL:
+openssl s_client -servername ${dom} -connect ${dom}:443 </dev/null 2>/dev/null \\
+  | openssl x509 -pubkey -noout \\
+  | openssl pkey -pubin -outform der \\
+  | openssl dgst -sha256 -binary | openssl enc -base64
+-->`;
+    }
+
+    [domEl, p1El, p2El, expEl, dbgEl].forEach(el => {
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+    document.getElementById('copyBtn').addEventListener('click', (e) => {
+      navigator.clipboard.writeText(out.textContent);
+      e.target.textContent = '✅ Copied!';
+      setTimeout(() => { e.target.textContent = '📋 Copy XML'; }, 1200);
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>
