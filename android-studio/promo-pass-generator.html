@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play 1-Tap Promo Code &amp; Closed Test Card Generator — Free Indie Dev Tool</title>
+  <meta name="description" content="Convert raw Google Play Console promo codes CSV into instant 1-Tap play.google.com/redeem?code= deep links and Reddit/GitHub Markdown cards 100% locally in your browser.">
+  <style>
+    :root { --bg:#0b0918; --panel:#16122c; --card:#1f193d; --ink:#f6f4ff; --muted:#b3abd2; --mint:#3fe0b5; --border:#332a60; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:1080px; margin:0 auto; padding:26px 20px 68px; }
+    nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); font-weight:700; }
+    nav a { color:var(--mint); text-decoration:none; }
+    h1 { font-size:clamp(26px,4vw,38px); margin:22px 0 8px; }
+    .cols { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:18px; }
+    @media (max-width:860px) { .cols { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:20px; }
+    input, textarea { width:100%; background:var(--card); color:var(--ink); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font:13.5px/1.5 ui-monospace,Consolas,monospace; margin-top:6px; }
+    button, .cta-btn { border:1px solid rgba(63,224,181,.45); background:rgba(63,224,181,.16); color:var(--mint); font:700 14px system-ui,sans-serif; padding:10px 16px; border-radius:12px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .pass-list { display:grid; gap:8px; margin-top:12px; max-height:290px; overflow-y:auto; }
+    .pass-item { display:flex; justify-content:space-between; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:8px 12px; font-size:13px; }
+    pre { background:#090713; border:1px solid var(--border); border-radius:12px; padding:12px; overflow-x:auto; font-size:12.5px; color:#d7d1f3; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="/android-studio/">← Lucci Android Studio Hub</a>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="/android-studio/tester-kit.html">14-Day Tester Kit</a>
+        <a href="/android-studio/data-safety-wizard.html">Data Safety Wizard</a>
+        <a href="/vela-playtest/">🚀 Vela 1-Tap Closed Test Swap</a>
+      </div>
+    </nav>
+
+    <h1>🎟️ Google Play 1-Tap Promo Pass &amp; Swap Markdown Generator</h1>
+    <p style="color:var(--muted);margin:0 0 14px">Stop making testers copy-paste 23-character codes inside mobile WebViews! Paste your Google Play Console promo codes below (100% client-side, zero server upload) to generate <strong>1-Tap Pre-Filled Play Store Redeem Links</strong> + ready-to-post <code>r/AndroidClosedTesting</code> &amp; GitHub Markdown tables.</p>
+
+    <div class="cols">
+      <div class="box">
+        <strong>App Name &amp; Package ID</strong>
+        <input id="appName" value="My Indie Android App (com.example.game)" oninput="renderPasses()">
+        <div style="margin-top:12px"><strong>Paste Raw Google Play Promo Codes (one per line or CSV)</strong></div>
+        <textarea id="codesIn" rows="7" oninput="renderPasses()">DEMO9X4K7P2M8Q1W5R3T6Y8
+TEST7H2J9K4L6P8N3B5V1C9
+PLAY3M8N5B7V2C4X9Z1L6K4</textarea>
+      </div>
+
+      <div class="box">
+        <strong>Instant 1-Tap Pre-Filled Google Play Links</strong>
+        <div class="pass-list" id="passList"></div>
+        <h3 style="margin:16px 0 6px;font-size:15px">Ready-to-Paste Reddit / GitHub Markdown</h3>
+        <pre id="mdOut"></pre>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:24px">
+      <h2 style="margin:0 0 8px;font-size:20px">🤝 Recruiting 12 Testers for 14 Consecutive Days? Swap With Us!</h2>
+      <p style="margin:0 0 14px;color:var(--muted)">See this exact 1-Tap flow in action on our 8.8 MB offline 3-in-1 arcade bundle <strong>Vela Mini Games (<code>com.vela.arcade</code>)</strong>, then drop your app link on our GitHub Swap Issue Form—we install back on physical Android devices and stay opted in for all 14+ days!</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="cta-btn" href="/vela-playtest/">🎮 Claim Live 1-Tap Vela Pass</a>
+        <a class="cta-btn" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml">📋 Submit Mutual 14-Day Swap</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function renderPasses() {
+      const name = document.getElementById("appName").value.trim() || "My Android App";
+      const raw = document.getElementById("codesIn").value;
+      const codes = Array.from(new Set((raw.match(/[A-Z0-9]{8,32}/gi) || []).map(c => c.toUpperCase()))).slice(0, 50);
+      const listEl = document.getElementById("passList");
+      listEl.innerHTML = codes.map((c, idx) => {
+        const u = "https://play.google.com/redeem?code=" + encodeURIComponent(c);
+        return `<div class="pass-item"><span>#${idx + 1} <code>${c}</code></span><a class="cta-btn" style="padding:5px 11px;font-size:12px" href="${u}" target="_blank" rel="noopener">1-Tap Redeem ↗</a></div>`;
+      }).join("");
+
+      const mdLines = [
+        `### 🎮 ${name} — 1-Tap Google Play Closed Test Passes`,
+        ...codes.slice(0, 8).map((c, i) => `- Pass #${i + 1}: [1-Tap Redeem \`${c}\` in Google Play](https://play.google.com/redeem?code=${c})`),
+        ``,
+        `*(Generated via [Lucci 1-Tap Promo Pass Studio](https://youthmy11-ai.github.io/android-studio/promo-pass-generator.html) — happy to swap 14-day testing!)*`
+      ];
+      document.getElementById("mdOut").textContent = mdLines.join("\n");
+    }
+    renderPasses();
+  </script>
+</body>
+</html>
