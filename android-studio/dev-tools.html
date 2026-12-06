@@ -23,7 +23,7 @@
   <div class="wrap">
     <nav>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← 72-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← 78-App Studio Hub</a>
         <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
         <a class="btn" href="/android-studio/utility-lab.html">🛠️ 26-Tool Utility Lab</a>
       </div>
@@ -31,7 +31,7 @@
     </nav>
 
     <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
-    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>72 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>78 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
 
     <section class="card">
       <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
@@ -218,6 +218,27 @@ python3 apk_aab_signing_block_v2_v3_inspector.py --self-test</pre>
       <p style="color:var(--muted)">Validates <code>fastlane/metadata/android/&lt;locale&gt;/</code> 30/80/4000 limits and <code>changelogs/&lt;versionCode&gt;.txt</code> 500-char / no-HTML rules.</p>
       <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/fastlane_metadata_changelogs_validator.py
 python3 fastlane_metadata_changelogs_validator.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">27. <code>android_arsc_stringpool_inspector.py</code> — Compiled <code>resources.arsc</code> Binary StringPool Inspector</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_arsc_stringpool_inspector.py
+python3 android_arsc_stringpool_inspector.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">28. <code>gradle_dependency_verification_auditor.py</code> — Gradle Supply-Chain <code>verification-metadata.xml</code> Auditor</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/gradle_dependency_verification_auditor.py
+python3 gradle_dependency_verification_auditor.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">29. <code>android_intent_deeplink_security_auditor.py</code> — Android <code>intent://</code> &amp; App Links <code>autoVerify</code> Shield</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_intent_deeplink_security_auditor.py
+python3 android_intent_deeplink_security_auditor.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">30. 🏆 <code>google_play_prelaunch_16kb_full_suite.py</code> — Milestone #30 One-Command AAB 16KB + DEX + Signature Runner</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/google_play_prelaunch_16kb_full_suite.py
+python3 google_play_prelaunch_16kb_full_suite.py --self-test</pre>
     </section>
 
     <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">

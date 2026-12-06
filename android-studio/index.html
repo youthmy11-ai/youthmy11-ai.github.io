@@ -6,7 +6,7 @@
   <link rel="manifest" href="/android-studio/manifest.webmanifest">
   <meta name="theme-color" content="#7c5cff">
   <title>Lucci Digital Studio — Indie Android Games &amp; Offline Utilities</title>
-  <meta name="description" content="Explore 72 privacy-first offline Android games and utilities by Lucci Digital Studio. Join the free Vela Mini Games Google Play closed beta with 1-tap invite redemption.">
+  <meta name="description" content="Explore 78 privacy-first offline Android games and utilities by Lucci Digital Studio. Join the free Vela Mini Games Google Play closed beta with 1-tap invite redemption.">
   <style>
     :root { --bg:#0e0b1e; --panel:#181331; --card:#1f193d; --ink:#f6f4ff; --muted:#b5add4; --accent:#8b6dff; --mint:#3fe0b5; --border:#32295e; }
     * { box-sizing:border-box; }
@@ -59,7 +59,7 @@
       </a>
       <nav class="nav">
         <a href="/vela-playtest/">Vela Closed Beta</a>
-        <a href="#catalog">72 Apps &amp; Games</a>
+        <a href="#catalog">78 Apps &amp; Games</a>
         <a href="./dev-tools.html">Open-Source CLI Suite</a>
         <a href="./play-preflight-bench.html">Play Preflight Bench</a>
         <a href="./board-ai-arena.html">Board AI Arena</a>
@@ -101,12 +101,12 @@
 
     <div class="section-title" id="catalog">
       <div>
-        <h2>72 Native Android Products (Platinum Milestone) + Browser CLI Lab</h2>
+        <h2>78 Native Android Products (Royal Milestone) + 30 MIT CLIs</h2>
         <p>Built, verified on Android 8 (API 26) through Android 16 (API 36), and backed by transparent privacy disclosures.</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-        <input id="studio-search" type="search" placeholder="🔍 Search 72 apps (e.g. SQLite, Chess, QR, PCM...)" aria-label="Search 60 Android apps" style="padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#15102c;color:#fff;min-width:250px;font-size:13px">
-        <button type="button" class="btn-ghost" data-cat="all" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">All (72)</button>
+        <input id="studio-search" type="search" placeholder="🔍 Search 78 apps (e.g. SQLite, Chess, QR, PCM...)" aria-label="Search 60 Android apps" style="padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#15102c;color:#fff;min-width:250px;font-size:13px">
+        <button type="button" class="btn-ghost" data-cat="all" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">All (78)</button>
         <button type="button" class="btn-ghost" data-cat="arcade" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Arcade</button>
         <button type="button" class="btn-ghost" data-cat="puzzle" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Puzzle &amp; AI</button>
         <button type="button" class="btn-ghost" data-cat="dev" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Dev &amp; Security</button>
@@ -1040,6 +1040,84 @@
           <a href="/android-studio/dev-tools.html">▶ Get fastlane_metadata_changelogs_validator.py CLI (#26)</a>
           <a href="./apps/fastlanelab.html">Details</a>
           <a href="/privacy/fastlanelab/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="wordsearchvault">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">8-Axis Tech WordGrid</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci WordGrid &amp; 8-Axis Finder</h3>
+          <p>Locate hidden software and Android engineering terms across all 8 horizontal, vertical, and diagonal directions offline.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/puzzle-lab.html">▶ Explore Logic Puzzle Lab</a>
+          <a href="./apps/wordsearchvault.html">Details</a>
+          <a href="/privacy/wordsearchvault/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="arscinspector">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">resources.arsc Binary</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Android ARSC &amp; StringPool Lab</h3>
+          <p>Inspect compiled Android resources.arsc binary chunk headers (0x0002 Table &amp; 0x0001 StringPool) completely offline.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/dev-tools.html">▶ Get android_arsc_stringpool_inspector.py CLI</a>
+          <a href="./apps/arscinspector.html">Details</a>
+          <a href="/privacy/arscinspector/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="asteroids360">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">60fps Radial Defense</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Gravity Well &amp; Photon 360</h3>
+          <p>Intercept incoming comets whose trajectories curve dynamically around a central gravity well at 60fps.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/arcade-hall.html">▶ Play in Studio Arcade Hall</a>
+          <a href="./apps/asteroids360.html">Details</a>
+          <a href="/privacy/asteroids360/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="gradlelockauditor">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">verification-metadata.xml</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Gradle Supply-Chain Guard</h3>
+          <p>Audit Gradle dependency verification metadata offline to block weak SHA-1/MD5 hashes and wildcard trust bypasses.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/dev-tools.html">▶ Get gradle_dependency_verification_auditor.py CLI</a>
+          <a href="./apps/gradlelockauditor.html">Details</a>
+          <a href="/privacy/gradlelockauditor/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="fifteenhex">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">4×4 Rotary Conduits</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Circuit Flow &amp; Pipe Solver</h3>
+          <p>Rotate 90-degree corner conduits across a 4×4 matrix until every North/East/South/West port forms a leak-free closed circuit.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/puzzle-lab.html">▶ Explore Circuit Puzzle Lab</a>
+          <a href="./apps/fifteenhex.html">Details</a>
+          <a href="/privacy/fifteenhex/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="androiddeeplink">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Royal Milestone #78</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Intent URI &amp; AppLinks Shield</h3>
+          <p>Audit Android intent:// URIs and App Links autoVerify filters offline against component hijacking and fallback XSS.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/dev-tools.html">▶ Get Milestone #30 Pre-Launch Full Suite CLI</a>
+          <a href="./apps/androiddeeplink.html">Details</a>
+          <a href="/privacy/androiddeeplink/">Privacy</a>
         </div>
       </article>
     </section>
