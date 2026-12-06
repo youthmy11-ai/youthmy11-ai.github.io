@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GDPR &amp; HIPAA Deterministic PII Anonymizer &amp; Synthetic Staging Data Guide (2026) — PiiMask</title>
+  <meta name="description" content="Anonymize production SQL, CSV, and JSON datasets offline for staging and LLM evals without breaking UNIQUE indexes, foreign-key JOINs, or Luhn card checks.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/gdpr-hipaa-deterministic-pii-anonymizer-synthetic-data-guide.html">
+  <meta property="og:title" content="GDPR & HIPAA Deterministic PII Anonymizer & Synthetic Staging Data Guide">
+  <meta property="og:description" content="Preserve relational foreign keys and Luhn credit card checksums while scrubbing production PII 100% locally.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/gdpr-hipaa-deterministic-pii-anonymizer-synthetic-data-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PiiMask & GDPR / HIPAA Synthetic Test Data Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/gdpr-hipaa-deterministic-pii-anonymizer-synthetic-data-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Join-Safe GDPR & HIPAA Staging Data: Salted HMAC Pseudonymization and Luhn-Valid Synthetic Cards",
+        "url": "https://youthmy11-ai.github.io/gdpr-hipaa-deterministic-pii-anonymizer-synthetic-data-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does replacing every email with '[REDACTED]' break staging databases?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Database UNIQUE(email) indexes fail on the second row and relational JOIN queries across customers and orders collapse. Salted HMAC pseudonymization maps each distinct input to a unique deterministic synthetic email."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does PiiMask keep credit card validation tests passing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When PiiMask detects a 13–19 digit number passing the ISO/IEC 7812 Luhn check, it derives a deterministic 4111 test card prefix and recomputes a valid Luhn check digit."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>PiiMask Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="piimask.html">Open PiiMask Web →</a>
+        <a href="downloads/PiiMask-Studio-v1.0.0.zip">Desktop Relational ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GDPR / HIPAA / SOC2 STAGING PLAYBOOK · ZERO DATA UPLOADS</span>
+      <h1 style="margin-top:10px;">Scrubbing Production Dumps Without Breaking Foreign Keys</h1>
+      <p class="fs-lead">Generate realistic, relationally consistent staging datasets and LLM evaluation fixtures 100% locally in RAM.</p>
+
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>3 Advantages Over Naive Redaction</h2>
+        <ul class="fs-feature-list">
+          <li><strong>HMAC-SHA256 Salt Consistency</strong>: Identical customer emails across `users.csv` and `orders.sql` map to the exact same `usr_...@anon.example` address.</li>
+          <li><strong>Luhn-Valid `4111` Test Cards</strong>: Preserves checkout form validation without exposing real PANs.</li>
+          <li><strong>Zero-Telemetry Local Execution</strong>: Raw customer PII never leaves your workstation.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="piimask.html" class="fs-btn fs-btn-primary">Anonymize Dump in Browser →</a>
+          <a href="downloads/PiiMask-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download Multi-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

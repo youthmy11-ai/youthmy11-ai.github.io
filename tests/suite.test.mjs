@@ -288,6 +288,15 @@ import {
   auditEnvDriftBrowser,
   isEnvSyncPro,
 } from "../assets/envsync.js";
+import {
+  anonymizeTextPayloadBrowser,
+  isPiiMaskPro,
+  isValidLuhnBrowser,
+} from "../assets/piimask.js";
+import {
+  compileOpenApiToMocksBrowser,
+  isMockApiPro,
+} from "../assets/mockapi.js";
 import { matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -3767,6 +3776,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "spf-10-dns-lookup-limit-dkim-dmarc-bimi-deliverability-guide.html",
     "redos-catastrophic-backtracking-regex-auditor-guide.html",
     "dotenv-config-drift-missing-keys-kubernetes-configmap-guide.html",
+    "gdpr-hipaa-deterministic-pii-anonymizer-synthetic-data-guide.html",
+    "openapi-json-mock-server-chaos-latency-cors-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3775,7 +3786,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 27, "index.html #technical-guides must display exactly 27 guide cards");
+  assert.equal(railCards.length, 29, "index.html #technical-guides must display exactly 29 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4786,4 +4797,60 @@ test("EnvSync Web App #31 catches missing prod keys, DEBUG=true & localhost leak
   assert.equal(validateLicenseKeyFormat(esKey), true);
   assert.equal(isEnvSyncPro(esKey), true);
   assert.equal(isEnvSyncPro(""), false);
+});
+
+test("PiiMask Web App #32 preserves relational JOIN emails & Luhn card checksums deterministically and validates PM Pro keys", () => {
+  const rep = anonymizeTextPayloadBrowser(
+    "u1,alice@acme.io,4532-0151-1283-0366\no1,alice@acme.io,99.00\n",
+    "salt-alpha"
+  );
+  assert.equal(rep.countsByType.email, 2);
+  assert.equal(rep.countsByType.creditCard, 1);
+  const emails = rep.sanitizedText.match(/usr_[0-9a-f]{10}@anon\.example/g);
+  assert.equal(emails.length, 2);
+  assert.equal(emails[0], emails[1]);
+  const cardMatch = rep.sanitizedText.match(/4111-\d{4}-\d{4}-\d{4}/);
+  assert.ok(cardMatch);
+  assert.equal(isValidLuhnBrowser(cardMatch[0].replace(/-/g, "")), true);
+
+  const pmKey = generateLicenseKey("PM", "piimask-order-1");
+  assert.equal(validateLicenseKeyFormat(pmKey), true);
+  assert.equal(isPiiMaskPro(pmKey), true);
+  assert.equal(isPiiMaskPro(""), false);
+});
+
+test("MockApi Web App #33 compiles OpenAPI $ref schemas into typed MSW v2 & Playwright stubs and validates MA Pro keys", () => {
+  const bundle = compileOpenApiToMocksBrowser({
+    openapi: "3.0.3",
+    info: { title: "Orders" },
+    components: {
+      schemas: {
+        Order: {
+          type: "object",
+          properties: {
+            id: { type: "string", format: "uuid" },
+            buyer_email: { type: "string", format: "email" },
+          },
+        },
+      },
+    },
+    paths: {
+      "/v1/orders/{id}": {
+        get: {
+          responses: {
+            "200": { content: { "application/json": { schema: { $ref: "#/components/schemas/Order" } } } },
+          },
+        },
+      },
+    },
+  });
+  assert.equal(bundle.routes.length, 1);
+  assert.equal(bundle.routes[0].responseBody.buyer_email, "dev@anon.example");
+  assert.match(bundle.mswHandlersJs, /HttpResponse\.json/);
+  assert.match(bundle.playwrightMocksJs, /page\.route/);
+
+  const maKey = generateLicenseKey("MA", "mockapi-order-1");
+  assert.equal(validateLicenseKeyFormat(maKey), true);
+  assert.equal(isMockApiPro(maKey), true);
+  assert.equal(isMockApiPro(""), false);
 });

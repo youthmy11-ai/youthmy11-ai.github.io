@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PiiMask &amp; GDPR / HIPAA Deterministic Synthetic Data Studio — Join-Safe SQL, CSV &amp; JSON Anonymizer</title>
+  <meta name="description" content="Pseudonymize production SQL, CSV & JSON dumps 100% locally in RAM. Preserve foreign-key JOINs, UNIQUE constraints, and Luhn credit card checksums.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/piimask.html">
+  <meta property="og:title" content="PiiMask & GDPR / HIPAA Deterministic Synthetic Data Studio">
+  <meta property="og:description" content="Scrub emails, Luhn cards, SSNs, phones & IPs locally while keeping SQL/CSV relational joins intact.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/piimask.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PiiMask & GDPR / HIPAA Synthetic Test Data Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/piimask.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>PiiMask</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="gdpr-hipaa-deterministic-pii-anonymizer-synthetic-data-guide.html">GDPR Data Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/PiiMask-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #32 · SALTED DETERMINISTIC GDPR/HIPAA ANONYMIZER + LUHN SYNTHESIZER</span>
+          <h1>PiiMask &amp; Synthetic Test Data Studio</h1>
+          <p>Scrub production SQL, CSV &amp; JSON dumps 100% locally in RAM. Preserves foreign-key <code>JOIN</code> integrity across tables and generates Luhn-valid <code>4111-...</code> test cards.</p>
+        </div>
+        <a href="downloads/PiiMask-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Multi-File Relational Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Project Salt &amp; Raw SQL / CSV / JSON</h3>
+          <input id="pmSalt" type="text" class="fs-input" value="staging-sprint-42" style="font-family:monospace;margin-top:8px;">
+          <textarea id="pmInput" class="fs-input" rows="8" style="font-family:monospace;margin-top:8px;">INSERT INTO customers (id, email, phone, ssn, card, ip) VALUES
+(101, 'alice.founder@acme.io', '+1-415-890-4412', '412-55-8910', '4532-0151-1283-0366', '203.0.113.42');
+INSERT INTO orders (order_id, customer_email, total_usd) VALUES
+(9001, 'alice.founder@acme.io', 149.00);</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Join-Safe Anonymized Output</h3>
+              <span id="pmBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="pmRunBtn" class="fs-btn fs-btn-primary">Anonymize</button>
+              <button type="button" id="pmCopyBtn" class="fs-btn fs-btn-secondary">Copy Sanitized</button>
+            </div>
+          </div>
+          <pre id="pmOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:265px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { anonymizeTextPayloadBrowser } from "./assets/piimask.js";
+
+    const saltEl = document.getElementById("pmSalt");
+    const inEl = document.getElementById("pmInput");
+    const badgeEl = document.getElementById("pmBadge");
+    const outEl = document.getElementById("pmOut");
+    let latest = null;
+
+    function run() {
+      latest = anonymizeTextPayloadBrowser(inEl.value, saltEl.value);
+      badgeEl.textContent = `REPLACED: ${latest.totalReplacements} PII TOKENS · JOINS PRESERVED`;
+      outEl.textContent = `${latest.markdownSummary}\n\n--- SANITIZED PAYLOAD ---\n${latest.sanitizedText}`;
+    }
+
+    document.getElementById("pmRunBtn").addEventListener("click", run);
+    document.getElementById("pmCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.sanitizedText);
+      badgeEl.textContent = "COPIED SANITIZED DUMP!";
+    });
+    run();
+  </script>
+</body>
+</html>
