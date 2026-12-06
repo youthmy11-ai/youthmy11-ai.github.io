@@ -23,7 +23,7 @@
   <div class="wrap">
     <nav>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← 348-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← 356-App Studio Hub</a>
         <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
         <a class="btn" href="/android-studio/utility-lab.html">🛠️ 26-Tool Utility Lab</a>
       </div>
@@ -31,7 +31,7 @@
     </nav>
 
     <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
-    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>348 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>356 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
 
     <section class="card">
       <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
@@ -1189,6 +1189,31 @@ python3 android_astc_etc2_texture_compression_aab_auditor.py --self-test</pre>
       <h2 style="margin:0 0 8px">220. <code>lucci_220_cli_graphics_60fps_frame_pacing_certifier.py</code> — Android Graphics &amp; 60/120Hz Frame-Pacing Certifier (#220)</h2>
       <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/lucci_220_cli_graphics_60fps_frame_pacing_certifier.py
 python3 lucci_220_cli_graphics_60fps_frame_pacing_certifier.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">221. <code>kotlin_coroutines_swallowed_cancellation_exception_linter.py</code> — Kotlin Coroutines Swallowed CancellationException Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/kotlin_coroutines_swallowed_cancellation_exception_linter.py
+python3 kotlin_coroutines_swallowed_cancellation_exception_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">222. <code>android_lifecycle_flow_collect_without_repeatonlifecycle_linter.py</code> — Android Flow launchWhenStarted vs repeatOnLifecycle Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_lifecycle_flow_collect_without_repeatonlifecycle_linter.py
+python3 android_lifecycle_flow_collect_without_repeatonlifecycle_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">223. <code>kotlin_runblocking_on_android_main_thread_deadlock_linter.py</code> — Android UI-Thread runBlocking Deadlock &amp; ANR Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/kotlin_runblocking_on_android_main_thread_deadlock_linter.py
+python3 kotlin_runblocking_on_android_main_thread_deadlock_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">224. <code>kotlin_stateflow_mutable_backing_property_exposure_linter.py</code> — Kotlin ViewModel MutableStateFlow Public Exposure Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/kotlin_stateflow_mutable_backing_property_exposure_linter.py
+python3 kotlin_stateflow_mutable_backing_property_exposure_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">225. <code>lucci_225_cli_kotlin_k2_structured_concurrency_certifier.py</code> — Kotlin K2 &amp; Structured Concurrency Readiness Certifier (#225)</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/lucci_225_cli_kotlin_k2_structured_concurrency_certifier.py
+python3 lucci_225_cli_kotlin_k2_structured_concurrency_certifier.py --self-test</pre>
     </section>
 
     <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">
