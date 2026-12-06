@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OAuth 2.1 PKCE S256, Redirect-URI Open-Redirect &amp; State CSRF Security Guide (2026) — OAuthGuard</title>
+  <meta name="description" content="Migrate away from deprecated OAuth 2.0 Implicit flows, enforce RFC 7636 PKCE S256 challenges, lock down exact redirect_uri allowlists & stop login CSRF offline.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/oauth-2-1-pkce-s256-redirect-uri-csrf-security-guide.html">
+  <meta property="og:title" content="OAuth 2.1 PKCE S256, Redirect-URI & State CSRF Security Guide">
+  <meta property="og:description" content="Audit OAuth 2.1 / OIDC flows and mint CSPRNG PKCE S256 challenges offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/oauth-2-1-pkce-s256-redirect-uri-csrf-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OAuthGuard & OAuth 2.1 PKCE S256, Open-Redirect & CSRF Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/oauth-2-1-pkce-s256-redirect-uri-csrf-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "OAuth 2.1 Hardening Checklist: Eliminating Implicit Token Leaks, Wildcard Redirects & Missing PKCE S256",
+        "url": "https://youthmy11-ai.github.io/oauth-2-1-pkce-s256-redirect-uri-csrf-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does OAuth 2.1 require PKCE S256 even for confidential backend web apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PKCE (RFC 7636) binds the authorization code cryptographically to the initiating client session via SHA-256(code_verifier), preventing authorization-code injection attacks even if an attacker intercepts the code in logs or referrer headers."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>OAuthGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="oauthguard.html">Open OAuthGuard Web →</a>
+        <a href="downloads/OAuthGuard-Studio-v1.0.0.zip">Desktop 100-Client ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">IDENTITY &amp; SSO SECURITY PLAYBOOK · OAUTH 2.1 · OIDC · RFC 7636</span>
+      <h1 style="margin-top:10px;">Hardening OAuth 2.1 &amp; OpenID Connect Flows Offline</h1>
+      <p class="fs-lead">Audit IdP authorization URLs and generate WebCrypto `S256` PKCE bundles with zero network uploads.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Account-Takeover Vectors Stopped by OAuthGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Implicit Flow Removal (`response_type=token`)</strong>: Stops bearer tokens from leaking via browser history and third-party `Referer` headers.</li>
+          <li><strong>Mandatory PKCE `S256`</strong>: Rejects missing `code_challenge` and weak `plain` challenges across SPAs, mobile apps, and confidential backends.</li>
+          <li><strong>Exact `redirect_uri` Allowlists</strong>: Blocks `*` subdomain takeovers, `..` path traversal, and non-loopback `http://` interception.</li>
+          <li><strong>High-Entropy `state` + `nonce`</strong>: Prevents login CSRF and ID-token replay attacks.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="oauthguard.html" class="fs-btn fs-btn-primary">Audit OAuth Flow in Browser →</a>
+          <a href="downloads/OAuthGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-Client Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -278,6 +278,8 @@
         <a href="curltest.html">CurlTest</a>
         <a href="redisguard.html">RedisGuard</a>
         <a href="pgmigrate.html">PgMigrate</a>
+        <a href="nginxguard.html">NginxGuard</a>
+        <a href="oauthguard.html">OAuthGuard</a>
         <a href="desktop-studios.html">Desktop Hub</a>
         <a href="mcp.html">MCP Server</a>
       </nav>
@@ -372,7 +374,7 @@
 
         <div class="cb-panel" id="storeCatalogFilterBar" style="margin-bottom:18px;padding:14px 16px;">
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
-            <input id="storeToolSearch" type="search" class="fs-input" placeholder="Instant filter across 50 tools: redis, valkey, postgres, migration, wcag, curl, k6, finops, slo, tls..." style="max-width:460px;flex:1 1 280px;">
+            <input id="storeToolSearch" type="search" class="fs-input" placeholder="Instant filter across 52 tools: nginx, oauth, pkce, redis, postgres, wcag, curl, k6, finops, slo..." style="max-width:460px;flex:1 1 280px;">
             <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
               <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-cat-filter="all">All</button>
               <button type="button" class="fs-btn fs-btn-sm fs-btn-secondary" data-cat-filter="secops">AppSec &amp; SecOps</button>
@@ -473,28 +475,28 @@
           <article class="fs-card fs-card-featured">
             <div>
               <div class="fs-card-top">
-                <span class="fs-badge fs-badge-warn">BEST VALUE · SAVE $539</span>
+                <span class="fs-badge fs-badge-warn">BEST VALUE · SAVE $569</span>
                 <span class="fs-badge fs-badge-success" data-sku-owned="BUNDLE" hidden>OWNED · ALL-ACCESS ✓</span>
               </div>
               <h3>All-Access Creator &amp; Freelancer Bundle</h3>
               <p class="fs-card-desc">
-                Unlock ALL 38 Pro licenses + 45 web apps in ForgeSuite Studio with one universal lifetime key: AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard, RegexBench, EnvSync, PiiMask, MockApi, GitAudit, KubeGuard, GraphqlGuard, TerraGuard, CertWatch, GhActionsGuard, CostGuard, SloGuard, A11yGuard, CurlTest, RedisGuard, PgMigrate &amp; CryptoBill Pro!
+                Unlock ALL 40 Pro licenses + 47 web apps in ForgeSuite Studio with one universal lifetime key: AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard, RegexBench, EnvSync, PiiMask, MockApi, GitAudit, KubeGuard, GraphqlGuard, TerraGuard, CertWatch, GhActionsGuard, CostGuard, SloGuard, A11yGuard, CurlTest, RedisGuard, PgMigrate, NginxGuard, OAuthGuard &amp; CryptoBill Pro!
               </p>
               <div class="fs-price-row">
                 <span class="fs-price-main">$35</span>
-                <span class="fs-price-compare">$574</span>
+                <span class="fs-price-compare">$604</span>
                 <span class="fs-price-term">Lifetime All-Access</span>
               </div>
               <ul class="fs-feature-list">
-                <li>Unlocks all 45 client-side web apps + Pro batch matrices</li>
-                <li>Master offline key for all 37 Desktop GUI &amp; Chrome MV3 Suites</li>
+                <li>Unlocks all 47 client-side web apps + Pro batch matrices</li>
+                <li>Master offline key for all 39 Desktop GUI &amp; Chrome MV3 Suites</li>
                 <li>Future v1.x feature updates across every tool included</li>
                 <li>Watch 3-step live GIF demos in <a href="desktop-studios.html" style="text-decoration:underline;">Desktop Hub</a></li>
               </ul>
             </div>
             <div class="fs-card-actions">
               <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Get Bundle ($35)</button>
-              <a href="desktop-studios.html" class="fs-btn fs-btn-ghost">37 Desktop Demos →</a>
+              <a href="desktop-studios.html" class="fs-btn fs-btn-ghost">39 Desktop Demos →</a>
             </div>
           </article>
 
@@ -1739,13 +1741,67 @@
               <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="PG">Buy Pro ($15)</button>
             </div>
           </article>
+
+          <!-- 51. NginxGuard & Reverse-Proxy Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-success">NEW NGINX + INGRESS SECOPS · V1.0.0</span>
+                <span class="fs-badge fs-badge-muted">ALIAS · SSRF · TLS 1.3</span>
+              </div>
+              <h3>NginxGuard Proxy Studio</h3>
+              <p class="fs-card-desc">
+                Audit <code>nginx.conf</code> &amp; Ingress vhosts offline to block off-by-slash <code>alias</code> directory leaks (<code>/static../.env</code>), open-proxy SSRF &amp; Host spoofing.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Conf Lite · Pro 100-Vhost Fleet ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Catches off-by-slash <code>location /static</code> + <code>alias</code> bugs</li>
+                <li>Blocks <code>$arg_*</code> SSRF &amp; enforces <code>limit_req_zone</code></li>
+                <li>100-vhost directory scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="nginxguard.html" class="fs-btn fs-btn-primary">Open NginxGuard Web →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="NG">Buy Pro ($15)</button>
+            </div>
+          </article>
+
+          <!-- 52. OAuthGuard & OAuth 2.1 PKCE Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-accent">NEW OAUTH 2.1 + PKCE S256 · V1.0.0</span>
+                <span class="fs-badge fs-badge-muted">OIDC · S256 · CSRF</span>
+              </div>
+              <h3>OAuthGuard PKCE Studio</h3>
+              <p class="fs-card-desc">
+                Audit OAuth 2.0 / 2.1 &amp; OIDC authorize URLs offline to block Implicit token leaks, wildcard <code>redirect_uri</code> hijacks &amp; missing PKCE <code>S256</code>.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Flow Lite · Pro 100-Client SSO ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Mints WebCrypto RFC 7636 <code>S256</code> verifier + challenge</li>
+                <li>Rejects <code>response_type=token</code> &amp; wildcard callbacks</li>
+                <li>100-client SSO portfolio scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="oauthguard.html" class="fs-btn fs-btn-primary">Open OAuthGuard Web →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="OA">Buy Pro ($15)</button>
+            </div>
+          </article>
         </div>
 
         <!-- TECHNICAL SECURITY, CREATOR MEDIA & STARTUP LAUNCH GUIDES -->
         <div class="cb-panel" id="technical-guides" style="margin-top:26px;">
           <div class="cb-panel-head">
             <div>
-              <span class="fs-badge fs-badge-accent">41 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
+              <span class="fs-badge fs-badge-accent">44 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
               <h3 style="margin-top:6px;">Creator Media, Security Forensics &amp; Startup Launch Playbooks</h3>
             </div>
             <a href="mcp.html" class="fs-btn fs-btn-sm fs-btn-secondary">Automate via MCP v1.6.0 →</a>
@@ -1958,6 +2014,21 @@
               <span class="fs-badge fs-badge-success">PGMIGRATE · ZERO-DOWNTIME DDL</span>
               <strong style="display:block;margin-top:8px;">PostgreSQL Zero-Downtime Migration Guide →</strong>
               <small class="inv-muted">Enforce <code>lock_timeout</code>, <code>CONCURRENTLY</code> &amp; <code>NOT VALID</code> FKs.</small>
+            </a>
+            <a href="nginx-alias-path-traversal-reverse-proxy-ssrf-hardening-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-success">NGINXGUARD · ALIAS + SSRF</span>
+              <strong style="display:block;margin-top:8px;">Nginx Off-By-Slash Alias &amp; SSRF Guide →</strong>
+              <small class="inv-muted">Block <code>/static../.env</code> leaks, Host spoofing &amp; L7 floods.</small>
+            </a>
+            <a href="oauth-2-1-pkce-s256-redirect-uri-csrf-security-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-accent">OAUTHGUARD · PKCE S256 + OIDC</span>
+              <strong style="display:block;margin-top:8px;">OAuth 2.1 PKCE S256 &amp; Redirect-URI Guide →</strong>
+              <small class="inv-muted">Eliminate Implicit leaks, wildcard callbacks &amp; weak CSRF state.</small>
+            </a>
+            <a href="sarif-github-code-scanning-offline-devsecops-action-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-warn">CI GUARD · 7-ENGINE SARIF 2.1.0</span>
+              <strong style="display:block;margin-top:8px;">7-Engine GitHub SARIF Code Scanning Guide →</strong>
+              <small class="inv-muted">Unify Actions, Terraform, FinOps, K8s, SQL, Redis &amp; Nginx in PRs.</small>
             </a>
           </div>
         </div>
@@ -2230,20 +2301,20 @@
             <h2>Free / Community vs Pro Lifetime Editions</h2>
             <p>Start free with zero credit card required. Upgrade any tool once for permanent Pro capability.</p>
           </div>
-          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 38 Pro Suites for $35</button>
+          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 40 Pro Suites for $35</button>
         </div>
 
         <div class="cb-panel" id="bundleRoiCalculator" style="margin-bottom:20px;padding:16px 18px;">
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
             <div>
               <span class="fs-badge fs-badge-warn">INTERACTIVE STACK &amp; SAAS ROI CALCULATOR</span>
-              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 38 Pro Suites for $35 once:</strong>
+              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 40 Pro Suites for $35 once:</strong>
             </div>
-            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $539) →</button>
+            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $569) →</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;">
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> AppSec, Redis, JWT, Actions &amp; GDPR (13 Suites · $195)</label>
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> Terraform, K8s, TLS, FinOps &amp; SRE (9 Suites · $135)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> AppSec, OAuth, Redis, JWT &amp; Actions (14 Suites · $210)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> Nginx, Terraform, K8s, TLS, FinOps &amp; SRE (10 Suites · $150)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="api_qa"> Postgres DDL, OpenAPI, GraphQL &amp; k6 (8 Suites · $120)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="creator_growth"> Shorts, Leads, WCAG, SEO &amp; Billing (8 Suites · $124)</label>
           </div>
@@ -2529,10 +2600,24 @@
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="PG">Checkout</button></td>
               </tr>
               <tr>
+                <td><strong>NginxGuard &amp; Reverse-Proxy Studio (v1.0.0)</strong></td>
+                <td>Single nginx.conf off-by-slash alias, SSRF &amp; Host check</td>
+                <td>100-vhost edge fleet security scanner &amp; TLS 1.3 exporter</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="NG">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>OAuthGuard &amp; OAuth 2.1 PKCE Studio (v1.0.0)</strong></td>
+                <td>Single authorize URL check &amp; WebCrypto PKCE S256 minter</td>
+                <td>100-client SSO / OIDC portfolio security auditor</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="OA">Checkout</button></td>
+              </tr>
+              <tr>
                 <td><strong>All-Access Bundle</strong></td>
-                <td>Access all 45 Free Web Apps &amp; 37 MIT Community ZIPs</td>
-                <td>All 38 Pro Licenses unlocked under one master lifetime key (Save $539)</td>
-                <td><strong>$35</strong> <span class="fs-price-compare">$574</span></td>
+                <td>Access all 47 Free Web Apps &amp; 40 MIT Community ZIPs</td>
+                <td>All 40 Pro Licenses unlocked under one master lifetime key (Save $569)</td>
+                <td><strong>$35</strong> <span class="fs-price-compare">$604</span></td>
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Get Bundle</button></td>
               </tr>
             </tbody>
@@ -2615,7 +2700,9 @@
                     <option value="CT">CurlTest Playwright / k6 Studio Pro ($15)</option>
                     <option value="RG">RedisGuard Valkey ACL Studio Pro ($15)</option>
                     <option value="PG">PgMigrate Zero-Downtime SQL Pro ($15)</option>
-                    <option value="BUNDLE">All-Access Bundle ($35 · Save $539)</option>
+                    <option value="NG">NginxGuard Reverse-Proxy Studio Pro ($15)</option>
+                    <option value="OA">OAuthGuard OAuth 2.1 PKCE Studio Pro ($15)</option>
+                    <option value="BUNDLE">All-Access Bundle ($35 · Save $569)</option>
                   </select>
                 </label>
                 <label class="fs-field">
@@ -2768,6 +2855,8 @@
         <a href="curltest.html">CurlTest</a>
         <a href="redisguard.html">RedisGuard</a>
         <a href="pgmigrate.html">PgMigrate</a>
+        <a href="nginxguard.html">NginxGuard</a>
+        <a href="oauthguard.html">OAuthGuard</a>
         <a href="desktop-studios.html">Desktop Hub</a>
         <a href="mcp.html">MCP Server</a>
         <a href="https://github.com/youthmy11-ai/autoshorts-studio" target="_blank" rel="noopener noreferrer">AutoShorts Studio</a>

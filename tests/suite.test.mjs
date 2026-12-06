@@ -350,6 +350,14 @@ import {
   auditMigrationSqlBrowser,
   isPgMigratePro,
 } from "../assets/pgmigrate.js";
+import {
+  auditNginxConfBrowser,
+  isNginxGuardPro,
+} from "../assets/nginxguard.js";
+import {
+  auditOAuthFlowBrowser,
+  isOAuthGuardPro,
+} from "../assets/oauthguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1426,6 +1434,11 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "redis-valkey-eviction-policy-acl-security-hardening-guide.html", url: "https://youthmy11-ai.github.io/redis-valkey-eviction-policy-acl-security-hardening-guide.html", category: "SecurityApplication" },
     { file: "pgmigrate.html", url: "https://youthmy11-ai.github.io/pgmigrate.html", category: "DeveloperApplication" },
     { file: "postgresql-zero-downtime-migration-lock-timeout-concurrent-index-guide.html", url: "https://youthmy11-ai.github.io/postgresql-zero-downtime-migration-lock-timeout-concurrent-index-guide.html", category: "DeveloperApplication" },
+    { file: "nginxguard.html", url: "https://youthmy11-ai.github.io/nginxguard.html", category: "SecurityApplication" },
+    { file: "nginx-alias-path-traversal-reverse-proxy-ssrf-hardening-guide.html", url: "https://youthmy11-ai.github.io/nginx-alias-path-traversal-reverse-proxy-ssrf-hardening-guide.html", category: "SecurityApplication" },
+    { file: "oauthguard.html", url: "https://youthmy11-ai.github.io/oauthguard.html", category: "SecurityApplication" },
+    { file: "oauth-2-1-pkce-s256-redirect-uri-csrf-security-guide.html", url: "https://youthmy11-ai.github.io/oauth-2-1-pkce-s256-redirect-uri-csrf-security-guide.html", category: "SecurityApplication" },
+    { file: "sarif-github-code-scanning-offline-devsecops-action-guide.html", url: "https://youthmy11-ai.github.io/sarif-github-code-scanning-offline-devsecops-action-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3859,6 +3872,9 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "curl-to-playwright-k6-load-test-pytest-generator-guide.html",
     "redis-valkey-eviction-policy-acl-security-hardening-guide.html",
     "postgresql-zero-downtime-migration-lock-timeout-concurrent-index-guide.html",
+    "nginx-alias-path-traversal-reverse-proxy-ssrf-hardening-guide.html",
+    "oauth-2-1-pkce-s256-redirect-uri-csrf-security-guide.html",
+    "sarif-github-code-scanning-offline-devsecops-action-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3867,7 +3883,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 41, "index.html #technical-guides must display exactly 41 guide cards");
+  assert.equal(railCards.length, 44, "index.html #technical-guides must display exactly 44 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5174,9 +5190,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 38);
-  assert.equal(roi.standaloneUsd, 574);
-  assert.equal(roi.instantBundleSavingsUsd, 539);
+  assert.equal(roi.suites, 40);
+  assert.equal(roi.standaloneUsd, 604);
+  assert.equal(roi.instantBundleSavingsUsd, 569);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -5213,4 +5229,38 @@ test("PgMigrate Web App #45 catches table-locking PostgreSQL DDL, auto-rewrites 
   assert.equal(validateLicenseKeyFormat(pgKey), true);
   assert.equal(isPgMigratePro(pgKey), true);
   assert.equal(isPgMigratePro(""), false);
+});
+
+test("NginxGuard Web App #46 catches off-by-slash alias path traversal & open-proxy SSRF, outputs TLS 1.3 baseline, and validates NG Pro keys", () => {
+  const vuln = auditNginxConfBrowser("server { location /static { alias /var/www/static/; } location /p { proxy_pass http://$arg_u; } }");
+  assert.equal(vuln.grade, "F");
+  assert.ok(vuln.findings.some((f) => f.ruleId === "NGINX_OFF_BY_SLASH_ALIAS_TRAVERSAL"));
+  assert.ok(vuln.findings.some((f) => f.ruleId === "NGINX_OPEN_PROXY_SSRF"));
+
+  const safe = auditNginxConfBrowser(vuln.hardenedConf);
+  assert.equal(safe.score, 100);
+  assert.equal(safe.grade, "A+");
+
+  const ngKey = generateLicenseKey("NG", "nginxguard-order-1");
+  assert.equal(validateLicenseKeyFormat(ngKey), true);
+  assert.equal(isNginxGuardPro(ngKey), true);
+  assert.equal(isNginxGuardPro(""), false);
+});
+
+test("OAuthGuard Web App #47 blocks Implicit flows & wildcard redirects, mints WebCrypto PKCE S256 challenges, and validates OA Pro keys", async () => {
+  const bad = await auditOAuthFlowBrowser(
+    "https://auth.acme.io/authorize?response_type=token&client_id=spa&redirect_uri=http://*.acme.io/cb&state=123"
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "OAUTH_DEPRECATED_IMPLICIT_GRANT"));
+  assert.equal(bad.pkceBundle.codeChallengeMethod, "S256");
+
+  const good = await auditOAuthFlowBrowser(bad.pkceBundle.hardenedAuthorizeUrl);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const oaKey = generateLicenseKey("OA", "oauthguard-order-1");
+  assert.equal(validateLicenseKeyFormat(oaKey), true);
+  assert.equal(isOAuthGuardPro(oaKey), true);
+  assert.equal(isOAuthGuardPro(""), false);
 });
