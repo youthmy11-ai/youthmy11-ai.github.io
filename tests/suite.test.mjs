@@ -269,6 +269,17 @@ import {
   analyzeAccessLogsBrowser,
   isLogPulsePro,
 } from "../assets/logpulse.js";
+import {
+  auditJwtBrowser,
+  generateCsprngSecretBrowser,
+  isJwtAuthPro,
+  signJwtHsBrowser,
+  verifyJwtHsBrowser,
+} from "../assets/jwtauth.js";
+import {
+  auditDomainRecordsBrowser,
+  isDnsGuardPro,
+} from "../assets/dnsguard.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -3743,6 +3754,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "csp-hsts-cors-nginx-cloudflare-security-headers-guide.html",
     "docker-compose-ufw-firewall-bypass-hardening-guide.html",
     "nginx-access-log-p99-latency-owasp-waf-forensics-guide.html",
+    "jwt-alg-none-weak-secret-rfc8725-security-auditor-guide.html",
+    "spf-10-dns-lookup-limit-dkim-dmarc-bimi-deliverability-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3751,7 +3764,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 23, "index.html #technical-guides must display exactly 23 guide cards");
+  assert.equal(railCards.length, 25, "index.html #technical-guides must display exactly 25 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4653,4 +4666,69 @@ test("LogPulse Web App #27 computes p50/p95/p99 latencies, flags OWASP SQLi/LFI/
   assert.equal(validateLicenseKeyFormat(lpKey), true);
   assert.equal(isLogPulsePro(lpKey), true);
   assert.equal(isLogPulsePro(""), false);
+});
+
+test("JwtAuth Web App #28 cracks weak HS256 secrets, flags alg:none & jku/kid exploits, mints CSPRNG HS384 tokens, and validates JA Pro keys", async () => {
+  const vulnTok = await signJwtHsBrowser(
+    { sub: "u1", api_key: "sk_live_leak", iat: 1700000000 },
+    "secret",
+    "HS256",
+    { jku: "https://evil.example/jwks.json", kid: "../../etc/passwd" }
+  );
+  const bad = await auditJwtBrowser(`Bearer ${vulnTok}`, "", 1700000100);
+  assert.equal(bad.crackedWeakSecret, "secret");
+  const codes = new Set(bad.findings.map((f) => f.code));
+  assert.equal(codes.has("JWT_WEAK_DEFAULT_SECRET_CRACKED"), true);
+  assert.equal(codes.has("JWT_UNTRUSTED_KEY_HEADER"), true);
+  assert.equal(codes.has("JWT_KID_INJECTION_RISK"), true);
+  assert.equal(codes.has("JWT_SENSITIVE_PII_OR_SECRET_IN_CLAIM"), true);
+
+  const sec = generateCsprngSecretBrowser(48);
+  const now = Math.floor(Date.now() / 1000);
+  const goodTok = await signJwtHsBrowser(
+    { iss: "https://auth.internal", aud: "https://api.internal", sub: "usr_1", iat: now, exp: now + 600 },
+    sec,
+    "HS384"
+  );
+  assert.equal(await verifyJwtHsBrowser(goodTok, sec), true);
+  const good = await auditJwtBrowser(goodTok, sec, now + 5);
+  assert.equal(good.securityScore, 100);
+  assert.equal(good.signatureVerified, true);
+
+  const jaKey = generateLicenseKey("JA", "jwtauth-order-1");
+  assert.equal(validateLicenseKeyFormat(jaKey), true);
+  assert.equal(isJwtAuthPro(jaKey), true);
+  assert.equal(isJwtAuthPro(""), false);
+});
+
+test("DnsGuard Web App #29 catches >10 SPF DNS lookups, duplicate SPF PermErrors & DMARC p=none, scores hardened zones A+, and validates DG Pro keys", () => {
+  const broken = auditDomainRecordsBrowser(
+    "acme.io",
+    [
+      'acme.io. 3600 IN TXT "v=spf1 include:_spf.google.com include:spf.protection.outlook.com include:servers.mcsv.net include:_spf.hubspot.com include:mailgun.org ptr +all"',
+      'acme.io. 3600 IN TXT "v=spf1 include:sendgrid.net ~all"',
+      '_dmarc.acme.io. 3600 IN TXT "v=DMARC1; p=none;"',
+      's1._domainkey.acme.io. 3600 IN TXT "v=DKIM1; k=rsa; p="',
+    ].join("\n")
+  );
+  assert.ok(broken.spfLookupsEstimated > 10);
+  assert.equal(broken.grade, "F");
+
+  const fakeDer2048 = btoa("0".repeat(294));
+  const good = auditDomainRecordsBrowser(
+    "good.io",
+    [
+      'good.io. 3600 IN TXT "v=spf1 include:_spf.google.com include:sendgrid.net -all"',
+      '_dmarc.good.io. 3600 IN TXT "v=DMARC1; p=reject; rua=mailto:dmarc@good.io"',
+      `s1._domainkey.good.io. 3600 IN TXT "v=DKIM1; k=rsa; p=${fakeDer2048}"`,
+      '_mta-sts.good.io. 3600 IN TXT "v=STSv1; id=20261206"',
+    ].join("\n")
+  );
+  assert.equal(good.deliverabilityScore, 100);
+  assert.equal(good.grade, "A+");
+
+  const dgKey = generateLicenseKey("DG", "dnsguard-order-1");
+  assert.equal(validateLicenseKeyFormat(dgKey), true);
+  assert.equal(isDnsGuardPro(dgKey), true);
+  assert.equal(isDnsGuardPro(""), false);
 });

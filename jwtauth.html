@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JwtAuth &amp; OIDC Security Studio — 100% Offline JWT Debugger, RFC 8725 Auditor &amp; HMAC Signer</title>
+  <meta name="description" content="Decode Bearer JWTs 100% locally in browser RAM. Detect alg:none, jku/kid injection, crack weak default HS256 secrets, audit RFC 8725 claims & mint CSPRNG tokens.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/jwtauth.html">
+  <meta property="og:title" content="JwtAuth & OIDC Security Studio — Offline JWT Debugger & RFC 8725 Auditor">
+  <meta property="og:description" content="Stop pasting production Bearer JWTs into cloud debuggers. Audit alg:none, weak HS256 secrets & RFC 8725 claims 100% locally.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/jwtauth.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "JwtAuth & OAuth2 / OIDC Security Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/jwtauth.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>JwtAuth</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="jwt-alg-none-weak-secret-rfc8725-security-auditor-guide.html">JWT Security Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/JwtAuth-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #28 · 100% OFFLINE JWT DEBUGGER + RFC 8725 AUDITOR + HMAC SIGNER</span>
+          <h1>JwtAuth &amp; OAuth2 / OIDC Security Studio</h1>
+          <p>Decode Bearer JWTs in local RAM with zero telemetry. Detect <code>alg: none</code>, <code>jku/x5u/kid</code> header exploits, crack weak default <code>HS256</code> secrets, and mint CSPRNG 384-bit tokens.</p>
+        </div>
+        <a href="downloads/JwtAuth-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">200-Token Batch Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Bearer or Raw JWT + Optional HMAC Secret</h3>
+          <textarea id="jaTokenInput" class="fs-input" rows="7" style="font-family:monospace;margin-top:8px;"></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;align-items:center;">
+            <input id="jaSecretInput" type="text" class="fs-input" placeholder="Optional HMAC secret to verify or mint..." style="font-family:monospace;flex:1;">
+            <button type="button" id="jaGenSecretBtn" class="fs-btn fs-btn-secondary">CSPRNG 384b</button>
+          </div>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Decoded Claims &amp; RFC 8725 Pentest Report</h3>
+              <span id="jaBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="jaRunBtn" class="fs-btn fs-btn-primary">Audit JWT</button>
+              <button type="button" id="jaMintSafeBtn" class="fs-btn fs-btn-secondary">Mint Hardened JWT</button>
+            </div>
+          </div>
+          <pre id="jaOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:280px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditJwtBrowser, generateCsprngSecretBrowser, signJwtHsBrowser } from "./assets/jwtauth.js";
+
+    const tokEl = document.getElementById("jaTokenInput");
+    const secEl = document.getElementById("jaSecretInput");
+    const badgeEl = document.getElementById("jaBadge");
+    const outEl = document.getElementById("jaOut");
+
+    async function initDemo() {
+      tokEl.value = await signJwtHsBrowser(
+        { sub: "usr_admin_99", role: "superadmin", api_key: "sk_live_demo_in_jwt", iat: 1700000000, exp: 1790000000 },
+        "secret",
+        "HS256",
+        { kid: "../../etc/passwd", jku: "https://evil-attacker.example/jwks.json" }
+      );
+      await run();
+    }
+
+    async function run() {
+      try {
+        const rep = await auditJwtBrowser(tokEl.value, secEl.value.trim());
+        badgeEl.textContent = `SCORE: ${rep.securityScore}/100 · CRACKED: ${rep.crackedWeakSecret || "NO"} · FINDINGS: ${rep.findings.length}`;
+        outEl.textContent = rep.markdownReport;
+      } catch (err) {
+        badgeEl.textContent = "INVALID JWT";
+        outEl.textContent = String(err.message || err);
+      }
+    }
+
+    document.getElementById("jaRunBtn").addEventListener("click", run);
+    document.getElementById("jaGenSecretBtn").addEventListener("click", () => {
+      secEl.value = generateCsprngSecretBrowser(48);
+    });
+    document.getElementById("jaMintSafeBtn").addEventListener("click", async () => {
+      const sec = secEl.value.trim() || generateCsprngSecretBrowser(48);
+      secEl.value = sec;
+      const now = Math.floor(Date.now() / 1000);
+      tokEl.value = await signJwtHsBrowser(
+        { iss: "https://auth.example.internal", aud: "https://api.example.internal", sub: "usr_prod_42", iat: now, exp: now + 900 },
+        sec,
+        "HS384"
+      );
+      await run();
+    });
+
+    initDemo();
+  </script>
+</body>
+</html>

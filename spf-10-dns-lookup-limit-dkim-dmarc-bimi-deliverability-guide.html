@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPF 10-DNS-Lookup Limit, DKIM 2048-Bit &amp; DMARC p=reject Guide (2026) — DnsGuard</title>
+  <meta name="description" content="Fix Gmail & Yahoo SPF PermErrors (>10 DNS lookups under RFC 7208), upgrade DMARC p=none to p=reject, verify 2048-bit DKIM keys, and configure MTA-STS.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/spf-10-dns-lookup-limit-dkim-dmarc-bimi-deliverability-guide.html">
+  <meta property="og:title" content="SPF 10-DNS-Lookup Limit, DKIM 2048-Bit & DMARC p=reject Deliverability Guide">
+  <meta property="og:description" content="Prevent silent SPF PermErrors and executive domain spoofing with RFC 7208, RFC 6376, and RFC 7489 best practices.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/spf-10-dns-lookup-limit-dkim-dmarc-bimi-deliverability-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DnsGuard & SPF / DKIM / DMARC / BIMI Email Deliverability Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/spf-10-dns-lookup-limit-dkim-dmarc-bimi-deliverability-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Fixing Gmail & Yahoo Email Deliverability: RFC 7208 SPF 10-Lookup Ceilings, 2048-Bit DKIM, and DMARC p=reject",
+        "url": "https://youthmy11-ai.github.io/spf-10-dns-lookup-limit-dkim-dmarc-bimi-deliverability-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What happens when an SPF TXT record exceeds 10 DNS lookups?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under RFC 7208 Section 4.6.4, receivers abort evaluation and return SPF PermError once nested include, a, mx, ptr, exists, or redirect mechanisms exceed 10 DNS queries, causing legitimate transactional and B2B emails to fail SPF alignment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does publishing two v=spf1 TXT records on the same domain work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. RFC 7208 Section 3.2 mandates at most one v=spf1 record per domain or subdomain; multiple records immediately fail with SPF PermError."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>DnsGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="dnsguard.html">Open DnsGuard Web →</a>
+        <a href="downloads/DnsGuard-Studio-v1.0.0.zip">Desktop 100-Domain ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">EMAIL DELIVERABILITY &amp; ANTI-SPOOFING PLAYBOOK · RFC 7208 / 7489</span>
+      <h1 style="margin-top:10px;">Eliminating Silent SPF PermErrors &amp; Domain Spoofing</h1>
+      <p class="fs-lead">Audit Cloudflare, Route53, and BIND TXT records offline to keep transactional and B2B emails out of spam while locking down executive domain spoofing.</p>
+
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>3 High-Impact Deliverability Fixes</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Subdomain ESP Segmentation</strong>: Keep apex SPF under 10 DNS lookups by isolating marketing ESPs onto <code>news.yourdomain.com</code> or <code>mail.yourdomain.com</code>.</li>
+          <li><strong>Graduate <code>DMARC p=none</code> → <code>p=reject</code></strong>: <code>p=none</code> satisfies basic bulk-sender presence checks but lets attackers spoof your exact billing domain.</li>
+          <li><strong>2048-Bit DKIM + <code>MTA-STS</code></strong>: Replace legacy 1024-bit RSA selectors and publish <code>_mta-sts</code> to prevent SMTP STARTTLS downgrade interception.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="dnsguard.html" class="fs-btn fs-btn-primary">Audit DNS Records in Browser →</a>
+          <a href="downloads/DnsGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-Domain Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

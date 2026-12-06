@@ -273,25 +273,49 @@ export const PRODUCTS = Object.freeze({
     deliveryHint:
       "Unlocks 1,000,000-line streaming .log/.gz directory forensics & GDPR IP-anonymized incident reports immediately.",
   },
+  JA: {
+    sku: "JA",
+    name: "JwtAuth & OIDC Security Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline RFC 8725 JWT pentest auditor, alg:none / jku / kid scanner, weak HS256 secret cracker & CSPRNG token minter.",
+    launchUrl: "jwtauth.html",
+    repoUrl: "https://youthmy11-ai.github.io/jwtauth.html",
+    deliveryHint:
+      "Unlocks HS256/HS384/HS512 CSPRNG token minting & 200-token QA batch file auditing immediately.",
+  },
+  DG: {
+    sku: "DG",
+    name: "DnsGuard Email Deliverability Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline RFC 7208 SPF 10-DNS-lookup auditor, DKIM 2048-bit checker, DMARC p=reject & MTA-STS/BIMI zone builder.",
+    launchUrl: "dnsguard.html",
+    repoUrl: "https://youthmy11-ai.github.io/dnsguard.html",
+    deliveryHint:
+      "Unlocks 100-domain agency cold-email fleet auditing & Cloudflare/BIND zone batch exports immediately.",
+  },
   BUNDLE: {
     sku: "BUNDLE",
     name: "All-Access Creator & Freelancer Bundle",
     priceUsd: 35,
-    compareAtUsd: 304,
-    savingsUsd: 269,
+    compareAtUsd: 334,
+    savingsUsd: 299,
     billing: "Lifetime All-Access",
     tagline:
-      "Unlocks ALL 20 Pro Licenses + 27 Web Apps ($304 combined value): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse & CryptoBill Pro.",
+      "Unlocks ALL 22 Pro Licenses + 29 Web Apps ($334 combined value): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard & CryptoBill Pro.",
     launchUrl: "desktop-studios.html",
     repoUrl: "https://github.com/youthmy11-ai",
     deliveryHint:
-      "Instantly unlocks every ForgeSuite Web Pro app AND all 19 Desktop/MV3 Pro Suites ($304 combined value)!",
+      "Instantly unlocks every ForgeSuite Web Pro app AND all 21 Desktop/MV3 Pro Suites ($334 combined value)!",
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "LS", "LA", "SE", "HG", "CG", "LP", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "LS", "LA", "SE", "HG", "CG", "LP", "JA", "DG", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|LS|LA|SE|HG|CG|LP|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|LS|LA|SE|HG|CG|LP|JA|DG|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 
