@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#08071a">
+  <title>Google Play versionCode Scheme, Multi-Track &amp; Staged Rollout Calculator | Lucci Digital Studio</title>
+  <meta name="description" content="Calculate collision-free Android versionCode integers across Closed Testing, Open Testing, Production &amp; Wear OS tracks under Play's 2,100,000,000 ceiling.">
+  <meta property="og:title" content="Google Play versionCode & Staged Rollout Architect">
+  <meta property="og:description" content="Prevent 'Version code has already been used' errors across Closed Beta, Wear OS & Production tracks.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/google-play-aab-versioncode-track-calculator.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b5add9; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#31285f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 64%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1160px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .grid { display:grid; grid-template-columns:.88fr 1.12fr; gap:18px; margin:20px 0 36px; align-items:start; }
+    @media (max-width:940px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:11px; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    input, select { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font:13px system-ui,sans-serif; }
+    pre { margin:0; padding:12px; border-radius:11px; background:#09071a; border:1px solid #282052; color:#8ef7d6; font:12px/1.48 ui-monospace,Consolas,monospace; overflow-x:auto; white-space:pre; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:8px 13px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:800; font-size:12.5px; cursor:pointer; text-decoration:none; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Play versionCode &amp; Track Studio</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+        <a href="./google-play-publishing-api-edits-lab.html">🚀 Publishing API</a>
+        <a href="./google-play-release-notes-multilang-500char-studio.html">🌐 Release Notes</a>
+        <a href="./lucci-600-sexcentenary-monument.html">🏛️ 600+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="box">
+        <h1 style="margin:0;font-size:21px">1. Configure Semantic Version &amp; Form-Factor Slot</h1>
+        <p style="margin:0;font-size:13px;color:var(--muted)">Google Play enforces a hard <code>2,100,000,000</code> maximum <code>versionCode</code> and requires every new Closed Test / Production upload to strictly exceed prior codes.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+          <div><label for="maj">Major (0–99)</label><input id="maj" type="number" min="0" max="99" value="1"></div>
+          <div><label for="min">Minor (0–99)</label><input id="min" type="number" min="0" max="99" value="4"></div>
+          <div><label for="pat">Patch (0–99)</label><input id="pat" type="number" min="0" max="99" value="2"></div>
+        </div>
+        <div>
+          <label for="buildSeq">Hotfix / Closed-Beta Iteration (0–99)</label>
+          <input id="buildSeq" type="number" min="0" max="99" value="3">
+        </div>
+        <div>
+          <label for="formSlot">Form-Factor Prefix (Play Multi-Artifact Ordering)</label>
+          <select id="formSlot">
+            <option value="0" selected>0 — Phone / Tablet / Foldable Universal AAB</option>
+            <option value="1">1 — Wear OS Standalone Companion AAB</option>
+            <option value="2">2 — Android TV / Google TV AAB</option>
+            <option value="3">3 — Android Automotive OS / XR AAB</option>
+          </select>
+        </div>
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Swap 14-Day Closed Testing With Vela Mini Games</a>
+      </section>
+
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong id="codeBadge" style="color:var(--mint);font-size:16px">Computed versionCode: —</strong>
+          <button class="btn" id="copyGradle" type="button">📋 Copy build.gradle.kts</button>
+        </div>
+        <pre id="gradleOut"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Google Play Release Engineering Suite</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const majEl = document.getElementById('maj');
+    const minEl = document.getElementById('min');
+    const patEl = document.getElementById('pat');
+    const seqEl = document.getElementById('buildSeq');
+    const slotEl = document.getElementById('formSlot');
+    const badge = document.getElementById('codeBadge');
+    const out = document.getElementById('gradleOut');
+
+    function update() {
+      const maj = Math.max(0, Math.min(99, Number(majEl.value) || 0));
+      const min = Math.max(0, Math.min(99, Number(minEl.value) || 0));
+      const pat = Math.max(0, Math.min(99, Number(patEl.value) || 0));
+      const seq = Math.max(0, Math.min(99, Number(seqEl.value) || 0));
+      const slot = Math.max(0, Math.min(9, Number(slotEl.value) || 0));
+
+      const vc = slot * 100_000_000 + maj * 1_000_000 + min * 10_000 + pat * 100 + seq;
+      const pct = ((vc / 2_100_000_000) * 100).toFixed(2);
+      badge.textContent = `versionCode = ${vc} (${pct}% of Play 2.1B limit)`;
+
+      out.textContent = `// app/build.gradle.kts — Deterministic Collision-Free Play versionCode
+val verMajor = ${maj}
+val verMinor = ${min}
+val verPatch = ${pat}
+val verBuild = ${seq} // Increment for each Closed Testing v1 -> v2 -> v3 iteration
+val formFactorSlot = ${slot} // 0=Phone/Foldable, 1=WearOS, 2=TV, 3=Auto/XR
+
+android {
+    defaultConfig {
+        minSdk = 26
+        targetSdk = 36
+        versionCode = formFactorSlot * 100_000_000 +
+                      verMajor * 1_000_000 +
+                      verMinor * 10_000 +
+                      verPatch * 100 +
+                      verBuild // => ${vc} (Ceiling: 2,100,000,000)
+        versionName = "\$verMajor.\$verMinor.\$verPatch" // => "${maj}.${min}.${pat}"
+    }
+}
+
+/* Recommended Staged Production Rollout Schedule after 14-Day Closed Test:
+ * Day 1:  5% rollout — monitor Android Vitals Crash-Free >= 99.5% & 16 KB Tombstones = 0
+ * Day 2: 20% rollout — verify ANR rate < 0.47% across mid-range OEMs
+ * Day 4: 50% rollout — check Cold-Start TTID & Play Store rating signals
+ * Day 7: 100% full global rollout
+ */`;
+    }
+
+    [majEl, minEl, patEl, seqEl, slotEl].forEach(el => {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    document.getElementById('copyGradle').addEventListener('click', (e) => {
+      navigator.clipboard.writeText(out.textContent);
+      e.target.textContent = '✅ Copied!';
+      setTimeout(() => { e.target.textContent = '📋 Copy build.gradle.kts'; }, 1200);
+    });
+    update();
+  })();
+  </script>
+</body>
+</html>
