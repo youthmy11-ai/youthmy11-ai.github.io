@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#7c5cff">
+  <title>Ancient &amp; Mathematical Strategy AI Arena (Hex 7×7, Viking Tablut &amp; Royal Ur) — Lucci Digital Studio</title>
+  <meta name="description" content="Play 3 zero-dependency offline strategy board games in your browser against instant AI: 7x7 Hex Dijkstra AI, 7x7 Viking Tablut King Escape, and Royal Game of Ur—crafted by Lucci Digital Studio.">
+  <style>
+    :root { --bg:#0b0918; --panel:#16112e; --card:#1f1840; --ink:#f6f4ff; --muted:#b5add4; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#332a60; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 22% 0%,#281c59 0%,var(--bg) 60%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 20px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:20px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:19px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.13em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:14px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:26px 0 14px; }
+    .pill { display:inline-flex; padding:5px 12px; border-radius:999px; background:rgba(63,224,181,.13); border:1px solid rgba(63,224,181,.4); color:var(--mint); font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+    h1 { font-size:clamp(25px,4vw,38px); margin:10px 0 6px; line-height:1.15; }
+    .tabs { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+    .tab { padding:10px 16px; border-radius:12px; font-weight:800; font-size:13.5px; cursor:pointer; background:var(--panel); border:1px solid var(--border); color:var(--muted); }
+    .tab.active { background:linear-gradient(135deg,#7c5cff,#5a3ce8); border-color:#8b6dff; color:#fff; }
+    .arena { display:grid; grid-template-columns:1.15fr .85fr; gap:20px; margin-bottom:26px; align-items:start; }
+    @media (max-width:860px) { .arena { grid-template-columns:1fr; } }
+    .stage { background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:20px; text-align:center; }
+    canvas { max-width:100%; height:auto; border-radius:14px; background:#0f0c24; border:1px solid var(--border); touch-action:manipulation; cursor:pointer; }
+    .side { background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:22px; display:flex; flex-direction:column; gap:14px; }
+    .status-box { padding:12px 14px; border-radius:12px; background:#100c24; border:1px solid var(--border); font-weight:700; color:var(--mint); }
+    .btn-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-flex; align-items:center; gap:7px; padding:10px 15px; border-radius:11px; font-weight:700; font-size:13px; text-decoration:none; cursor:pointer; border:1px solid transparent; }
+    .btn-primary { background:linear-gradient(135deg,#7c5cff,#5a3ce8); color:#fff; }
+    .btn-mint { background:rgba(63,224,181,.15); border-color:rgba(63,224,181,.45); color:var(--mint); }
+    .btn-ghost { background:rgba(255,255,255,.06); border-color:var(--border); color:var(--ink); }
+    .vela-card { background:linear-gradient(135deg,#251a52,#142a38); border:1px solid rgba(63,224,181,.45); border-radius:18px; padding:18px; }
+    footer { border-top:1px solid var(--border); padding:22px 0 38px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="40" height="40" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Ancient &amp; Mathematical Strategy AI Arena</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Beta</a>
+        <a href="./portfolio-1000-explorer.html">🔍 Portfolio Explorer</a>
+        <a href="./tidal-ovui-playable.html">🧩 Tidal &amp; Ô Vui</a>
+        <a href="./knotpop-prism-playable.html">✨ KnotPop &amp; Prism</a>
+        <a href="./merry-glimpollen-arcade.html">🕹️ Merry &amp; Glimpollen</a>
+        <a href="/android-studio/">🏛️ Studio Home</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="pill">● 60fps HTML5 Canvas + WebAudio · Zero Trackers · Instant Local AI</span>
+      <h1>Playable World Strategy AI Arena: Hex 7×7, Viking Tablut &amp; Royal Ur</h1>
+      <p style="color:var(--muted);max-width:780px;margin:0">Experience three deterministic board-strategy engines from our 280+ native 16 KB Android collection right in your browser—then grab a free 1-tap closed beta invite for <strong>Vela Mini Games</strong>.</p>
+    </section>
+
+    <div class="tabs" id="game-tabs">
+      <button class="tab active" data-game="hex">⬡ Championship Hex 7×7 (Bridge AI)</button>
+      <button class="tab" data-game="tablut">🛡️ Viking Tablut 7×7 (King Escape AI)</button>
+      <button class="tab" data-game="ur">🎲 Royal Game of Ur (Binary Dice Race)</button>
+    </div>
+
+    <section class="arena">
+      <div class="stage">
+        <canvas id="board" width="520" height="460"></canvas>
+      </div>
+      <aside class="side">
+        <div>
+          <h2 id="g-title" style="margin:0 0 6px;font-size:20px">Championship Hex 7×7</h2>
+          <p id="g-rules" style="margin:0;font-size:13.5px;color:var(--muted)"></p>
+        </div>
+        <div class="status-box" id="g-status">Your turn (Mint): Connect TOP edge to BOTTOM edge!</div>
+        <div class="btn-row">
+          <button class="btn btn-mint" type="button" id="btn-action">💡 Show AI Best Hint</button>
+          <button class="btn btn-ghost" type="button" id="btn-reset">🔄 New Match</button>
+        </div>
+        <div class="vela-card">
+          <div style="font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.07em">Love Crisp Offline Android Games?</div>
+          <div style="font-size:16px;font-weight:800;margin:4px 0">Help test <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code> · 8.8 MB) on Google Play!</div>
+          <p style="margin:4px 0 12px;font-size:13px;color:var(--muted)">Three tactile 60fps arcade games (<em>Rhythm Ring</em>, <em>Bloom Grid</em>, <em>Star Drift</em>). Instant 1-tap Play Store promo code—zero email signup, and we gladly swap 14-day testing for your app!</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/vela-playtest/">🎟️ Claim 1-Tap Google Play Pass</a>
+            <a class="btn btn-mint" href="./mutual-swap-directory.html">🤝 14-Day Dev Swap</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <div>© 2026 Lucci Digital Studio · <a href="/app-ads.txt">app-ads.txt</a> · <a href="/privacy/">Privacy Hub</a></div>
+      <div><a href="/vela-playtest/">Vela Playtest</a> · <a href="./portfolio-1000-explorer.html">Portfolio Explorer</a> · <a href="/android-studio/">Studio Home</a></div>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const cv = document.getElementById("board");
+    const ctx = cv.getContext("2d");
+    const titleEl = document.getElementById("g-title");
+    const rulesEl = document.getElementById("g-rules");
+    const statusEl = document.getElementById("g-status");
+    const actBtn = document.getElementById("btn-action");
+    const resetBtn = document.getElementById("btn-reset");
+
+    let audioCtx = null;
+    function chime(freq = 520, dur = 0.07) {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "triangle";
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.09, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    let mode = "hex";
+
+    // ==================== GAME 1: HEX 7x7 ====================
+    const HN = 7;
+    let hexGrid = [], hexOver = false, hexHint = null;
+    const HDIRS = [[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0]];
+
+    function initHex() {
+      hexGrid = Array.from({ length: HN }, () => Array(HN).fill(0));
+      hexOver = false; hexHint = null;
+      titleEl.textContent = "⬡ Championship Hex 7×7 (Shortest-Path AI)";
+      rulesEl.textContent = "Tap any empty hex to place Mint. Connect the TOP mint border to the BOTTOM mint border before Violet AI connects LEFT to RIGHT. Draws are mathematically impossible!";
+      actBtn.textContent = "💡 Highlight Best Move";
+      statusEl.textContent = "Your turn (Mint): Connect TOP ↔ BOTTOM!";
+      drawHex();
+    }
+
+    function hexCenter(r, c) {
+      const rad = 26;
+      const x = 86 + c * (rad * 1.74) + r * (rad * 0.87);
+      const y = 78 + r * (rad * 1.52);
+      return [x, y, rad];
+    }
+
+    function hexDist(player, grid) {
+      // Dijkstra 0-1 cost for player (1 = Top->Bottom, 2 = Left->Right)
+      const dist = Array.from({ length: HN }, () => Array(HN).fill(999));
+      const dq = [];
+      for (let i = 0; i < HN; i++) {
+        const r = player === 1 ? 0 : i;
+        const c = player === 1 ? i : 0;
+        if (grid[r][c] === 3 - player) continue;
+        const cost = grid[r][c] === player ? 0 : 1;
+        dist[r][c] = cost;
+        cost === 0 ? dq.unshift([r, c]) : dq.push([r, c]);
+      }
+      while (dq.length) {
+        const [r, c] = dq.shift();
+        for (const [dr, dc] of HDIRS) {
+          const nr = r + dr, nc = c + dc;
+          if (nr < 0 || nr >= HN || nc < 0 || nc >= HN || grid[nr][nc] === 3 - player) continue;
+          const ncst = dist[r][c] + (grid[nr][nc] === player ? 0 : 1);
+          if (ncst < dist[nr][nc]) {
+            dist[nr][nc] = ncst;
+            grid[nr][nc] === player ? dq.unshift([nr, nc]) : dq.push([nr, nc]);
+          }
+        }
+      }
+      let best = 999;
+      for (let i = 0; i < HN; i++) {
+        best = Math.min(best, player === 1 ? dist[HN - 1][i] : dist[i][HN - 1]);
+      }
+      return best;
+    }
+
+    function bestHexMove(forPlayer) {
+      let best = null, bestScore = -9999;
+      for (let r = 0; r < HN; r++) {
+        for (let c = 0; c < HN; c++) {
+          if (hexGrid[r][c] !== 0) continue;
+          hexGrid[r][c] = forPlayer;
+          const myD = hexDist(forPlayer, hexGrid);
+          const opD = hexDist(3 - forPlayer, hexGrid);
+          hexGrid[r][c] = 0;
+          const centerBonus = -0.08 * (Math.abs(r - 3) + Math.abs(c - 3));
+          const sc = (opD * 2.2 - myD * 2.4) + centerBonus;
+          if (sc > bestScore) { bestScore = sc; best = [r, c]; }
+        }
+      }
+      return best;
+    }
+
+    function drawHex() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#3fe0b5"; ctx.font = "700 12px system-ui";
+      ctx.fillText("▲ MINT GOAL (TOP ↔ BOTTOM)", 165, 30);
+      ctx.fillStyle = "#9b82ff";
+      ctx.fillText("◀ VIOLET AI (LEFT ↔ RIGHT) ▶", 165, 442);
+      for (let r = 0; r < HN; r++) {
+        for (let c = 0; c < HN; c++) {
+          const [x, y, rad] = hexCenter(r, c);
+          ctx.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const ang = Math.PI / 6 + (k * Math.PI) / 3;
+            const px = x + (rad - 2) * Math.cos(ang), py = y + (rad - 2) * Math.sin(ang);
+            k === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          const v = hexGrid[r][c];
+          ctx.fillStyle = v === 1 ? "#3fe0b5" : v === 2 ? "#8b6dff" : "#1a1438";
+          ctx.fill();
+          ctx.lineWidth = (hexHint && hexHint[0] === r && hexHint[1] === c) ? 3 : 1.4;
+          ctx.strokeStyle = (hexHint && hexHint[0] === r && hexHint[1] === c) ? "#ffc861" : "#3a306e";
+          ctx.stroke();
+        }
+      }
+    }
+
+    // ==================== GAME 2: VIKING TABLUT 7x7 ====================
+    let tabGrid = [], tabSel = null, tabOver = false;
+    function initTablut() {
+      // 0 empty, 1 Defender, 2 King, 3 Raider
+      tabGrid = Array.from({ length: 7 }, () => Array(7).fill(0));
+      tabGrid[3][3] = 2;
+      [[2,3],[4,3],[3,2],[3,4]].forEach(([r,c]) => { tabGrid[r][c] = 1; });
+      [[0,3],[1,3],[6,3],[5,3],[3,0],[3,1],[3,6],[3,5]].forEach(([r,c]) => { tabGrid[r][c] = 3; });
+      tabSel = null; tabOver = false;
+      titleEl.textContent = "🛡️ Viking Tablut 7×7 (Asymmetric King Escape)";
+      rulesEl.textContent = "You command the Golden King & 4 Mint Guards! Move like a chess Rook to escort the King to any of the 4 corner sanctuaries before Violet Raiders sandwich the King.";
+      actBtn.textContent = "💡 Suggest Guard/King Move";
+      statusEl.textContent = "Select the Golden King or a Mint Guard to move!";
+      drawTablut();
+    }
+
+    function tabMovesFor(grid, r, c) {
+      const out = [];
+      for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+        let nr = r + dr, nc = c + dc;
+        while (nr >= 0 && nr < 7 && nc >= 0 && nc < 7 && grid[nr][nc] === 0) {
+          const isCorner = (nr === 0 || nr === 6) && (nc === 0 || nc === 6);
+          const isThrone = nr === 3 && nc === 3;
+          if ((!isCorner && !isThrone) || grid[r][c] === 2) out.push([nr, nc]);
+          nr += dr; nc += dc;
+        }
+      }
+      return out;
+    }
+
+    function applyTabCaptures(grid, mr, mc, sideIsDef) {
+      const ally = (v) => sideIsDef ? (v === 1 || v === 2) : (v === 3);
+      for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+        const er = mr + dr, ec = mc + dc, br = mr + 2 * dr, bc = mc + 2 * dc;
+        if (er < 0 || er >= 7 || ec < 0 || ec >= 7) continue;
+        const ev = grid[er][ec];
+        if (sideIsDef && ev === 3 && br >= 0 && br < 7 && bc >= 0 && bc < 7) {
+          const isCorner = (br === 0 || br === 6) && (bc === 0 || bc === 6);
+          if (ally(grid[br][bc]) || isCorner) grid[er][ec] = 0;
+        } else if (!sideIsDef && ev === 1 && br >= 0 && br < 7 && bc >= 0 && bc < 7) {
+          const isCorner = (br === 0 || br === 6) && (bc === 0 || bc === 6);
+          if (ally(grid[br][bc]) || isCorner) grid[er][ec] = 0;
+        }
+      }
+    }
+
+    function checkKingCaptured(grid) {
+      for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) if (grid[r][c] === 2) {
+        let walls = 0;
+        for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+          const nr = r + dr, nc = c + dc;
+          if (nr < 0 || nr >= 7 || nc < 0 || nc >= 7 || grid[nr][nc] === 3 || (nr === 3 && nc === 3)) walls++;
+        }
+        return walls >= 3;
+      }
+      return true;
+    }
+
+    function drawTablut() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const sz = 56, ox = 64, oy = 34;
+      for (let r = 0; r < 7; r++) {
+        for (let c = 0; c < 7; c++) {
+          const x = ox + c * sz, y = oy + r * sz;
+          const isCorner = (r === 0 || r === 6) && (c === 0 || c === 6);
+          const isThrone = r === 3 && c === 3;
+          ctx.fillStyle = isCorner ? "rgba(63,224,181,.22)" : isThrone ? "rgba(255,200,97,.18)" : ((r + c) % 2 ? "#1b153a" : "#15102e");
+          ctx.fillRect(x, y, sz, sz);
+          ctx.strokeStyle = (tabSel && tabSel[0] === r && tabSel[1] === c) ? "#ffc861" : "#32295e";
+          ctx.lineWidth = (tabSel && tabSel[0] === r && tabSel[1] === c) ? 3 : 1;
+          ctx.strokeRect(x, y, sz, sz);
+          if (isCorner && tabGrid[r][c] === 0) {
+            ctx.fillStyle = "#3fe0b5"; ctx.font = "700 16px system-ui"; ctx.fillText("★", x + 21, y + 34);
+          }
+          const v = tabGrid[r][c];
+          if (v) {
+            ctx.beginPath(); ctx.arc(x + sz / 2, y + sz / 2, 19, 0, Math.PI * 2);
+            ctx.fillStyle = v === 2 ? "#ffc861" : v === 1 ? "#3fe0b5" : "#ff6b8b";
+            ctx.fill();
+            if (v === 2) { ctx.fillStyle = "#0b0918"; ctx.font = "800 16px system-ui"; ctx.fillText("♔", x + 19, y + 34); }
+          }
+        }
+      }
+      if (tabSel) {
+        for (const [mr, mc] of tabMovesFor(tabGrid, tabSel[0], tabSel[1])) {
+          ctx.beginPath(); ctx.arc(ox + mc * sz + 28, oy + mr * sz + 28, 7, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255,200,97,.75)"; ctx.fill();
+        }
+      }
+    }
+
+    // ==================== GAME 3: ROYAL GAME OF UR ====================
+    let urP = [0, 0, 0], urAI = [0, 0, 0], urRoll = null, urTurn = 1, urOver = false;
+    const ROSETTES = new Set([4, 8, 14]);
+    function initUr() {
+      urP = [0, 0, 0]; urAI = [0, 0, 0]; urRoll = null; urTurn = 1; urOver = false;
+      titleEl.textContent = "🎲 Royal Game of Ur (3-Token Mesopotamian Race)";
+      rulesEl.textContent = "Click 'Roll 4 Binary Dice' (0–4), then tap a Mint token to advance along the 15-step track! Steps 5–12 are shared combat tiles (exact landings send rivals home; Step 8 ★ Rosette is safe & grants an extra roll!). First to bear off all 3 tokens to 15 wins!";
+      actBtn.textContent = "🎲 Roll 4 Binary Dice";
+      statusEl.textContent = "Click 'Roll 4 Binary Dice' to start your turn!";
+      drawUr();
+    }
+
+    function canUrMove(arr, opp, idx, roll) {
+      if (roll <= 0 || arr[idx] >= 15) return false;
+      const dst = arr[idx] + roll;
+      if (dst > 15) return false;
+      if (dst < 15 && arr.includes(dst)) return false;
+      if (dst >= 5 && dst <= 12 && dst === 8 && opp.includes(8)) return false;
+      return true;
+    }
+
+    function drawUr() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.font = "700 13px system-ui";
+      ctx.fillStyle = "#b5add4";
+      ctx.fillText(`Mint Home/Out: ${urP.filter((x)=>x===15).length}/3   |   Violet AI Out: ${urAI.filter((x)=>x===15).length}/3   |   Dice Roll: ${urRoll === null ? "—" : urRoll}`, 44, 34);
+
+      for (let step = 1; step <= 14; step++) {
+        const x = 32 + (step - 1) * 33, y = (step >= 5 && step <= 12) ? 210 : 120;
+        const ros = ROSETTES.has(step);
+        ctx.fillStyle = ros ? "rgba(255,200,97,.2)" : "#191338";
+        ctx.strokeStyle = (step >= 5 && step <= 12) ? "#8b6dff" : "#3fe0b5";
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(x, y, 30, 56); ctx.strokeRect(x, y, 30, 56);
+        ctx.fillStyle = ros ? "#ffc861" : "#8e84b8";
+        ctx.font = "700 11px system-ui";
+        ctx.fillText(ros ? `${step}★` : String(step), x + 5, y + 16);
+        if (step < 5 || step > 12) {
+          ctx.fillStyle = ros ? "rgba(255,200,97,.2)" : "#191338";
+          ctx.strokeStyle = "#ff6b8b";
+          ctx.fillRect(x, 300, 30, 56); ctx.strokeRect(x, 300, 30, 56);
+          ctx.fillStyle = ros ? "#ffc861" : "#8e84b8";
+          ctx.fillText(ros ? `${step}★` : String(step), x + 5, 316);
+        }
+      }
+
+      urP.forEach((pos, idx) => {
+        const x = pos === 0 ? 50 + idx * 44 : pos === 15 ? 380 + idx * 36 : 47 + (pos - 1) * 33;
+        const y = pos === 0 ? 78 : pos === 15 ? 78 : (pos >= 5 && pos <= 12) ? 244 : 154;
+        ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2);
+        ctx.fillStyle = "#3fe0b5"; ctx.fill();
+        ctx.strokeStyle = (urRoll !== null && canUrMove(urP, urAI, idx, urRoll)) ? "#ffc861" : "#0b0918";
+        ctx.lineWidth = 2.5; ctx.stroke();
+      });
+
+      urAI.forEach((pos, idx) => {
+        const x = pos === 0 ? 50 + idx * 44 : pos === 15 ? 380 + idx * 36 : 47 + (pos - 1) * 33;
+        const y = pos === 0 ? 404 : pos === 15 ? 404 : (pos >= 5 && pos <= 12) ? 244 : 334;
+        ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2);
+        ctx.fillStyle = "#ff6b8b"; ctx.fill();
+      });
+    }
+
+    function aiUrStep() {
+      if (urOver) return;
+      const r = [0,1,2,3].reduce((s) => s + (Math.random() < 0.5 ? 1 : 0), 0);
+      chime(390, 0.06);
+      const legal = [0,1,2].filter((i) => canUrMove(urAI, urP, i, r));
+      if (!legal.length) {
+        statusEl.textContent = `AI rolled ${r} (no legal move) — click 'Roll 4 Binary Dice'!`;
+        urTurn = 1; urRoll = null; drawUr(); return;
+      }
+      // Prefer capturing Mint or landing on Rosette
+      legal.sort((a, b) => {
+        const da = urAI[a] + r, db = urAI[b] + r;
+        const sa = (da >= 5 && da <= 12 && urP.includes(da) ? 50 : 0) + (ROSETTES.has(da) ? 30 : 0) + da;
+        const sb = (db >= 5 && db <= 12 && urP.includes(db) ? 50 : 0) + (ROSETTES.has(db) ? 30 : 0) + db;
+        return sb - sa;
+      });
+      const pick = legal[0], dst = urAI[pick] + r;
+      urAI[pick] = dst;
+      if (dst >= 5 && dst <= 12) {
+        const hit = urP.indexOf(dst);
+        if (hit >= 0) urP[hit] = 0;
+      }
+      drawUr();
+      if (urAI.every((x) => x === 15)) {
+        urOver = true; statusEl.textContent = "Violet AI bore off all 3 tokens! Click New Match for a rematch."; return;
+      }
+      if (ROSETTES.has(dst)) {
+        statusEl.textContent = `AI rolled ${r} onto Rosette ★ — AI rolls again!`;
+        setTimeout(aiUrStep, 650);
+      } else {
+        urTurn = 1; urRoll = null;
+        statusEl.textContent = `AI rolled ${r} → Step ${dst}. Your turn: click 'Roll 4 Binary Dice'!`;
+      }
+    }
+
+    // ==================== INPUT HANDLERS ====================
+    cv.addEventListener("click", (e) => {
+      const rect = cv.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (cv.width / rect.width);
+      const my = (e.clientY - rect.top) * (cv.height / rect.height);
+
+      if (mode === "hex" && !hexOver) {
+        for (let r = 0; r < HN; r++) for (let c = 0; c < HN; c++) {
+          const [x, y, rad] = hexCenter(r, c);
+          if (Math.hypot(mx - x, my - y) < rad * 0.88 && hexGrid[r][c] === 0) {
+            hexGrid[r][c] = 1; hexHint = null; chime(580);
+            if (hexDist(1, hexGrid) === 0) { hexOver = true; statusEl.textContent = "🏆 Victory! Mint connected TOP to BOTTOM!"; drawHex(); return; }
+            const ai = bestHexMove(2);
+            if (ai) {
+              hexGrid[ai[0]][ai[1]] = 2;
+              if (hexDist(2, hexGrid) === 0) { hexOver = true; statusEl.textContent = "Violet AI connected LEFT to RIGHT! Tap New Match."; drawHex(); return; }
+            }
+            statusEl.textContent = "Your turn (Mint): Keep building two-bridge links!";
+            drawHex(); return;
+          }
+        }
+      } else if (mode === "tablut" && !tabOver) {
+        const sz = 56, ox = 64, oy = 34;
+        const c = Math.floor((mx - ox) / sz), r = Math.floor((my - oy) / sz);
+        if (r < 0 || r >= 7 || c < 0 || c >= 7) return;
+        if (tabGrid[r][c] === 1 || tabGrid[r][c] === 2) {
+          tabSel = [r, c]; chime(480, 0.04); drawTablut(); return;
+        }
+        if (tabSel) {
+          const legal = tabMovesFor(tabGrid, tabSel[0], tabSel[1]);
+          if (legal.some(([lr, lc]) => lr === r && lc === c)) {
+            tabGrid[r][c] = tabGrid[tabSel[0]][tabSel[1]];
+            tabGrid[tabSel[0]][tabSel[1]] = 0;
+            tabSel = null; chime(640);
+            applyTabCaptures(tabGrid, r, c, true);
+            if (tabGrid[r][c] === 2 && (r === 0 || r === 6) && (c === 0 || c === 6)) {
+              tabOver = true; statusEl.textContent = "🏆 Victory! The Viking King reached the corner sanctuary!"; drawTablut(); return;
+            }
+            // Raider AI move: move closest to King
+            let kr = 3, kc = 3;
+            for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) if (tabGrid[i][j] === 2) { kr = i; kc = j; }
+            let bestM = null, bestSc = -9999;
+            for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) if (tabGrid[i][j] === 3) {
+              for (const [nr, nc] of tabMovesFor(tabGrid, i, j)) {
+                const sc = -Math.abs(nr - kr) - Math.abs(nc - kc) + ((nr === kr || nc === kc) ? 1.5 : 0);
+                if (sc > bestSc) { bestSc = sc; bestM = [i, j, nr, nc]; }
+              }
+            }
+            if (bestM) {
+              const [fr, fc, tr, tc] = bestM;
+              tabGrid[tr][tc] = 3; tabGrid[fr][fc] = 0;
+              applyTabCaptures(tabGrid, tr, tc, false);
+              if (checkKingCaptured(tabGrid)) {
+                tabOver = true; statusEl.textContent = "Raiders surrounded the King! Tap New Match to play again."; drawTablut(); return;
+              }
+            }
+            statusEl.textContent = "Your turn: Escort the Golden King to any ★ corner!";
+            drawTablut();
+          }
+        }
+      } else if (mode === "ur" && !urOver && urTurn === 1 && urRoll !== null) {
+        for (let idx = 0; idx < 3; idx++) {
+          const pos = urP[idx];
+          const x = pos === 0 ? 50 + idx * 44 : pos === 15 ? 380 + idx * 36 : 47 + (pos - 1) * 33;
+          const y = pos === 0 ? 78 : pos === 15 ? 78 : (pos >= 5 && pos <= 12) ? 244 : 154;
+          if (Math.hypot(mx - x, my - y) < 20 && canUrMove(urP, urAI, idx, urRoll)) {
+            const dst = pos + urRoll;
+            urP[idx] = dst; chime(660);
+            if (dst >= 5 && dst <= 12) {
+              const hit = urAI.indexOf(dst);
+              if (hit >= 0) urAI[hit] = 0;
+            }
+            urRoll = null; drawUr();
+            if (urP.every((v) => v === 15)) {
+              urOver = true; statusEl.textContent = "🏆 Victory! You bore off all 3 Royal Ur tokens!"; return;
+            }
+            if (ROSETTES.has(dst)) {
+              statusEl.textContent = "★ Rosette Extra Turn! Click 'Roll 4 Binary Dice' again!";
+            } else {
+              urTurn = 2; statusEl.textContent = "Violet AI rolling dice…";
+              setTimeout(aiUrStep, 550);
+            }
+            return;
+          }
+        }
+      }
+    });
+
+    actBtn.addEventListener("click", () => {
+      if (mode === "hex" && !hexOver) {
+        hexHint = bestHexMove(1); chime(700, 0.05); drawHex();
+      } else if (mode === "tablut" && !tabOver) {
+        for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) if (tabGrid[r][c] === 2 && tabMovesFor(tabGrid, r, c).length) {
+          tabSel = [r, c]; chime(700, 0.05); drawTablut(); return;
+        }
+      } else if (mode === "ur" && !urOver && urTurn === 1 && urRoll === null) {
+        urRoll = [0,1,2,3].reduce((s) => s + (Math.random() < 0.5 ? 1 : 0), 0);
+        chime(540, 0.06);
+        const legal = [0,1,2].filter((i) => canUrMove(urP, urAI, i, urRoll));
+        if (!legal.length) {
+          statusEl.textContent = `You rolled ${urRoll} (0 legal moves) — AI's turn…`;
+          urRoll = null; urTurn = 2; drawUr(); setTimeout(aiUrStep, 650);
+        } else {
+          statusEl.textContent = `You rolled ${urRoll}! Tap a highlighted Mint token to advance.`;
+          drawUr();
+        }
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (mode === "hex") initHex();
+      else if (mode === "tablut") initTablut();
+      else initUr();
+    });
+
+    document.getElementById("game-tabs").addEventListener("click", (e) => {
+      const b = e.target.closest(".tab");
+      if (!b) return;
+      document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+      b.classList.add("active");
+      mode = b.dataset.game;
+      resetBtn.click();
+    });
+
+    initHex();
+  })();
+  </script>
+</body>
+</html>
