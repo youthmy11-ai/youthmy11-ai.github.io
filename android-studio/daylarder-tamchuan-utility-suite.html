@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>Daylarder FIFO Pantry Planner &amp; Tấm Chuẩn 60fps Spirit Level | Lucci Digital Studio</title>
+  <meta name="description" content="Try two flagship air-gapped Android utilities right in your browser: Daylarder v2 FIFO Pantry &amp; Expiry Planner plus Tấm Chuẩn v2 60fps Dual-Axis Bubble Spirit Level &amp; Slope Clinometer.">
+  <meta property="og:title" content="Daylarder v2 FIFO Pantry &amp; Tấm Chuẩn v2 60fps Spirit Level Preview">
+  <meta property="og:description" content="100% offline-first utility showcase by Lucci Digital Studio—zero accounts, zero trackers, localStorage FIFO expiry alerts &amp; 60fps clinometer.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/daylarder-tamchuan-utility-suite.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:22px 0 14px; display:grid; grid-template-columns:1fr 330px; gap:18px; align-items:center; }
+    @media (max-width:920px) { .hero { grid-template-columns:1fr; } }
+    h1 { margin:6px 0 8px; font-size:clamp(24px,3.5vw,34px); line-height:1.18; }
+    .pill { display:inline-block; padding:4px 11px; border-radius:999px; font-size:11.5px; font-weight:800; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    .tabs { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; }
+    .tab { padding:10px 16px; border-radius:12px; border:1px solid var(--border); background:var(--panel); color:var(--ink); font-weight:700; font-size:13.5px; cursor:pointer; }
+    .tab.active { background:linear-gradient(135deg,#7c5cff,#4d32d9); border-color:#a28bff; color:#fff; }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:28px; }
+    .form-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+    input, select { padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#09071a; color:#fff; font:600 13.5px system-ui,sans-serif; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:10px 15px; border-radius:11px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    .pantry-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:12px; }
+    .item-card { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:14px; display:flex; flex-direction:column; gap:6px; }
+    canvas { width:100%; max-width:680px; height:auto; border-radius:14px; border:1px solid #332a66; background:#060513; display:block; margin:0 auto; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Daylarder v2 &amp; Tấm Chuẩn v2 Showcase</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/vela-rhythm-bloom-star-60fps.html">Play Vela 60fps</a>
+        <a href="/android-studio/tidal-ovui-playable.html">Tidal &amp; Ô Vui</a>
+        <a href="/android-studio/merry-glimpollen-arcade.html">Merry &amp; Glimpollen</a>
+        <a href="/android-studio/utility-lab.html">Utility Lab</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">🛠️ FLAGSHIP OFFLINE ANDROID UTILITIES · ZERO ACCOUNTS · 16 KB ALIGNED</span>
+        <h1>Daylarder FIFO Pantry &amp; Tấm Chuẩn 60fps Clinometer</h1>
+        <p style="margin:0;color:var(--muted);max-width:680px">Test-drive two flagship local-first utilities from the Lucci Digital Studio Android portfolio—<strong>Daylarder v2</strong> (zero-cloud FIFO pantry expiry planner) and <strong>Tấm Chuẩn v2</strong> (60fps dual-axis spirit level, `% grade` &amp; `mm/m` slope calculator).</p>
+      </div>
+      <aside class="box" style="margin:0;background:linear-gradient(135deg,#1d1646,#122938)">
+        <div style="font-weight:800;color:var(--amber);font-size:13px">🎮 Join Vela Closed Testing!</div>
+        <p style="margin:6px 0 10px;font-size:12.8px;color:var(--muted)">Help us complete our 14-day Google Play test for <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>)—99 instant 1-Tap promo passes available!</p>
+        <a class="btn btn-mint" style="width:100%" href="/vela-playtest/">🎟️ Claim Free 1-Tap Vela Pass</a>
+      </aside>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" id="tabPantry" type="button">🥫 1. Daylarder v2 — FIFO Pantry &amp; Expiry Calculator</button>
+      <button class="tab" id="tabLevel" type="button">📐 2. Tấm Chuẩn v2 — 60fps Bubble Spirit Level &amp; Slope Lab</button>
+    </div>
+
+    <section class="box" id="panePantry">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+        <div id="pantrySummary" style="font-weight:800;color:var(--mint)">FIFO Queue Ready</div>
+        <button id="exportCsvBtn" class="btn" type="button" style="padding:7px 12px;font-size:12px">⬇ Export Local CSV</button>
+      </div>
+      <div class="form-row">
+        <input id="inName" type="text" placeholder="Ingredient / Batch (e.g. Oat Milk 1L)" style="flex:1;min-width:200px">
+        <input id="inQty" type="text" value="2 packs" style="width:120px">
+        <select id="inDays">
+          <option value="2">Expires in 2 days (Urgent)</option>
+          <option value="5">Expires in 5 days (Soon)</option>
+          <option value="14" selected>Expires in 14 days</option>
+          <option value="45">Expires in 45 days (Dry Shelf)</option>
+        </select>
+        <button id="addItemBtn" class="btn btn-mint" type="button">+ Add Batch (FIFO)</button>
+      </div>
+      <div class="pantry-list" id="pantryGrid"></div>
+    </section>
+
+    <section class="box" id="paneLevel" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 310px;gap:18px;align-items:center">
+        <div>
+          <canvas id="lvlCv" width="660" height="360"></canvas>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px">
+            <div style="font-size:12px;color:var(--muted);font-weight:700">REAL-TIME CLINOMETER TELEMETRY</div>
+            <div id="degReadout" style="font-size:26px;font-weight:800;color:var(--mint);margin:4px 0">X: +0.0° · Y: +0.0°</div>
+            <div id="slopeReadout" style="font-size:13.5px;color:var(--amber);font-weight:700">Grade: 0.0% · Offset: 0.0 mm/m</div>
+          </div>
+          <label style="font-size:13px;font-weight:700">Pitch X (`-25° .. +25°`)
+            <input id="pitchX" type="range" min="-25" max="25" step="0.1" value="1.8" style="width:100%">
+          </label>
+          <label style="font-size:13px;font-weight:700">Roll Y (`-25° .. +25°`)
+            <input id="rollY" type="range" min="-25" max="25" step="0.1" value="-0.9" style="width:100%">
+          </label>
+          <button id="zeroCalBtn" class="btn btn-mint" type="button">🎯 Tare / Zero Surface (`0.0°`)</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · 100% Local Execution · Zero Permissions</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const tabP = document.getElementById('tabPantry');
+    const tabL = document.getElementById('tabLevel');
+    const paneP = document.getElementById('panePantry');
+    const paneL = document.getElementById('paneLevel');
+    tabP.addEventListener('click', () => { tabP.classList.add('active'); tabL.classList.remove('active'); paneP.style.display = ''; paneL.style.display = 'none'; });
+    tabL.addEventListener('click', () => { tabL.classList.add('active'); tabP.classList.remove('active'); paneL.style.display = ''; paneP.style.display = 'none'; });
+
+    const STORE = 'daylarder_fifo_preview_v1';
+    let items = [
+      { id: 1, name: 'Greek Yogurt Tubs', qty: '2 cups', days: 2 },
+      { id: 2, name: 'Baby Spinach Bag', qty: '250g', days: 3 },
+      { id: 3, name: 'Sourdough Loaf', qty: '1 loaf', days: 6 },
+      { id: 4, name: 'Roasted Coffee Beans', qty: '500g', days: 28 }
+    ];
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+      if (Array.isArray(saved) && saved.length) items = saved;
+    } catch (_) {}
+
+    function renderPantry() {
+      items.sort((a, b) => a.days - b.days);
+      try { localStorage.setItem(STORE, JSON.stringify(items)); } catch (_) {}
+      const urgent = items.filter(x => x.days <= 3).length;
+      document.getElementById('pantrySummary').textContent = `FIFO Shelf: ${items.length} batches (${urgent} urgent <= 3 days — use first!)`;
+      const g = document.getElementById('pantryGrid');
+      g.innerHTML = '';
+      for (const it of items) {
+        const badgeCol = it.days <= 3 ? '#ff6b8b' : it.days <= 10 ? '#ffc861' : '#3fe0b5';
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:11.5px;font-weight:800;color:${badgeCol}">${it.days <= 3 ? '🔴 FIFO FIRST' : it.days <= 10 ? '🟡 CONSUME SOON' : '🟢 SHELF STABLE'} · ${it.days}d</span>
+            <button type="button" class="btn" style="padding:3px 9px;font-size:11.5px" data-eat="${it.id}">✓ Used</button>
+          </div>
+          <strong style="font-size:15.5px">${it.name}</strong>
+          <span style="font-size:13px;color:var(--muted)">Quantity: ${it.qty}</span>
+        `;
+        g.appendChild(card);
+      }
+    }
+
+    document.getElementById('pantryGrid').addEventListener('click', e => {
+      const b = e.target.closest('[data-eat]');
+      if (!b) return;
+      const id = +b.dataset.eat;
+      items = items.filter(x => x.id !== id);
+      renderPantry();
+    });
+
+    document.getElementById('addItemBtn').addEventListener('click', () => {
+      const nm = document.getElementById('inName').value.trim() || 'Fresh Pantry Batch';
+      const qt = document.getElementById('inQty').value.trim() || '1 unit';
+      const dy = parseInt(document.getElementById('inDays').value, 10) || 7;
+      items.push({ id: Date.now(), name: nm, qty: qt, days: dy });
+      document.getElementById('inName').value = '';
+      renderPantry();
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const csv = 'name,quantity,days_remaining\n' + items.map(i => `"${i.name.replace(/"/g,'""')}","${i.qty}",${i.days}`).join('\n');
+      const a = document.createElement('a');
+      a.download = 'daylarder-fifo-shelf.csv';
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.click();
+    });
+    renderPantry();
+
+    // Tấm Chuẩn 60fps Spirit Level
+    const cv = document.getElementById('lvlCv');
+    const ctx = cv.getContext('2d');
+    const px = document.getElementById('pitchX');
+    const ry = document.getElementById('rollY');
+    let bx = 0, by = 0;
+
+    document.getElementById('zeroCalBtn').addEventListener('click', () => { px.value = '0'; ry.value = '0'; });
+    window.addEventListener('deviceorientation', e => {
+      if (typeof e.gamma === 'number' && typeof e.beta === 'number') {
+        px.value = Math.max(-25, Math.min(25, e.gamma)).toFixed(1);
+        ry.value = Math.max(-25, Math.min(25, e.beta)).toFixed(1);
+      }
+    });
+
+    function drawLevel() {
+      const tx = parseFloat(px.value) || 0;
+      const ty = parseFloat(ry.value) || 0;
+      bx += (tx - bx) * 0.14;
+      by += (ty - by) * 0.14;
+
+      ctx.fillStyle = '#070616';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+
+      const cx = 210, cy = 180, R = 128;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fillStyle = '#101d29';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = Math.hypot(bx, by) < 0.4 ? '#3fe0b5' : '#4a3d85';
+      ctx.stroke();
+
+      for (const rr of [24, 62, 98]) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        ctx.stroke();
+      }
+
+      const bubX = cx + (bx / 25) * (R - 26);
+      const bubY = cy + (by / 25) * (R - 26);
+      ctx.beginPath();
+      ctx.arc(bubX, bubY, 19, 0, Math.PI * 2);
+      ctx.fillStyle = Math.hypot(bx, by) < 0.5 ? '#3fe0b5' : '#ffc861';
+      ctx.fill();
+
+      // Horizontal tube
+      const hx = 390, hy = 152, hw = 230, hh = 56;
+      ctx.beginPath();
+      ctx.roundRect(hx, hy, hw, hh, 28);
+      ctx.fillStyle = '#101d29';
+      ctx.fill();
+      ctx.strokeStyle = '#4a3d85';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const hBub = hx + hw / 2 + (bx / 25) * (hw / 2 - 28);
+      ctx.beginPath();
+      ctx.arc(hBub, hy + hh / 2, 18, 0, Math.PI * 2);
+      ctx.fillStyle = Math.abs(bx) < 0.35 ? '#3fe0b5' : '#ffc861';
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.beginPath();
+      ctx.moveTo(hx + hw / 2 - 22, hy + 6); ctx.lineTo(hx + hw / 2 - 22, hy + hh - 6);
+      ctx.moveTo(hx + hw / 2 + 22, hy + 6); ctx.lineTo(hx + hw / 2 + 22, hy + hh - 6);
+      ctx.stroke();
+
+      const totalDeg = Math.hypot(tx, ty);
+      const gradePct = Math.tan((totalDeg * Math.PI) / 180) * 100;
+      const mmPerM = gradePct * 10;
+      document.getElementById('degReadout').textContent = `X: ${tx >= 0 ? '+' : ''}${tx.toFixed(1)}° · Y: ${ty >= 0 ? '+' : ''}${ty.toFixed(1)}°`;
+      document.getElementById('slopeReadout').textContent = `Grade: ${gradePct.toFixed(1)}% · Offset: ${mmPerM.toFixed(1)} mm/m`;
+
+      requestAnimationFrame(drawLevel);
+    }
+    requestAnimationFrame(drawLevel);
+  })();
+  </script>
+</body>
+</html>

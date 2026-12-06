@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>Jetpack Compose Skippability &amp; 60fps Recomposition Surgeon | Lucci Digital Studio</title>
+  <meta name="description" content="Paste any Kotlin @Composable signature or UI state class to detect unstable List/Map parameters, var properties, and missing LazyColumn keys—and generate @Immutable Strong-Skipping fixes instantly.">
+  <meta property="og:title" content="Jetpack Compose Skippability &amp; 60fps Recomposition Surgeon">
+  <meta property="og:description" content="100% client-side Kotlin @Composable stability analyzer, ImmutableList refactor generator &amp; Compose Compiler Metrics guide.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/compose-recomposition-skippability-surgeon.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:22px 0 14px; display:grid; grid-template-columns:1fr 330px; gap:18px; align-items:center; }
+    @media (max-width:920px) { .hero { grid-template-columns:1fr; } }
+    h1 { margin:6px 0 8px; font-size:clamp(24px,3.5vw,34px); line-height:1.18; }
+    .pill { display:inline-block; padding:4px 11px; border-radius:999px; font-size:11.5px; font-weight:800; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:16px 0 32px; align-items:start; }
+    @media (max-width:920px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+    textarea { width:100%; min-height:240px; padding:12px; border-radius:12px; border:1px solid var(--border); background:#080618; color:#f0edff; font:13px/1.55 ui-monospace,Consolas,monospace; resize:vertical; }
+    pre { margin:0; padding:12px; border-radius:12px; background:#060512; border:1px solid #272052; color:#cdfdf0; font-size:12.3px; overflow-x:auto; white-space:pre-wrap; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:10px 14px; border-radius:11px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    .finding { padding:10px 12px; border-radius:10px; font-size:13px; border:1px solid var(--border); background:var(--card); }
+    .finding.bad { border-color:rgba(255,107,139,.5); color:#ffb3c4; }
+    .finding.ok { border-color:rgba(63,224,181,.45); color:var(--mint); }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Compose 60fps Skippability Surgeon</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/vela-rhythm-bloom-star-60fps.html">Play Vela 60fps</a>
+        <a href="/android-studio/google-play-14day-daily-checkin-card.html">14-Day PNG Card</a>
+        <a href="/android-studio/play-integrity-api36-verdict-simulator.html">Play Integrity Lab</a>
+        <a href="/android-studio/cli-1000-interactive-explorer.html">1,000+ CLI Explorer</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">🎨 KOTLIN 2.1 STRONG SKIPPING · @IMMUTABLE · LAZYCOLUMN KEY AUDITOR</span>
+        <h1>Jetpack Compose Skippability &amp; 60fps Recomposition Surgeon</h1>
+        <p style="margin:0;color:var(--muted);max-width:680px">Paste any Kotlin <code>@Composable</code> function or UI state model below to diagnose unstable parameters, reference-identity churn, and missing <code>LazyColumn(key = ...)</code> lambdas—100% locally in your browser.</p>
+      </div>
+      <aside class="box" style="background:linear-gradient(135deg,#1d1646,#122938)">
+        <div style="font-weight:800;color:var(--amber);font-size:13px">🤝 Mutual 14-Day Closed Test!</div>
+        <p style="margin:0;font-size:12.8px;color:var(--muted)">Install <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>, 60fps offline) via our 1-Tap Promo Pass &amp; share your link—we test back daily!</p>
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Claim 1-Tap Vela Pass</a>
+      </aside>
+    </section>
+
+    <div class="grid">
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 style="margin:0;font-size:18px">1. Paste Kotlin `@Composable` / State Code</h2>
+          <button id="loadFixedBtn" class="btn" type="button" style="padding:6px 10px;font-size:12px">✨ Load Clean Sample</button>
+        </div>
+        <textarea id="ktIn">data class LeaderboardUiState(
+    var title: String,
+    val scores: List&lt;ScoreRow&gt;,
+    val filterMap: Map&lt;String, Boolean&gt;
+)
+
+@Composable
+fun LeaderboardScreen(
+    state: LeaderboardUiState,
+    viewModel: GameViewModel,
+    onSelect: (ScoreRow) -&gt; Unit
+) {
+    val sorted = state.scores.sortedByDescending { it.points }
+    LazyColumn {
+        items(sorted) { row -&gt;
+            ScoreCard(row = row, onClick = { onSelect(row) })
+        }
+    }
+}</textarea>
+        <div id="findingsBox" style="display:flex;flex-direction:column;gap:8px"></div>
+      </section>
+
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 style="margin:0;font-size:18px">2. Auto-Refactored `@Immutable` 60fps Pattern + Gradle Flags</h2>
+          <button id="copyOutBtn" class="btn btn-mint" type="button" style="padding:7px 12px;font-size:12px">📋 Copy Fix</button>
+        </div>
+        <pre id="ktOut"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Zero Uploads · Runs 100% in Browser RAM</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Linters</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const ktIn = document.getElementById('ktIn');
+    const findingsBox = document.getElementById('findingsBox');
+    const ktOut = document.getElementById('ktOut');
+
+    function analyze() {
+      const src = ktIn.value;
+      const issues = [];
+
+      if (/\bvar\s+\w+\s*:/.test(src)) {
+        issues.push('UNSTABLE PROPERTY (`var`): Mutable `var` properties inside UI state classes mark the entire class UNSTABLE, forcing recomposition even when values are unchanged. Convert `var` -> `val`.');
+      }
+      if (/\b(List|Map|Set)\s*</.test(src) && !/@Immutable|@Stable|ImmutableList|PersistentList/.test(src)) {
+        issues.push('RAW STDLIB COLLECTION (`List<T>` / `Map<K,V>`): Standard Kotlin `List` interface can be backed by `ArrayList`, so Compose treats it as unstable unless annotated `@Immutable` or replaced with `kotlinx.collections.immutable.ImmutableList<T>`.');
+      }
+      if (/viewModel\s*:\s*\w*ViewModel/.test(src)) {
+        issues.push('VIEWMODEL PASSED DOWN LEAF COMPOSABLE: Passing a `ViewModel` instance into stateless UI composables breaks previewability and parameter stability. Hoist state (`collectAsStateWithLifecycle()`) at the route boundary.');
+      }
+      if (/\.sortedBy|\.filter\s*\{|\.map\s*\{/.test(src) && !/remember\s*\(/.test(src)) {
+        issues.push('UNREMEMBERED ALLOCATION IN COMPOSITION: Calling `.sortedBy` / `.filter` directly inside `@Composable` allocates a brand-new `List` instance every frame, defeating Strong Skipping `===` reference checks! Wrap inside `remember(state.scores) { ... }`.');
+      }
+      if (/LazyColumn[\s\S]*?items\s*\(\s*[^,)\n]+\s*\)\s*\{/.test(src) && !/key\s*=/.test(src)) {
+        issues.push('MISSING `key = { it.id }` IN `LazyColumn`: Without stable item keys, inserting or sorting rows forces full item slot teardown & janky 60fps scroll drops.');
+      }
+
+      findingsBox.innerHTML = '';
+      if (issues.length === 0) {
+        const d = document.createElement('div');
+        d.className = 'finding ok';
+        d.textContent = '✅ 100% Skippable & 60fps Ready! Zero mutable `var` fields, collections wrapped/annotated cleanly, and LazyColumn keys present.';
+        findingsBox.appendChild(d);
+      } else {
+        for (const msg of issues) {
+          const d = document.createElement('div');
+          d.className = 'finding bad';
+          d.textContent = '⚠️ ' + msg;
+          findingsBox.appendChild(d);
+        }
+      }
+
+      let refactored = src
+        .replace(/\bvar(\s+\w+\s*:)/g, 'val$1')
+        .replace(/,\s*viewModel\s*:\s*\w*ViewModel/g, '')
+        .replace(/val\s+(\w+)\s*=\s*([^\n]+sortedBy[^\n]+)/g, 'val $1 = remember(state.scores) { $2 }')
+        .replace(/items\s*\(\s*(\w+)\s*\)\s*\{/g, 'items(items = $1, key = { it.hashCode() }) {');
+      if (!/@Immutable/.test(refactored) && /data class /.test(refactored)) {
+        refactored = '@Immutable\n' + refactored;
+      }
+
+      ktOut.textContent = refactored + `\n\n// --- build.gradle.kts: Export Compose Compiler Stability Reports ---\ncomposeCompiler {\n    reportsDestination = layout.buildDirectory.dir("compose_compiler")\n    metricsDestination = layout.buildDirectory.dir("compose_compiler")\n}`;
+    }
+
+    ktIn.addEventListener('input', analyze);
+    document.getElementById('loadFixedBtn').addEventListener('click', () => {
+      ktIn.value = `@Immutable\ndata class LeaderboardUiState(\n    val title: String,\n    val scores: ImmutableList<ScoreRow>\n)\n\n@Composable\nfun LeaderboardScreen(\n    state: LeaderboardUiState,\n    onSelect: (ScoreRow) -> Unit\n) {\n    val sorted = remember(state.scores) { state.scores.sortedByDescending { it.points } }\n    LazyColumn {\n        items(items = sorted, key = { it.id }) { row ->\n            ScoreCard(row = row, onClick = { onSelect(row) })\n        }\n    }\n}`;
+      analyze();
+    });
+    document.getElementById('copyOutBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(ktOut.textContent);
+        const b = document.getElementById('copyOutBtn');
+        b.textContent = '✅ Copied!';
+        setTimeout(() => { b.textContent = '📋 Copy Fix'; }, 1600);
+      } catch (_) {}
+    });
+
+    analyze();
+  })();
+  </script>
+</body>
+</html>

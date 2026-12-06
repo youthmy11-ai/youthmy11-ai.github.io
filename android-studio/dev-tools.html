@@ -23,7 +23,7 @@
   <div class="wrap">
     <nav>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← 433-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← 441-App Studio Hub</a>
         <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
         <a class="btn" href="/android-studio/utility-lab.html">🛠️ 26-Tool Utility Lab</a>
       </div>
@@ -31,7 +31,7 @@
     </nav>
 
     <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
-    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>433 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>441 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
 
     <section class="card">
       <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
@@ -1439,6 +1439,31 @@ python3 android_15_16_nfc_observe_mode_polling_loop_auditor.py --self-test</pre>
       <h2 style="margin:0 0 8px">270. <code>lucci_270_cli_nfc_contactless_apdu_compliance_certifier.py</code> — Android NFC &amp; Contactless HCE Compliance Certifier (#270)</h2>
       <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/lucci_270_cli_nfc_contactless_apdu_compliance_certifier.py
 python3 lucci_270_cli_nfc_contactless_apdu_compliance_certifier.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">271. <code>android_pdfrenderer_concurrent_openpage_illegalstate_linter.py</code> — Android PdfRenderer Concurrent openPage() Crash Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_pdfrenderer_concurrent_openpage_illegalstate_linter.py
+python3 android_pdfrenderer_concurrent_openpage_illegalstate_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">272. <code>android_printdocumentadapter_parcel_fd_leak_linter.py</code> — Android PrintDocumentAdapter ParcelFileDescriptor Leak Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_printdocumentadapter_parcel_fd_leak_linter.py
+python3 android_printdocumentadapter_parcel_fd_leak_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">273. <code>android_pdf_white_background_alpha_channel_black_page_linter.py</code> — Android PdfRenderer Transparent Bitmap Black-Page Bug Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_pdf_white_background_alpha_channel_black_page_linter.py
+python3 android_pdf_white_background_alpha_channel_black_page_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">274. <code>android_4kb_legacy_pdfview_jcenter_dependency_auditor.py</code> — Legacy 4KB barteksc/AndroidPdfViewer Abandonware Auditor</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_4kb_legacy_pdfview_jcenter_dependency_auditor.py
+python3 android_4kb_legacy_pdfview_jcenter_dependency_auditor.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">275. <code>lucci_275_cli_document_pdf_print_16kb_certifier.py</code> — Android Document, Print &amp; PdfRenderer 16 KB Certifier (#275)</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/lucci_275_cli_document_pdf_print_16kb_certifier.py
+python3 lucci_275_cli_document_pdf_print_16kb_certifier.py --self-test</pre>
     </section>
 
     <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">
