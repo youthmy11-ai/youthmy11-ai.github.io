@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastApiGuard &amp; FastAPI / Pydantic v2 uvloop Freeze, Open /docs &amp; DTO Leak Studio</title>
+  <meta name="description" content="Audit Python FastAPI routers &amp; Pydantic v2 models 100% locally in RAM to block exposed /docs &amp; debug=True, sync requests/time.sleep uvloop freezes, missing response_model ORM hash leaks &amp; extra='allow' mass assignment.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/fastapiguard.html">
+  <meta property="og:title" content="FastApiGuard & FastAPI / Pydantic v2 uvloop Freeze, Open /docs & DTO Leak Studio">
+  <meta property="og:description" content="Audit FastAPI routers & Pydantic v2 schemas 100% offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/fastapiguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FastApiGuard & FastAPI / Pydantic v2 uvloop Freeze, Open /docs & DTO Leak Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/fastapiguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>FastApiGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All 115 Tools</a>
+        <a href="fastapi-pydantic-uvloop-blocking-response-model-docs-guide.html">FastAPI Security Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/FastApiGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">FASTAPI · PYDANTIC V2 · UVLOOP NON-BLOCKING · DTO SAFETY</span>
+          <h1>FastApiGuard &amp; FastAPI / Pydantic v2 Security Studio</h1>
+          <p>Paste Python FastAPI routers &amp; Pydantic v2 models in local RAM to block <code>debug=True</code> / exposed <code>/docs</code>, sync <code>requests</code> inside <code>async def</code>, missing <code>response_model</code> &amp; <code>extra="allow"</code>.</p>
+        </div>
+        <a href="downloads/FastApiGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste FastAPI Router &amp; Pydantic v2 Schema</h3>
+          <textarea id="faInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">app = FastAPI(debug=True)
+
+class UpdateProfile(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    bio: str
+
+@app.get("/users/{user_id}")
+async def get_user_profile(user_id: str, db: Session = Depends(get_db)):
+    ext = requests.get("https://crm.internal/lookup", timeout=5)
+    time.sleep(1)
+    return db.query(UserORM).filter_by(id=user_id).first()</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. FastAPI Audit &amp; Non-Blocking DTO Blueprint</h3>
+              <span id="faBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="faRunBtn" class="fs-btn fs-btn-primary">Audit FastAPI Router</button>
+              <button type="button" id="faCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="faOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditFastApiCodeBrowser } from "./assets/fastapiguard.js";
+
+    const inEl = document.getElementById("faInput");
+    const badgeEl = document.getElementById("faBadge");
+    const outEl = document.getElementById("faOut");
+    let latest = null;
+
+    function run() {
+      latest = auditFastApiCodeBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] Gated /docs, async httpx, explicit response_model & extra='forbid' verified!";
+      outEl.textContent = `${list}\n\n${latest.hardenedFastApi}`;
+    }
+
+    document.getElementById("faRunBtn").addEventListener("click", run);
+    document.getElementById("faCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedFastApi);
+      badgeEl.textContent = "COPIED HARDENED FASTAPI BLUEPRINT!";
+    });
+    run();
+  </script>
+</body>
+</html>

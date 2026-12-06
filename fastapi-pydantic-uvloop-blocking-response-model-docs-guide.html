@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastAPI &amp; Pydantic v2 uvloop Blocking, Open /docs &amp; response_model Guide (2026) — FastApiGuard</title>
+  <meta name="description" content="Harden Python FastAPI &amp; AI backend APIs: gate /docs &amp; /openapi.json in production, prevent synchronous requests/time.sleep from freezing uvloop, enforce response_model DTOs, and set extra='forbid'.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/fastapi-pydantic-uvloop-blocking-response-model-docs-guide.html">
+  <meta property="og:title" content="FastAPI & Pydantic v2 uvloop Blocking, Open /docs & response_model Guide">
+  <meta property="og:description" content="Audit FastAPI routers & Pydantic v2 schemas 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/fastapi-pydantic-uvloop-blocking-response-model-docs-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FastApiGuard & FastAPI / Pydantic v2 uvloop Freeze, Open /docs & DTO Leak Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/fastapi-pydantic-uvloop-blocking-response-model-docs-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Hardening FastAPI & Pydantic v2 Against uvloop Event-Loop Freezes, ORM Field Leaks & Exposed OpenAPI Schemas",
+        "url": "https://youthmy11-ai.github.io/fastapi-pydantic-uvloop-blocking-response-model-docs-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does calling requests.get() inside a FastAPI async def route stall every concurrent user?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FastAPI runs async def endpoints directly on the single-threaded asyncio/uvloop event loop; synchronous blocking calls stall the entire worker process until they return, whereas plain def routes run in an external threadpool."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>FastApiGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="fastapiguard.html">Open FastApiGuard Web →</a>
+        <a href="downloads/FastApiGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #111 · PYTHON FASTAPI &amp; PYDANTIC V2 SECURITY</span>
+      <h1 style="margin-top:10px;">Eliminating FastAPI `uvloop` Freezes, ORM Credential Leaks &amp; Open `/docs`</h1>
+      <p class="fs-lead">Gate `/docs` &amp; `/openapi.json` in production, use `httpx.AsyncClient` inside `async def`, bind `response_model` DTOs, and enforce `ConfigDict(extra='forbid')`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 FastAPI &amp; Pydantic v2 Guardrails Enforced by FastApiGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Production OpenAPI Lockdown</strong>: Flags `debug=True` and ungated `FastAPI()` schemas.</li>
+          <li><strong>Non-Blocking `uvloop`</strong>: Catches `requests.*` and `time.sleep()` inside `async def`.</li>
+          <li><strong>Explicit `response_model`</strong>: Prevents raw SQLAlchemy ORM credential serialization.</li>
+          <li><strong>Strict `extra='forbid'`</strong>: Blocks mass-assignment fields on Pydantic v2 models.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="fastapiguard.html" class="fs-btn fs-btn-primary">Audit FastAPI Router in Browser →</a>
+          <a href="downloads/FastApiGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

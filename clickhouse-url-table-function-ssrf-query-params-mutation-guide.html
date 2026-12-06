@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClickHouse url() Table-Function SSRF, {param:Type} SQLi &amp; Mutation Guide (2026) — ClickHouseGuard</title>
+  <meta name="description" content="Secure ClickHouse &amp; StarRocks multi-tenant OLAP clusters: disable url()/file()/jdbc() SSRF table functions, bind {param:Type} query_params, replace ALTER TABLE UPDATE with ReplacingMergeTree, and cap max_memory_usage.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/clickhouse-url-table-function-ssrf-query-params-mutation-guide.html">
+  <meta property="og:title" content="ClickHouse url() Table-Function SSRF, {param:Type} SQLi & Mutation Guide">
+  <meta property="og:description" content="Audit ClickHouse SQL, table functions & MergeTree mutations 100% locally in RAM (Landmark 110th Technical SEO Guide!).">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/clickhouse-url-table-function-ssrf-query-params-mutation-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ClickHouseGuard & ClickHouse / StarRocks url() SSRF, SQLi & Mutation Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/clickhouse-url-table-function-ssrf-query-params-mutation-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Hardening ClickHouse Against url()/jdbc() SSRF, SQL Injection & MergeTree Mutation Bombs",
+        "url": "https://youthmy11-ai.github.io/clickhouse-url-table-function-ssrf-query-params-mutation-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do attackers pivot from ClickHouse SQL injection to AWS/GCP cloud credential theft?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ClickHouse ships built-in url(), s3(), file(), and jdbc() table functions; unless restricted via remote_url_allow_hosts and RBAC, SQL injection can query 169.254.169.254 cloud metadata endpoints directly."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>ClickHouseGuard Guide (#110!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="clickhouseguard.html">Open ClickHouseGuard Web →</a>
+        <a href="downloads/ClickHouseGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">LANDMARK 110TH GUIDE! · CLICKHOUSE &amp; MULTI-TENANT OLAP SECURITY</span>
+      <h1 style="margin-top:10px;">Blocking ClickHouse `url()` SSRF, String-Interpolated SQLi &amp; Mutation Bombs</h1>
+      <p class="fs-lead">Lock down table functions, bind `{param:Type}` `query_params`, use `ReplacingMergeTree` for upserts, and enforce `readonly=2` + `max_memory_usage` caps.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 ClickHouse Security &amp; SRE Guardrails Enforced by ClickHouseGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Table-Function SSRF Lock</strong>: Blocks `url()`, `file()`, `jdbc()`, `odbc()`, and `mysql()`.</li>
+          <li><strong>Typed `{param:Type}` Binding</strong>: Flags `${...}` template SQL interpolation.</li>
+          <li><strong>Append-Only MergeTree Safety</strong>: Catches `ALTER TABLE ... UPDATE/DELETE` I/O bombs.</li>
+          <li><strong>Memory &amp; Read-Only Quotas</strong>: Rejects `max_memory_usage = 0` OOM profiles.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="clickhouseguard.html" class="fs-btn fs-btn-primary">Audit ClickHouse Code in Browser →</a>
+          <a href="downloads/ClickHouseGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

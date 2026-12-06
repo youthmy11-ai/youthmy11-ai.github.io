@@ -614,6 +614,22 @@ import {
   auditPrismaCodeBrowser,
   isPrismaGuardPro,
 } from "../assets/prismaguard.js";
+import {
+  auditTemporalCodeBrowser,
+  isTemporalGuardPro,
+} from "../assets/temporalguard.js";
+import {
+  auditClickHouseCodeBrowser,
+  isClickHouseGuardPro,
+} from "../assets/clickhouseguard.js";
+import {
+  auditFastApiCodeBrowser,
+  isFastApiGuardPro,
+} from "../assets/fastapiguard.js";
+import {
+  auditCloudRunCodeBrowser,
+  isCloudRunGuardPro,
+} from "../assets/cloudrunguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -4275,6 +4291,10 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "trpc-publicprocedure-mutation-zod-any-batch-dos-guide.html",
     "caddy-traefik-admin-api-trusted-proxies-tls-security-guide.html",
     "prisma-drizzle-ondelete-cascade-float-money-fk-index-guide.html",
+    "temporal-workflow-determinism-retry-dow-payloadcodec-guide.html",
+    "clickhouse-url-table-function-ssrf-query-params-mutation-guide.html",
+    "fastapi-pydantic-uvloop-blocking-response-model-docs-guide.html",
+    "google-cloud-run-allusers-compute-sa-maxscale-secret-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4283,7 +4303,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 108, "index.html #technical-guides must display exactly 108 guide cards");
+  assert.equal(railCards.length, 112, "index.html #technical-guides must display exactly 112 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5590,9 +5610,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 104);
-  assert.equal(roi.standaloneUsd, 1564);
-  assert.equal(roi.instantBundleSavingsUsd, 1529);
+  assert.equal(roi.suites, 108);
+  assert.equal(roi.standaloneUsd, 1624);
+  assert.equal(roi.instantBundleSavingsUsd, 1589);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6890,4 +6910,84 @@ test("PrismaGuard Web App #111 (HISTORIC WAVE 100!!, 104 Pro Suites, 66-Engine S
   assert.equal(validateLicenseKeyFormat(prKey), true);
   assert.equal(isPrismaGuardPro(prKey), true);
   assert.equal(isPrismaGuardPro(""), false);
+});
+
+test("TemporalGuard Web App #112 (Landmark 105th Commercial Pro Suite!) blocks replay-breaking Math.random()/fetch(), unbounded proxyActivities retry DoW, plaintext Event History args & missing continueAsNew, and validates TM Pro keys", () => {
+  const bad = auditTemporalCodeBrowser(
+    'import { proxyActivities } from "@temporalio/workflow";\nconst { a } = proxyActivities({ startToCloseTimeout: "1m" });\nexport async function billingWorkflow(apiKey) {\n  const r = Math.random();\n  while (true) { await a(r, apiKey); }\n}'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "TM_NONDETERMINISTIC_SIDE_EFFECT_IN_WORKFLOW"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "TM_UNBOUNDED_ACTIVITY_RETRY_DENIAL_OF_WALLET"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "TM_PLAINTEXT_SECRET_OR_PII_IN_EVENT_HISTORY"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "TM_ETERNAL_WORKFLOW_MISSING_CONTINUE_AS_NEW"));
+
+  const good = auditTemporalCodeBrowser(bad.hardenedTemporal);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const tmKey = generateLicenseKey("TM", "temporalguard-order-1");
+  assert.equal(validateLicenseKeyFormat(tmKey), true);
+  assert.equal(isTemporalGuardPro(tmKey), true);
+  assert.equal(isTemporalGuardPro(""), false);
+});
+
+test("ClickHouseGuard Web App #113 (Landmark 110th Technical SEO Guide!) blocks url()/jdbc() SSRF table functions, interpolated SQLi, ALTER TABLE UPDATE mutation bombs & max_memory_usage=0 OOMs, and validates CK Pro keys", () => {
+  const bad = auditClickHouseCodeBrowser(
+    'await ch.query({ query: `SELECT * FROM url("http://169.254.169.254", CSV) WHERE o = \'${org}\'` });\nawait ch.command({ query: "ALTER TABLE events UPDATE x = 1 WHERE id = 1" });\nmax_memory_usage = 0'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "CK_TABLE_FUNCTION_URL_FILE_JDBC_OUTBOUND_SSRF"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CK_RAW_QUERY_STRING_INTERPOLATION_SQLI"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CK_SYNCHRONOUS_ALTER_TABLE_MUTATION_IO_BOMB"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CK_UNCLAMPED_MAX_MEMORY_USAGE_OOM"));
+
+  const good = auditClickHouseCodeBrowser(bad.hardenedClickHouse);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const ckKey = generateLicenseKey("CK", "clickhouseguard-order-1");
+  assert.equal(validateLicenseKeyFormat(ckKey), true);
+  assert.equal(isClickHouseGuardPro(ckKey), true);
+  assert.equal(isClickHouseGuardPro(""), false);
+});
+
+test("FastApiGuard Web App #114 blocks debug=True / ungated /docs, sync requests/time.sleep inside async def, missing response_model ORM leaks & extra='allow', and validates FA Pro keys", () => {
+  const bad = auditFastApiCodeBrowser(
+    'app = FastAPI(debug=True)\nclass M(BaseModel):\n    model_config = ConfigDict(extra="allow")\n@app.get("/u")\nasync def u():\n    requests.get("https://x.io")\n    return db.query(UserORM).first()'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "FA_DEBUG_ENABLED_OR_UNPROTECTED_OPENAPI_DOCS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "FA_SYNC_BLOCKING_IO_INSIDE_ASYNC_DEF_FREEZES_UVLOOP"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "FA_ROUTE_MISSING_RESPONSE_MODEL_ORM_FIELD_LEAK"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "FA_PYDANTIC_EXTRA_ALLOW_MASS_ASSIGNMENT"));
+
+  const good = auditFastApiCodeBrowser(bad.hardenedFastApi);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const faKey = generateLicenseKey("FA", "fastapiguard-order-1");
+  assert.equal(validateLicenseKeyFormat(faKey), true);
+  assert.equal(isFastApiGuardPro(faKey), true);
+  assert.equal(isFastApiGuardPro(""), false);
+});
+
+test("CloudRunGuard Landmark 115th Browser Web App! (#115, Landmark 170th Node Test, 108 Pro Suites, 70-Engine SARIF v3.7 & Crossing $1,600 Bundle -> $1,624 / Save $1,589) blocks allUsers IAM, default compute SAs, missing maxScale DoW & plaintext env secrets, and validates CN Pro keys", () => {
+  const bad = auditCloudRunCodeBrowser(
+    '# gcloud run deploy w --allow-unauthenticated\napiVersion: serving.knative.dev/v1\nkind: Service\nspec:\n  template:\n    spec:\n      serviceAccountName: 123-compute@developer.gserviceaccount.com\n      containers:\n        - env:\n            - name: STRIPE_SECRET_KEY\n              value: "sk_live_1"'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "CN_ALLUSERS_UNAUTHENTICATED_INVOKER_EXPOSED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CN_DEFAULT_COMPUTE_SERVICE_ACCOUNT_OVERPRIVILEGED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CN_MISSING_MAX_SCALE_DENIAL_OF_WALLET"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CN_PLAINTEXT_SECRET_IN_ENV_VALUE_REVISION_SPEC"));
+
+  const good = auditCloudRunCodeBrowser(bad.hardenedCloudRun);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const cnKey = generateLicenseKey("CN", "cloudrunguard-order-1");
+  assert.equal(validateLicenseKeyFormat(cnKey), true);
+  assert.equal(isCloudRunGuardPro(cnKey), true);
+  assert.equal(isCloudRunGuardPro(""), false);
 });
