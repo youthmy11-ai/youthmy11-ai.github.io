@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SchemaSEO &amp; llms.txt Studio — Offline JSON-LD, OpenGraph &amp; AI Search Readiness Auditor</title>
+  <meta name="description" content="Audit HTML SEO tags, validate Schema.org JSON-LD, inspect GPTBot/ClaudeBot/PerplexityBot robots.txt rules, and generate compliant llms.txt files in browser.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/schemaseo.html">
+  <meta property="og:title" content="SchemaSEO & llms.txt Studio — AI Search & JSON-LD Auditor">
+  <meta property="og:description" content="Validate Schema.org JSON-LD, AI crawler robots.txt rules & llms.txt compliance 100% locally.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/schemaseo.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SchemaSEO & llms.txt Auditor Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/schemaseo.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>SchemaSEO</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="llms-txt-json-ld-ai-search-seo-auditor-guide.html">llms.txt Playbook</a>
+        <a href="docuclean.html">DocuClean PDF</a>
+        <a href="downloads/SchemaSEO-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #15 · JSON-LD + LLMS.TXT + AI CRAWLER AUDITOR</span>
+          <h1>SchemaSEO &amp; AI Citation Studio</h1>
+          <p>Validate your page HTML, Schema.org <code>JSON-LD</code>, <code>robots.txt</code> AI bot directives (<code>GPTBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>), and <code>llms.txt</code> compliance in milliseconds.</p>
+        </div>
+        <a href="downloads/SchemaSEO-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">250-Page Desktop Auditor (Free ZIP) ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:20px;align-items:start;">
+        <div class="cb-panel">
+          <h3>1. Paste Page HTML &amp; <code>robots.txt</code> / <code>llms.txt</code></h3>
+          <label class="fs-field" style="margin-top:8px;">
+            <span class="fs-field-label">HTML Head / Document</span>
+            <textarea id="ssHtml" class="fs-input" rows="6" style="font-family:monospace;">&lt;title&gt;Acme SaaS — Instant Offline Developer Workflow Toolkit&lt;/title&gt;
+&lt;meta name="description" content="Ship faster with deterministic offline utilities, JSON-LD validation, and zero cloud tracking."&gt;
+&lt;link rel="canonical" href="https://acme.example.com/"&gt;
+&lt;script type="application/ld+json"&gt;{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Acme SaaS"}&lt;/script&gt;</textarea>
+          </label>
+          <label class="fs-field" style="margin-top:8px;">
+            <span class="fs-field-label">robots.txt</span>
+            <textarea id="ssRobots" class="fs-input" rows="3" style="font-family:monospace;">User-agent: *
+Allow: /
+Sitemap: https://acme.example.com/sitemap.xml</textarea>
+          </label>
+          <label class="fs-field" style="margin-top:8px;">
+            <span class="fs-field-label">llms.txt</span>
+            <textarea id="ssLlms" class="fs-input" rows="3" style="font-family:monospace;"># Acme SaaS
+
+&gt; Fast offline utilities for builders.</textarea>
+          </label>
+          <div class="fs-card-actions" style="margin-top:12px;">
+            <button type="button" id="ssRunBtn" class="fs-btn fs-btn-primary">Run SEO &amp; AI Citation Audit</button>
+            <a href="index.html#pricing" class="fs-btn fs-btn-secondary">250-Page Batch Pro ($15) →</a>
+          </div>
+        </div>
+
+        <div class="cb-panel">
+          <h3>2. Readiness Score &amp; Diagnostic Report</h3>
+          <pre id="ssOut" style="background:#090e1a;color:#7dd3fc;padding:14px;border-radius:10px;white-space:pre-wrap;min-height:260px;border:1px solid #334155;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditHtmlAndAiReadiness } from "./assets/schemaseo.js";
+
+    const hEl = document.getElementById("ssHtml");
+    const rEl = document.getElementById("ssRobots");
+    const lEl = document.getElementById("ssLlms");
+    const outEl = document.getElementById("ssOut");
+
+    function run() {
+      const rep = auditHtmlAndAiReadiness(hEl.value, rEl.value, lEl.value);
+      outEl.textContent = JSON.stringify(rep, null, 2);
+    }
+    document.getElementById("ssRunBtn").addEventListener("click", run);
+    run();
+  </script>
+</body>
+</html>

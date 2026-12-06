@@ -201,6 +201,11 @@ import {
   renderClientReportBody,
   sanitizeReportMarkdown,
 } from "../assets/docuclean.js";
+import {
+  auditHtmlAndAiReadiness,
+  buildStarterLlmsPack,
+  isSchemaSeoPro,
+} from "../assets/schemaseo.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -1233,6 +1238,8 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "snappress.html", url: "https://youthmy11-ai.github.io/snappress.html", category: "MultimediaApplication" },
     { file: "whop-gumroad-payhip-product-cover-size-exif-stripper-guide.html", url: "https://youthmy11-ai.github.io/whop-gumroad-payhip-product-cover-size-exif-stripper-guide.html", category: "MultimediaApplication" },
     { file: "docuclean.html", url: "https://youthmy11-ai.github.io/docuclean.html", category: "BusinessApplication" },
+    { file: "schemaseo.html", url: "https://youthmy11-ai.github.io/schemaseo.html", category: "DeveloperApplication" },
+    { file: "llms-txt-json-ld-ai-search-seo-auditor-guide.html", url: "https://youthmy11-ai.github.io/llms-txt-json-ld-ai-search-seo-auditor-guide.html", category: "DeveloperApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3635,6 +3642,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "google-play-16kb-page-size-12-tester-guide.html",
     "cursorrules-claude-md-agents-md-prompt-compiler-guide.html",
     "whop-gumroad-payhip-product-cover-size-exif-stripper-guide.html",
+    "llms-txt-json-ld-ai-search-seo-auditor-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3643,7 +3651,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 10, "index.html #technical-guides must display exactly 10 guide cards");
+  assert.equal(railCards.length, 11, "index.html #technical-guides must display exactly 11 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4198,4 +4206,33 @@ test("SnapPress Web App #13 & DocuClean Web App #14 compute cover geometry, dete
   assert.equal(proDoc.isPro, true);
   assert.equal(proDoc.footerText, "Apex Security Advisory");
   assert.equal(sanitizeReportMarkdown("clean").findings.length, 0);
+});
+
+test("SchemaSEO Web App #15 validates JSON-LD, flags blocked AI crawlers, builds llms.txt starter packs, and verifies SS Pro keys", () => {
+  const sampleHtml = [
+    "<title>ForgeSuite SchemaSEO — Offline JSON-LD & AI Search Auditor</title>",
+    '<meta name="description" content="Audit HTML tags, JSON-LD blocks, robots.txt AI bots, and llms.txt files.">',
+    '<link rel="canonical" href="https://example.com/schemaseo">',
+    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SchemaSEO"}</script>',
+  ].join("\n");
+  const sampleRobots = "User-agent: GPTBot\nDisallow: /\n";
+  const sampleLlms = "# SchemaSEO\n\n> Offline JSON-LD and llms.txt readiness auditor.\n";
+
+  const report = auditHtmlAndAiReadiness(sampleHtml, sampleRobots, sampleLlms);
+  assert.equal(report.issues.length, 0);
+  assert.deepEqual(report.schemaTypes, ["SoftwareApplication"]);
+  assert.deepEqual(report.blockedBots, ["GPTBot"]);
+  assert.equal(report.llmsValid, true);
+  assert.equal(report.score, 92);
+
+  const pack = buildStarterLlmsPack("Acme Cloud", "https://acme.example.com/", "Zero-backend developer tools.");
+  assert.match(pack.llmsTxt, /^# Acme Cloud/m);
+  assert.match(pack.robotsTxt, /Allow: \/llms\.txt/);
+
+  const ssKey = generateLicenseKey("SS", "schemaseo-order-1");
+  const bundleKey = generateLicenseKey("BUNDLE", "bundle-order-1");
+  assert.equal(validateLicenseKeyFormat(ssKey), true);
+  assert.equal(isSchemaSeoPro(ssKey), true);
+  assert.equal(isSchemaSeoPro(bundleKey), true);
+  assert.equal(isSchemaSeoPro(""), false);
 });

@@ -63,11 +63,11 @@ export const PRODUCTS = Object.freeze({
     priceUsd: 15,
     billing: "Lifetime License",
     tagline:
-      "Chrome MV3 Extension v1.1.0 to extract web tables, ARIA grids, JSON-LD, emails & lists to CSV/JSON/Markdown.",
+      "Chrome MV3 Extension v1.2.0 to extract web tables, ARIA grids, JSON-LD & B2B-scored leads with 1-click PromptVault CSV export.",
     launchUrl: "https://github.com/youthmy11-ai/weblead-extractor",
     repoUrl: "https://github.com/youthmy11-ai/weblead-extractor",
     deliveryHint:
-      "Install v1.1.0 Edition from GitHub and activate Pro exports with your License Key.",
+      "Install v1.2.0 Edition from GitHub and activate unlimited Pro exports & PromptVault CSV handoffs with your License Key.",
   },
   PL: {
     sku: "PL",
@@ -117,6 +117,18 @@ export const PRODUCTS = Object.freeze({
     deliveryHint:
       "Unlocks 100% white-label agency headers in DocuClean Web + 200-doc Desktop Studio Pro.",
   },
+  SS: {
+    sku: "SS",
+    name: "SchemaSEO & llms.txt Auditor Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline HTML SEO, Schema.org JSON-LD, GPTBot/ClaudeBot robots.txt & llms.txt auditor (250-page batch + starter pack).",
+    launchUrl: "schemaseo.html",
+    repoUrl: "https://youthmy11-ai.github.io/schemaseo.html",
+    deliveryHint:
+      "Unlocks SchemaSEO Web Pro starter pack + 250-page Desktop SchemaSEO Studio Pro immediately.",
+  },
   BUNDLE: {
     sku: "BUNDLE",
     name: "All-Access Creator & Freelancer Bundle",
@@ -133,9 +145,9 @@ export const PRODUCTS = Object.freeze({
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 
