@@ -255,6 +255,12 @@ import {
   deduplicateIndexColumnsBrowser,
   isSqlExplainPro,
 } from "../assets/sqlexplain.js";
+import {
+  auditHttpHeadersBrowser,
+  buildHardenedPlatformConfigsBrowser,
+  computeSriSha384Browser,
+  isHeaderGuardPro,
+} from "../assets/headerguard.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -1308,6 +1314,8 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "agpl-gpl-copyleft-license-cyclonedx-sbom-scanner-guide.html", url: "https://youthmy11-ai.github.io/agpl-gpl-copyleft-license-cyclonedx-sbom-scanner-guide.html", category: "SecurityApplication" },
     { file: "sqlexplain.html", url: "https://youthmy11-ai.github.io/sqlexplain.html", category: "DeveloperApplication" },
     { file: "postgres-mysql-sqlite-explain-composite-index-advisor-guide.html", url: "https://youthmy11-ai.github.io/postgres-mysql-sqlite-explain-composite-index-advisor-guide.html", category: "DeveloperApplication" },
+    { file: "headerguard.html", url: "https://youthmy11-ai.github.io/headerguard.html", category: "SecurityApplication" },
+    { file: "csp-hsts-cors-nginx-cloudflare-security-headers-guide.html", url: "https://youthmy11-ai.github.io/csp-hsts-cors-nginx-cloudflare-security-headers-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3720,6 +3728,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "i18n-json-arb-missing-keys-placeholder-validator-guide.html",
     "agpl-gpl-copyleft-license-cyclonedx-sbom-scanner-guide.html",
     "postgres-mysql-sqlite-explain-composite-index-advisor-guide.html",
+    "csp-hsts-cors-nginx-cloudflare-security-headers-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3728,7 +3737,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 20, "index.html #technical-guides must display exactly 20 guide cards");
+  assert.equal(railCards.length, 21, "index.html #technical-guides must display exactly 21 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4566,4 +4575,29 @@ test("SqlExplain Web App #24 synthesizes ESR composite indexes across Postgres/M
   assert.equal(validateLicenseKeyFormat(seKey), true);
   assert.equal(isSqlExplainPro(seKey), true);
   assert.equal(isSqlExplainPro(""), false);
+});
+
+test("HeaderGuard Web App #25 grades CSP/HSTS/CORS headers A+ to F, computes WebCrypto sha384 SRI pins, builds 5-platform configs, and validates HG Pro keys", async () => {
+  const bad = auditHttpHeadersBrowser(
+    "HTTP/2 200\nServer: nginx/1.18.0\nContent-Security-Policy: script-src 'self' 'unsafe-inline' *;\nAccess-Control-Allow-Origin: null"
+  );
+  assert.equal(bad.grade, "F");
+
+  const cfgs = buildHardenedPlatformConfigsBrowser({ allowedScriptOrigins: ["https://js.stripe.com"] });
+  const cfHeaderLines = cfgs.cloudflare_headers
+    .split("\n")
+    .filter((l) => l.includes(":"))
+    .map((l) => l.trim())
+    .join("\n");
+  const good = auditHttpHeadersBrowser(cfHeaderLines);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const sri = await computeSriSha384Browser("console.log('ok');");
+  assert.match(sri, /^sha384-[A-Za-z0-9+/=]{64}$/);
+
+  const hgKey = generateLicenseKey("HG", "headerguard-order-1");
+  assert.equal(validateLicenseKeyFormat(hgKey), true);
+  assert.equal(isHeaderGuardPro(hgKey), true);
+  assert.equal(isHeaderGuardPro(""), false);
 });

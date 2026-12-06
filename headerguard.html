@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HeaderGuard CSP, HSTS &amp; CORS Pentest Auditor — Nginx, Cloudflare, Vercel &amp; Next.js Builder</title>
+  <meta name="description" content="Audit HTTP security headers & CSP directives 100% locally (A+ to F grade), compute SRI sha384 hashes, and generate hardened Nginx, Cloudflare, Vercel, Next.js & Caddy configs.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/headerguard.html">
+  <meta property="og:title" content="HeaderGuard CSP, HSTS & Security Headers Studio">
+  <meta property="og:description" content="Audit curl -I headers offline and generate A+ Nginx, Cloudflare, Vercel, Next.js & Caddy security configs.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/headerguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HeaderGuard & CSP Security Headers Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/headerguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>HeaderGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="csp-hsts-cors-nginx-cloudflare-security-headers-guide.html">CSP &amp; HSTS Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/HeaderGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-warn">WEB APP #25 · CSP / HSTS / CORS PENTEST GRADER + 5-PLATFORM CONFIG BUILDER</span>
+          <h1>HeaderGuard &amp; CSP Security Studio</h1>
+          <p>Paste <code>curl -I</code> response headers or CSP rules to get an instant <strong>A+ to F</strong> pentest score 100% locally — without exposing private staging URLs to public header scanners.</p>
+        </div>
+        <a href="downloads/HeaderGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-Endpoint Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Raw HTTP Response Headers (<code>curl -I</code>) or CSP</h3>
+          <textarea id="hgInput" class="fs-input" rows="10" style="font-family:monospace;margin-top:8px;">HTTP/2 200
+Server: nginx/1.18.0
+X-Powered-By: Express
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' *;
+Strict-Transport-Security: max-age=86400
+Access-Control-Allow-Origin: null</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <h3>2. Hardened A+ Platform Target</h3>
+            <select id="hgPlatform" class="fs-select" style="max-width:200px;">
+              <option value="nginx" selected>Nginx (.conf)</option>
+              <option value="cloudflare_headers">Cloudflare (_headers)</option>
+              <option value="vercel_json">Vercel (vercel.json)</option>
+              <option value="nextjs_config">Next.js (next.config.mjs)</option>
+              <option value="caddyfile">Caddy (Caddyfile)</option>
+            </select>
+          </div>
+          <pre id="hgConfig" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:8px;font-size:12px;max-height:215px;"></pre>
+        </div>
+      </div>
+
+      <div class="cb-panel" style="margin-top:18px;">
+        <div class="cb-panel-head">
+          <div>
+            <h3>3. OWASP &amp; SOC2 Security Verdict</h3>
+            <span id="hgBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+          </div>
+          <div class="fs-card-actions">
+            <button type="button" id="hgRunBtn" class="fs-btn fs-btn-primary">Audit Headers</button>
+            <button type="button" id="hgCopyBtn" class="fs-btn fs-btn-secondary">Copy A+ Server Config</button>
+          </div>
+        </div>
+        <pre id="hgOut" style="background:#0b1222;padding:14px;border-radius:10px;overflow:auto;margin-top:12px;font-size:13px;"></pre>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditHttpHeadersBrowser, buildHardenedPlatformConfigsBrowser } from "./assets/headerguard.js";
+
+    const inEl = document.getElementById("hgInput");
+    const platEl = document.getElementById("hgPlatform");
+    const cfgEl = document.getElementById("hgConfig");
+    const badgeEl = document.getElementById("hgBadge");
+    const outEl = document.getElementById("hgOut");
+
+    function run() {
+      const rep = auditHttpHeadersBrowser(inEl.value);
+      const cfgs = buildHardenedPlatformConfigsBrowser();
+      cfgEl.textContent = cfgs[platEl.value];
+      badgeEl.textContent = `GRADE: ${rep.grade} (${rep.score}/100) · FINDINGS: ${rep.findings.length}`;
+      outEl.textContent = rep.markdownReport;
+    }
+
+    document.getElementById("hgRunBtn").addEventListener("click", run);
+    platEl.addEventListener("change", run);
+    document.getElementById("hgCopyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(cfgEl.textContent);
+      badgeEl.textContent = `COPIED HARDENED ${platEl.value.toUpperCase()} CONFIG!`;
+    });
+    run();
+  </script>
+</body>
+</html>

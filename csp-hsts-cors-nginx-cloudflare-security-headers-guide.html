@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSP, HSTS &amp; CORS Hardening Guide for Nginx, Cloudflare, Vercel &amp; Next.js (2026) — HeaderGuard</title>
+  <meta name="description" content="Fix CSP unsafe-inline XSS bypasses, Nginx nested location add_header drops, HSTS preload settings & CORS null-origin bugs across 5 edge platforms.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/csp-hsts-cors-nginx-cloudflare-security-headers-guide.html">
+  <meta property="og:title" content="CSP, HSTS & CORS Hardening Guide for Nginx, Cloudflare & Next.js">
+  <meta property="og:description" content="Achieve A+ HTTP security headers offline across Nginx, Cloudflare, Vercel, Next.js & Caddy.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/csp-hsts-cors-nginx-cloudflare-security-headers-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HeaderGuard & CSP Security Headers Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/csp-hsts-cors-nginx-cloudflare-security-headers-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Eliminating CSP Bypasses, CORS Origin Leaks, and Nginx add_header Inheritance Traps",
+        "url": "https://youthmy11-ai.github.io/csp-hsts-cors-nginx-cloudflare-security-headers-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do Nginx security headers disappear inside nested location blocks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Nginx, adding even a single add_header directive (like Cache-Control) inside a child location {} block silently discards every add_header defined in the parent server {} block. Place all security headers in a shared snippet file and include it inside each location block with the 'always' flag."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is Access-Control-Allow-Origin: null classified as CRITICAL?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Attackers can trigger cross-origin requests with an Origin: null header from sandboxed iframes (<iframe sandbox='allow-scripts'>). If an API responds with Access-Control-Allow-Origin: null and Allow-Credentials: true, authenticated user data can be exfiltrated."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>HeaderGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="headerguard.html">Open HeaderGuard Web →</a>
+        <a href="downloads/HeaderGuard-Studio-v1.0.0.zip">Desktop SecOps ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-warn">WEB PENTEST &amp; SOC2 PLAYBOOK · A+ HEADERS</span>
+      <h1 style="margin-top:10px;">Hardening CSP, HSTS &amp; CORS Across Nginx, Cloudflare &amp; Next.js</h1>
+      <p class="fs-lead">Audit staging and internal API headers 100% locally without exposing pre-launch hostnames to public web header scanners.</p>
+
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>3 High-Impact Header Vulnerabilities</h2>
+        <ul class="fs-feature-list">
+          <li><strong>CSP <code>'unsafe-inline'</code> &amp; Wildcards</strong>: Replace with per-request nonces or W3C <code>sha384</code> SRI integrity pins, plus <code>object-src 'none'</code> and <code>base-uri 'self'</code>.</li>
+          <li><strong>CORS <code>Origin: null</code> Reflection</strong>: Enforce an explicit HTTPS origin allowlist with <code>Vary: Origin</code>.</li>
+          <li><strong>Nginx Nested <code>add_header</code> Drops</strong>: Always use <code>add_header ... always;</code> via shared <code>include</code> snippets.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="headerguard.html" class="fs-btn fs-btn-primary">Audit Headers in Browser →</a>
+          <a href="downloads/HeaderGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 5-Platform Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
