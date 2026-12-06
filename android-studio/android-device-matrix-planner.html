@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#100c28">
+  <title>Google Play 12-Tester Device &amp; Android 13–16 Coverage Matrix Planner — Lucci Digital Studio</title>
+  <meta name="description" content="Free client-side device coverage matrix planner for Google Play 14-day closed testing. Track 16+ testers across OEMs, Android 13–16 (API 36), 16 KB page-size targets, RAM tiers &amp; 120Hz displays—export Markdown or CSV in 1 click.">
+  <style>
+    :root { --bg:#090718; --panel:#151130; --card:#1d1740; --ink:#f6f4ff; --muted:#b5add6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#332a63; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:14.5px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 20% 0%,#251a55 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1160px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:24px 0 16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px; }
+    h1 { margin:4px 0 8px; font-size:clamp(23px,3.3vw,33px); line-height:1.18; }
+    .kpi-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:12px; margin-bottom:18px; }
+    .kpi { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:13px 15px; }
+    .kpi strong { display:block; font-size:22px; color:var(--mint); }
+    .kpi span { font-size:12px; color:var(--muted); }
+    .grid2 { display:grid; grid-template-columns:1.25fr .75fr; gap:18px; margin-bottom:30px; align-items:start; }
+    @media (max-width:940px) { .grid2 { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; }
+    .form-row { display:grid; grid-template-columns:1.2fr .9fr .7fr .7fr .7fr auto; gap:8px; margin-bottom:14px; }
+    @media (max-width:760px) { .form-row { grid-template-columns:1fr 1fr; } }
+    input, select, textarea { width:100%; padding:9px 10px; border-radius:10px; border:1px solid var(--border); background:#0d0a20; color:#fff; font:13px system-ui,sans-serif; }
+    textarea { min-height:230px; font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { padding:8px 7px; border-bottom:1px solid rgba(255,255,255,.07); text-align:left; }
+    th { color:var(--mint); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 14px; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; border:1px solid transparent; text-decoration:none; }
+    .btn-primary { background:linear-gradient(135deg,#7c5cff,#5839e6); color:#fff; }
+    .btn-mint { background:rgba(63,224,181,.15); border-color:rgba(63,224,181,.45); color:var(--mint); }
+    .btn-del { background:rgba(255,107,139,.14); color:var(--coral); padding:4px 8px; font-size:11.5px; border-radius:7px; border:none; cursor:pointer; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>12+ Tester Device Coverage Matrix</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/space-arcade-60fps-trilogy.html">Space Arcade 60fps</a>
+        <a href="/android-studio/production-access-composer.html">Production 3-Q Composer</a>
+        <a href="/android-studio/android-16kb-aab-readiness-scorecard.html">16 KB Scorecard</a>
+        <a href="/android-studio/portfolio-1000-explorer.html">Portfolio Explorer</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">📱 100% LOCAL STORAGE · ZERO SERVER UPLOAD · PLAY CONSOLE PRODUCTION EVIDENCE</span>
+        <h1>Closed Testing 12+ Tester Device &amp; API 36 Matrix Planner</h1>
+        <p style="margin:0;color:var(--muted);max-width:720px">Track your 14-day closed testing cohort across OEM skins, Android 13–16 (API 36), <strong>16 KB page-size</strong> targets, low-RAM tiers, and 120Hz screens—then export a clean Markdown table for Google Play Production Access Question #2.</p>
+      </div>
+      <a class="btn btn-mint" href="/vela-playtest/">🚀 Swap 14-Day Testing With Vela</a>
+    </section>
+
+    <div class="kpi-row">
+      <div class="kpi"><strong id="kpiCount">0 / 16</strong><span>Active Testers (12 Min + 4 Buffer)</span></div>
+      <div class="kpi"><strong id="kpiOems">0 OEMs</strong><span>OEM UI Diversity (Target &ge; 3)</span></div>
+      <div class="kpi"><strong id="kpi16kb">No</strong><span>16 KB Page-Size Verified</span></div>
+      <div class="kpi"><strong id="kpiApi36">No</strong><span>Android 15/16 (API 35–36)</span></div>
+      <div class="kpi"><strong id="kpiScore">0%</strong><span>Matrix Readiness Score</span></div>
+    </div>
+
+    <div class="grid2">
+      <div class="box">
+        <h2 style="margin:0 0 10px;font-size:17px">Add Cohort Tester / Physical Device Slot</h2>
+        <div class="form-row">
+          <input id="inModel" placeholder="Device (e.g. Pixel 8a, Galaxy A54)" value="Pixel 9 (16KB Mode)">
+          <select id="inOem">
+            <option value="Google Pixel">Google Pixel</option>
+            <option value="Samsung One UI">Samsung One UI</option>
+            <option value="Xiaomi HyperOS">Xiaomi HyperOS</option>
+            <option value="Motorola / Nothing">Motorola / Nothing</option>
+            <option value="OPPO / Realme">OPPO / Realme</option>
+          </select>
+          <select id="inApi">
+            <option value="Android 16 (API 36)">Android 16 (API 36)</option>
+            <option value="Android 15 (API 35)">Android 15 (API 35)</option>
+            <option value="Android 14 (API 34)">Android 14 (API 34)</option>
+            <option value="Android 13 (API 33)">Android 13 (API 33)</option>
+          </select>
+          <select id="inRam">
+            <option value="4 GB">4 GB RAM</option>
+            <option value="6 GB">6 GB RAM</option>
+            <option value="8 GB" selected>8 GB RAM</option>
+            <option value="12 GB">12 GB RAM</option>
+          </select>
+          <select id="inPage">
+            <option value="16 KB">16 KB Page</option>
+            <option value="4 KB">4 KB Page</option>
+          </select>
+          <button class="btn btn-primary" id="btnAdd" type="button">+ Add</button>
+        </div>
+
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Device</th><th>OEM Skin</th><th>OS / API</th><th>RAM</th><th>Page Size</th><th>Day</th><th></th></tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+          <button class="btn btn-mint" id="btnSeed16" type="button">✨ Load Recommended 16-Device Cohort Template</button>
+          <button class="btn" style="background:var(--card);color:var(--muted)" id="btnReset" type="button">Reset Default (6)</button>
+        </div>
+      </div>
+
+      <aside class="box">
+        <h2 style="margin:0 0 8px;font-size:17px">Export Markdown / CSV Evidence</h2>
+        <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted)">Paste directly into your GitHub QA tracking issue or summarize in Google Play Console's Production Access application:</p>
+        <textarea id="outMd" readonly></textarea>
+        <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:11px">
+          <button class="btn btn-primary" id="btnCopyMd" type="button">📋 Copy Markdown</button>
+          <button class="btn btn-mint" id="btnDlCsv" type="button">⬇ Download CSV</button>
+        </div>
+        <div style="margin-top:15px;padding-top:13px;border-top:1px solid var(--border);font-size:13px">
+          <strong style="color:var(--amber);display:block;margin-bottom:5px">🤝 Need another active 14-day physical tester?</strong>
+          Opt into <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>, 8.8 MB offline arcade) via our <a href="/vela-playtest/" style="color:var(--mint);font-weight:700">1-Tap Google Play Pass</a> and post your link on our <a href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml" style="color:var(--mint);font-weight:700" target="_blank" rel="noopener">Mutual 14-Day Swap Issue Form</a>!
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div>© 2026 Lucci Digital Studio · Saved Locally in Browser <code>localStorage</code> · Zero Network Calls</div>
+      <div>
+        <a href="/android-studio/">Studio Hub</a> ·
+        <a href="/android-studio/play-tester-feedback-generator.html">QA Issue Composer</a> ·
+        <a href="/privacy/vela/">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const STORAGE_KEY = 'lucci_device_matrix_v1';
+    const DEFAULT_6 = [
+      { model:'Pixel 8a (120Hz)', oem:'Google Pixel', api:'Android 16 (API 36)', ram:'8 GB', page:'16 KB', day:14 },
+      { model:'Galaxy S23', oem:'Samsung One UI', api:'Android 15 (API 35)', ram:'8 GB', page:'4 KB', day:14 },
+      { model:'Galaxy A15 (Low-RAM)', oem:'Samsung One UI', api:'Android 14 (API 34)', ram:'4 GB', page:'4 KB', day:14 },
+      { model:'Redmi Note 13', oem:'Xiaomi HyperOS', api:'Android 14 (API 34)', ram:'6 GB', page:'4 KB', day:14 },
+      { model:'Moto G84', oem:'Motorola / Nothing', api:'Android 14 (API 34)', ram:'8 GB', page:'4 KB', day:14 },
+      { model:'Pixel 9 Emulator (16KB)', oem:'Google Pixel', api:'Android 16 (API 36)', ram:'8 GB', page:'16 KB', day:14 }
+    ];
+    const EXTRA_10 = [
+      { model:'Nothing Phone (2a)', oem:'Motorola / Nothing', api:'Android 15 (API 35)', ram:'8 GB', page:'4 KB', day:14 },
+      { model:'Realme 12 Pro', oem:'OPPO / Realme', api:'Android 14 (API 34)', ram:'8 GB', page:'4 KB', day:14 },
+      { model:'Pixel 7', oem:'Google Pixel', api:'Android 15 (API 35)', ram:'8 GB', page:'4 KB', day:14 },
+      { model:'Galaxy A54 5G', oem:'Samsung One UI', api:'Android 14 (API 34)', ram:'6 GB', page:'4 KB', day:14 },
+      { model:'POCO X6 Pro', oem:'Xiaomi HyperOS', api:'Android 15 (API 35)', ram:'12 GB', page:'4 KB', day:14 },
+      { model:'OPPO Reno11', oem:'OPPO / Realme', api:'Android 14 (API 34)', ram:'8 GB', page:'4 KB', day:14 },
+      { model:'Galaxy S21 FE', oem:'Samsung One UI', api:'Android 13 (API 33)', ram:'6 GB', page:'4 KB', day:14 },
+      { model:'Pixel 6a', oem:'Google Pixel', api:'Android 15 (API 35)', ram:'6 GB', page:'4 KB', day:14 },
+      { model:'Xiaomi 13T', oem:'Xiaomi HyperOS', api:'Android 15 (API 35)', ram:'8 GB', page:'4 KB', day:14 },
+      { model:'Pixel 9 Pro (16KB HW)', oem:'Google Pixel', api:'Android 16 (API 36)', ram:'12 GB', page:'16 KB', day:14 }
+    ];
+
+    let rows = [];
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      rows = raw ? JSON.parse(raw) : DEFAULT_6.slice();
+    } catch (_) { rows = DEFAULT_6.slice(); }
+
+    const tbody = document.getElementById('tbody');
+    const outMd = document.getElementById('outMd');
+
+    function saveAndRender() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rows)); } catch (_) {}
+      tbody.innerHTML = '';
+      rows.forEach((r, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${idx + 1}</td><td><strong>${r.model}</strong></td><td>${r.oem}</td><td>${r.api}</td><td>${r.ram}</td><td><code>${r.page}</code></td><td>D${r.day || 14}/14</td><td><button class="btn-del" data-i="${idx}" type="button">✕</button></td>`;
+        tbody.appendChild(tr);
+      });
+      tbody.querySelectorAll('.btn-del').forEach(b => b.addEventListener('click', () => {
+        rows.splice(Number(b.dataset.i), 1);
+        saveAndRender();
+      }));
+
+      const oems = new Set(rows.map(r => r.oem));
+      const has16kb = rows.some(r => r.page === '16 KB');
+      const hasApi35 = rows.some(r => r.api.includes('35') || r.api.includes('36'));
+      const hasLowRam = rows.some(r => r.ram === '4 GB' || r.ram === '6 GB');
+      let pts = 0;
+      pts += Math.min(40, Math.round((rows.length / 16) * 40));
+      pts += Math.min(20, oems.size * 7);
+      if (has16kb) pts += 15;
+      if (hasApi35) pts += 15;
+      if (hasLowRam) pts += 10;
+      pts = Math.min(100, pts);
+
+      document.getElementById('kpiCount').textContent = `${rows.length} / 16`;
+      document.getElementById('kpiOems').textContent = `${oems.size} OEMs`;
+      document.getElementById('kpi16kb').textContent = has16kb ? '✅ Verified' : '⚠️ Missing';
+      document.getElementById('kpiApi36').textContent = hasApi35 ? '✅ Covered' : '⚠️ Missing';
+      document.getElementById('kpiScore').textContent = `${pts}%`;
+
+      const mdLines = [
+        `### Google Play 14-Day Closed Test Hardware Matrix (${rows.length} Active Devices · Readiness ${pts}%)`,
+        '',
+        '| # | Device Model | OEM UI | Android / API | RAM | Page Size | Streak |',
+        '|---|---|---|---|---|---|---|',
+        ...rows.map((r, i) => `| ${i + 1} | ${r.model} | ${r.oem} | ${r.api} | ${r.ram} | ${r.page} | Day ${r.day || 14}/14 |`),
+        '',
+        `Generated via [Lucci 12-Tester Device Matrix Planner](https://youthmy11-ai.github.io/android-studio/android-device-matrix-planner.html) · [Vela 1-Tap Closed Beta](https://youthmy11-ai.github.io/vela-playtest/)`
+      ];
+      outMd.value = mdLines.join('\n');
+    }
+
+    document.getElementById('btnAdd').addEventListener('click', () => {
+      const m = document.getElementById('inModel').value.trim() || 'Android Device';
+      rows.push({
+        model: m,
+        oem: document.getElementById('inOem').value,
+        api: document.getElementById('inApi').value,
+        ram: document.getElementById('inRam').value,
+        page: document.getElementById('inPage').value,
+        day: 14
+      });
+      saveAndRender();
+    });
+    document.getElementById('btnSeed16').addEventListener('click', () => {
+      rows = DEFAULT_6.concat(EXTRA_10);
+      saveAndRender();
+    });
+    document.getElementById('btnReset').addEventListener('click', () => {
+      rows = DEFAULT_6.slice();
+      saveAndRender();
+    });
+    document.getElementById('btnCopyMd').addEventListener('click', (e) => {
+      navigator.clipboard.writeText(outMd.value).catch(() => {});
+      e.currentTarget.textContent = '✅ Copied Markdown!';
+      setTimeout(() => { e.currentTarget.textContent = '📋 Copy Markdown'; }, 1600);
+    });
+    document.getElementById('btnDlCsv').addEventListener('click', () => {
+      const csv = ['Slot,Device,OEM,Android_API,RAM,Page_Size,Streak_Day']
+        .concat(rows.map((r, i) => `${i + 1},"${r.model.replace(/"/g, '""')}","${r.oem}","${r.api}","${r.ram}","${r.page}",${r.day || 14}`))
+        .join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'google-play-14day-device-matrix.csv';
+      a.click();
+    });
+
+    saveAndRender();
+  })();
+  </script>
+</body>
+</html>
