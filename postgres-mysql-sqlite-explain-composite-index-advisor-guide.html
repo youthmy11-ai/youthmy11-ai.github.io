@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PostgreSQL, MySQL &amp; SQLite ESR Composite Index &amp; EXPLAIN Guide (2026) — SqlExplain</title>
+  <meta name="description" content="Master the Equality-Sort-Range (ESR) composite B-Tree index rule, eliminate PostgreSQL Seq Scans & disk sorts, and deploy CREATE INDEX CONCURRENTLY safely.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/postgres-mysql-sqlite-explain-composite-index-advisor-guide.html">
+  <meta property="og:title" content="PostgreSQL, MySQL & SQLite ESR Composite Index & EXPLAIN Guide">
+  <meta property="og:description" content="Order composite index columns with Equality -> Sort -> Range and eliminate slow table scans offline.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/postgres-mysql-sqlite-explain-composite-index-advisor-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SqlExplain & Composite Index Advisor Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/postgres-mysql-sqlite-explain-composite-index-advisor-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Applying the Equality-Sort-Range (ESR) Rule to PostgreSQL, MySQL 8+, and SQLite Composite Indexes",
+        "url": "https://youthmy11-ai.github.io/postgres-mysql-sqlite-explain-composite-index-advisor-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why must equality columns come before range columns in a composite B-Tree index?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once a B-Tree scan encounters a range inequality (such as created_at >= '2026-01-01'), subsequent index columns are no longer contiguous in leaf pages. Placing exact equality columns first narrows the B-Tree slice, Sort columns second avoid in-memory/disk sorting, and Range columns last filter the bounded slice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why use CREATE INDEX CONCURRENTLY in PostgreSQL production migrations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard CREATE INDEX acquires a SHARE lock that blocks INSERT, UPDATE, and DELETE writes for the duration of the build. CREATE INDEX CONCURRENTLY builds the index in two passes without blocking live application writes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>SqlExplain Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="sqlexplain.html">Open SqlExplain Web →</a>
+        <a href="downloads/SqlExplain-Studio-v1.0.0.zip">Desktop Migration ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">DATABASE PERFORMANCE PLAYBOOK · ESR INDEX RULE</span>
+      <h1 style="margin-top:10px;">Designing ESR Composite Indexes &amp; Reading EXPLAIN Plans Offline</h1>
+      <p class="fs-lead">Eliminate full-table scans, external disk sorts, and deep-OFFSET pagination bottlenecks without exposing production schemas to cloud AI services.</p>
+
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>The 3-Step ESR Ordering Rule</h2>
+        <ul class="fs-feature-list">
+          <li><strong>1. Equality (<code>=</code>, <code>IN</code>)</strong>: Put exact match columns like <code>tenant_id</code> and <code>status</code> leftmost.</li>
+          <li><strong>2. Sort (<code>ORDER BY ... DESC</code>)</strong>: Place sort keys next so rows stream in sorted order with zero <code>external merge Disk</code> spill.</li>
+          <li><strong>3. Range (<code>&gt;=</code>, <code>&lt;</code>, <code>BETWEEN</code>)</strong>: Place range bounds rightmost, and deduplicate redundant left-prefix indexes across migrations.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="sqlexplain.html" class="fs-btn fs-btn-primary">Synthesize ESR Index in Browser →</a>
+          <a href="downloads/SqlExplain-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 200-Query Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

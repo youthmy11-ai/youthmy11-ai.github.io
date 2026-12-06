@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SqlExplain &amp; Composite Index Advisor Studio — Offline PostgreSQL, MySQL &amp; SQLite Query Tuner</title>
+  <meta name="description" content="Analyze slow SQL queries & EXPLAIN ANALYZE plans 100% locally. Synthesize ESR (Equality-Sort-Range) composite B-Tree indexes for PostgreSQL, MySQL 8+ & SQLite.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/sqlexplain.html">
+  <meta property="og:title" content="SqlExplain & ESR Composite Index Advisor Studio">
+  <meta property="og:description" content="Eliminate Seq Scans, disk sort spills & non-sargable SQL bottlenecks offline without leaking schemas.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/sqlexplain.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SqlExplain & Composite Index Advisor Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/sqlexplain.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>SqlExplain</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="postgres-mysql-sqlite-explain-composite-index-advisor-guide.html">ESR Index Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/SqlExplain-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #24 · POSTGRESQL / MYSQL 8+ / SQLITE ESR INDEX SYNTHESIZER</span>
+          <h1>SqlExplain &amp; Composite Index Advisor</h1>
+          <p>Paste slow SQL queries and optional <code>EXPLAIN ANALYZE</code> plans to synthesize optimal <strong>ESR (Equality → Sort → Range)</strong> composite indexes 100% in browser memory.</p>
+        </div>
+        <a href="downloads/SqlExplain-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">200-Query Migration CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <h3>1. SQL Query</h3>
+            <select id="seDialect" class="fs-select" style="max-width:160px;">
+              <option value="postgres" selected>PostgreSQL</option>
+              <option value="mysql">MySQL 8+</option>
+              <option value="sqlite">SQLite</option>
+            </select>
+          </div>
+          <textarea id="seSql" class="fs-input" rows="8" style="font-family:monospace;margin-top:8px;">SELECT *
+FROM orders
+WHERE tenant_id = 'org_42'
+  AND status = 'paid'
+  AND LOWER(customer_email) = 'buyer@acme.io'
+  AND created_at >= '2026-01-01'
+ORDER BY total_cents DESC
+LIMIT 50 OFFSET 5000;</textarea>
+        </div>
+        <div class="cb-panel">
+          <h3>2. Optional <code>EXPLAIN ANALYZE</code> / <code>QUERY PLAN</code></h3>
+          <textarea id="sePlan" class="fs-input" rows="8" style="font-family:monospace;margin-top:8px;">Limit  (cost=18420.12..18420.25 rows=50 width=248)
+  ->  Sort  (cost=18407.62..18512.10 rows=41792 width=248)
+        Sort Method: external merge  Disk: 9824kB
+        ->  Seq Scan on orders  (cost=0.00..9412.00 rows=41792)</textarea>
+        </div>
+      </div>
+
+      <div class="cb-panel" style="margin-top:18px;">
+        <div class="cb-panel-head">
+          <div>
+            <h3>3. Zero-Downtime Index DDL &amp; Bottleneck Verdict</h3>
+            <span id="seBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+          </div>
+          <div class="fs-card-actions">
+            <button type="button" id="seRunBtn" class="fs-btn fs-btn-primary">Synthesize ESR Index</button>
+            <button type="button" id="seCopyBtn" class="fs-btn fs-btn-secondary">Copy Index DDL</button>
+          </div>
+        </div>
+        <pre id="seOut" style="background:#0b1222;padding:14px;border-radius:10px;overflow:auto;margin-top:12px;font-size:13px;"></pre>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { analyzeSqlQueryBrowser } from "./assets/sqlexplain.js";
+
+    const sqlEl = document.getElementById("seSql");
+    const planEl = document.getElementById("sePlan");
+    const dialectEl = document.getElementById("seDialect");
+    const badgeEl = document.getElementById("seBadge");
+    const outEl = document.getElementById("seOut");
+    let latest = null;
+
+    function run() {
+      latest = analyzeSqlQueryBrowser(sqlEl.value, dialectEl.value, planEl.value);
+      badgeEl.textContent = `SCORE: ${latest.performanceScore}/100 · TABLE: ${latest.tableName} · FINDINGS: ${latest.findings.length}`;
+      outEl.textContent = latest.markdownReport;
+    }
+
+    document.getElementById("seRunBtn").addEventListener("click", run);
+    dialectEl.addEventListener("change", run);
+    document.getElementById("seCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.recommendedDdl);
+      badgeEl.textContent = "COPIED ZERO-DOWNTIME INDEX DDL!";
+    });
+    run();
+  </script>
+</body>
+</html>

@@ -250,6 +250,11 @@ import {
   classifySpdxBrowser,
   isLicenseAuditPro,
 } from "../assets/licenseaudit.js";
+import {
+  analyzeSqlQueryBrowser,
+  deduplicateIndexColumnsBrowser,
+  isSqlExplainPro,
+} from "../assets/sqlexplain.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -1301,6 +1306,8 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "i18n-json-arb-missing-keys-placeholder-validator-guide.html", url: "https://youthmy11-ai.github.io/i18n-json-arb-missing-keys-placeholder-validator-guide.html", category: "DeveloperApplication" },
     { file: "licenseaudit.html", url: "https://youthmy11-ai.github.io/licenseaudit.html", category: "SecurityApplication" },
     { file: "agpl-gpl-copyleft-license-cyclonedx-sbom-scanner-guide.html", url: "https://youthmy11-ai.github.io/agpl-gpl-copyleft-license-cyclonedx-sbom-scanner-guide.html", category: "SecurityApplication" },
+    { file: "sqlexplain.html", url: "https://youthmy11-ai.github.io/sqlexplain.html", category: "DeveloperApplication" },
+    { file: "postgres-mysql-sqlite-explain-composite-index-advisor-guide.html", url: "https://youthmy11-ai.github.io/postgres-mysql-sqlite-explain-composite-index-advisor-guide.html", category: "DeveloperApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3712,6 +3719,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "openapi-breaking-change-diff-api-versioning-guide.html",
     "i18n-json-arb-missing-keys-placeholder-validator-guide.html",
     "agpl-gpl-copyleft-license-cyclonedx-sbom-scanner-guide.html",
+    "postgres-mysql-sqlite-explain-composite-index-advisor-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3720,7 +3728,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 19, "index.html #technical-guides must display exactly 19 guide cards");
+  assert.equal(railCards.length, 20, "index.html #technical-guides must display exactly 20 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4532,4 +4540,30 @@ test("LicenseAudit Web App #23 classifies SPDX OR/AND expressions, audits npm/Py
   assert.equal(validateLicenseKeyFormat(laKey), true);
   assert.equal(isLicenseAuditPro(laKey), true);
   assert.equal(isLicenseAuditPro(""), false);
+});
+
+test("SqlExplain Web App #24 synthesizes ESR composite indexes across Postgres/MySQL/SQLite, parses EXPLAIN plans, deduplicates prefixes, and validates SE Pro keys", () => {
+  const res = analyzeSqlQueryBrowser(
+    "SELECT * FROM orders WHERE tenant_id = 'a' AND status = 'paid' AND LOWER(email) = 'x' AND created_at >= '2026-01-01' ORDER BY total_cents DESC LIMIT 20 OFFSET 3000;",
+    "postgres",
+    "Seq Scan on orders\nSort Method: external merge Disk: 2048kB"
+  );
+  assert.equal(res.tableName, "orders");
+  assert.deepEqual(res.esrIndexCols, ["tenant_id", "status", "total_cents DESC", "created_at"]);
+  assert.match(res.recommendedDdl, /CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_orders_/);
+  const codes = new Set(res.findings.map((f) => f.code));
+  assert.equal(codes.has("NON_SARGABLE_FUNCTION_WRAP"), true);
+  assert.equal(codes.has("DEEP_OFFSET_PAGINATION"), true);
+  assert.equal(codes.has("EXPLAIN_SEQ_SCAN"), true);
+
+  const deduped = deduplicateIndexColumnsBrowser([
+    ["orders", ["tenant_id"]],
+    ["orders", ["tenant_id", "status", "created_at"]],
+  ]);
+  assert.deepEqual(deduped, [["orders", ["tenant_id", "status", "created_at"]]]);
+
+  const seKey = generateLicenseKey("SE", "sqlexplain-order-1");
+  assert.equal(validateLicenseKeyFormat(seKey), true);
+  assert.equal(isSqlExplainPro(seKey), true);
+  assert.equal(isSqlExplainPro(""), false);
 });
