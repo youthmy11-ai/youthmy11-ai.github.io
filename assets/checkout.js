@@ -297,25 +297,37 @@ export const PRODUCTS = Object.freeze({
     deliveryHint:
       "Unlocks 100-domain agency cold-email fleet auditing & Cloudflare/BIND zone batch exports immediately.",
   },
+  RB: {
+    sku: "RB",
+    name: "RegexBench & ReDoS Security Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline O(2^n) ReDoS catastrophic backtracking detector, bounded micro-benchmarker & 200-pattern codebase scanner.",
+    launchUrl: "regexbench.html",
+    repoUrl: "https://youthmy11-ai.github.io/regexbench.html",
+    deliveryHint:
+      "Unlocks 200-pattern repository regex security scanning & safe linear pattern batch rewrites immediately.",
+  },
   BUNDLE: {
     sku: "BUNDLE",
     name: "All-Access Creator & Freelancer Bundle",
     priceUsd: 35,
-    compareAtUsd: 334,
-    savingsUsd: 299,
+    compareAtUsd: 349,
+    savingsUsd: 314,
     billing: "Lifetime All-Access",
     tagline:
-      "Unlocks ALL 22 Pro Licenses + 29 Web Apps ($334 combined value): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard & CryptoBill Pro.",
+      "Unlocks ALL 23 Pro Licenses + 30 Web Apps ($349 combined value): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard, RegexBench & CryptoBill Pro.",
     launchUrl: "desktop-studios.html",
     repoUrl: "https://github.com/youthmy11-ai",
     deliveryHint:
-      "Instantly unlocks every ForgeSuite Web Pro app AND all 21 Desktop/MV3 Pro Suites ($334 combined value)!",
+      "Instantly unlocks every ForgeSuite Web Pro app AND all 22 Desktop/MV3 Pro Suites ($349 combined value)!",
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "LS", "LA", "SE", "HG", "CG", "LP", "JA", "DG", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "LS", "LA", "SE", "HG", "CG", "LP", "JA", "DG", "RB", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|LS|LA|SE|HG|CG|LP|JA|DG|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|LS|LA|SE|HG|CG|LP|JA|DG|RB|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 

@@ -332,6 +332,66 @@ function initInlineVerifierAndRails() {
   }
 }
 
+export function matchesProductFilter(cardText, query = "", category = "all") {
+  const hay = String(cardText || "").toLowerCase();
+  const q = String(query || "").trim().toLowerCase();
+  if (q && !q.split(/\s+/).every((term) => hay.includes(term))) {
+    return false;
+  }
+  const cat = String(category || "all").toLowerCase();
+  if (cat === "all") return true;
+  if (cat === "secops") {
+    return /jwt|csp|hsts|har|secret|envshield|sbom|copyleft|spf|dmarc|redos|regex|hmac|waf|logpulse|docker|ufw/.test(hay);
+  }
+  if (cat === "devops") {
+    return /sql|sqlite|cron|openapi|specdiff|i18n|locale|docker|compose|logpulse|nginx|mcp|csv|json/.test(hay);
+  }
+  if (cat === "creator") {
+    return /shorts|video|subtitle|caption|voiceover|mediabrief|snappress|exif|qr|utm|playlaunch|android|docuclean|prompt|lead/.test(hay);
+  }
+  if (cat === "web3") {
+    return /cryptobill|invoice|wallet|eip-7702|safe|solana|evm|calldata|tokenguard|usdt|usdc|sow|brandguard|tokencost/.test(hay);
+  }
+  return true;
+}
+
+function initProductCatalogFilter() {
+  const searchEl = document.getElementById("storeToolSearch");
+  const countEl = document.getElementById("storeToolFilterCount");
+  const grid = document.querySelector("#products .fs-products-grid");
+  if (!searchEl || !grid) return;
+
+  const cards = Array.from(grid.querySelectorAll(".fs-card"));
+  const catBtns = Array.from(document.querySelectorAll("[data-cat-filter]"));
+  let activeCat = "all";
+
+  const applyFilter = () => {
+    const q = searchEl.value || "";
+    let shown = 0;
+    for (const card of cards) {
+      const ok = matchesProductFilter(card.textContent || "", q, activeCat);
+      card.hidden = !ok;
+      if (ok) shown += 1;
+    }
+    if (countEl) {
+      countEl.textContent = `Showing ${shown} of ${cards.length} tools`;
+    }
+  };
+
+  searchEl.addEventListener("input", applyFilter);
+  for (const btn of catBtns) {
+    btn.addEventListener("click", () => {
+      activeCat = btn.dataset.catFilter || "all";
+      for (const b of catBtns) {
+        b.classList.toggle("fs-btn-primary", b === btn);
+        b.classList.toggle("fs-btn-secondary", b !== btn);
+      }
+      applyFilter();
+    });
+  }
+  applyFilter();
+}
+
 export function initStorefront() {
   if (typeof document === "undefined") return;
   if (document.body?.dataset.page !== "store") return;
@@ -339,6 +399,7 @@ export function initStorefront() {
   initStoreTheme();
   initMobileNav();
   initLiveDemoWidget();
+  initProductCatalogFilter();
   initInlineVerifierAndRails();
   bindCheckoutTriggers({ onUnlocked: refreshLicenseUi });
   refreshLicenseUi();

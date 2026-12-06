@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReDoS Catastrophic Backtracking &amp; Safe Regex Validator Guide (2026) — RegexBench</title>
+  <meta name="description" content="Prevent Regular Expression Denial of Service (ReDoS) CPU freezes in Node.js and Python APIs. Eliminate O(2^n) nested quantifiers and ambiguous alternations.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/redos-catastrophic-backtracking-regex-auditor-guide.html">
+  <meta property="og:title" content="ReDoS Catastrophic Backtracking & Safe Regex Validator Guide">
+  <meta property="og:description" content="Audit validation regexes offline against O(2^n) backtracking bombs and rewrite into O(n) linear patterns.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/redos-catastrophic-backtracking-regex-auditor-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RegexBench & ReDoS Catastrophic Backtracking Auditor Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/redos-catastrophic-backtracking-regex-auditor-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Eliminating ReDoS CPU Freezes in Node.js and Python: Star-Height, Overlapping Alternations, and Length Guards",
+        "url": "https://youthmy11-ai.github.io/redos-catastrophic-backtracking-regex-auditor-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does a 32-character input freeze Node.js on ^([a-zA-Z0-9]+)+$?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!' fails on the trailing '!', an NFA backtracking engine tries all 2^31 ways to partition the 32 'a' characters across inner and outer '+' quantifiers on the single main thread."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you make input validation regexes immune to ReDoS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Flatten nested quantifiers (star-height = 1), make alternation branches mutually exclusive, replace unbounded .* with negated character classes, and prepend an explicit length cap such as ^(?=.{1,256}$)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>RegexBench Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="regexbench.html">Open RegexBench Web →</a>
+        <a href="downloads/RegexBench-Studio-v1.0.0.zip">Desktop 200-Regex ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">APPSEC &amp; API RELIABILITY PLAYBOOK · ZERO EVENT-LOOP FREEZES</span>
+      <h1 style="margin-top:10px;">Stopping O(2^n) ReDoS Backtracking Outages Before Production</h1>
+      <p class="fs-lead">Audit regular expressions offline, measure bounded scaling timings safely, and rewrite fragile validators into deterministic linear patterns.</p>
+
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>3 Classic ReDoS Anti-Patterns</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Nested Quantifiers (`(a+)+`)</strong>: Star-height &gt; 1 explodes into $2^n$ partitions whenever the final character fails to match.</li>
+          <li><strong>Overlapping Quantified Alternations (`(\w+|\d+)+`)</strong>: Digits match both branches, creating exponential ambiguity on failing suffixes.</li>
+          <li><strong>Multiple Unbounded Wildcards (`.*foo.*bar`)</strong>: Causes $O(n^2)$ CPU spikes on multi-kilobyte HTTP headers or log lines.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="regexbench.html" class="fs-btn fs-btn-primary">Audit Regex in Browser →</a>
+          <a href="downloads/RegexBench-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 200-Pattern Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -280,6 +280,11 @@ import {
   auditDomainRecordsBrowser,
   isDnsGuardPro,
 } from "../assets/dnsguard.js";
+import {
+  auditRegexBrowser,
+  isRegexBenchPro,
+} from "../assets/regexbench.js";
+import { matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -3756,6 +3761,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "nginx-access-log-p99-latency-owasp-waf-forensics-guide.html",
     "jwt-alg-none-weak-secret-rfc8725-security-auditor-guide.html",
     "spf-10-dns-lookup-limit-dkim-dmarc-bimi-deliverability-guide.html",
+    "redos-catastrophic-backtracking-regex-auditor-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3764,7 +3770,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 25, "index.html #technical-guides must display exactly 25 guide cards");
+  assert.equal(railCards.length, 26, "index.html #technical-guides must display exactly 26 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4731,4 +4737,22 @@ test("DnsGuard Web App #29 catches >10 SPF DNS lookups, duplicate SPF PermErrors
   assert.equal(validateLicenseKeyFormat(dgKey), true);
   assert.equal(isDnsGuardPro(dgKey), true);
   assert.equal(isDnsGuardPro(""), false);
+});
+
+test("RegexBench Web App #30 detects O(2^n) ReDoS backtracking bombs, rewrites into O(n) patterns, filters storefront cards, and validates RB Pro keys", () => {
+  const evil = auditRegexBrowser("^([a-zA-Z0-9]+)+$");
+  assert.equal(evil.complexityClass, "O(2^n) Exponential ReDoS");
+  assert.equal(evil.safeRewrite, "^(?=.{1,256}$)[a-zA-Z0-9]+$");
+
+  const safe = auditRegexBrowser(evil.safeRewrite);
+  assert.equal(safe.complexityClass, "O(n) Linear");
+  assert.equal(safe.safetyScore, 100);
+
+  assert.equal(matchesProductFilter("JwtAuth OIDC RFC 8725 JWT Security", "jwt oidc", "secops"), true);
+  assert.equal(matchesProductFilter("JwtAuth OIDC RFC 8725 JWT Security", "jwt", "creator"), false);
+
+  const rbKey = generateLicenseKey("RB", "regexbench-order-1");
+  assert.equal(validateLicenseKeyFormat(rbKey), true);
+  assert.equal(isRegexBenchPro(rbKey), true);
+  assert.equal(isRegexBenchPro(""), false);
 });

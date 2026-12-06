@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RegexBench &amp; ReDoS Catastrophic Backtracking Auditor — 100% Offline Regex Security Studio</title>
+  <meta name="description" content="Detect O(2^n) nested-quantifier and ambiguous-alternation ReDoS CPU freezes 100% locally. Benchmark bounded evil inputs safely and rewrite into O(n) patterns.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/regexbench.html">
+  <meta property="og:title" content="RegexBench & ReDoS Catastrophic Backtracking Auditor Studio">
+  <meta property="og:description" content="Stop 35-byte API payloads from freezing Node.js & Python servers via ReDoS backtracking bombs.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/regexbench.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RegexBench & ReDoS Catastrophic Backtracking Auditor Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/regexbench.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>RegexBench</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="redos-catastrophic-backtracking-regex-auditor-guide.html">ReDoS Security Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/RegexBench-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #30 · O(2^N) REDOS DETECTOR + BOUNDED BENCHMARKER + SAFE REWRITER</span>
+          <h1>RegexBench &amp; ReDoS Backtracking Auditor Studio</h1>
+          <p>Audit JavaScript, Python &amp; API validation regexes locally to catch <code>(a+)+</code> exponential CPU-freeze bombs and rewrite into linear <code>O(n)</code> validators.</p>
+        </div>
+        <a href="downloads/RegexBench-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">200-Pattern Repo Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Regular Expression Pattern</h3>
+          <input id="rbInput" type="text" class="fs-input" value="^([a-zA-Z0-9]+)+$" style="font-family:monospace;margin-top:10px;font-size:15px;">
+          <p class="inv-muted" style="margin-top:10px;">Try vulnerable patterns like <code>^([a-zA-Z0-9]+)+$</code>, <code>^(a|ab)+$</code>, or <code>^.*foo.*bar$</code>, or click <strong>Apply Safe Rewrite</strong>.</p>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Complexity Class &amp; Safe Rewrite</h3>
+              <span id="rbBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="rbRunBtn" class="fs-btn fs-btn-primary">Audit ReDoS</button>
+              <button type="button" id="rbFixBtn" class="fs-btn fs-btn-secondary">Apply Safe Rewrite</button>
+            </div>
+          </div>
+          <pre id="rbOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:260px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditRegexBrowser } from "./assets/regexbench.js";
+
+    const inEl = document.getElementById("rbInput");
+    const badgeEl = document.getElementById("rbBadge");
+    const outEl = document.getElementById("rbOut");
+    let latest = null;
+
+    function run() {
+      try {
+        latest = auditRegexBrowser(inEl.value);
+        badgeEl.textContent = `${latest.complexityClass} · SCORE: ${latest.safetyScore}/100`;
+        outEl.textContent = latest.markdownReport;
+      } catch (err) {
+        badgeEl.textContent = "INVALID REGEX";
+        outEl.textContent = String(err.message || err);
+      }
+    }
+
+    document.getElementById("rbRunBtn").addEventListener("click", run);
+    document.getElementById("rbFixBtn").addEventListener("click", () => {
+      if (!latest) run();
+      if (latest && latest.safeRewrite) {
+        inEl.value = latest.safeRewrite;
+        run();
+      }
+    });
+    run();
+  </script>
+</body>
+</html>
