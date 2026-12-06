@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Redirect, //evil.com Bypass &amp; Host-Header Password-Reset Poisoning Guide (2026) — RedirectGuard</title>
+  <meta name="description" content="Harden Express, Next.js &amp; OAuth login flows against open redirects, //evil.com &amp; /\\evil.com relative-path bypasses, X-Forwarded-Host password-reset poisoning &amp; javascript: URI XSS.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/open-redirect-host-header-poisoning-oauth-callback-security-guide.html">
+  <meta property="og:title" content="Open Redirect, //evil.com Bypass & Host-Header Poisoning Security Guide">
+  <meta property="og:description" content="Audit OAuth callbacks, login returnTo parameters & password-reset builders 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/open-redirect-host-header-poisoning-oauth-callback-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RedirectGuard & Open-Redirect, // Bypass & Host-Header Poisoning Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/open-redirect-host-header-poisoning-oauth-callback-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Stopping Open Redirects, Protocol-Relative //evil.com Bypasses & X-Forwarded-Host Password-Reset Poisoning",
+        "url": "https://youthmy11-ai.github.io/open-redirect-host-header-poisoning-oauth-callback-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is checking next.startsWith('/') insufficient to prevent Open Redirect vulnerabilities?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both '//evil.com' (a protocol-relative URL) and '/\\\\evil.com' (normalized by browsers to '//evil.com') start with a single '/' yet redirect browsers to external attacker domains, leaking OAuth authorization codes or Referer tokens unless '!startsWith(\"//\")', '!includes(\"\\\\\")', and 'new URL(next, APP_ORIGIN).origin === APP_ORIGIN' are enforced."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>RedirectGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="redirectguard.html">Open RedirectGuard Web →</a>
+        <a href="downloads/RedirectGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #76 · OPEN REDIRECT · //EVIL.COM BYPASS · HOST POISONING · OAUTH CALLBACKS</span>
+      <h1 style="margin-top:10px;">Hardening Login `returnTo`, OAuth Callbacks &amp; Password-Reset Links Against Open Redirect &amp; Host Poisoning</h1>
+      <p class="fs-lead">Pin password-reset and magic-link URLs to an immutable `APP_ORIGIN`, reject `//` and `\` prefixes, verify `new URL(candidate, APP_ORIGIN).origin === APP_ORIGIN`, and block `javascript:` client redirects.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Auth-Flow Guardrails Enforced by RedirectGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Same-Origin `URL` Verification</strong>: Blocks unvalidated `res.redirect(req.query.returnTo)` phishing &amp; OAuth code theft.</li>
+          <li><strong>Protocol-Relative `//` &amp; Backslash `\` Guard</strong>: Closes `startsWith("/")` bypasses (`//evil.com` and `/\evil.com`).</li>
+          <li><strong>Host-Header Reset Poisoning Prevention</strong>: Flags reset/magic links built from `req.headers.host` or `x-forwarded-host`.</li>
+          <li><strong>Client `location.href` Scheme Filtering</strong>: Blocks `javascript:alert(document.cookie)` payloads in SPA `continue` query params.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="redirectguard.html" class="fs-btn fs-btn-primary">Audit Redirect Code in Browser →</a>
+          <a href="downloads/RedirectGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

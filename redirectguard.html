@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RedirectGuard &amp; Open-Redirect, //evil.com Bypass &amp; Host-Header Poisoning Studio</title>
+  <meta name="description" content="Audit Express, Next.js &amp; OAuth redirect handlers 100% locally in RAM to block open redirects, //evil.com protocol-relative bypasses, X-Forwarded-Host password-reset poisoning &amp; javascript: XSS.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/redirectguard.html">
+  <meta property="og:title" content="RedirectGuard & Open-Redirect, // Bypass & Host-Header Poisoning Studio">
+  <meta property="og:description" content="Audit OAuth callbacks, NextResponse.redirect & password-reset builders 100% offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/redirectguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RedirectGuard & Open-Redirect, // Bypass & Host-Header Poisoning Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/redirectguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>RedirectGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="open-redirect-host-header-poisoning-oauth-callback-security-guide.html">Redirect &amp; Host Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/RedirectGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #79 · OPEN REDIRECT · //EVIL.COM BYPASS · HOST POISONING · LOCATION.HREF XSS GUARD</span>
+          <h1>RedirectGuard &amp; Auth / Reset URL Security Studio</h1>
+          <p>Paste Express, Next.js or frontend OAuth/login redirect code in local RAM to block open-redirect token leaks, <code>//evil.com</code> protocol-relative bypasses, <code>X-Forwarded-Host</code> reset poisoning &amp; <code>javascript:</code> DOM XSS.</p>
+        </div>
+        <a href="downloads/RedirectGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste Login / OAuth / Password-Reset Redirect Code</h3>
+          <textarea id="rdInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">app.post("/api/forgot-password", async (req, res) => {
+  const resetLink = `https://${req.headers["x-forwarded-host"]}/reset?token=${tok}`;
+  await sendEmail(req.body.email, resetLink);
+  if (req.query.next.startsWith("/")) {
+    return res.redirect(req.query.next);
+  }
+  res.redirect(req.query.returnTo);
+});
+
+window.location.href = searchParams.get("continue");</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Redirect Security Audit &amp; Same-Origin Validator</h3>
+              <span id="rdBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="rdRunBtn" class="fs-btn fs-btn-primary">Audit Redirect Code</button>
+              <button type="button" id="rdCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Validator</button>
+            </div>
+          </div>
+          <pre id="rdOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditRedirectCodeBrowser } from "./assets/redirectguard.js";
+
+    const inEl = document.getElementById("rdInput");
+    const badgeEl = document.getElementById("rdBadge");
+    const outEl = document.getElementById("rdOut");
+    let latest = null;
+
+    function run() {
+      latest = auditRedirectCodeBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] Fixed APP_ORIGIN, // & backslash guard, and parsed.origin check verified!";
+      outEl.textContent = `${list}\n\n${latest.hardenedRedirect}`;
+    }
+
+    document.getElementById("rdRunBtn").addEventListener("click", run);
+    document.getElementById("rdCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedRedirect);
+      badgeEl.textContent = "COPIED SAFE VALIDATOR!";
+    });
+    run();
+  </script>
+</body>
+</html>

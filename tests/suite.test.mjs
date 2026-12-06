@@ -478,6 +478,14 @@ import {
   auditXxeCodeBrowser,
   isXxeGuardPro,
 } from "../assets/xxeguard.js";
+import {
+  auditSstiCodeBrowser,
+  isSstiGuardPro,
+} from "../assets/sstiguard.js";
+import {
+  auditRedirectCodeBrowser,
+  isRedirectGuardPro,
+} from "../assets/redirectguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1595,6 +1603,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "python-pickle-yaml-prototype-pollution-deserialization-rce-guide.html", url: "https://youthmy11-ai.github.io/python-pickle-yaml-prototype-pollution-deserialization-rce-guide.html", category: "SecurityApplication" },
     { file: "xxeguard.html", url: "https://youthmy11-ai.github.io/xxeguard.html", category: "SecurityApplication" },
     { file: "xml-xxe-billion-laughs-xslt-xpath-injection-security-guide.html", url: "https://youthmy11-ai.github.io/xml-xxe-billion-laughs-xslt-xpath-injection-security-guide.html", category: "SecurityApplication" },
+    { file: "sstiguard.html", url: "https://youthmy11-ai.github.io/sstiguard.html", category: "SecurityApplication" },
+    { file: "ssti-jinja2-ejs-sandbox-template-injection-rce-guide.html", url: "https://youthmy11-ai.github.io/ssti-jinja2-ejs-sandbox-template-injection-rce-guide.html", category: "SecurityApplication" },
+    { file: "redirectguard.html", url: "https://youthmy11-ai.github.io/redirectguard.html", category: "SecurityApplication" },
+    { file: "open-redirect-host-header-poisoning-oauth-callback-security-guide.html", url: "https://youthmy11-ai.github.io/open-redirect-host-header-poisoning-oauth-callback-security-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -4055,6 +4067,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "api-rate-limit-token-bucket-xff-spoof-otp-lockout-security-guide.html",
     "python-pickle-yaml-prototype-pollution-deserialization-rce-guide.html",
     "xml-xxe-billion-laughs-xslt-xpath-injection-security-guide.html",
+    "ssti-jinja2-ejs-sandbox-template-injection-rce-guide.html",
+    "open-redirect-host-header-poisoning-oauth-callback-security-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4063,7 +4077,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 74, "index.html #technical-guides must display exactly 74 guide cards");
+  assert.equal(railCards.length, 76, "index.html #technical-guides must display exactly 76 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5370,9 +5384,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 70);
-  assert.equal(roi.standaloneUsd, 1054);
-  assert.equal(roi.instantBundleSavingsUsd, 1019);
+  assert.equal(roi.suites, 72);
+  assert.equal(roi.standaloneUsd, 1084);
+  assert.equal(roi.instantBundleSavingsUsd, 1049);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -5999,4 +6013,42 @@ test("XxeGuard Web App #77 (Landmark 70th Commercial Pro Suite & Save $1,019 Bun
   assert.equal(validateLicenseKeyFormat(xxKey), true);
   assert.equal(isXxeGuardPro(xxKey), true);
   assert.equal(isXxeGuardPro(""), false);
+});
+
+test("SstiGuard Web App #78 (Landmark 75th SEO Guide) blocks render_template_string SSTI RCE, unsandboxed Jinja2 & EJS CVE-2022-29078, and validates ST Pro keys", () => {
+  const bad = auditSstiCodeBrowser(
+    'env = jinja2.Environment(autoescape=False)\nh = render_template_string(req_custom)\nres.render("invoice.ejs", req.body);'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "ST_RAW_USER_STRING_COMPILED_AS_TEMPLATE_RCE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "ST_JINJA2_MISSING_SANDBOXED_ENVIRONMENT"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "ST_EJS_CLIENT_OPTION_OR_CONSTRUCTOR_GADGET"));
+
+  const good = auditSstiCodeBrowser(bad.hardenedSsti);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const stKey = generateLicenseKey("ST", "sstiguard-order-1");
+  assert.equal(validateLicenseKeyFormat(stKey), true);
+  assert.equal(isSstiGuardPro(stKey), true);
+  assert.equal(isSstiGuardPro(""), false);
+});
+
+test("RedirectGuard Web App #79 blocks Open Redirects, //evil.com bypasses, X-Forwarded-Host reset poisoning & location.href XSS, and validates RD Pro keys", () => {
+  const bad = auditRedirectCodeBrowser(
+    'const l = `https://${req.headers["x-forwarded-host"]}/reset`;\nif (req.query.next.startsWith("/")) return res.redirect(req.query.next);\nres.redirect(req.query.returnTo);\nwindow.location.href = searchParams.get("continue");'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "RD_UNVALIDATED_QUERY_REDIRECT_PHISHING_OR_TOKEN_LEAK"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "RD_PROTOCOL_RELATIVE_DOUBLE_SLASH_OR_BACKSLASH_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "RD_HOST_HEADER_PASSWORD_RESET_LINK_POISONING"));
+
+  const good = auditRedirectCodeBrowser(bad.hardenedRedirect);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const rdKey = generateLicenseKey("RD", "redirectguard-order-1");
+  assert.equal(validateLicenseKeyFormat(rdKey), true);
+  assert.equal(isRedirectGuardPro(rdKey), true);
+  assert.equal(isRedirectGuardPro(""), false);
 });

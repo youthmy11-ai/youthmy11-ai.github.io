@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CsvGuard &amp; Spreadsheet Formula-Injection (DDE), RFC-4180 &amp; Export OOM Studio</title>
+  <meta name="description" content="Audit Node &amp; Python CSV/Excel export routes 100% locally in RAM to block =CMD DDE formula injection, Google Sheets IMPORTXML leaks, naive .join(',') corruption, findMany() OOMs &amp; password_hash leaks.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/csvguard.html">
+  <meta property="og:title" content="CsvGuard & Spreadsheet Formula-Injection (DDE), RFC-4180 & Export OOM Studio">
+  <meta property="og:description" content="Audit SaaS admin CSV & billing exports 100% offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/csvguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CsvGuard & Spreadsheet Formula-Injection (DDE), RFC-4180 & Export OOM Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/csvguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>CsvGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="csv-formula-injection-dde-rfc4180-streaming-export-guide.html">CSV &amp; DDE Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/CsvGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #81 · EXCEL DDE FORMULA INJECTION · RFC-4180 QUOTING · STREAMING EXPORT GUARD</span>
+          <h1>CsvGuard &amp; Spreadsheet Export Security Studio</h1>
+          <p>Paste SaaS admin CSV, billing or customer-export code in local RAM to block <code>=CMD</code> Excel DDE &amp; <code>IMPORTXML</code> exfiltration, broken <code>.join(",")</code> quoting, unbounded <code>findMany()</code> OOM crashes &amp; <code>password_hash</code> leaks.</p>
+        </div>
+        <a href="downloads/CsvGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste Admin / Billing CSV Export Handler Code</h3>
+          <textarea id="cvInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">app.get("/api/admin/export-users.csv", async (req, res) => {
+  const users = await prisma.user.findMany();
+  const rows = users.map((u) => `${u.id},${u.name},${u.email},${u.password_hash}`).join("\n");
+  res.setHeader("Content-Type", "text/csv");
+  res.send(rows);
+});</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. CSV Security Audit &amp; Streaming RFC-4180 Blueprint</h3>
+              <span id="cvBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="cvRunBtn" class="fs-btn fs-btn-primary">Audit CSV Exporter</button>
+              <button type="button" id="cvCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Exporter</button>
+            </div>
+          </div>
+          <pre id="cvOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditCsvCodeBrowser } from "./assets/csvguard.js";
+
+    const inEl = document.getElementById("cvInput");
+    const badgeEl = document.getElementById("cvBadge");
+    const outEl = document.getElementById("cvOut");
+    let latest = null;
+
+    function run() {
+      latest = auditCsvCodeBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] Formula neutralization, QUOTE_ALL, cursor batching & explicit columns verified!";
+      outEl.textContent = `${list}\n\n${latest.hardenedCsv}`;
+    }
+
+    document.getElementById("cvRunBtn").addEventListener("click", run);
+    document.getElementById("cvCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedCsv);
+      badgeEl.textContent = "COPIED SAFE CSV EXPORTER!";
+    });
+    run();
+  </script>
+</body>
+</html>
