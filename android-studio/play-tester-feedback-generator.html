@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#7c5cff">
+  <title>Google Play 14-Day Closed Test QA Feedback Composer — Lucci Digital Studio</title>
+  <meta name="description" content="1-click structured Android closed testing QA report builder for Google Play 12-tester 14-day cohorts: Android 14-16 edge-to-edge, frame pacing, cold start, and 1-tap GitHub Issue submission.">
+  <style>
+    :root { --bg:#0b0918; --panel:#16112e; --card:#1e183c; --ink:#f6f4ff; --muted:#b5add4; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --border:#332a60; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.62 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 18% 0%,#261b54 0%,var(--bg) 60%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 20px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:20px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:19px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.13em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:14px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:28px 0 16px; }
+    .pill { display:inline-flex; padding:5px 12px; border-radius:999px; background:rgba(63,224,181,.13); border:1px solid rgba(63,224,181,.4); color:var(--mint); font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+    h1 { font-size:clamp(26px,4vw,38px); margin:12px 0 8px; line-height:1.15; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:28px; }
+    @media (max-width:860px) { .grid2 { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:22px; }
+    label { display:block; font-size:12.5px; font-weight:700; color:#dcd5ff; margin:11px 0 5px; }
+    label:first-child { margin-top:0; }
+    input, select, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#0e0b1f; color:#fff; font:14px/1.5 inherit; outline:none; }
+    textarea { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12.5px; min-height:230px; resize:vertical; }
+    .checks { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; font-size:13px; }
+    .checks label { margin:0; display:flex; align-items:center; gap:8px; font-weight:600; color:var(--ink); cursor:pointer; }
+    .checks input { width:auto; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .btn { display:inline-flex; align-items:center; gap:7px; padding:10px 16px; border-radius:11px; font-weight:700; font-size:13px; text-decoration:none; cursor:pointer; border:1px solid transparent; }
+    .btn-primary { background:linear-gradient(135deg,#7c5cff,#5a3ce8); color:#fff; }
+    .btn-mint { background:rgba(63,224,181,.15); border-color:rgba(63,224,181,.45); color:var(--mint); }
+    .btn-ghost { background:rgba(255,255,255,.06); border-color:var(--border); color:var(--ink); }
+    footer { border-top:1px solid var(--border); padding:22px 0 38px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="40" height="40" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>14-Day Closed Test QA Feedback Composer</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Beta</a>
+        <a href="./portfolio-1000-explorer.html">🔍 Portfolio Explorer</a>
+        <a href="./readme-playtest-badge-generator.html">🏷️ README Badge Studio</a>
+        <a href="./tester-retention-board.html">📊 14-Day Cohort Board</a>
+        <a href="./production-access-composer.html">📝 Production Composer</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="pill">● High-Signal Google Play Production Evidence · 10-Second QA Check-In</span>
+      <h1>Structured 14-Day Tester QA Feedback &amp; Device Log Builder</h1>
+      <p style="color:var(--muted);max-width:780px;margin:0">Google Play Production review rewards concrete, device-verified QA notes collected during your 14-day closed test. Generate a clean QA check-in for <strong>Vela Mini Games</strong> (or any mutual-swap Android app) in seconds.</p>
+    </section>
+
+    <section class="grid2">
+      <div class="box">
+        <h2 style="margin:0 0 12px;font-size:19px">1. Device &amp; Session Check-In</h2>
+        <label for="f-app">Tested App &amp; Package ID</label>
+        <input id="f-app" value="Vela Mini Games (com.vela.arcade v0.5.2)">
+
+        <label for="f-device">Physical Android Device Model</label>
+        <input id="f-device" placeholder="e.g. Pixel 8a / Galaxy S23 / Xiaomi 14">
+
+        <label for="f-os">Android OS &amp; Display Refresh Rate</label>
+        <select id="f-os">
+          <option value="Android 16 (API 36) · 120Hz">Android 16 (API 36) · 120Hz</option>
+          <option value="Android 15 (API 35) · 120Hz" selected>Android 15 (API 35) · 120Hz</option>
+          <option value="Android 14 (API 34) · 90Hz">Android 14 (API 34) · 90Hz</option>
+          <option value="Android 13 (API 33) · 60Hz">Android 13 (API 33) · 60Hz</option>
+          <option value="Android 11/12 · 60Hz">Android 11/12 · 60Hz</option>
+        </select>
+
+        <label for="f-day">14-Day Streak Check-In Day</label>
+        <select id="f-day">
+          <option value="Day 1 (Initial Install & Cold-Start)">Day 1 (Initial Install &amp; Cold-Start)</option>
+          <option value="Day 4 (UI Insets & Gameplay Loop)">Day 4 (UI Insets &amp; Gameplay Loop)</option>
+          <option value="Day 7 (Mid-Cohort Stability & Offline Check)">Day 7 (Mid-Cohort Stability &amp; Offline Check)</option>
+          <option value="Day 14+ (Final Production Readiness Sign-Off)">Day 14+ (Final Production Readiness Sign-Off)</option>
+        </select>
+
+        <label>Verified Engineering Gates</label>
+        <div class="checks">
+          <label><input type="checkbox" class="gate" value="Cold start < 500ms, zero ANR/jank" checked> Cold start &lt; 500ms</label>
+          <label><input type="checkbox" class="gate" value="Edge-to-edge gesture/cutout insets clean" checked> Edge-to-edge insets clean</label>
+          <label><input type="checkbox" class="gate" value="100% offline Airplane-mode verified" checked> Airplane-mode offline OK</label>
+          <label><input type="checkbox" class="gate" value="Predictive Back & rotation state preserved" checked> Predictive Back smooth</label>
+          <label><input type="checkbox" class="gate" value="48dp touch targets & contrast readable" checked> 48dp touch targets OK</label>
+          <label><input type="checkbox" class="gate" value="Zero crashes across Rhythm Ring / Bloom Grid / Star Drift" checked> All 3 modes stable</label>
+        </div>
+
+        <label for="f-notes">Actionable UX / Gameplay Suggestion (Optional)</label>
+        <input id="f-notes" placeholder="e.g. Haptic tick on Rhythm Ring combo 10x feels super crisp; maybe add optional dark-OLED toggle.">
+      </div>
+
+      <div class="box">
+        <h2 style="margin:0 0 12px;font-size:19px">2. Generated QA Report (GitHub Issue / Reddit Reply)</h2>
+        <textarea id="out-report" readonly></textarea>
+        <div class="btn-row">
+          <button class="btn btn-mint" type="button" id="btn-copy">📋 Copy QA Report</button>
+          <a class="btn btn-primary" id="btn-gh" href="https://github.com/youthmy11-ai/vela-playtest/issues/new" target="_blank" rel="noopener">🐙 Submit 1-Click Vela Feedback Issue</a>
+          <a class="btn btn-ghost" href="/vela-playtest/">🎟️ Need a Vela Promo Code?</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Lucci Digital Studio · <a href="/app-ads.txt">app-ads.txt</a> · <a href="/privacy/">Privacy Hub</a></div>
+      <div><a href="/vela-playtest/">Vela Closed Beta</a> · <a href="./portfolio-1000-explorer.html">Portfolio Explorer</a> · <a href="/android-studio/">Studio Home</a></div>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const appEl = document.getElementById("f-app");
+    const devEl = document.getElementById("f-device");
+    const osEl = document.getElementById("f-os");
+    const dayEl = document.getElementById("f-day");
+    const noteEl = document.getElementById("f-notes");
+    const outEl = document.getElementById("out-report");
+    const ghBtn = document.getElementById("btn-gh");
+
+    function render() {
+      const app = appEl.value.trim() || "Vela Mini Games (com.vela.arcade)";
+      const dev = devEl.value.trim() || "Physical Android Handset";
+      const os = osEl.value;
+      const day = dayEl.value;
+      const gates = [...document.querySelectorAll(".gate:checked")].map((c) => `- [x] ${c.value}`).join("\n");
+      const note = noteEl.value.trim() || "Smooth 60fps touch response, clean layout insets, and zero crashes during session.";
+
+      const md = `### 🧪 14-Day Closed Test QA Check-In — ${day}
+- **App / Build:** ${app}
+- **Device:** ${dev} (${os})
+
+#### Verified Quality Gates
+${gates || "- [x] Installed & launched cleanly"}
+
+#### UX & Gameplay Notes
+${note}
+
+*Keeping installed & active through Day 14+! (Generated via https://youthmy11-ai.github.io/android-studio/play-tester-feedback-generator.html)*`;
+
+      outEl.value = md;
+      const title = `[QA ${day.split(" ")[0]} ${day.split(" ")[1] || ""}] ${dev} (${os.split("·")[0].trim()}) — Vela Playtest`;
+      ghBtn.href = `https://github.com/youthmy11-ai/vela-playtest/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(md)}`;
+    }
+
+    [appEl, devEl, osEl, dayEl, noteEl].forEach((el) => el.addEventListener("input", render));
+    [osEl, dayEl].forEach((el) => el.addEventListener("change", render));
+    document.querySelectorAll(".gate").forEach((c) => c.addEventListener("change", render));
+
+    document.getElementById("btn-copy").addEventListener("click", () => {
+      navigator.clipboard?.writeText(outEl.value).then(() => {
+        const b = document.getElementById("btn-copy");
+        const old = b.textContent;
+        b.textContent = "✅ Copied!";
+        setTimeout(() => { b.textContent = old; }, 1400);
+      }).catch(() => {});
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
