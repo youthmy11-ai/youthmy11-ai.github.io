@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#080618">
+  <title>Neon Cyber Reflex &amp; Hex Duel 60fps Arena | Lucci Digital Studio</title>
+  <meta name="description" content="Play Neon Orbit Interceptor &amp; Cyber Pulse Catcher at 60fps right in your browser with WebAudio synth effects—and grab a free 1-Tap Google Play Pass for Vela Mini Games.">
+  <meta property="og:title" content="Neon Cyber Reflex 60fps Browser Arcade — Lucci Digital Studio">
+  <meta property="og:description" content="Zero-tracker 60fps HTML5 Canvas + WebAudio arcade showcase with 1-Tap Vela Mini Games Closed Test Pass.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/neon-hex-reflex-duel-60fps.html">
+  <style>
+    :root { --bg:#070514; --panel:#120f29; --card:#1a153a; --ink:#f6f4ff; --muted:#b5add8; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#31285e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#261a5c 0%,var(--bg) 64%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:22px 0 12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+    h1 { margin:4px 0 6px; font-size:clamp(24px,3.5vw,34px); line-height:1.18; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:11.5px; font-weight:800; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    .grid { display:grid; grid-template-columns:1fr 320px; gap:18px; margin:14px 0 32px; align-items:start; }
+    @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:16px; }
+    canvas { width:100%; height:auto; display:block; border-radius:12px; background:#05040f; border:1px solid #2b2358; touch-action:none; cursor:pointer; }
+    .hud { display:flex; justify-content:space-between; font-size:13px; font-weight:800; color:var(--mint); margin-bottom:10px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:11px 15px; border-radius:11px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Neon Orbit Interceptor 60fps</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/vela-rhythm-bloom-star-60fps.html">Play Vela 60fps</a>
+        <a href="/android-studio/lucci-flagship-6-in-1-showcase.html">6 Flagships Hub</a>
+        <a href="/android-studio/space-arcade-60fps-trilogy.html">Space Trilogy</a>
+        <a href="/android-studio/logic-vault-daily-brain-arena.html">Logic Vault</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">⚡ ONE-BUTTON ORBITAL POLARITY SWITCH · 60FPS · ZERO ADS</span>
+        <h1>Neon Orbit Interceptor 60fps</h1>
+        <p style="margin:0;color:var(--muted);max-width:680px">Tap anywhere or press <code>Space</code> to flip orbital direction around the core—absorb mint energy shards and dodge crimson mines!</p>
+      </div>
+      <button id="muteBtn" class="btn" type="button">🔊 Synth: ON</button>
+    </section>
+
+    <div class="grid">
+      <div class="box">
+        <div class="hud">
+          <span id="hudChain">STREAK: 0 · SPEED: 1.0x</span>
+          <span id="hudScore">SCORE: 0 · BEST: 0</span>
+        </div>
+        <canvas id="cv" width="740" height="440"></canvas>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <button id="flipBtn" class="btn btn-mint" style="flex:1" type="button">⟳ Flip Orbit Direction (Tap / Space)</button>
+          <button id="restartBtn" class="btn" type="button">↻ Restart</button>
+        </div>
+      </div>
+
+      <aside class="box" style="display:flex;flex-direction:column;gap:12px">
+        <span class="pill" style="align-self:flex-start">🎟️ 99 FREE GOOGLE PLAY CODES</span>
+        <h2 style="margin:0;font-size:19px">Love Fast One-Handed Arcade Games?</h2>
+        <p style="margin:0;font-size:13.3px;color:var(--muted)">Try our full Android build <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>, 8.8 MB offline, 16 KB aligned). Running your own 14-day closed test? Share your link and we test back daily!</p>
+        <a class="btn btn-mint" href="/vela-playtest/">🚀 Claim 1-Tap Vela Play Pass</a>
+        <a class="btn" href="https://github.com/youthmy11-ai/vela-playtest/issues/new">🤝 Post Your App for 14-Day Swap</a>
+      </aside>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Zero Trackers · 16 KB Native Android</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const cv = document.getElementById('cv');
+    const ctx = cv.getContext('2d');
+    let sound = true, ac = null;
+    const SCALE = [523.25, 659.25, 783.99, 987.77, 1046.5];
+    function beep(f, d = 0.12) {
+      if (!sound) return;
+      try {
+        if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state === 'suspended') ac.resume();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.09, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d);
+        o.connect(g); g.connect(ac.destination);
+        o.start(); o.stop(ac.currentTime + d);
+      } catch (_) {}
+    }
+
+    document.getElementById('muteBtn').addEventListener('click', e => {
+      sound = !sound;
+      e.target.textContent = sound ? '🔊 Synth: ON' : '🔇 Synth: MUTED';
+    });
+
+    let best = +(localStorage.getItem('neon_orbit_best_v1') || 0);
+    const st = { ang: 0, dir: 1, score: 0, streak: 0, alive: true, items: [] };
+    function reset() {
+      st.ang = 0; st.dir = 1; st.score = 0; st.streak = 0; st.alive = true; st.items = [];
+    }
+    function flip() {
+      if (!st.alive) { reset(); return; }
+      st.dir *= -1;
+      beep(392, 0.06);
+    }
+
+    cv.addEventListener('pointerdown', flip);
+    document.getElementById('flipBtn').addEventListener('click', flip);
+    document.getElementById('restartBtn').addEventListener('click', reset);
+    window.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); flip(); } });
+
+    function loop() {
+      ctx.fillStyle = '#060513';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      const cx = cv.width / 2, cy = cv.height / 2, ORB_R = 118;
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, ORB_R, 0, Math.PI * 2);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(139,109,255,0.45)';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+      ctx.fillStyle = '#1d1645';
+      ctx.fill();
+
+      const mult = Math.min(2.4, 1 + st.streak * 0.05);
+      if (st.alive) {
+        st.ang += 0.036 * st.dir * mult;
+        if (Math.random() < 0.042) {
+          const a = Math.random() * Math.PI * 2;
+          const good = Math.random() < 0.58;
+          st.items.push({ a, d: 250, good });
+        }
+      }
+
+      const px = cx + Math.cos(st.ang) * ORB_R;
+      const py = cy + Math.sin(st.ang) * ORB_R;
+
+      for (let i = st.items.length - 1; i >= 0; i--) {
+        const it = st.items[i];
+        if (st.alive) it.d -= 2.35 * mult;
+        const ix = cx + Math.cos(it.a) * it.d;
+        const iy = cy + Math.sin(it.a) * it.d;
+        ctx.beginPath();
+        ctx.arc(ix, iy, it.good ? 8 : 10, 0, Math.PI * 2);
+        ctx.fillStyle = it.good ? '#3fe0b5' : '#ff6b8b';
+        ctx.fill();
+
+        if (st.alive && Math.hypot(ix - px, iy - py) < 20) {
+          st.items.splice(i, 1);
+          if (it.good) {
+            st.streak++;
+            st.score += 100 * Math.min(6, 1 + Math.floor(st.streak / 3));
+            if (st.score > best) { best = st.score; try { localStorage.setItem('neon_orbit_best_v1', best); } catch (_) {} }
+            beep(SCALE[st.streak % SCALE.length], 0.14);
+          } else {
+            st.alive = false;
+            beep(146.8, 0.28);
+          }
+          continue;
+        }
+        if (it.d < 22) st.items.splice(i, 1);
+      }
+
+      ctx.beginPath();
+      ctx.arc(px, py, 12, 0, Math.PI * 2);
+      ctx.fillStyle = st.alive ? '#ffc861' : '#7a729e';
+      ctx.fill();
+
+      if (!st.alive) {
+        ctx.fillStyle = 'rgba(7,5,20,0.78)';
+        ctx.fillRect(0, 170, cv.width, 100);
+        ctx.fillStyle = '#fff';
+        ctx.font = '800 22px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText(`ORBIT COMPLETE · ${st.score} PTS`, cx, 212);
+        ctx.fillStyle = '#3fe0b5';
+        ctx.font = '700 14px system-ui';
+        ctx.fillText('Tap canvas or press Space to launch again!', cx, 244);
+      }
+
+      document.getElementById('hudChain').textContent = `STREAK: ${st.streak} · SPEED: ${mult.toFixed(2)}x`;
+      document.getElementById('hudScore').textContent = `SCORE: ${st.score} · BEST: ${best}`;
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
+  </script>
+</body>
+</html>

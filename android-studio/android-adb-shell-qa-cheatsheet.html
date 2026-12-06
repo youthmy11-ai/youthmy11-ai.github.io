@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>Android 16 &amp; 16 KB ADB Shell QA Command Builder | Lucci Digital Studio</title>
+  <meta name="description" content="Interactive parameterized ADB Shell QA command generator for Android 16 (API 36), 16 KB page-size ELF verification, cold-start benchmarks, gfxinfo 60fps jank, and Play Store deep-link testing.">
+  <meta property="og:title" content="Android 16 &amp; 16 KB ADB Shell QA Command Builder">
+  <meta property="og:description" content="Enter your Android package name to generate 1-click copyable ADB QA commands + Bash/PowerShell pre-release smoke scripts.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/android-adb-shell-qa-cheatsheet.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1160px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:22px 0 14px; display:grid; grid-template-columns:1fr 340px; gap:18px; align-items:center; }
+    @media (max-width:920px) { .hero { grid-template-columns:1fr; } }
+    h1 { margin:6px 0 8px; font-size:clamp(24px,3.5vw,34px); line-height:1.18; }
+    .pill { display:inline-block; padding:4px 11px; border-radius:999px; font-size:11.5px; font-weight:800; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    .controls { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-bottom:18px; align-items:end; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    input, select { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font:600 13.5px ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .tab { padding:8px 13px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-weight:700; font-size:12.5px; cursor:pointer; }
+    .tab.active { background:linear-gradient(135deg,#7c5cff,#4d32d9); color:#fff; border-color:#a690ff; }
+    .cmd-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; margin-bottom:26px; }
+    .cmd-card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+    .cmd-head { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .cmd-title { font-weight:800; font-size:14px; color:var(--amber); }
+    .badge { font-size:11px; padding:2px 8px; border-radius:999px; background:rgba(139,109,255,.18); color:#cfc2ff; font-weight:700; }
+    pre { margin:0; padding:10px 12px; border-radius:10px; background:#09071a; border:1px solid #261f4d; color:#8ef7d6; font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:9px 13px; border-radius:10px; font-weight:800; font-size:12.5px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    .btn-sm { padding:5px 10px; font-size:11.5px; border-radius:8px; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>ADB Shell QA Command Builder</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/google-play-closed-test-faq-troubleshooter.html">Closed Test Doctor</a>
+        <a href="/android-studio/android-16kb-aab-readiness-scorecard.html">16KB Scorecard</a>
+        <a href="/android-studio/cli-1000-interactive-explorer.html">1,000+ CLI Explorer</a>
+        <a href="/android-studio/lucci-flagship-6-in-1-showcase.html">6 Flagships Hub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">⚡ ANDROID 16 (API 36) · 16 KB PAGE SIZE · 60FPS SMOKE QA</span>
+        <h1>Parameterized ADB Shell QA Cheatsheet &amp; Smoke Script Studio</h1>
+        <p style="margin:0;color:var(--muted);max-width:700px">Type your package ID and main activity once—every <code>adb</code> command updates live for 16 KB kernel verification, cold-start timing, 60fps JankStats, standby buckets, and Play Store closed-track deep links.</p>
+      </div>
+      <aside class="cmd-card" style="background:linear-gradient(135deg,#1d1646,#122938)">
+        <div style="font-weight:800;color:var(--mint);font-size:13px">🎮 Built with Zero-Bloat Native Craft</div>
+        <p style="margin:0;font-size:12.6px;color:var(--muted)">Try <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>)—16 KB ELF verified, offline 60fps tactile arcade. Join our 14-day mutual swap cohort!</p>
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Claim Free Vela 1-Tap Pass</a>
+      </aside>
+    </section>
+
+    <section class="controls" aria-label="ADB Parameters">
+      <div>
+        <label for="pkgInput">Android Package ID</label>
+        <input id="pkgInput" value="com.vela.arcade" spellcheck="false">
+      </div>
+      <div>
+        <label for="actInput">Main Launcher Activity</label>
+        <input id="actInput" value=".MainActivity" spellcheck="false">
+      </div>
+      <div>
+        <label for="serialInput">Optional Device Serial (-s)</label>
+        <input id="serialInput" value="" placeholder="e.g. emulator-5554" spellcheck="false">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-mint" id="copyBashBtn" type="button">📋 Copy Bash Smoke Script</button>
+        <button class="btn" id="copyPsBtn" type="button">🪟 Copy PowerShell QA</button>
+      </div>
+    </section>
+
+    <div class="tabs" id="catTabs">
+      <button class="tab active" data-cat="all" type="button">All 12 QA Gates</button>
+      <button class="tab" data-cat="16kb" type="button">🔬 16 KB Page Size &amp; ABI</button>
+      <button class="tab" data-cat="perf" type="button">🚀 Cold-Start &amp; 60fps</button>
+      <button class="tab" data-cat="api36" type="button">📱 Android 16 &amp; Buckets</button>
+      <button class="tab" data-cat="play" type="button">🎟️ Play Closed Testing</button>
+    </div>
+
+    <section class="cmd-grid" id="cmdGrid"></section>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Zero-Dependency Android 16 QA Suite</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const CMDS = [
+      { cat:'16kb', badge:'16 KB Kernel', title:'1. Verify Kernel Page Size (4096 vs 16384)', desc:'Confirm whether the connected Pixel 9 / Android 16 emulator is booted into a 16 KB kernel image.', tpl: (adb) => `${adb} shell getconf PAGE_SIZE` },
+      { cat:'16kb', badge:'ELF & ZipAlign', title:'2. Inspect Installed APK Native ABI & Flags', desc:'Check primaryCpuAbi, extractNativeLibs=false, and targetSdk=36 directly from PackageManager.', tpl: (adb, pkg) => `${adb} shell dumpsys package ${pkg} | grep -E "versionName|targetSdk|primaryCpuAbi|extractNativeLibs"` },
+      { cat:'16kb', badge:'Tombstone', title:'3. Stream Live Crash & 16 KB dlopen Logs', desc:'Filter logcat to fatal signals, linker alignment faults, and AndroidRuntime exceptions.', tpl: (adb, pkg) => `${adb} logcat -v time AndroidRuntime:E linker:E DEBUG:F *:S | grep -i "${pkg}"` },
+      { cat:'perf', badge:'Cold Start', title:'4. Measure Exact Cold-Start Time (TotalTime ms)', desc:'Force-stop app, clear warm process state, and benchmark Cold Start TotalTime & WaitTime.', tpl: (adb, pkg, act) => `${adb} shell am start -S -W -n ${pkg}/${act}` },
+      { cat:'perf', badge:'60fps Jank', title:'5. Dump 60fps/120fps Frame Pacing & Jank Histogram', desc:'Inspect Janky frames percentage, 90th/95th/99th percentile render latency after 60s of gameplay.', tpl: (adb, pkg) => `${adb} shell dumpsys gfxinfo ${pkg}` },
+      { cat:'perf', badge:'Baseline Profile', title:'6. Force Cloud Baseline Profile AOT Compilation', desc:'Verify speed-profile compilation works cleanly before shipping your Play Store release AAB.', tpl: (adb, pkg) => `${adb} shell cmd package compile -m speed-profile -f ${pkg}` },
+      { cat:'perf', badge:'PSS Memory', title:'7. Snapshot Native & Dalvik Heap PSS Footprint', desc:'Audit total PSS memory, Graphics/GL allocations, and leak-free Activity destruction.', tpl: (adb, pkg) => `${adb} shell dumpsys meminfo ${pkg}` },
+      { cat:'api36', badge:'App Standby', title:'8. Force App into RESTRICTED Standby Bucket', desc:'Test WorkManager jobs, alarms, and foreground smoothness under strict Android 16 battery limits.', tpl: (adb, pkg) => `${adb} shell am set-standby-bucket ${pkg} restricted && ${adb} shell am get-standby-bucket ${pkg}` },
+      { cat:'api36', badge:'Process Death', title:'9. Simulate OS Background Process Death', desc:'Put app in background first, then kill process to verify SavedStateHandle & Room persistence.', tpl: (adb, pkg) => `${adb} shell input keyevent KEYCODE_HOME && ${adb} shell am kill ${pkg}` },
+      { cat:'api36', badge:'Foldable / Tablet', title:'10. Emulate Compact vs Tablet Density & Reset', desc:'Verify Android 16 adaptive resizability (orientation/aspect-ratio unrestricted) on any device.', tpl: (adb) => `${adb} shell wm size 1840x2208 && ${adb} shell wm density 420 # reset: ${adb} shell wm size reset && ${adb} shell wm density reset` },
+      { cat:'play', badge:'Opt-In Deep Link', title:'11. Launch Google Play Store Listing Directly on Device', desc:'Open your exact Play Store page on the connected test phone to verify active closed-track opt-in.', tpl: (adb, pkg) => `${adb} shell am start -a android.intent.action.VIEW -d "market://details?id=${pkg}"` },
+      { cat:'play', badge:'Clean First-Run', title:'12. Wipe App Storage for Fresh Day-1 Tester Onboarding', desc:'Reset SharedPreferences/SQLite without uninstalling so you can QA Day-1 onboarding in 1 second.', tpl: (adb, pkg) => `${adb} shell pm clear ${pkg}` }
+    ];
+
+    let activeCat = 'all';
+    const pkgEl = document.getElementById('pkgInput');
+    const actEl = document.getElementById('actInput');
+    const serEl = document.getElementById('serialInput');
+    const grid = document.getElementById('cmdGrid');
+
+    function getParams() {
+      const pkg = (pkgEl.value || 'com.vela.arcade').trim();
+      const act = (actEl.value || '.MainActivity').trim();
+      const ser = serEl.value.trim();
+      const adb = ser ? `adb -s ${ser}` : 'adb';
+      return { adb, pkg, act };
+    }
+
+    function render() {
+      const { adb, pkg, act } = getParams();
+      const list = CMDS.filter(c => activeCat === 'all' || c.cat === activeCat);
+      grid.innerHTML = list.map((c, idx) => {
+        const cmd = c.tpl(adb, pkg, act);
+        return `<article class="cmd-card">
+          <div class="cmd-head"><span class="cmd-title">${c.title}</span><span class="badge">${c.badge}</span></div>
+          <p style="margin:0;font-size:12.6px;color:var(--muted)">${c.desc}</p>
+          <pre id="cmdPre${idx}">${cmd.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>
+          <div><button class="btn btn-sm" data-cmd="${encodeURIComponent(cmd)}" type="button">📋 Copy Command</button></div>
+        </article>`;
+      }).join('');
+      grid.querySelectorAll('button[data-cmd]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          navigator.clipboard.writeText(decodeURIComponent(btn.dataset.cmd));
+          const old = btn.textContent;
+          btn.textContent = '✅ Copied!';
+          setTimeout(() => { btn.textContent = old; }, 1200);
+        });
+      });
+    }
+
+    [pkgEl, actEl, serEl].forEach(el => el.addEventListener('input', render));
+    document.querySelectorAll('#catTabs .tab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('#catTabs .tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        activeCat = t.dataset.cat;
+        render();
+      });
+    });
+
+    document.getElementById('copyBashBtn').addEventListener('click', (e) => {
+      const { adb, pkg, act } = getParams();
+      const script = [
+        '#!/usr/bin/env bash',
+        'set -euo pipefail',
+        `echo "=== Android 16 & 16KB Smoke QA for ${pkg} ==="`,
+        `${adb} shell getconf PAGE_SIZE`,
+        `${adb} shell am start -S -W -n ${pkg}/${act}`,
+        `${adb} shell dumpsys package ${pkg} | grep -E "versionName|targetSdk|primaryCpuAbi"`,
+        `${adb} shell dumpsys gfxinfo ${pkg} | head -n 35`
+      ].join('\n');
+      navigator.clipboard.writeText(script);
+      e.target.textContent = '✅ Bash Smoke Script Copied!';
+      setTimeout(() => { e.target.textContent = '📋 Copy Bash Smoke Script'; }, 1500);
+    });
+
+    document.getElementById('copyPsBtn').addEventListener('click', (e) => {
+      const { adb, pkg, act } = getParams();
+      const script = [
+        `$ErrorActionPreference = "Stop"`,
+        `Write-Host "=== Android 16 & 16KB Smoke QA for ${pkg} ===" -ForegroundColor Cyan`,
+        `${adb} shell getconf PAGE_SIZE`,
+        `${adb} shell am start -S -W -n ${pkg}/${act}`,
+        `${adb} shell dumpsys meminfo ${pkg} | Select-Object -First 28`
+      ].join('\r\n');
+      navigator.clipboard.writeText(script);
+      e.target.textContent = '✅ PowerShell QA Copied!';
+      setTimeout(() => { e.target.textContent = '🪟 Copy PowerShell QA'; }, 1500);
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
