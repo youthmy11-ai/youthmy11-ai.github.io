@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android R8 / ProGuard Stacktrace Retrace in Browser — 100% Air-Gapped mapping.txt</title>
+  <meta name="description" content="Deobfuscate Android R8 and ProGuard crash stacktraces against mapping.txt 100% locally in browser RAM with zero server upload.">
+  <style>
+    :root { --bg:#0b0918; --panel:#16122c; --card:#1f193d; --ink:#f6f4ff; --muted:#b3abd2; --mint:#3fe0b5; --border:#332a60; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:1100px; margin:0 auto; padding:26px 20px 68px; }
+    nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); font-weight:700; }
+    nav a { color:var(--mint); text-decoration:none; }
+    h1 { font-size:clamp(26px,4vw,38px); margin:22px 0 8px; }
+    .cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px; }
+    @media (max-width:860px) { .cols { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:20px; }
+    textarea { width:100%; background:var(--card); color:var(--ink); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font:13px/1.5 ui-monospace,Consolas,monospace; margin-top:8px; }
+    .cta-btn { border:1px solid rgba(63,224,181,.45); background:rgba(63,224,181,.16); color:var(--mint); font:700 14px system-ui,sans-serif; padding:10px 16px; border-radius:12px; text-decoration:none; display:inline-flex; }
+    pre { background:#090713; border:1px solid var(--border); border-radius:12px; padding:14px; overflow-x:auto; font-size:13px; color:#3fe0b5; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="/android-studio/">← Lucci Android Studio Hub</a>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="/android-studio/aab-elf-surgeon.html">AAB 16KB Surgeon</a>
+        <a href="/android-studio/promo-pass-generator.html">1-Tap Promo Studio</a>
+        <a href="/vela-playtest/">🚀 Vela 1-Tap Closed Test Swap</a>
+      </div>
+    </nav>
+
+    <h1>🔍 Air-Gapped Android R8 / ProGuard Stacktrace Retrace</h1>
+    <p style="color:var(--muted);margin:0">Keep your proprietary <code>mapping.txt</code> 100% private! Paste or drop <code>mapping.txt</code> + obfuscated Google Play Console crash logs below—deobfuscation runs <strong>entirely in local browser RAM</strong> with zero network requests.</p>
+
+    <div class="cols">
+      <div class="box">
+        <strong>1. R8 / ProGuard <code>mapping.txt</code></strong>
+        <textarea id="mapIn" rows="8" oninput="runRetrace()">com.vela.arcade.RhythmRingEngine -> a.b:
+    14:38:void stepBeatFrame(float) -> a
+    39:62:boolean checkPerfectTap(long) -> b</textarea>
+      </div>
+      <div class="box">
+        <strong>2. Minified Crash Stacktrace</strong>
+        <textarea id="traceIn" rows="8" oninput="runRetrace()">java.lang.IllegalStateException: Frame delta spike
+    at a.b.a(SourceFile:27)
+    at a.b.b(SourceFile:49)</textarea>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:18px">
+      <strong>Deobfuscated Stacktrace Output</strong>
+      <pre id="retraceOut"></pre>
+    </div>
+
+    <div class="box" style="margin-top:24px">
+      <h2 style="margin:0 0 8px;font-size:20px">🤝 Debugging Closed Testing Builds? Let's Swap 14-Day Playtests!</h2>
+      <p style="margin:0 0 14px;color:var(--muted)">Grab an instant <strong>1-Tap Pre-Filled Google Play Pass</strong> for our 8.8 MB offline 3-in-1 arcade bundle <strong>Vela Mini Games (<code>com.vela.arcade</code>)</strong> and submit your app on our GitHub Swap Issue Form—we test back on physical Android devices for all 14+ days!</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="cta-btn" href="/vela-playtest/">🎮 Claim 1-Tap Vela Pass</a>
+        <a class="cta-btn" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml">📋 Submit Mutual 14-Day Swap</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function runRetrace() {
+      const mapTxt = document.getElementById("mapIn").value;
+      const traceTxt = document.getElementById("traceIn").value;
+      const classes = {}, methods = {};
+      let curOrig = null, curObf = null;
+      for (const raw of mapTxt.split(/\r?\n/)) {
+        const line = raw.trimEnd();
+        if (!line || line.trimStart().startsWith("#")) continue;
+        const cm = line.match(/^(\S+)\s+->\s+(\S+):$/);
+        if (cm) { curOrig = cm[1]; curObf = cm[2]; classes[curObf] = curOrig; continue; }
+        if (curObf) {
+          const mm = line.match(/^\s*(?:(\d+):(\d+):)?(\S+)\s+([A-Za-z0-9_<>$]+)\(([^)]*)\)(?::\d+(?::\d+)?)?\s+->\s+([A-Za-z0-9_<>$]+)$/);
+          if (mm) {
+            const key = curObf + "#" + mm[6];
+            if (!methods[key]) methods[key] = [];
+            methods[key].push({ s: mm[1] ? Number(mm[1]) : null, e: mm[2] ? Number(mm[2]) : null, m: mm[4] });
+          }
+        }
+      }
+      const out = traceTxt.split(/\r?\n/).map(line => {
+        const fm = line.match(/^(\s*at\s+)([A-Za-z0-9_.$]+)\.([A-Za-z0-9_<>$]+)\(([^:)]+)(?::(\d+))?\)(.*)$/);
+        if (!fm) return line;
+        const [, pfx, oCls, oMet, , lnStr, sfx] = fm;
+        const rCls = classes[oCls] || oCls;
+        let rMet = oMet;
+        const ln = lnStr ? Number(lnStr) : null;
+        const cands = methods[oCls + "#" + oMet] || [];
+        if (cands.length) {
+          rMet = cands[0].m;
+          if (ln !== null) {
+            for (const c of cands) { if (c.s !== null && c.e !== null && ln >= c.s && ln <= c.e) { rMet = c.m; break; } }
+          }
+        }
+        const fSimple = rCls.split(".").pop().split("$")[0] + ".java";
+        return `${pfx}${rCls}.${rMet}(${ln !== null ? fSimple + ":" + ln : fSimple})${sfx}`;
+      });
+      document.getElementById("retraceOut").textContent = out.join("\n");
+    }
+    runRetrace();
+  </script>
+</body>
+</html>
