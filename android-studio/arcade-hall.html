@@ -28,14 +28,14 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="/android-studio/">← Lucci Digital Studio (43 Android Apps)</a>
+      <a href="/android-studio/">← Lucci Digital Studio (44 Android Apps)</a>
       <a href="/vela-playtest/">🚀 Claim Free 1-Tap Vela Google Play Pass →</a>
     </header>
     <section class="panel">
       <div>
         <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mint);text-transform:uppercase">Interactive Studio Arcade Hall</span>
-        <h1>Daily Tiles · Merry · Glimpollen · Reflex · Orbit · Brick Synth · Simon Melody</h1>
-        <p>Sample seven native Android games from our 43-app portfolio right in your browser—zero install, zero tracking.</p>
+        <h1>Daily Tiles · Merry · Glimpollen · Reflex · Orbit · Brick Synth · Simon · Vector Drift</h1>
+        <p>Sample eight native Android games from our 44-app portfolio right in your browser—zero install, zero tracking.</p>
         <div class="tabs">
           <button type="button" data-hall="tiles" class="active">1. Daily Tiles (15-Puzzle)</button>
           <button type="button" data-hall="merry">2. Merry Paddle Rally</button>
@@ -44,6 +44,7 @@
           <button type="button" data-hall="orbit">5. Orbit Gravity Golf</button>
           <button type="button" data-hall="synth">6. Brick Synth Combo</button>
           <button type="button" data-hall="simon">7. Simon Melody Memory</button>
+          <button type="button" data-hall="vector">8. Vector Asteroid Drift</button>
         </div>
         <p id="hall-desc">Tap any tile adjacent to the empty slot to slide numbers 1–15 into order!</p>
         <a class="cta" href="/vela-playtest/">🎮 Join Vela Mini Games 14-Day Android Playtest</a>
@@ -61,7 +62,7 @@
     const stEl = document.getElementById('hall-status');
     const descEl = document.getElementById('hall-desc');
     const btns = document.querySelectorAll('[data-hall]');
-    let mode = location.hash === '#glimpollen' ? 'glim' : (location.hash === '#reflexmatrix' ? 'reflex' : (location.hash === '#orbitgolf' ? 'orbit' : (location.hash === '#bricksynth' ? 'synth' : (location.hash === '#simonsynth' ? 'simon' : 'tiles'))));
+    let mode = location.hash === '#glimpollen' ? 'glim' : (location.hash === '#reflexmatrix' ? 'reflex' : (location.hash === '#orbitgolf' ? 'orbit' : (location.hash === '#bricksynth' ? 'synth' : (location.hash === '#simonsynth' ? 'simon' : (location.hash === '#vectordrift' ? 'vector' : 'tiles')))));
 
     // 1. Daily Tiles solvable 15-puzzle
     let board = [], moves = 0;
@@ -200,6 +201,33 @@
       runSimonPlayback();
     }
 
+    // 8. Vector Asteroid Drift
+    let vdShip = { x: 180, y: 180, vx: 0, vy: 0, ang: -Math.PI / 2, shield: 80 }, vdRocks = [], vdBolts = [], vdScore = 0, vdWave = 1;
+    const vdWrap = v => ((v % 360) + 360) % 360;
+    function playLaserSweep() {
+      try {
+        if (!bsAudio) bsAudio = new (window.AudioContext || window.webkitAudioContext)();
+        if (bsAudio.state === 'suspended') bsAudio.resume();
+        const o = bsAudio.createOscillator(), g = bsAudio.createGain(), t = bsAudio.currentTime;
+        o.frequency.setValueAtTime(1150, t);
+        o.frequency.exponentialRampToValueAtTime(260, t + 0.075);
+        g.gain.setValueAtTime(0.12, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+        o.connect(g); g.connect(bsAudio.destination);
+        o.start(t); o.stop(t + 0.075);
+      } catch (_) {}
+    }
+    function initVector(wv = 1) {
+      vdWave = wv; if (wv === 1) vdScore = 0;
+      vdShip = { x: 180, y: 180, vx: 0, vy: 0, ang: -Math.PI / 2, shield: 80 };
+      vdBolts = []; vdRocks = [];
+      const n = Math.min(6, 2 + wv);
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2;
+        vdRocks.push({ x: vdWrap(180 + Math.cos(a) * 125), y: vdWrap(180 + Math.sin(a) * 125), vx: Math.cos(a + 1.1) * 1.4, vy: Math.sin(a + 1.1) * 1.4, tier: 3 });
+      }
+    }
+
     function selectMode(m) {
       mode = m;
       btns.forEach(b => b.classList.toggle('active', b.getAttribute('data-hall') === m));
@@ -229,9 +257,14 @@
         initSynth();
         descEl.textContent = 'Steer ±60° paddle spin to shatter gold 2-HP armored bricks and trigger pentatonic synth combo chimes!';
         stEl.textContent = 'Score: 0 · Combo: 1x';
-      } else {
+      } else if (m === 'simon') {
         initSimon();
         descEl.textContent = 'Listen to the A-major harmonic sequence (A4, C#5, E5, A5) and tap the glowing pads in order—tap center hub to spend a Replay token!';
+      } else {
+        clearSmTimers();
+        initVector(1);
+        descEl.textContent = 'Tap anywhere in space to aim, fire frequency-swept laser bolts, and thrust your toroidal vector ship through splitting asteroids!';
+        stEl.textContent = 'Wave 1 · Score: 0';
       }
     }
     btns.forEach(b => b.addEventListener('click', () => selectMode(b.getAttribute('data-hall'))));
@@ -323,6 +356,14 @@
           smPlaying = true;
           stEl.textContent = `✗ Missed at step ${smCursor + 1}! Restarting Round 1...`;
           smTimers.push(setTimeout(initSimon, 950));
+        }
+      } else if (mode === 'vector') {
+        vdShip.ang = Math.atan2(p.y - vdShip.y, p.x - vdShip.x);
+        vdShip.vx = Math.max(-5, Math.min(5, vdShip.vx + Math.cos(vdShip.ang) * 1.6));
+        vdShip.vy = Math.max(-5, Math.min(5, vdShip.vy + Math.sin(vdShip.ang) * 1.6));
+        if (vdBolts.length < 6) {
+          vdBolts.push({ x: vdShip.x, y: vdShip.y, vx: Math.cos(vdShip.ang) * 7.2, vy: Math.sin(vdShip.ang) * 7.2, ttl: 38 });
+          playLaserSweep();
         }
       }
     });
@@ -486,6 +527,47 @@
         ctx.font = 'bold 12px system-ui,sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(`Replay (${smTokens})`, 180, 184);
+      } else if (mode === 'vector') {
+        if (vdShip.shield > 0) vdShip.shield--;
+        vdShip.vx *= 0.991; vdShip.vy *= 0.991;
+        vdShip.x = vdWrap(vdShip.x + vdShip.vx); vdShip.y = vdWrap(vdShip.y + vdShip.vy);
+        for (let i = vdBolts.length - 1; i >= 0; i--) {
+          const b = vdBolts[i]; b.x = vdWrap(b.x + b.vx); b.y = vdWrap(b.y + b.vy);
+          if (--b.ttl <= 0) vdBolts.splice(i, 1);
+          else { ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(b.x, b.y, 3.5, 0, Math.PI * 2); ctx.fill(); }
+        }
+        const addR = [];
+        for (let i = vdRocks.length - 1; i >= 0; i--) {
+          const rk = vdRocks[i], rad = rk.tier === 3 ? 25 : (rk.tier === 2 ? 15 : 8);
+          rk.x = vdWrap(rk.x + rk.vx); rk.y = vdWrap(rk.y + rk.vy);
+          ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(rk.x, rk.y, rad, 0, Math.PI * 2); ctx.stroke();
+          if (vdShip.shield === 0 && Math.hypot(vdShip.x - rk.x, vdShip.y - rk.y) < rad + 8) {
+            stEl.textContent = `💥 Hull hit! Resetting Wave 1 (Last Score: ${vdScore})`;
+            initVector(1); break;
+          }
+          for (let j = vdBolts.length - 1; j >= 0; j--) {
+            if (Math.hypot(vdBolts[j].x - rk.x, vdBolts[j].y - rk.y) <= rad + 4) {
+              vdBolts.splice(j, 1); vdRocks.splice(i, 1);
+              vdScore += rk.tier === 3 ? 25 : (rk.tier === 2 ? 50 : 100);
+              if (rk.tier >= 2) {
+                const ba = Math.atan2(rk.vy, rk.vx), sp = Math.hypot(rk.vx, rk.vy) * 1.32;
+                addR.push({ x: rk.x, y: rk.y, vx: sp * Math.cos(ba + 0.85), vy: sp * Math.sin(ba + 0.85), tier: rk.tier - 1 });
+                addR.push({ x: rk.x, y: rk.y, vx: sp * Math.cos(ba - 0.85), vy: sp * Math.sin(ba - 0.85), tier: rk.tier - 1 });
+              }
+              stEl.textContent = `Wave ${vdWave} · Score: ${vdScore}`;
+              break;
+            }
+          }
+        }
+        vdRocks.push(...addR);
+        if (!vdRocks.length) { initVector(vdWave + 1); stEl.textContent = `🚀 Wave ${vdWave} · Score: ${vdScore}`; }
+        ctx.strokeStyle = vdShip.shield > 0 ? '#3fe0b5' : '#ffffff'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(vdShip.x + Math.cos(vdShip.ang) * 14, vdShip.y + Math.sin(vdShip.ang) * 14);
+        ctx.lineTo(vdShip.x + Math.cos(vdShip.ang + 2.5) * 10, vdShip.y + Math.sin(vdShip.ang + 2.5) * 10);
+        ctx.lineTo(vdShip.x + Math.cos(vdShip.ang - 2.5) * 10, vdShip.y + Math.sin(vdShip.ang - 2.5) * 10);
+        ctx.closePath(); ctx.stroke();
       }
       requestAnimationFrame(frame);
     }
