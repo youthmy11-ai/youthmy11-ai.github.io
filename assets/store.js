@@ -341,10 +341,10 @@ export function matchesProductFilter(cardText, query = "", category = "all") {
   const cat = String(category || "all").toLowerCase();
   if (cat === "all") return true;
   if (cat === "secops") {
-    return /jwt|oauth|pkce|oidc|mcpguard|tool-poisoning|cacheguard|cache-deception|set-cookie|otelguard|opentelemetry|sshguard|openssh|sshd_config|ed25519|nginxguard|ssrf|alias|csp|hsts|har|secret|envshield|envsync|piimask|gdpr|hipaa|gitaudit|pre-commit|kubeguard|podsecurity|graphql|terraguard|terraform|certwatch|x\.509|tls|pem|caa|ghactionsguard|pwn-request|supply-chain|redisguard|redis|valkey|acl|iam|sbom|copyleft|spf|dmarc|redos|regex|hmac|waf|logpulse|docker|ufw/.test(hay);
+    return /jwt|oauth|pkce|oidc|ragguard|prompt-injection|billingguard|idempotency|stripe|mcpguard|tool-poisoning|cacheguard|cache-deception|set-cookie|otelguard|opentelemetry|sshguard|openssh|sshd_config|ed25519|nginxguard|ssrf|alias|csp|hsts|har|secret|envshield|envsync|piimask|gdpr|hipaa|gitaudit|pre-commit|kubeguard|podsecurity|graphql|terraguard|terraform|certwatch|x\.509|tls|pem|caa|ghactionsguard|pwn-request|supply-chain|redisguard|redis|valkey|acl|iam|sbom|copyleft|spf|dmarc|redos|regex|hmac|waf|logpulse|docker|ufw/.test(hay);
   }
   if (cat === "devops") {
-    return /sql|sqlite|postgres|pgmigrate|concurrently|lock_timeout|mcpguard|cacheguard|cache-control|cdn|typeforge|zod|pydantic|otelguard|opentelemetry|datadog|kafkapulse|kafka|redpanda|dlq|sshguard|openssh|nginxguard|reverse-proxy|oauth|pkce|redisguard|redis|valkey|cron|openapi|specdiff|mockapi|msw|playwright|curltest|k6|pytest|a11yguard|wcag|eaa|accessibility|piimask|gitaudit|kubeguard|kubernetes|helm|graphql|terraguard|terraform|certwatch|tls|pem|ghactionsguard|workflows|ci\/cd|costguard|finops|nat gateway|sloguard|prometheus|burn-rate|openslo|i18n|locale|docker|compose|logpulse|nginx|mcp|csv|json|envsync|drift/.test(hay);
+    return /sql|sqlite|postgres|pgvector|hnsw|ragguard|billingguard|idempotency|pgmigrate|concurrently|lock_timeout|mcpguard|cacheguard|cache-control|cdn|typeforge|zod|pydantic|otelguard|opentelemetry|datadog|kafkapulse|kafka|redpanda|dlq|sshguard|openssh|nginxguard|reverse-proxy|oauth|pkce|redisguard|redis|valkey|cron|openapi|specdiff|mockapi|msw|playwright|curltest|k6|pytest|a11yguard|wcag|eaa|accessibility|piimask|gitaudit|kubeguard|kubernetes|helm|graphql|terraguard|terraform|certwatch|tls|pem|ghactionsguard|workflows|ci\/cd|costguard|finops|nat gateway|sloguard|prometheus|burn-rate|openslo|i18n|locale|docker|compose|logpulse|nginx|mcp|csv|json|envsync|drift/.test(hay);
   }
   if (cat === "creator") {
     return /shorts|video|subtitle|caption|voiceover|mediabrief|snappress|exif|qr|utm|playlaunch|android|docuclean|prompt|lead|a11yguard|wcag|contrast/.test(hay);
@@ -393,8 +393,8 @@ function initProductCatalogFilter() {
 }
 
 export const ROI_WORKFLOW_PACKS = Object.freeze({
-  secops: { suites: 17, standaloneUsd: 255, annualSaasReplacedUsd: 3600 },
-  cloud_sre: { suites: 12, standaloneUsd: 180, annualSaasReplacedUsd: 2640 },
+  secops: { suites: 18, standaloneUsd: 270, annualSaasReplacedUsd: 3840 },
+  cloud_sre: { suites: 13, standaloneUsd: 195, annualSaasReplacedUsd: 2880 },
   api_qa: { suites: 9, standaloneUsd: 135, annualSaasReplacedUsd: 1920 },
   creator_growth: { suites: 8, standaloneUsd: 124, annualSaasReplacedUsd: 1380 },
 });
@@ -436,7 +436,7 @@ function initBundleRoiCalculator() {
     if (outEl) {
       outEl.textContent =
         res.suites > 0
-          ? `Selected ${res.suites} Pro Suites ($${res.standaloneUsd} standalone · replaces ~$${res.annualSaasReplacedUsd.toLocaleString()}/yr in SaaS) → Pay $35 once for ALL 46 Pro Suites (Save $${res.instantBundleSavingsUsd} immediately, or $659 vs full $694 catalog)!`
+          ? `Selected ${res.suites} Pro Suites ($${res.standaloneUsd} standalone · replaces ~$${res.annualSaasReplacedUsd.toLocaleString()}/yr in SaaS) → Pay $35 once for ALL 48 Pro Suites (Save $${res.instantBundleSavingsUsd} immediately, or $689 vs full $724 catalog)!`
           : "Select 1 or more engineering/creator tracks above to compare standalone vs $35 All-Access Bundle.";
     }
   };

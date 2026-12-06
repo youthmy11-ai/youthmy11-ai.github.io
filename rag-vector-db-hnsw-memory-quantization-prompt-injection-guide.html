@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vector DB HNSW Memory Sizing, Scalar Quantization &amp; RAG Prompt-Injection Guide (2026) — RagGuard</title>
+  <meta name="description" content="Cut pgvector, Qdrant & Milvus HNSW RAM bills by 75% with int8 / halfvec quantization and defend enterprise RAG pipelines against indirect prompt injection & indexed API keys.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/rag-vector-db-hnsw-memory-quantization-prompt-injection-guide.html">
+  <meta property="og:title" content="Vector DB HNSW Memory Sizing, Quantization & RAG Security Guide">
+  <meta property="og:description" content="Size HNSW vector indexes and scrub indirect prompt injections offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/rag-vector-db-hnsw-memory-quantization-prompt-injection-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RagGuard & Vector DB HNSW Memory, Quantization & Indirect Prompt-Injection Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/rag-vector-db-hnsw-memory-quantization-prompt-injection-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Sizing HNSW Vector Indexes (fp32 vs int8 vs binary) and Stopping Indirect RAG Prompt Injection",
+        "url": "https://youthmy11-ai.github.io/rag-vector-db-hnsw-memory-quantization-prompt-injection-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much RAM does 5 million 1536-dim OpenAI embeddings take in HNSW?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At float32 precision with ~45% HNSW graph link overhead, 5M × 1536 vectors consume ~41.5 GB of RAM. Switching to scalar int8 or pgvector halfvec reduces memory to ~10.4–20.7 GB while preserving >99% recall with oversampled rescoring."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>RagGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="ragguard.html">Open RagGuard Web →</a>
+        <a href="downloads/RagGuard-Studio-v1.0.0.zip">Desktop 200-Doc ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">AI INFRASTRUCTURE &amp; RAG SECOPS PLAYBOOK · PGVECTOR · QDRANT · MILVUS</span>
+      <h1 style="margin-top:10px;">Preventing Vector DB RAM Blowouts &amp; Indirect Prompt Injection</h1>
+      <p class="fs-lead">Audit HNSW memory footprints, chunk overlap ratios, and untrusted RAG documents before indexing.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 RAG Infrastructure &amp; Security Rules Enforced by RagGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>HNSW Memory Formula</strong>: Models <code>vectors × dims × bytes × 1.45</code> across <code>float32</code>, <code>int8</code> scalar, and 1-bit binary quantization.</li>
+          <li><strong>Indirect Prompt-Injection Quarantine</strong>: Flags hidden HTML comments or system-override instructions embedded inside ingested PDFs/Wikis.</li>
+          <li><strong>Pre-Embedding Secret Hygiene</strong>: Stops `sk-*`, `ghp_*`, and `AKIA*` credentials from becoming searchable across tenant vector namespaces.</li>
+          <li><strong>Chunk Overlap FinOps</strong>: Alerts when overlap ≥ 50% of chunk size doubles embedding token and storage spend.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="ragguard.html" class="fs-btn fs-btn-primary">Open RagGuard Calculator →</a>
+          <a href="downloads/RagGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 200-Doc Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

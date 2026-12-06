@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stripe Webhook Idempotency, Raw-Body HMAC &amp; Float-Cent Security Guide (2026) — BillingGuard</title>
+  <meta name="description" content="Eliminate Stripe double-charges, spoofed checkout.session.completed webhooks, client price tampering & IEEE-754 19.99 * 100 floating-point bugs in Next.js, Node & Python.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/stripe-webhook-idempotency-floating-point-cents-revenue-leak-guide.html">
+  <meta property="og:title" content="Stripe Webhook Idempotency, Raw-Body HMAC & Float-Cent Guide">
+  <meta property="og:description" content="Audit payment & webhook handlers 100% offline in RAM to prevent double-charges and spoofed events.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/stripe-webhook-idempotency-floating-point-cents-revenue-leak-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BillingGuard & Stripe Webhook Idempotency, Float-Cent & Revenue-Leak Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/stripe-webhook-idempotency-floating-point-cents-revenue-leak-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Preventing Stripe Double-Charges, Spoofed Webhooks, and IEEE-754 Floating-Point Cent Crashes",
+        "url": "https://youthmy11-ai.github.io/stripe-webhook-idempotency-floating-point-cents-revenue-leak-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does 19.99 * 100 fail in Stripe paymentIntents.create?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In IEEE-754 binary floating-point arithmetic, 19.99 * 100 evaluates to 1998.9999999999998 rather than 1999, causing Stripe API 400 Invalid integer errors or off-by-one-cent ledger drift. Always parse decimal strings into integer minor units."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>BillingGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="billingguard.html">Open BillingGuard Web →</a>
+        <a href="downloads/BillingGuard-Studio-v1.0.0.zip">Desktop 40-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">FINTECH &amp; SAAS BILLING PLAYBOOK · STRIPE · PADDLE · LEMON SQUEEZY</span>
+      <h1 style="margin-top:10px;">Hardening SaaS Checkout &amp; Webhook Pipelines Offline</h1>
+      <p class="fs-lead">Stop spoofed webhooks, retry double-charges, and float-cent rounding bugs before shipping billing code.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>5 Revenue-Protection Controls Enforced by BillingGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Raw-Body `constructEvent` HMAC</strong>: Ensures `Stripe-Signature` is verified against the unparsed raw request buffer.</li>
+          <li><strong>PostgreSQL `event_id` Ledger</strong>: Uses `INSERT ... ON CONFLICT (event_id) DO NOTHING` to neutralize 72-hour webhook retries.</li>
+          <li><strong>Deterministic `idempotencyKey`</strong>: Eliminates duplicate card charges and `$15` chargeback fees during network timeouts.</li>
+          <li><strong>Server-Side Catalog Lookup</strong>: Blocks `req.body.price` tampering (`$0.01` Enterprise checkout attacks).</li>
+          <li><strong>Exact Minor-Unit Integer Math</strong>: Replaces `price * 100` float drift with exact decimal-string parsing.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="billingguard.html" class="fs-btn fs-btn-primary">Audit Billing Handler in Browser →</a>
+          <a href="downloads/BillingGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 40-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
