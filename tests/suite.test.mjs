@@ -261,6 +261,10 @@ import {
   computeSriSha384Browser,
   isHeaderGuardPro,
 } from "../assets/headerguard.js";
+import {
+  auditContainerSpecBrowser,
+  isComposeGuardPro,
+} from "../assets/composeguard.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -1316,6 +1320,8 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "postgres-mysql-sqlite-explain-composite-index-advisor-guide.html", url: "https://youthmy11-ai.github.io/postgres-mysql-sqlite-explain-composite-index-advisor-guide.html", category: "DeveloperApplication" },
     { file: "headerguard.html", url: "https://youthmy11-ai.github.io/headerguard.html", category: "SecurityApplication" },
     { file: "csp-hsts-cors-nginx-cloudflare-security-headers-guide.html", url: "https://youthmy11-ai.github.io/csp-hsts-cors-nginx-cloudflare-security-headers-guide.html", category: "SecurityApplication" },
+    { file: "composeguard.html", url: "https://youthmy11-ai.github.io/composeguard.html", category: "SecurityApplication" },
+    { file: "docker-compose-ufw-firewall-bypass-hardening-guide.html", url: "https://youthmy11-ai.github.io/docker-compose-ufw-firewall-bypass-hardening-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3729,6 +3735,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "agpl-gpl-copyleft-license-cyclonedx-sbom-scanner-guide.html",
     "postgres-mysql-sqlite-explain-composite-index-advisor-guide.html",
     "csp-hsts-cors-nginx-cloudflare-security-headers-guide.html",
+    "docker-compose-ufw-firewall-bypass-hardening-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3737,7 +3744,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 21, "index.html #technical-guides must display exactly 21 guide cards");
+  assert.equal(railCards.length, 22, "index.html #technical-guides must display exactly 22 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4600,4 +4607,24 @@ test("HeaderGuard Web App #25 grades CSP/HSTS/CORS headers A+ to F, computes Web
   assert.equal(validateLicenseKeyFormat(hgKey), true);
   assert.equal(isHeaderGuardPro(hgKey), true);
   assert.equal(isHeaderGuardPro(""), false);
+});
+
+test("ComposeGuard Web App #26 detects Docker UFW 0.0.0.0 port bypasses, writable docker.sock, baked Dockerfile secrets, auto-hardens specs, and validates CG Pro keys", () => {
+  const compose = auditContainerSpecBrowser(
+    'services:\n  db:\n    image: postgres:latest\n    privileged: true\n    ports:\n      - "5432:5432"\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock\n'
+  );
+  assert.equal(compose.specType, "compose");
+  const codes = new Set(compose.findings.map((f) => f.code));
+  assert.equal(codes.has("PUBLIC_DB_PORT_UFW_BYPASS"), true);
+  assert.equal(codes.has("WRITABLE_DOCKER_SOCKET_MOUNT"), true);
+  assert.match(compose.hardenedOutput, /127\.0\.0\.1:5432:5432/);
+
+  const df = auditContainerSpecBrowser("FROM node:latest\nENV OPENAI_API_KEY=sk-live12345678\nCMD [\"node\", \"index.js\"]\n");
+  assert.equal(df.specType, "dockerfile");
+  assert.match(df.hardenedOutput, /USER 10001:10001/);
+
+  const cgKey = generateLicenseKey("CG", "composeguard-order-1");
+  assert.equal(validateLicenseKeyFormat(cgKey), true);
+  assert.equal(isComposeGuardPro(cgKey), true);
+  assert.equal(isComposeGuardPro(""), false);
 });

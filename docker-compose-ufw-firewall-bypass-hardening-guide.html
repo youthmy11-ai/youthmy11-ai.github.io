@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docker Compose UFW Firewall Bypass &amp; CIS Container Hardening Guide (2026) — ComposeGuard</title>
+  <meta name="description" content="Why ports: '5432:5432' in docker-compose.yml bypasses Linux UFW firewalls and exposes PostgreSQL/Redis to the public internet, plus CIS container hardening.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/docker-compose-ufw-firewall-bypass-hardening-guide.html">
+  <meta property="og:title" content="Docker Compose UFW Firewall Bypass & CIS Hardening Guide">
+  <meta property="og:description" content="Prevent public 0.0.0.0:5432 database leaks, docker.sock escapes & root containers offline.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/docker-compose-ufw-firewall-bypass-hardening-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ComposeGuard & Docker Hardening Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/docker-compose-ufw-firewall-bypass-hardening-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Preventing Docker iptables UFW Bypasses, Writable docker.sock Escapes, and Root Containers",
+        "url": "https://youthmy11-ai.github.io/docker-compose-ufw-firewall-bypass-hardening-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does Docker expose port 5432 to the internet even when 'ufw deny 5432' is active?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When publishing '- 5432:5432', Docker inserts DNAT rules in the PREROUTING iptables chain before UFW's INPUT chain runs, binding 0.0.0.0:5432 publicly. Always bind internal services strictly to localhost ('127.0.0.1:5432:5432') or omit 'ports:' on internal Docker networks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is mounting /var/run/docker.sock equivalent to giving root access on the host?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any process with write access to /var/run/docker.sock can call the Docker Engine API to spawn a new privileged container mounting the host root filesystem (-v /:/host), achieving immediate root takeover."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>ComposeGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="composeguard.html">Open ComposeGuard Web →</a>
+        <a href="downloads/ComposeGuard-Studio-v1.0.0.zip">Desktop Fleet ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-warn">SELF-HOSTED &amp; VPS SECURITY PLAYBOOK · CIS DOCKER</span>
+      <h1 style="margin-top:10px;">Hardening Docker Compose Stacks &amp; Stopping UFW Port Leaks</h1>
+      <p class="fs-lead">Audit Coolify, Dokploy, and custom VPS Compose stacks 100% locally before deploying databases to production.</p>
+
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Container Hardening Non-Negotiables</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Bind Localhost Explicitly</strong>: Always write <code>"127.0.0.1:5432:5432"</code> instead of <code>"5432:5432"</code> so Docker iptables never bypasses UFW.</li>
+          <li><strong>Drop Capabilities</strong>: Enforce <code>security_opt: [no-new-privileges:true]</code> and <code>cap_drop: [ALL]</code>.</li>
+          <li><strong>Never Bake Secrets in <code>ENV</code></strong>: Image layers persist in <code>docker history</code>; mount secrets at runtime.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="composeguard.html" class="fs-btn fs-btn-primary">Audit Compose / Dockerfile in Browser →</a>
+          <a href="downloads/ComposeGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 50-Stack Fleet CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
