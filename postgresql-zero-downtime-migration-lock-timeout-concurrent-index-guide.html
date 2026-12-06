@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PostgreSQL Zero-Downtime Migration, lock_timeout &amp; CONCURRENTLY Guide (2026) — PgMigrate</title>
+  <meta name="description" content="Stop Prisma, Drizzle, Alembic & Flyway migrations from causing PostgreSQL production outages: enforce SET lock_timeout = '2s', CREATE INDEX CONCURRENTLY, and NOT VALID foreign keys offline.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/postgresql-zero-downtime-migration-lock-timeout-concurrent-index-guide.html">
+  <meta property="og:title" content="PostgreSQL Zero-Downtime Migration, lock_timeout & CONCURRENTLY Guide">
+  <meta property="og:description" content="Audit & auto-rewrite PostgreSQL DDL migrations offline in RAM to prevent ACCESS EXCLUSIVE lock queues.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/postgresql-zero-downtime-migration-lock-timeout-concurrent-index-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PgMigrate & Zero-Downtime PostgreSQL Lock Auditor Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/postgresql-zero-downtime-migration-lock-timeout-concurrent-index-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Why a 50ms ALTER TABLE Can Freeze Every SELECT in PostgreSQL — And How to Ship Zero-Downtime Migrations",
+        "url": "https://youthmy11-ai.github.io/postgresql-zero-downtime-migration-lock-timeout-concurrent-index-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can a fast metadata-only ALTER TABLE freeze read traffic on PostgreSQL?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If an ALTER TABLE waits behind a single slow analytics query for an ACCESS EXCLUSIVE lock, PostgreSQL queues every subsequent SELECT and INSERT behind the waiting DDL statement, exhausting connection pools in seconds unless SET lock_timeout = '2s' is configured."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>PgMigrate Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="pgmigrate.html">Open PgMigrate Web →</a>
+        <a href="downloads/PgMigrate-Studio-v1.0.0.zip">Desktop 200-Migration ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">DATABASE RELIABILITY PLAYBOOK · PRISMA · DRIZZLE · ALEMBIC · FLYWAY</span>
+      <h1 style="margin-top:10px;">Shipping Zero-Downtime PostgreSQL Schema Migrations Without Lock Queues</h1>
+      <p class="fs-lead">Audit and rewrite ORM-generated `.sql` files 100% locally in RAM before `deploy` hits production.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Golden Rules Enforced &amp; Auto-Rewritten by PgMigrate</h2>
+        <ul class="fs-feature-list">
+          <li><strong>`SET lock_timeout = '2s'`</strong>: Prevents waiting `ACCESS EXCLUSIVE` DDL from queueing all incoming `SELECT` queries behind a long transaction.</li>
+          <li><strong>`CREATE INDEX CONCURRENTLY IF NOT EXISTS`</strong>: Builds B-Tree &amp; GIN indexes online without blocking `INSERT`, `UPDATE`, or `DELETE` writes.</li>
+          <li><strong>Two-Step `FOREIGN KEY ... NOT VALID` + `VALIDATE CONSTRAINT`</strong>: Validates existing rows under `SHARE UPDATE EXCLUSIVE` so live writes continue uninterrupted.</li>
+          <li><strong>Expand-and-Contract Column Changes</strong>: Flags `ALTER COLUMN TYPE` full-heap rewrites and unvalidated `SET NOT NULL` scans before merge.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="pgmigrate.html" class="fs-btn fs-btn-primary">Audit &amp; Rewrite SQL in Browser →</a>
+          <a href="downloads/PgMigrate-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 200-Migration Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

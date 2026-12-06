@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RedisGuard &amp; Valkey Security, Eviction &amp; ACL Studio — Offline redis.conf Auditor</title>
+  <meta name="description" content="Audit Redis 7 & Valkey redis.conf files 100% locally in RAM to block 0.0.0.0 ransomware exposure, silent BullMQ/Celery job eviction (allkeys-lru vs noeviction), OOM crashes & unguarded FLUSHALL/KEYS * commands.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/redisguard.html">
+  <meta property="og:title" content="RedisGuard & Valkey Security, Eviction & ACL Studio">
+  <meta property="og:description" content="Block 0.0.0.0 ransomware exposure, silent queue eviction & dangerous commands in redis.conf offline.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/redisguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RedisGuard & Valkey Security, Eviction & ACL Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/redisguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>RedisGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="redis-valkey-eviction-policy-acl-security-hardening-guide.html">Redis &amp; Valkey Hardening Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/RedisGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #44 · REDIS 7 / VALKEY RANSOMWARE, QUEUE EVICTION &amp; ACL AUDITOR</span>
+          <h1>RedisGuard &amp; Valkey Security / ACL Studio</h1>
+          <p>Paste any <code>redis.conf</code> or Valkey config in local RAM to prevent <code>0.0.0.0</code> SLAVEOF RCE attacks, silent BullMQ/Celery job drops, Linux OOM kills &amp; unblocked <code>KEYS * / FLUSHALL</code> commands.</p>
+        </div>
+        <a href="downloads/RedisGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">50-Cluster Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <h3>1. Paste `redis.conf` / Valkey Configuration</h3>
+            <select id="rgWorkload" class="fs-select" style="max-width:230px;">
+              <option value="queue">Workload: BullMQ / Celery Queue</option>
+              <option value="cache">Workload: Pure Cache Cluster</option>
+            </select>
+          </div>
+          <textarea id="rgInput" class="fs-input" rows="11" style="font-family:monospace;margin-top:8px;">bind 0.0.0.0
+protected-mode no
+port 6379
+maxmemory-policy allkeys-lru</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Security Findings &amp; Hardened Redis 7 ACL Baseline</h3>
+              <span id="rgBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="rgRunBtn" class="fs-btn fs-btn-primary">Audit Config</button>
+              <button type="button" id="rgCopyBtn" class="fs-btn fs-btn-secondary">Copy Hardened Conf</button>
+            </div>
+          </div>
+          <pre id="rgOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:270px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditRedisConfBrowser } from "./assets/redisguard.js";
+
+    const inEl = document.getElementById("rgInput");
+    const wkEl = document.getElementById("rgWorkload");
+    const badgeEl = document.getElementById("rgBadge");
+    const outEl = document.getElementById("rgOut");
+    let latest = null;
+
+    function run() {
+      latest = auditRedisConfBrowser(inEl.value, wkEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] Zero security, OOM, or queue-eviction bugs detected!";
+      outEl.textContent = `${list}\n\n# --- HARDENED REDIS 7 / VALKEY BASELINE ---\n${latest.hardenedConf}`;
+    }
+
+    document.getElementById("rgRunBtn").addEventListener("click", run);
+    wkEl.addEventListener("change", run);
+    document.getElementById("rgCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedConf);
+      badgeEl.textContent = "COPIED HARDENED REDIS.CONF!";
+    });
+    run();
+  </script>
+</body>
+</html>

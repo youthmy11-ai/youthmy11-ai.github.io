@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redis 7 &amp; Valkey Eviction Policy, BullMQ Data Loss &amp; ACL Hardening Guide (2026) — RedisGuard</title>
+  <meta name="description" content="Prevent silent BullMQ/Celery job deletion under allkeys-lru, 0.0.0.0 SLAVEOF ransomware attacks, Linux OOM-killer crashes & KEYS * latency freezes in Redis 7 and Valkey.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/redis-valkey-eviction-policy-acl-security-hardening-guide.html">
+  <meta property="og:title" content="Redis 7 & Valkey Eviction Policy, Queue Data Loss & ACL Hardening Guide">
+  <meta property="og:description" content="Audit redis.conf offline in RAM to protect queues, sessions & caches with scoped Redis 7 ACLs.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/redis-valkey-eviction-policy-acl-security-hardening-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RedisGuard & Valkey Security, Eviction & ACL Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/redis-valkey-eviction-policy-acl-security-hardening-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Why allkeys-lru Silently Destroys BullMQ & Celery Queues — And How to Harden Redis 7 / Valkey ACLs",
+        "url": "https://youthmy11-ai.github.io/redis-valkey-eviction-policy-acl-security-hardening-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why must BullMQ, Sidekiq, and Celery Redis instances use maxmemory-policy noeviction?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When maxmemory-policy is set to allkeys-lru or allkeys-lfu, Redis evicts arbitrary hash and list keys under memory pressure—silently deleting unpaid invoices, webhooks, and delayed background jobs without raising an application error."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>RedisGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="redisguard.html">Open RedisGuard Web →</a>
+        <a href="downloads/RedisGuard-Studio-v1.0.0.zip">Desktop 50-Cluster ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">DATABASE &amp; QUEUE INFRASTRUCTURE PLAYBOOK · REDIS 7 &amp; VALKEY</span>
+      <h1 style="margin-top:10px;">Hardening Redis &amp; Valkey Against Ransomware, OOM Kills &amp; Silent Job Eviction</h1>
+      <p class="fs-lead">Audit <code>redis.conf</code> 100% locally in RAM before deploying queues, auth sessions, or caches.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Critical `redis.conf` Checks Enforced by RedisGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>`bind 127.0.0.1` + `protected-mode yes`</strong>: Blocks automated internet scanners exploiting `SLAVEOF` / `CONFIG SET dir` RCE &amp; crypto-ransomware wipes on port `6379`.</li>
+          <li><strong>Workload-Aware Eviction (`noeviction` vs `allkeys-lfu`)</strong>: Prevents silent BullMQ/Sidekiq/Celery job loss when sharing Redis with ephemeral caches.</li>
+          <li><strong>`maxmemory` + `lazyfree-lazy-eviction yes`</strong>: Reserves 25–30% RAM headroom for copy-on-write `BGSAVE` forks so Linux OOM-killer never shoots down `redis-server`.</li>
+          <li><strong>Scoped Redis 7 ACLs (`-@dangerous -keys -flushall -config`)</strong>: Disables `user default off` and prevents single-threaded `KEYS *` latency freezes.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="redisguard.html" class="fs-btn fs-btn-primary">Audit redis.conf in Browser →</a>
+          <a href="downloads/RedisGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 50-Cluster Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

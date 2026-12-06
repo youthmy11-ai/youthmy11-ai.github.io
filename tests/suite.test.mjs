@@ -342,6 +342,14 @@ import {
   compileCurlToSuitesBrowser,
   isCurlTestPro,
 } from "../assets/curltest.js";
+import {
+  auditRedisConfBrowser,
+  isRedisGuardPro,
+} from "../assets/redisguard.js";
+import {
+  auditMigrationSqlBrowser,
+  isPgMigratePro,
+} from "../assets/pgmigrate.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1414,6 +1422,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "wcag-2-2-contrast-aria-european-accessibility-act-auditor-guide.html", url: "https://youthmy11-ai.github.io/wcag-2-2-contrast-aria-european-accessibility-act-auditor-guide.html", category: "DeveloperApplication" },
     { file: "curltest.html", url: "https://youthmy11-ai.github.io/curltest.html", category: "DeveloperApplication" },
     { file: "curl-to-playwright-k6-load-test-pytest-generator-guide.html", url: "https://youthmy11-ai.github.io/curl-to-playwright-k6-load-test-pytest-generator-guide.html", category: "DeveloperApplication" },
+    { file: "redisguard.html", url: "https://youthmy11-ai.github.io/redisguard.html", category: "SecurityApplication" },
+    { file: "redis-valkey-eviction-policy-acl-security-hardening-guide.html", url: "https://youthmy11-ai.github.io/redis-valkey-eviction-policy-acl-security-hardening-guide.html", category: "SecurityApplication" },
+    { file: "pgmigrate.html", url: "https://youthmy11-ai.github.io/pgmigrate.html", category: "DeveloperApplication" },
+    { file: "postgresql-zero-downtime-migration-lock-timeout-concurrent-index-guide.html", url: "https://youthmy11-ai.github.io/postgresql-zero-downtime-migration-lock-timeout-concurrent-index-guide.html", category: "DeveloperApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3845,6 +3857,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "sre-error-budget-multi-window-burn-rate-prometheus-slo-guide.html",
     "wcag-2-2-contrast-aria-european-accessibility-act-auditor-guide.html",
     "curl-to-playwright-k6-load-test-pytest-generator-guide.html",
+    "redis-valkey-eviction-policy-acl-security-hardening-guide.html",
+    "postgresql-zero-downtime-migration-lock-timeout-concurrent-index-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3853,7 +3867,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 39, "index.html #technical-guides must display exactly 39 guide cards");
+  assert.equal(railCards.length, 41, "index.html #technical-guides must display exactly 41 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5160,8 +5174,43 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 36);
-  assert.equal(roi.standaloneUsd, 544);
-  assert.equal(roi.instantBundleSavingsUsd, 509);
+  assert.equal(roi.suites, 38);
+  assert.equal(roi.standaloneUsd, 574);
+  assert.equal(roi.instantBundleSavingsUsd, 539);
   assert.equal(roi.recommendBundle, true);
+});
+
+test("RedisGuard Web App #44 audits redis.conf for 0.0.0.0 ransomware exposure, queue eviction data loss & ACLs, and validates RG Pro keys", () => {
+  const vuln = auditRedisConfBrowser("bind 0.0.0.0\nprotected-mode no\nmaxmemory-policy allkeys-lru\n", "queue");
+  assert.equal(vuln.grade, "F");
+  assert.ok(vuln.findings.some((f) => f.ruleId === "REDIS_QUEUE_DATA_LOSS_EVICTION_POLICY"));
+  assert.match(vuln.hardenedConf, /maxmemory-policy noeviction/);
+
+  const safe = auditRedisConfBrowser(vuln.hardenedConf, "queue");
+  assert.equal(safe.score, 100);
+  assert.equal(safe.grade, "A+");
+
+  const rgKey = generateLicenseKey("RG", "redisguard-order-1");
+  assert.equal(validateLicenseKeyFormat(rgKey), true);
+  assert.equal(isRedisGuardPro(rgKey), true);
+  assert.equal(isRedisGuardPro(""), false);
+});
+
+test("PgMigrate Web App #45 catches table-locking PostgreSQL DDL, auto-rewrites CONCURRENTLY + NOT VALID + lock_timeout SQL, and validates PG Pro keys", () => {
+  const locky = auditMigrationSqlBrowser(
+    "CREATE INDEX idx_users_email ON users (email);\nALTER TABLE orders ADD CONSTRAINT fk_ord_u FOREIGN KEY (user_id) REFERENCES users(id);"
+  );
+  assert.equal(locky.grade, "F");
+  assert.match(locky.zeroDowntimeSql, /CREATE INDEX CONCURRENTLY IF NOT EXISTS/);
+  assert.match(locky.zeroDowntimeSql, /NOT VALID/);
+  assert.match(locky.zeroDowntimeSql, /SET lock_timeout = '2s'/);
+
+  const safe = auditMigrationSqlBrowser(locky.zeroDowntimeSql);
+  assert.equal(safe.score, 100);
+  assert.equal(safe.grade, "A+");
+
+  const pgKey = generateLicenseKey("PG", "pgmigrate-order-1");
+  assert.equal(validateLicenseKeyFormat(pgKey), true);
+  assert.equal(isPgMigratePro(pgKey), true);
+  assert.equal(isPgMigratePro(""), false);
 });
