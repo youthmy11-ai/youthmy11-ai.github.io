@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RaceGuard &amp; TOCTOU Balance Double-Spend, Coupon-Race &amp; Idempotency Lock Studio</title>
+  <meta name="description" content="Audit SaaS wallet, credit, coupon &amp; payout handlers 100% locally in RAM to block HTTP/2 single-packet TOCTOU double-spends, multi-redeemed vouchers, unguarded Stripe payouts &amp; lost updates.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/raceguard.html">
+  <meta property="og:title" content="RaceGuard & TOCTOU Double-Spend, Coupon-Race & Idempotency Lock Studio">
+  <meta property="og:description" content="Audit wallet, coupon & payout concurrency code 100% offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/raceguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RaceGuard & TOCTOU Double-Spend, Coupon-Race & Idempotency Lock Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/raceguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>RaceGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="toctou-race-condition-double-spend-coupon-idempotency-guide.html">TOCTOU &amp; Double-Spend Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/RaceGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #86 · TOCTOU DOUBLE-SPEND · SINGLE-PACKET RACE · OPTIMISTIC CAS</span>
+          <h1>RaceGuard &amp; FinTech Concurrency Security Studio</h1>
+          <p>Paste SaaS credit, wallet withdrawal, coupon or Stripe payout code in local RAM to block check-then-act <code>balance - amount</code> double-spends, non-atomic voucher claims &amp; missing idempotency locks.</p>
+        </div>
+        <a href="downloads/RaceGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste Wallet / Credits / Coupon / Payout Handler</h3>
+          <textarea id="rcInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">app.post("/api/wallet/withdraw", async (req, res) => {
+  const wallet = await prisma.wallet.findUnique({ where: { userId: req.session.userId } });
+  if (wallet.balanceCents < req.body.amountCents) {
+    return res.status(400).json({ error: "Insufficient funds" });
+  }
+  await stripe.transfers.create({ amount: req.body.amountCents, currency: "usd", destination: wallet.stripeAcct });
+  await prisma.wallet.update({
+    where: { id: wallet.id },
+    data: { balanceCents: wallet.balanceCents - req.body.amountCents },
+  });
+  const promo = await prisma.coupon.findUnique({ where: { code: req.body.code } });
+  if (!promo.redeemed) {
+    await prisma.coupon.update({ where: { id: promo.id }, data: { redeemed: true } });
+  }
+  return res.json({ ok: true });
+});</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Concurrency Audit &amp; Atomic CAS Blueprint</h3>
+              <span id="rcBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="rcRunBtn" class="fs-btn fs-btn-primary">Audit Concurrency</button>
+              <button type="button" id="rcCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="rcOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditRaceCodeBrowser } from "./assets/raceguard.js";
+
+    const inEl = document.getElementById("rcInput");
+    const badgeEl = document.getElementById("rcBadge");
+    const outEl = document.getElementById("rcOut");
+    let latest = null;
+
+    function run() {
+      latest = auditRaceCodeBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] Atomic conditional decrement, single-statement coupon claim & idempotency lock verified!";
+      outEl.textContent = `${list}\n\n${latest.hardenedRace}`;
+    }
+
+    document.getElementById("rcRunBtn").addEventListener("click", run);
+    document.getElementById("rcCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedRace);
+      badgeEl.textContent = "COPIED SAFE CAS BLUEPRINT!";
+    });
+    run();
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTTP/2 Single-Packet TOCTOU Double-Spend, Coupon-Race &amp; Optimistic CAS Guide (2026) — RaceGuard</title>
+  <meta name="description" content="Eliminate FinTech &amp; SaaS concurrency bugs: prevent HTTP/2 single-packet TOCTOU wallet double-spends, stop coupon multi-redemption races, lock Stripe payouts with idempotency keys &amp; enforce CAS.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/toctou-race-condition-double-spend-coupon-idempotency-guide.html">
+  <meta property="og:title" content="HTTP/2 Single-Packet TOCTOU Double-Spend & Coupon-Race Security Guide">
+  <meta property="og:description" content="Audit wallet, coupon & payout concurrency code 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/toctou-race-condition-double-spend-coupon-idempotency-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RaceGuard & TOCTOU Double-Spend, Coupon-Race & Idempotency Lock Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/toctou-race-condition-double-spend-coupon-idempotency-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Stopping HTTP/2 Single-Packet TOCTOU Wallet Double-Spends, Promo Stacking & Duplicate Payouts",
+        "url": "https://youthmy11-ai.github.io/toctou-race-condition-double-spend-coupon-idempotency-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does PostgreSQL default READ COMMITTED isolation allow check-then-act balance double-spends?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under READ COMMITTED, 20 parallel HTTP/2 requests that run SELECT balance before any UPDATE commits all observe the same positive starting balance. Computing newBalance = wallet.balance - amount in application memory overwrites the row 20 times unless guarded by an atomic WHERE balance >= amount decrement or SELECT ... FOR UPDATE."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>RaceGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="raceguard.html">Open RaceGuard Web →</a>
+        <a href="downloads/RaceGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #83 · TOCTOU DOUBLE-SPEND · COUPON RACE · IDEMPOTENCY LOCK</span>
+      <h1 style="margin-top:10px;">Preventing HTTP/2 Single-Packet TOCTOU Double-Spends, Coupon Stacking &amp; Duplicate Payouts</h1>
+      <p class="fs-lead">Replace check-then-act balance math with atomic conditional SQL decrements (`WHERE balance >= amount`), claim vouchers in a single `redeemed: false` statement, and acquire unique idempotency locks before calling Stripe or on-chain rails.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Concurrency Guardrails Enforced by RaceGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Atomic Conditional Decrements</strong>: Eliminates `wallet.balance - amount` TOCTOU races across AI credit &amp; FinTech ledgers.</li>
+          <li><strong>Single-Statement Voucher Claims</strong>: Blocks `if (!promo.redeemed)` gift-card and referral multi-redemption bursts.</li>
+          <li><strong>Pre-Payout Idempotency Locks</strong>: Ensures `stripe.transfers.create` and token payouts never execute twice on retries.</li>
+          <li><strong>Pessimistic `FOR UPDATE` / Optimistic CAS</strong>: Prevents silent lost updates under `READ COMMITTED` isolation.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="raceguard.html" class="fs-btn fs-btn-primary">Audit Concurrency Code in Browser →</a>
+          <a href="downloads/RaceGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

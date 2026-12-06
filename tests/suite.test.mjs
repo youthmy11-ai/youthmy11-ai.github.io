@@ -510,6 +510,14 @@ import {
   auditCryptoCodeBrowser,
   isCryptoGuardPro,
 } from "../assets/cryptoguard.js";
+import {
+  auditRaceCodeBrowser,
+  isRaceGuardPro,
+} from "../assets/raceguard.js";
+import {
+  auditBoplaCodeBrowser,
+  isBoplaGuardPro,
+} from "../assets/boplaguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -4107,6 +4115,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "owasp-api1-bola-idor-multi-tenant-abac-header-spoof-guide.html",
     "dom-xss-dangerouslysetinnerhtml-postmessage-trusted-types-guide.html",
     "csprng-math-random-timing-safe-hmac-argon2id-aes-gcm-guide.html",
+    "toctou-race-condition-double-spend-coupon-idempotency-guide.html",
+    "owasp-api3-bopla-mass-assignment-dto-data-exposure-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4115,7 +4125,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 82, "index.html #technical-guides must display exactly 82 guide cards");
+  assert.equal(railCards.length, 84, "index.html #technical-guides must display exactly 84 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5422,9 +5432,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 78);
-  assert.equal(roi.standaloneUsd, 1174);
-  assert.equal(roi.instantBundleSavingsUsd, 1139);
+  assert.equal(roi.suites, 80);
+  assert.equal(roi.standaloneUsd, 1204);
+  assert.equal(roi.instantBundleSavingsUsd, 1169);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6204,4 +6214,42 @@ test("CryptoGuard Landmark Web App #85 (Landmark 140th Node Test, 40-Engine SARI
   assert.equal(validateLicenseKeyFormat(cyKey), true);
   assert.equal(isCryptoGuardPro(cyKey), true);
   assert.equal(isCryptoGuardPro(""), false);
+});
+
+test("RaceGuard Web App #86 blocks HTTP/2 TOCTOU balance double-spends, non-atomic coupon claims, unguarded Stripe payouts & lost updates, and validates RC Pro keys", () => {
+  const bad = auditRaceCodeBrowser(
+    'const w = await prisma.wallet.findUnique({ where: { id } });\nawait stripe.transfers.create({ amount: a });\nawait prisma.wallet.update({ where: { id }, data: { balanceCents: w.balanceCents - a } });\nif (!promo.redeemed) { await prisma.coupon.update({ where: { id: 1 }, data: { redeemed: true } }); }'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "RC_CHECK_THEN_ACT_BALANCE_DOUBLE_SPEND"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "RC_COUPON_OR_REWARD_NON_ATOMIC_REDEMPTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "RC_MISSING_IDEMPOTENCY_LOCK_ON_PAYOUT"));
+
+  const good = auditRaceCodeBrowser(bad.hardenedRace);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const rcKey = generateLicenseKey("RC", "raceguard-order-1");
+  assert.equal(validateLicenseKeyFormat(rcKey), true);
+  assert.equal(isRaceGuardPro(rcKey), true);
+  assert.equal(isRaceGuardPro(""), false);
+});
+
+test("BoplaGuard Web App #87 (Landmark 80th Commercial Pro Suite & $1,204 Bundle) blocks OWASP API3 data: req.body mass assignment, full user entity leaks & .passthrough(), and validates BP Pro keys", () => {
+  const bad = auditBoplaCodeBrowser(
+    'const S = z.object({ n: z.string() }).passthrough();\nconst updatedUser = await prisma.user.update({ where: { id }, data: req.body });\nreturn res.json(updatedUser);'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "BP_ORM_MASS_ASSIGNMENT_UNFILTERED_BODY"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "BP_EXCESSIVE_DATA_EXPOSURE_FULL_ENTITY_RETURN"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "BP_SCHEMA_PASSTHROUGH_OR_UNSAFE_DTO_CAST"));
+
+  const good = auditBoplaCodeBrowser(bad.hardenedBopla);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const bpKey = generateLicenseKey("BP", "boplaguard-order-1");
+  assert.equal(validateLicenseKeyFormat(bpKey), true);
+  assert.equal(isBoplaGuardPro(bpKey), true);
+  assert.equal(isBoplaGuardPro(""), false);
 });
