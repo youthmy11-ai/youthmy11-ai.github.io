@@ -292,6 +292,8 @@
         <a href="corsguard.html">CorsGuard</a>
         <a href="passkeyguard.html">PasskeyGuard</a>
         <a href="grpcguard.html">GrpcGuard</a>
+        <a href="ssrfguard.html">SsrfGuard</a>
+        <a href="queueguard.html">QueueGuard</a>
         <a href="desktop-studios.html">Desktop Hub</a>
         <a href="mcp.html">MCP Server</a>
       </nav>
@@ -2131,13 +2133,67 @@
               <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="GP">Buy Pro ($15)</button>
             </div>
           </article>
+
+          <!-- 65. SsrfGuard & Outbound URL Security Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-warn">WEB APP #60 · OUTBOUND SSRF + DNS REBINDING · V1.0.0</span>
+                <span class="fs-badge fs-badge-muted">UNDICI · IMDSV2 · 302</span>
+              </div>
+              <h3>SsrfGuard Outbound Studio</h3>
+              <p class="fs-card-desc">
+                Audit SaaS webhook dispatchers &amp; AI URL fetchers offline to block <code>[::ffff:127.0.0.1]</code> bypasses, <code>TTL=0</code> DNS rebinding, Cloud IMDS &amp; <code>302</code> pivots.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-File Lite · Pro 50-Endpoint Repo ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Exports socket-pinned <code>undici</code> / <code>httpx</code> dispatchers</li>
+                <li>Enforces <code>ipaddr.process</code> unicast &amp; <code>redirect: 'error'</code></li>
+                <li>50-endpoint outbound SSRF scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="ssrfguard.html" class="fs-btn fs-btn-primary">Open SsrfGuard Web →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="SF">Buy Pro ($15)</button>
+            </div>
+          </article>
+
+          <!-- 66. QueueGuard & Worker Reliability Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-accent">NEW BULLMQ + CELERY + SQS SRE · V1.0.0</span>
+                <span class="fs-badge fs-badge-muted">LOCK &gt;= 3X P99 · DLQ</span>
+              </div>
+              <h3>QueueGuard Worker Studio</h3>
+              <p class="fs-card-desc">
+                Audit BullMQ, Celery, Sidekiq &amp; AWS SQS worker configs offline to eliminate duplicate billing locks, early-ack OOM job loss &amp; <code>removeOnFail</code> DLQ deletion.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Queue Lite · Pro 50-Queue Fleet ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Sizes <code>lockDuration &gt;= 3x jobP99</code> against double runs</li>
+                <li>Enforces <code>task_acks_late</code> &amp; bounded 7-day DLQ retention</li>
+                <li>50-queue worker reliability scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="queueguard.html" class="fs-btn fs-btn-primary">Open QueueGuard Web →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="QG">Buy Pro ($15)</button>
+            </div>
+          </article>
         </div>
 
         <!-- TECHNICAL SECURITY, CREATOR MEDIA & STARTUP LAUNCH GUIDES -->
         <div class="cb-panel" id="technical-guides" style="margin-top:26px;">
           <div class="cb-panel-head">
             <div>
-              <span class="fs-badge fs-badge-accent">56 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
+              <span class="fs-badge fs-badge-accent">58 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
               <h3 style="margin-top:6px;">Creator Media, Security Forensics &amp; Startup Launch Playbooks</h3>
             </div>
             <a href="mcp.html" class="fs-btn fs-btn-sm fs-btn-secondary">Automate via MCP v1.6.0 →</a>
@@ -2362,9 +2418,9 @@
               <small class="inv-muted">Eliminate Implicit leaks, wildcard callbacks &amp; weak CSRF state.</small>
             </a>
             <a href="sarif-github-code-scanning-offline-devsecops-action-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
-              <span class="fs-badge fs-badge-warn">CI GUARD · 12-ENGINE SARIF 2.1.0</span>
-              <strong style="display:block;margin-top:8px;">12-Engine GitHub SARIF Code Scanning Guide →</strong>
-              <small class="inv-muted">Unify Actions, Terraform, K8s, SQL, ClickHouse, Redis, SSH, MCP, Stripe &amp; CORS.</small>
+              <span class="fs-badge fs-badge-warn">CI GUARD · 16-ENGINE SARIF 2.1.0</span>
+              <strong style="display:block;margin-top:8px;">16-Engine GitHub SARIF Code Scanning Guide →</strong>
+              <small class="inv-muted">Unify Actions, Terraform, K8s, SQL, ClickHouse, Redis, SSH, MCP, Stripe, CORS, Passkey, SSRF &amp; Queues.</small>
             </a>
             <a href="kafka-redpanda-rebalance-storm-partition-sizing-dlq-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
               <span class="fs-badge fs-badge-warn">KAFKAPULSE · REBALANCE + DLQ</span>
@@ -2425,6 +2481,16 @@
               <span class="fs-badge fs-badge-success">GRPCGUARD · PROTOBUF + MTLS</span>
               <strong style="display:block;margin-top:8px;">Protobuf Tag-Reuse &amp; gRPC Hardening Guide →</strong>
               <small class="inv-muted">Prevent silent binary wire corruption &amp; reflection schema leaks.</small>
+            </a>
+            <a href="ssrf-dns-rebinding-cloud-metadata-webhook-security-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-warn">SSRFGUARD · DNS REBINDING + IMDS</span>
+              <strong style="display:block;margin-top:8px;">SSRF DNS-Rebinding &amp; Webhook 302 Guide →</strong>
+              <small class="inv-muted">Pin socket lookups, normalize unicast IPs &amp; block <code>302</code> pivots.</small>
+            </a>
+            <a href="bullmq-celery-sqs-visibility-timeout-dlq-reliability-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-accent">QUEUEGUARD · BULLMQ + CELERY + SQS</span>
+              <strong style="display:block;margin-top:8px;">BullMQ, Celery &amp; SQS Visibility-Lock Guide →</strong>
+              <small class="inv-muted">Eliminate duplicate runs, early-ack OOM loss &amp; DLQ deletion.</small>
             </a>
           </div>
         </div>
@@ -2697,20 +2763,20 @@
             <h2>Free / Community vs Pro Lifetime Editions</h2>
             <p>Start free with zero credit card required. Upgrade any tool once for permanent Pro capability.</p>
           </div>
-          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 52 Pro Suites for $35</button>
+          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 54 Pro Suites for $35</button>
         </div>
 
         <div class="cb-panel" id="bundleRoiCalculator" style="margin-bottom:20px;padding:16px 18px;">
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
             <div>
               <span class="fs-badge fs-badge-warn">INTERACTIVE STACK &amp; SAAS ROI CALCULATOR</span>
-              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 52 Pro Suites for $35 once:</strong>
+              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 54 Pro Suites for $35 once:</strong>
             </div>
-            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $749) →</button>
+            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $779) →</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;">
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> Passkey, CORS, Billing, MCP, CDN &amp; SSH (20 Suites · $300)</label>
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> Parquet, RAG Vector, OTel, Kafka &amp; K8s (14 Suites · $210)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> SSRF, Passkey, CORS, Billing, MCP &amp; SSH (21 Suites · $315)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> QueueGuard, Parquet, RAG, OTel, Kafka &amp; K8s (15 Suites · $225)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="api_qa"> gRPC/Proto, TypeForge, Postgres DDL &amp; k6 (10 Suites · $150)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="creator_growth"> Shorts, Leads, WCAG, SEO &amp; Billing (8 Suites · $124)</label>
           </div>
@@ -3094,10 +3160,24 @@
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="GP">Checkout</button></td>
               </tr>
               <tr>
-                <td><strong>All-Access Bundle (52 Pro Suites)</strong></td>
-                <td>Access all 59 Free Web Apps &amp; 52 MIT Community ZIPs</td>
-                <td>All 52 Pro Licenses unlocked under one master lifetime key (Save $749)</td>
-                <td><strong>$35</strong> <span class="fs-price-compare">$784</span></td>
+                <td><strong>SsrfGuard &amp; Outbound URL Security Studio (v1.0.0)</strong></td>
+                <td>Single webhook / AI fetcher DNS-rebinding &amp; 302 check</td>
+                <td>50-endpoint repo scanner &amp; socket-pinned undici dispatcher</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="SF">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>QueueGuard &amp; Worker Reliability Studio (v1.0.0)</strong></td>
+                <td>Single BullMQ/Celery/SQS lockDuration &amp; DLQ check</td>
+                <td>50-queue fleet scanner &amp; 3x-p99 late-ack worker blueprint</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="QG">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>All-Access Bundle (54 Pro Suites)</strong></td>
+                <td>Access all 61 Free Web Apps &amp; 54 MIT Community ZIPs</td>
+                <td>All 54 Pro Licenses unlocked under one master lifetime key (Save $779)</td>
+                <td><strong>$35</strong> <span class="fs-price-compare">$814</span></td>
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Get Bundle</button></td>
               </tr>
             </tbody>
@@ -3194,7 +3274,9 @@
                     <option value="CR">CorsGuard Cross-Origin Security Studio Pro ($15)</option>
                     <option value="PK">PasskeyGuard WebAuthn / FIDO2 Studio Pro ($15)</option>
                     <option value="GP">GrpcGuard Protobuf Wire-Safety Studio Pro ($15)</option>
-                    <option value="BUNDLE">All-Access Bundle ($35 · Save $749)</option>
+                    <option value="SF">SsrfGuard Outbound URL Security Studio Pro ($15)</option>
+                    <option value="QG">QueueGuard Worker Reliability Studio Pro ($15)</option>
+                    <option value="BUNDLE">All-Access Bundle ($35 · Save $779)</option>
                   </select>
                 </label>
                 <label class="fs-field">
@@ -3361,6 +3443,8 @@
         <a href="corsguard.html">CorsGuard</a>
         <a href="passkeyguard.html">PasskeyGuard</a>
         <a href="grpcguard.html">GrpcGuard</a>
+        <a href="ssrfguard.html">SsrfGuard</a>
+        <a href="queueguard.html">QueueGuard</a>
         <a href="desktop-studios.html">Desktop Hub</a>
         <a href="mcp.html">MCP Server</a>
         <a href="https://github.com/youthmy11-ai/autoshorts-studio" target="_blank" rel="noopener noreferrer">AutoShorts Studio</a>

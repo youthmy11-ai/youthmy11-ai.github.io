@@ -406,6 +406,14 @@ import {
   auditGrpcSpecBrowser,
   isGrpcGuardPro,
 } from "../assets/grpcguard.js";
+import {
+  auditSsrfCodeBrowser,
+  isSsrfGuardPro,
+} from "../assets/ssrfguard.js";
+import {
+  auditQueueConfigBrowser,
+  isQueueGuardPro,
+} from "../assets/queueguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -3955,7 +3963,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 56, "index.html #technical-guides must display exactly 56 guide cards");
+  assert.equal(railCards.length, 58, "index.html #technical-guides must display exactly 58 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5262,9 +5270,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 52);
-  assert.equal(roi.standaloneUsd, 784);
-  assert.equal(roi.instantBundleSavingsUsd, 749);
+  assert.equal(roi.suites, 54);
+  assert.equal(roi.standaloneUsd, 814);
+  assert.equal(roi.instantBundleSavingsUsd, 779);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -5549,4 +5557,42 @@ test("GrpcGuard Web App #59 catches Protobuf retired tag reuse wire corruption, 
   assert.equal(validateLicenseKeyFormat(gpKey), true);
   assert.equal(isGrpcGuardPro(gpKey), true);
   assert.equal(isGrpcGuardPro(""), false);
+});
+
+test("SsrfGuard Landmark Web App #60 blocks naive localhost blocklist bypasses, TOCTOU DNS rebinding & 302 pivots, and validates SF Pro keys", () => {
+  const bad = auditSsrfCodeBrowser(
+    'if (userUrl.includes("localhost") || userUrl.includes("127.0.0.1")) throw new Error("no");\nreturn fetch(userUrl);'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "SSRF_NAIVE_STRING_BLOCKLIST_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SSRF_OPEN_302_REDIRECT_INTERNAL_PIVOT"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SSRF_TOCTOU_DNS_REBINDING_UNPINNED_SOCKET"));
+
+  const good = auditSsrfCodeBrowser(bad.hardenedDispatcher);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const sfKey = generateLicenseKey("SF", "ssrfguard-order-1");
+  assert.equal(validateLicenseKeyFormat(sfKey), true);
+  assert.equal(isSsrfGuardPro(sfKey), true);
+  assert.equal(isSsrfGuardPro(""), false);
+});
+
+test("QueueGuard Web App #61 catches lockDuration < 2x p99 duplicate runs, early-ack OOM job loss & DLQ deletion, and validates QG Pro keys", () => {
+  const bad = auditQueueConfigBrowser(
+    "export const w = { lockDuration: 30000, jobP99DurationMs: 120000, task_acks_late: false, removeOnFail: true, attempts: 25 };"
+  );
+  assert.equal(bad.grade, "F");
+  assert.equal(bad.recommendedLockMs, 360000);
+  assert.ok(bad.findings.some((f) => f.ruleId === "QG_VISIBILITY_LOCK_SHORTER_THAN_JOB_P99"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "QG_EARLY_ACK_SILENT_JOB_LOSS_ON_OOM"));
+
+  const good = auditQueueConfigBrowser(bad.hardenedConfig);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const qgKey = generateLicenseKey("QG", "queueguard-order-1");
+  assert.equal(validateLicenseKeyFormat(qgKey), true);
+  assert.equal(isQueueGuardPro(qgKey), true);
+  assert.equal(isQueueGuardPro(""), false);
 });

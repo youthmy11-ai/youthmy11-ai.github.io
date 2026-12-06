@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSRF DNS-Rebinding, Cloud IMDS &amp; Webhook 302-Redirect Security Guide (2026) — SsrfGuard</title>
+  <meta name="description" content="Harden SaaS outbound webhooks, AI RAG URL fetchers &amp; link-preview crawlers against TOCTOU DNS rebinding, IPv4-mapped IPv6 [::ffff:127.0.0.1] bypasses, AWS IMDSv1 &amp; 302 redirects.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/ssrf-dns-rebinding-cloud-metadata-webhook-security-guide.html">
+  <meta property="og:title" content="SSRF DNS-Rebinding, Cloud IMDS & Webhook Security Guide">
+  <meta property="og:description" content="Audit outbound webhook & AI URL fetchers 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/ssrf-dns-rebinding-cloud-metadata-webhook-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SsrfGuard & Outbound URL DNS-Rebinding & Cloud-IMDS Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/ssrf-dns-rebinding-cloud-metadata-webhook-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Preventing Outbound Webhook & AI-Fetcher SSRF: Socket-Pinned DNS Lookup, Unicast Normalization & redirect='error'",
+        "url": "https://youthmy11-ai.github.io/ssrf-dns-rebinding-cloud-metadata-webhook-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does validating dns.lookup(hostname) before calling fetch(url) still allow DNS-rebinding SSRF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When TTL=0, fetch() performs a second DNS lookup when opening the TCP socket, which can resolve to 169.254.169.254 or 10.0.0.1. Always pass a custom Agent lookup callback pinned to the exact pre-validated unicast IP."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>SsrfGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="ssrfguard.html">Open SsrfGuard Web →</a>
+        <a href="downloads/SsrfGuard-Studio-v1.0.0.zip">Desktop 50-Endpoint ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">OUTBOUND WEBHOOK &amp; AI AGENT APPSEC PLAYBOOK · DNS REBINDING · IMDSV2 · UNDICI</span>
+      <h1 style="margin-top:10px;">Eliminating Webhook &amp; AI URL-Fetcher SSRF Bypasses Offline</h1>
+      <p class="fs-lead">Verify socket-level IP pinning, IPv4-mapped IPv6 normalization, and strict 302 redirect blocking before shipping customer webhooks or RAG crawlers.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Outbound SSRF Defenses Enforced by SsrfGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Canonical Unicast IP Validation (`ipaddr.process`)</strong>: Blocks `[::ffff:127.0.0.1]`, decimal `2130706433`, RFC1918, and `169.254.0.0/16` link-local ranges.</li>
+          <li><strong>Socket-Pinned DNS `lookup` Callback</strong>: Eliminates `TTL=0` Time-of-Check-to-Time-of-Use DNS rebinding.</li>
+          <li><strong>`redirect: "error"` / `allow_redirects=False`</strong>: Stops open `302` pivots into cloud metadata endpoints.</li>
+          <li><strong>`AbortSignal.timeout(5000)`</strong>: Protects worker pools against slowloris tarpit exhaustion.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="ssrfguard.html" class="fs-btn fs-btn-primary">Audit Webhook Code in Browser →</a>
+          <a href="downloads/SsrfGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 50-Endpoint Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
