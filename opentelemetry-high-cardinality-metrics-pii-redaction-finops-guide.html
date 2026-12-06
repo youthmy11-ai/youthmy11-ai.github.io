@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenTelemetry High-Cardinality Metrics, Datadog Bill Shock &amp; PII Redaction Guide (2026) — OtelGuard</title>
+  <meta name="description" content="Stop $10,000/mo Datadog & Grafana Cloud custom-metric cardinality explosions caused by user_id/request_id labels, enforce memory_limiter & delete Authorization span headers offline.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/opentelemetry-high-cardinality-metrics-pii-redaction-finops-guide.html">
+  <meta property="og:title" content="OpenTelemetry High-Cardinality Metrics, Bill Shock & PII Redaction Guide">
+  <meta property="og:description" content="Audit OpenTelemetry Collector configs offline in RAM to prevent OOM crashes & custom-metric bill shock.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/opentelemetry-high-cardinality-metrics-pii-redaction-finops-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OtelGuard & OpenTelemetry High-Cardinality Metric, OOM & PII Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/opentelemetry-high-cardinality-metrics-pii-redaction-finops-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "How One user_id Metric Label Adds $10,000/mo to Datadog & Prometheus — And How to Guard OTel Pipelines",
+        "url": "https://youthmy11-ai.github.io/opentelemetry-high-cardinality-metrics-pii-redaction-finops-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why must memory_limiter be the first processor in every OpenTelemetry Collector pipeline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "During incident retry storms, span volume can jump 20x in seconds. Placing memory_limiter first sheds excess load via backpressure before batching buffers trigger a Kubernetes OOMKill."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>OtelGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="otelguard.html">Open OtelGuard Web →</a>
+        <a href="downloads/OtelGuard-Studio-v1.0.0.zip">Desktop 100-Service ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">OBSERVABILITY FINOPS &amp; PRIVACY PLAYBOOK · OPENTELEMETRY &amp; PROMETHEUS</span>
+      <h1 style="margin-top:10px;">Preventing Metric Cardinality Explosions, Collector OOMs &amp; Span Token Leaks</h1>
+      <p class="fs-lead">Audit `otel-collector-config.yaml` 100% locally before deploying observability changes.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Observability Guardrails Enforced by OtelGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Zero Unbounded Metric Labels</strong>: Blocks `user_id`, `request_id`, `order_id`, and `trace_id` on Counters &amp; Histograms.</li>
+          <li><strong>First-Stage `memory_limiter`</strong>: Prevents Collector pod OOMKills during outage traffic spikes.</li>
+          <li><strong>`attributes/redact_pii` Processor</strong>: Strips `authorization` &amp; `cookie` headers and hashes `user.email` before export.</li>
+          <li><strong>Smart Sampling</strong>: Prevents 100% raw healthcheck &amp; static-asset trace ingestion waste.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="otelguard.html" class="fs-btn fs-btn-primary">Audit Telemetry in Browser →</a>
+          <a href="downloads/OtelGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-Service Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

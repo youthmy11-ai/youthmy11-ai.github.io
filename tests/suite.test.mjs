@@ -366,6 +366,14 @@ import {
   auditSshdConfigBrowser,
   isSshGuardPro,
 } from "../assets/sshguard.js";
+import {
+  compileJsonToSchemasBrowser,
+  isTypeForgePro,
+} from "../assets/typeforge.js";
+import {
+  auditOtelConfigBrowser,
+  isOtelGuardPro,
+} from "../assets/otelguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1451,6 +1459,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "kafka-redpanda-rebalance-storm-partition-sizing-dlq-guide.html", url: "https://youthmy11-ai.github.io/kafka-redpanda-rebalance-storm-partition-sizing-dlq-guide.html", category: "DeveloperApplication" },
     { file: "sshguard.html", url: "https://youthmy11-ai.github.io/sshguard.html", category: "SecurityApplication" },
     { file: "openssh-sshd-config-cis-bastion-ed25519-hardening-guide.html", url: "https://youthmy11-ai.github.io/openssh-sshd-config-cis-bastion-ed25519-hardening-guide.html", category: "SecurityApplication" },
+    { file: "typeforge.html", url: "https://youthmy11-ai.github.io/typeforge.html", category: "DeveloperApplication" },
+    { file: "json-to-zod-pydantic-v2-typescript-json-schema-compiler-guide.html", url: "https://youthmy11-ai.github.io/json-to-zod-pydantic-v2-typescript-json-schema-compiler-guide.html", category: "DeveloperApplication" },
+    { file: "otelguard.html", url: "https://youthmy11-ai.github.io/otelguard.html", category: "SecurityApplication" },
+    { file: "opentelemetry-high-cardinality-metrics-pii-redaction-finops-guide.html", url: "https://youthmy11-ai.github.io/opentelemetry-high-cardinality-metrics-pii-redaction-finops-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3889,6 +3901,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "sarif-github-code-scanning-offline-devsecops-action-guide.html",
     "kafka-redpanda-rebalance-storm-partition-sizing-dlq-guide.html",
     "openssh-sshd-config-cis-bastion-ed25519-hardening-guide.html",
+    "json-to-zod-pydantic-v2-typescript-json-schema-compiler-guide.html",
+    "opentelemetry-high-cardinality-metrics-pii-redaction-finops-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3897,7 +3911,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 46, "index.html #technical-guides must display exactly 46 guide cards");
+  assert.equal(railCards.length, 48, "index.html #technical-guides must display exactly 48 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5204,9 +5218,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 42);
-  assert.equal(roi.standaloneUsd, 634);
-  assert.equal(roi.instantBundleSavingsUsd, 599);
+  assert.equal(roi.suites, 44);
+  assert.equal(roi.standaloneUsd, 664);
+  assert.equal(roi.instantBundleSavingsUsd, 629);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -5309,4 +5323,36 @@ test("SshGuard Web App #49 blocks PermitRootLogin & PasswordAuthentication, outp
   assert.equal(validateLicenseKeyFormat(shKey), true);
   assert.equal(isSshGuardPro(shKey), true);
   assert.equal(isSshGuardPro(""), false);
+});
+
+test("TypeForge Landmark Web App #50 compiles JSON into strict Zod, Pydantic v2, TypeScript & JSON Schema 2020-12 and validates TF Pro keys", () => {
+  const comp = compileJsonToSchemasBrowser(
+    '{"id":"550e8400-e29b-41d4-a716-446655440000","email":"a@b.io","qty":2}',
+    "InvoiceEvent"
+  );
+  assert.match(comp.zodSchemaTs, /z\.string\(\)\.uuid\(\)/);
+  assert.match(comp.pydanticV2Py, /ConfigDict\(extra='forbid'\)/);
+  assert.equal(comp.jsonSchema2020.additionalProperties, false);
+
+  const tfKey = generateLicenseKey("TF", "typeforge-order-1");
+  assert.equal(validateLicenseKeyFormat(tfKey), true);
+  assert.equal(isTypeForgePro(tfKey), true);
+  assert.equal(isTypeForgePro(""), false);
+});
+
+test("OtelGuard Web App #51 catches high-cardinality metric labels, missing memory_limiter & leaked span tokens, and validates OT Pro keys", () => {
+  const bad = auditOtelConfigBrowser(
+    "service:\n  pipelines:\n    traces:\n      receivers: [otlp]\n# user_id, request_id, http.request.header.authorization\n"
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.estimatedMonthlyWasteUsd >= 2500);
+
+  const good = auditOtelConfigBrowser(bad.hardenedCollectorYaml);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const otKey = generateLicenseKey("OT", "otelguard-order-1");
+  assert.equal(validateLicenseKeyFormat(otKey), true);
+  assert.equal(isOtelGuardPro(otKey), true);
+  assert.equal(isOtelGuardPro(""), false);
 });
