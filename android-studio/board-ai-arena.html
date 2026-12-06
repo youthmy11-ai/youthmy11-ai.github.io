@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grandmaster Strategy Board AI Arena — Lucci Digital Studio</title>
+  <meta name="description" content="Play 4 zero-dependency offline-first strategy board & math games right in your browser: Hex-Bridge 6x6 Connection AI, Nine-Hole Morris Mill AI, Halma 5x5 Corner Jump AI & Japanese Futoshiki 4x4.">
+  <style>
+    :root{--bg:#0b091a;--panel:#15112d;--ink:#f6f4ff;--muted:#b2aad6;--mint:#34d399;--cyan:#38bdf8;--amber:#f59e0b;--border:#2f265c}
+    *{box-sizing:border-box}
+    body{margin:0;font:15px/1.6 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+    .wrap{max-width:1060px;margin:0 auto;padding:24px 18px 72px}
+    nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--border)}
+    nav a{color:var(--mint);text-decoration:none;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px;margin-top:22px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px}
+    .card h2{margin:0 0 6px;font-size:18px}
+    .status{font-size:13px;color:var(--mint);min-height:22px;margin-bottom:10px;font-weight:700}
+    .board{display:grid;gap:6px;margin:10px 0}
+    button.cell{height:44px;border-radius:10px;border:1px solid var(--border);background:#1e293b;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+    button.cell.p1{background:#0284c7} button.cell.p2{background:#d97706} button.cell.sel{outline:3px solid var(--mint)}
+    button.rst,a.cta{display:inline-flex;padding:9px 14px;border-radius:10px;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.15);color:var(--mint);font-weight:700;cursor:pointer;text-decoration:none;margin-top:8px}
+    .banner{margin-top:24px;background:linear-gradient(135deg,#132a2e,#1e163d);border:1px solid rgba(52,211,153,.45);border-radius:18px;padding:22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="./index.html">← Lucci Android Studio Hub</a>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="./puzzle-lab.html">🧩 Puzzle Lab</a>
+      <a href="./arcade-hall.html">🕹 Arcade Hall</a>
+      <a href="./play-preflight-bench.html">🛡 Play Preflight Workbench</a>
+      <a href="/vela-playtest/">🚀 Vela 1-Tap Playtest</a>
+    </div>
+  </nav>
+
+  <h1 style="margin:20px 0 6px">♟ Grandmaster Strategy Board &amp; Math AI Arena</h1>
+  <p style="margin:0;color:var(--muted)">Preview 4 deterministic zero-allocation Java engines from Lucci Digital Studio's offline Android collection directly in your browser—zero ads, zero trackers, instant tactical AI.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. Hex-Bridge 6×6 Connection AI</h2>
+      <div class="status" id="hexSt">Bridge TOP→BOTTOM (● Cyan) before AI bridges LEFT→RIGHT (◆)!</div>
+      <div id="hexBoard"></div>
+      <button class="rst" id="hexRst">↻ New Hex Match</button>
+    </section>
+
+    <section class="card">
+      <h2>2. Nine-Hole Morris &amp; Mill AI</h2>
+      <div class="status" id="millSt">Place 3 Cyan stones to form a Row or Column Mill!</div>
+      <div class="board" id="millBoard" style="grid-template-columns:repeat(3,1fr)"></div>
+      <button class="rst" id="millRst">↻ New Mill Match</button>
+    </section>
+
+    <section class="card">
+      <h2>3. Halma 5×5 Corner-Jump AI</h2>
+      <div class="status" id="halmaSt">Hop your 3 Cyan pegs into the Top-Right camp!</div>
+      <div class="board" id="halmaBoard" style="grid-template-columns:repeat(5,1fr)"></div>
+      <button class="rst" id="halmaRst">↻ Reset Halma Race</button>
+    </section>
+
+    <section class="card">
+      <h2>4. Japanese Futoshiki 4×4 Inequalities</h2>
+      <div class="status" id="futSt">Clues: (1,1)&lt;(1,2) · (2,4)&lt;(2,3) · (3,3)&lt;(3,4)</div>
+      <div class="board" id="futBoard" style="grid-template-columns:repeat(4,1fr)"></div>
+      <button class="rst" id="futRst">↻ Reset Futoshiki</button>
+    </section>
+  </div>
+
+  <section class="banner">
+    <div style="max-width:640px">
+      <h2 style="margin:0 0 6px;font-size:20px">🎮 Love Crisp Offline Mobile Games? Help Test Vela Mini Games!</h2>
+      <p style="margin:0;color:var(--muted)">Grab an instant <strong>1-Tap Google Play Closed Test Promo Pass</strong> for <strong>Vela Mini Games (<code>com.vela.arcade</code>)</strong>—or swap 14-day testing for your own Android app via our 1-Click GitHub Issue Form!</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="cta" href="/vela-playtest/">🚀 1-Tap Google Play Pass</a>
+      <a class="cta" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml">🔄 Swap 14-Day Testing</a>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  // 1. Hex 6x6
+  const HDIRS = [[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0]];
+  let hb = Array.from({length:6}, () => Array(6).fill(0));
+  function hexWin(b, side) {
+    const vis = Array.from({length:6}, () => Array(6).fill(false)), q = [];
+    for (let i = 0; i < 6; i++) {
+      const r = side === 1 ? 0 : i, c = side === 1 ? i : 0;
+      if (b[r][c] === side) { vis[r][c] = true; q.push([r, c]); }
+    }
+    while (q.length) {
+      const [r, c] = q.shift();
+      if ((side === 1 && r === 5) || (side === 2 && c === 5)) return true;
+      for (const [dr, dc] of HDIRS) {
+        const nr = r + dr, nc = c + dc;
+        if (nr >= 0 && nr < 6 && nc >= 0 && nc < 6 && !vis[nr][nc] && b[nr][nc] === side) {
+          vis[nr][nc] = true; q.push([nr, nc]);
+        }
+      }
+    }
+    return false;
+  }
+  function hexAi(b) {
+    for (const s of [2, 1]) {
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) if (!b[r][c]) {
+        b[r][c] = s; const w = hexWin(b, s); b[r][c] = 0; if (w) return [r, c];
+      }
+    }
+    let best = null, bd = 99;
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) if (!b[r][c]) {
+      const d = Math.abs(r - 2.5) + Math.abs(c - 2.5);
+      if (d < bd) { bd = d; best = [r, c]; }
+    }
+    return best;
+  }
+  function drawHex(msg) {
+    if (msg) document.getElementById("hexSt").textContent = msg;
+    const host = document.getElementById("hexBoard"); host.innerHTML = "";
+    for (let r = 0; r < 6; r++) {
+      const row = document.createElement("div");
+      row.style.cssText = `display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:4px 0 0 ${r*12}px`;
+      for (let c = 0; c < 6; c++) {
+        const btn = document.createElement("button");
+        btn.className = "cell" + (hb[r][c] === 1 ? " p1" : hb[r][c] === 2 ? " p2" : "");
+        btn.style.height = "36px";
+        btn.textContent = hb[r][c] === 1 ? "●" : hb[r][c] === 2 ? "◆" : "⬡";
+        btn.onclick = () => {
+          if (hb[r][c] || hexWin(hb, 1) || hexWin(hb, 2)) return;
+          hb[r][c] = 1;
+          if (hexWin(hb, 1)) return drawHex("🏆 You bridged Top-to-Bottom!");
+          const m = hexAi(hb); if (m) hb[m[0]][m[1]] = 2;
+          drawHex(hexWin(hb, 2) ? "🤖 AI bridged Left-to-Right!" : "Your turn (● Top→Bottom)");
+        };
+        row.appendChild(btn);
+      }
+      host.appendChild(row);
+    }
+  }
+  document.getElementById("hexRst").onclick = () => { hb = Array.from({length:6}, () => Array(6).fill(0)); drawHex("Bridge TOP→BOTTOM (● Cyan) before AI bridges LEFT→RIGHT (◆)!"); };
+  drawHex();
+
+  // 2. Mill
+  const MILLS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]];
+  let mc = Array(9).fill(0), mp = 0, ma = 0, msel = -1;
+  const hasMill = (s) => MILLS.some(([a,b,c]) => mc[a]===s && mc[b]===s && mc[c]===s);
+  function drawMill(msg) {
+    if (msg) document.getElementById("millSt").textContent = msg;
+    const host = document.getElementById("millBoard"); host.innerHTML = "";
+    mc.forEach((v, i) => {
+      const b = document.createElement("button");
+      b.className = "cell" + (v===1?" p1":v===2?" p2":"") + (i===msel?" sel":"");
+      b.textContent = v===1?"●":v===2?"◆":"·";
+      b.onclick = () => {
+        if (hasMill(1) || hasMill(2)) return;
+        if (mp < 3) { if (mc[i]) return; mc[i] = 1; mp++; }
+        else {
+          if (mc[i] === 1) { msel = i; return drawMill("Tap adjacent orthogonal empty slot."); }
+          if (msel < 0 || mc[i] !== 0 || Math.abs((msel/3|0)-(i/3|0)) + Math.abs(msel%3-i%3) !== 1) return;
+          mc[msel] = 0; mc[i] = 1; msel = -1;
+        }
+        if (hasMill(1)) return drawMill("🏆 Orthogonal Mill! You Win!");
+        if (ma < 3) {
+          let pick = -1;
+          for (const s of [2, 1]) for (let k = 0; k < 9; k++) if (!mc[k]) { mc[k]=s; if (hasMill(s) && pick<0) pick=k; mc[k]=0; }
+          if (pick < 0) pick = [4,0,2,6,8,1,3,5,7].find((k) => !mc[k]) ?? -1;
+          if (pick >= 0) { mc[pick] = 2; ma++; }
+        } else {
+          outer: for (let x = 0; x < 9; x++) if (mc[x]===2) for (let y = 0; y < 9; y++) if (!mc[y] && Math.abs((x/3|0)-(y/3|0))+Math.abs(x%3-y%3)===1) { mc[x]=0; mc[y]=2; break outer; }
+        }
+        drawMill(hasMill(2) ? "🤖 AI formed a Mill!" : (mp < 3 ? `Place stone (${mp}/3)` : "Slide a Cyan stone orthogonally!"));
+      };
+      host.appendChild(b);
+    });
+  }
+  document.getElementById("millRst").onclick = () => { mc = Array(9).fill(0); mp = 0; ma = 0; msel = -1; drawMill("Place 3 Cyan stones to form a Row or Column Mill!"); };
+  drawMill();
+
+  // 3. Halma 5x5
+  const initHalma = () => { const b = Array.from({length:5},()=>Array(5).fill(0)); b[4][0]=b[4][1]=b[3][0]=1; b[0][4]=b[0][3]=b[1][4]=2; return b; };
+  let hlb = initHalma(), hsr = -1, hsc = -1;
+  function canHop(r1,c1,r2,c2) {
+    if (hllb(r2,c2) !== 0) return false;
+    const dr = r2-r1, dc = c2-c1;
+    if (Math.abs(dr)<=1 && Math.abs(dc)<=1 && (dr||dc)) return true;
+    if ((Math.abs(dr)===2||!dr) && (Math.abs(dc)===2||!dc) && (dr||dc)) return hllb(r1+dr/2, c1+dc/2) !== 0;
+    return false;
+  }
+  function hllb(r,c){ return (r>=0&&r<5&&c>=0&&c<5)?hlb[r][c]:-1; }
+  function drawHalma(msg) {
+    if (msg) document.getElementById("halmaSt").textContent = msg;
+    const host = document.getElementById("halmaBoard"); host.innerHTML = "";
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+      const b = document.createElement("button");
+      b.className = "cell" + (hlb[r][c]===1?" p1":hlb[r][c]===2?" p2":"") + (r===hsr&&c===hsc?" sel":"");
+      b.textContent = hlb[r][c]===1?"●":hlb[r][c]===2?"◆":"·";
+      b.onclick = () => {
+        if (hlb[0][4]===1 && hlb[0][3]===1 && hlb[1][4]===1) return;
+        if (hlb[r][c] === 1) { hsr = r; hsc = c; return drawHalma("Tap empty neighbor or hop over a peg!"); }
+        if (hsr >= 0 && canHop(hsr,hsc,r,c)) {
+          hlb[hsr][hsc]=0; hlb[r][c]=1; hsr=-1; hsc=-1;
+          if (hlb[0][4]===1 && hlb[0][3]===1 && hlb[1][4]===1) return drawHalma("🏆 All 3 Pegs Reached Top-Right Camp!");
+          let best = null, bg = -99;
+          for (let r1=0;r1<5;r1++) for (let c1=0;c1<5;c1++) if (hlb[r1][c1]===2)
+            for (let r2=0;r2<5;r2++) for (let c2=0;c2<5;c2++) if (canHop(r1,c1,r2,c2)) {
+              const g = ((4-r1)+c1) - ((4-r2)+c2);
+              if (g > bg) { bg = g; best = [r1,c1,r2,c2]; }
+            }
+          if (best) { hlb[best[0]][best[1]]=0; hlb[best[2]][best[3]]=2; }
+          drawHalma("Your turn — hop Cyan pegs toward Top-Right!");
+        }
+      };
+      host.appendChild(b);
+    }
+  }
+  document.getElementById("halmaRst").onclick = () => { hlb = initHalma(); hsr = -1; hsc = -1; drawHalma("Hop your 3 Cyan pegs into the Top-Right camp!"); };
+  drawHalma();
+
+  // 4. Futoshiki 4x4
+  const initFut = () => [[1,0,3,4],[2,3,4,0],[3,4,0,2],[4,1,2,3]];
+  let fg = initFut();
+  function futSolved() {
+    for (let i = 0; i < 4; i++) {
+      let rm = 0, cm = 0;
+      for (let j = 0; j < 4; j++) {
+        const a = fg[i][j], b = fg[j][i];
+        if (a<1||a>4||b<1||b>4||((rm>>a)&1)||((cm>>b)&1)) return false;
+        rm |= (1<<a); cm |= (1<<b);
+      }
+    }
+    return fg[0][0] < fg[0][1] && fg[1][3] < fg[1][2] && fg[2][2] < fg[2][3];
+  }
+  function drawFut() {
+    const host = document.getElementById("futBoard"); host.innerHTML = "";
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+      const b = document.createElement("button");
+      b.className = "cell" + (fg[r][c] ? " p1" : "");
+      b.textContent = fg[r][c] || "?";
+      b.onclick = () => { fg[r][c] = (fg[r][c] % 4) + 1; drawFut(); };
+      host.appendChild(b);
+    }
+    document.getElementById("futSt").textContent = futSolved() ? "🏆 4×4 Futoshiki Solved!" : "Clues: (1,1)<(1,2) · (2,4)<(2,3) · (3,3)<(3,4)";
+  }
+  document.getElementById("futRst").onclick = () => { fg = initFut(); drawFut(); };
+  drawFut();
+})();
+</script>
+</body>
+</html>

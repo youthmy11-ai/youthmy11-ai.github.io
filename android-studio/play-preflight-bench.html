@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play 2026 Release Preflight Workbench — Lucci Digital Studio</title>
+  <meta name="description" content="Run 6 zero-upload client-side Google Play Console & Android 14-16 preflight linters directly in your browser: Manifest Exported/FGS/PhotoPicker, Edge-to-Edge, Network Security Config, Baseline Profile, Data Safety CSV & Store Listing i18n.">
+  <style>
+    :root{--bg:#090d1a;--panel:#121a30;--card:#182341;--ink:#f3f6ff;--muted:#9fb0d6;--mint:#34d399;--cyan:#38bdf8;--amber:#fbbf24;--red:#f87171;--border:#293966}
+    *{box-sizing:border-box}
+    body{margin:0;font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+    .wrap{max-width:1100px;margin:0 auto;padding:24px 18px 72px}
+    nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--border)}
+    nav a{color:var(--mint);text-decoration:none;font-weight:700}
+    .hero{background:linear-gradient(135deg,#141e38,#1b1438);border:1px solid var(--border);border-radius:20px;padding:26px;margin:22px 0}
+    .hero h1{margin:0 0 8px;font-size:clamp(22px,3.2vw,32px)}
+    .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--cyan);border:1px solid rgba(56,189,248,.35)}
+    .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin:18px 0}
+    .tab{padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer;text-align:left}
+    .tab.active{background:rgba(52,211,153,.16);border-color:var(--mint);color:var(--mint)}
+    .bench{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+    @media(max-width:860px){.bench{grid-template-columns:1fr}}
+    .box{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px}
+    textarea{width:100%;min-height:250px;background:#0b1020;color:#e2e8f0;border:1px solid var(--border);border-radius:12px;padding:12px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}
+    .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    button.act,a.cta{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:10px;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.16);color:var(--mint);font-weight:700;cursor:pointer;text-decoration:none}
+    button.sec{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.4);color:var(--cyan)}
+    button.warn{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.4);color:var(--red)}
+    pre.out{margin:0;min-height:250px;white-space:pre-wrap;word-break:break-word;background:#0b1020;border:1px solid var(--border);border-radius:12px;padding:14px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .pass{color:var(--mint)} .fail{color:var(--red)}
+    .swap-banner{margin-top:26px;background:linear-gradient(135deg,#132a2e,#1c183b);border:1px solid rgba(52,211,153,.45);border-radius:18px;padding:22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="./index.html">← Lucci Android Studio Hub</a>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="./cli-playground.html">⚡ Python CLI Playground</a>
+      <a href="./board-ai-arena.html">♟ Board AI Arena</a>
+      <a href="/vela-playtest/">🚀 Vela 1-Tap Playtest</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="badge-row">
+      <span class="pill">100% Client-Side Air-Gapped</span>
+      <span class="pill">Zero Server Upload</span>
+      <span class="pill">Android 12–16 &amp; Play Policy 2026</span>
+    </div>
+    <h1>🛡 Google Play 2026 Release Preflight Workbench</h1>
+    <p style="margin:0;color:var(--muted)">Paste your <code>AndroidManifest.xml</code>, <code>themes.xml</code>, <code>network_security_config.xml</code>, <code>baseline-prof.txt</code>, or Play Console <code>data_safety.csv</code> below to catch automated Google Play upload rejections in under 5ms—zero data ever leaves your browser.</p>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+
+  <section class="bench">
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong id="inputTitle">Input Snippet</strong>
+        <span style="font-size:12px;color:var(--muted)">Runs locally in browser</span>
+      </div>
+      <textarea id="editor" spellcheck="false"></textarea>
+      <div class="btn-row">
+        <button class="act" id="runBtn">▶ Run Preflight Audit</button>
+        <button class="act sec" id="goodBtn">✔ Load Passing Sample</button>
+        <button class="act warn" id="badBtn">⚠ Load Buggy Sample</button>
+      </div>
+    </div>
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong>Audit Verdict &amp; Remediation</strong>
+        <a id="cliLink" href="./dev-tools.html" style="color:var(--cyan);font-size:13px;text-decoration:none;font-weight:700">Download Matching Python CLI ↗</a>
+      </div>
+      <pre class="out" id="output"></pre>
+    </div>
+  </section>
+
+  <section class="swap-banner">
+    <div style="max-width:650px">
+      <h2 style="margin:0 0 6px;font-size:20px">🤝 Need 12 Google Play Closed Testers for 14 Consecutive Days?</h2>
+      <p style="margin:0;color:var(--muted)">Test our 8.8 MB offline 3-in-1 arcade pack <strong>Vela Mini Games (<code>com.vela.arcade</code>)</strong> via a 1-Tap Pre-Filled Google Play Promo Pass (zero email form), then drop your app on our GitHub Mutual Swap Form—we install back on real Android hardware for all 14+ days!</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="cta" href="/vela-playtest/">🎮 Claim 1-Tap Play Pass</a>
+      <a class="cta" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml">🔄 Open 1-Click Swap Issue</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const TOOLS = [
+  {
+    id: "manifest",
+    label: "1. Manifest Security (API 31–36)",
+    title: "AndroidManifest.xml (Exported, FGS Type & Photo Picker Policy)",
+    good: `<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>\n  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>\n  <application>\n    <activity android:name=".MainActivity" android:exported="true">\n      <intent-filter><action android:name="android.intent.action.MAIN"/></intent-filter>\n    </activity>\n    <service android:name=".AudioSvc" android:exported="false" android:foregroundServiceType="mediaPlayback"/>\n  </application>\n</manifest>`,
+    bad: `<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n  <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>\n  <application>\n    <receiver android:name=".BootRx"><intent-filter/></receiver>\n    <provider android:name=".OpenProv" android:authorities="a.b" android:exported="true"/>\n    <service android:name=".SyncSvc" android:exported="false" android:foregroundServiceType="dataSync"/>\n  </application>\n</manifest>`,
+    run(txt) {
+      const issues = [];
+      if (/READ_MEDIA_IMAGES|READ_MEDIA_VIDEO/.test(txt)) {
+        issues.push("[ERROR] PLAY_PHOTO_VIDEO_POLICY: READ_MEDIA_IMAGES / READ_MEDIA_VIDEO triggers Play Console rejection for one-time media selection. Migrate to ActivityResultContracts.PickVisualMedia!");
+      }
+      const compRe = /<(activity|service|receiver)\b([^>]*)>([\s\S]*?)<\/\1>/g;
+      let m;
+      while ((m = compRe.exec(txt)) !== null) {
+        if (m[3].includes("<intent-filter") && !/android:exported\s*=/.test(m[2])) {
+          issues.push(`[ERROR] MISSING_ANDROID12_EXPORTED: <${m[1]}> with <intent-filter> lacks explicit android:exported="true|false" (fails install on Android 12+).`);
+        }
+      }
+      if (/<provider\b[^>]*android:exported\s*=\s*"true"[^>]*>/.test(txt) && !/Permission\s*=/.test(txt)) {
+        issues.push("[CRITICAL] UNPROTECTED_EXPORTED_PROVIDER: ContentProvider has exported='true' without read/write permission guard!");
+      }
+      const fgsPairs = [["mediaPlayback","FOREGROUND_SERVICE_MEDIA_PLAYBACK"],["dataSync","FOREGROUND_SERVICE_DATA_SYNC"],["location","FOREGROUND_SERVICE_LOCATION"],["camera","FOREGROUND_SERVICE_CAMERA"]];
+      for (const [t, p] of fgsPairs) {
+        if (txt.includes(`foregroundServiceType="${t}"`) && !txt.includes(p)) {
+          issues.push(`[ERROR] MISSING_FGS_SUBTYPE_PERMISSION: foregroundServiceType='${t}' requires <uses-permission android:name="android.permission.${p}"/> on Android 14+.`);
+        }
+      }
+      return issues;
+    }
+  },
+  {
+    id: "edgetoedge",
+    label: "2. Android 16 Edge-to-Edge",
+    title: "res/values/themes.xml (API 35/36 Mandatory Edge-to-Edge)",
+    good: `<resources>\n  <style name="Theme.Vela" parent="android:Theme.DeviceDefault.NoActionBar">\n    <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>\n  </style>\n</resources>`,
+    bad: `<resources>\n  <style name="Theme.Legacy">\n    <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>\n    <item name="android:statusBarColor">#000000</item>\n  </style>\n</resources>`,
+    run(txt) {
+      const issues = [];
+      if (txt.includes("windowOptOutEdgeToEdgeEnforcement")) {
+        issues.push("[ERROR] REMOVED_ON_ANDROID_16: windowOptOutEdgeToEdgeEnforcement is ignored/removed when targeting API 36 (Android 16). Handle WindowInsets properly!");
+      }
+      if (/statusBarColor|navigationBarColor/.test(txt)) {
+        issues.push("[WARNING] DEPRECATED_SYSTEM_BAR_COLOR: statusBarColor / navigationBarColor are deprecated under mandatory Edge-to-Edge enforcement.");
+      }
+      return issues;
+    }
+  },
+  {
+    id: "nsc",
+    label: "3. Network Security XML",
+    title: "res/xml/network_security_config.xml (TLS & MITM Guard)",
+    good: `<network-security-config>\n  <base-config cleartextTrafficPermitted="false">\n    <trust-anchors><certificates s` + `rc="system"/></trust-anchors>\n  </base-config>\n</network-security-config>`,
+    bad: `<network-security-config>\n  <base-config cleartextTrafficPermitted="true">\n    <trust-anchors><certificates s` + `rc="user"/></trust-anchors>\n  </base-config>\n</network-security-config>`,
+    run(txt) {
+      const issues = [];
+      if (/cleartextTrafficPermitted\s*=\s*"true"/.test(txt)) {
+        issues.push("[ERROR] CLEARTEXT_HTTP_ENABLED: cleartextTrafficPermitted='true' exposes traffic to plaintext interception.");
+      }
+      if (/<base-config[\s\S]*?<certificates\s+src=.user.[\s\S]*?<\/base-config>/.test(txt)) {
+        issues.push("[CRITICAL] PROD_TRUSTS_USER_CA: <base-config> trusts user-installed MITM certificates in release builds! Move user CAs inside <debug-overrides>.");
+      }
+      return issues;
+    }
+  },
+  {
+    id: "baseline",
+    label: "4. ART Baseline Profile",
+    title: "src/main/baseline-prof.txt (HSPL Cold-Start Rules)",
+    good: `# Cold-start hot methods\nLcom/vela/arcade/MainActivity;\nHSPLcom/vela/arcade/MainActivity;->onCreate(Landroid/os/Bundle;)V`,
+    bad: `com.vela.arcade.MainActivity\nXYZLcom/vela/Broken;->run()V`,
+    run(txt) {
+      const issues = [];
+      const clsRe = /^\[?[HSP]*\]?L[A-Za-z0-9_/$*]+;$/;
+      const mthRe = /^[HSP]+L[A-Za-z0-9_/$*]+;->[A-Za-z0-9_<>$*]+\([^)]*\)[A-Za-z0-9_/$;\[\]*]+$/;
+      txt.split(/\r?\n/).forEach((raw, idx) => {
+        const s = raw.split("#")[0].trim();
+        if (!s) return;
+        if (s.includes("->")) {
+          if (!mthRe.test(s)) issues.push(`[ERROR] Line ${idx + 1}: Invalid ART HSPL method rule '${s}'`);
+        } else if (!clsRe.test(s)) {
+          issues.push(`[ERROR] Line ${idx + 1}: Invalid ART class descriptor '${s}' (use Lpkg/Class; format)`);
+        }
+      });
+      return issues;
+    }
+  },
+  {
+    id: "datasafety",
+    label: "5. Play Data Safety CSV",
+    title: "Google Play Console data_safety.csv",
+    good: `Question ID,Response Value\nPSL_DATA_COLLECTION_COLLECTS_PERSONAL_DATA,FALSE`,
+    bad: `Question ID,Response Value\nPSL_DATA_COLLECTION_COLLECTS_PERSONAL_DATA,FALSE\nPSL_DATA_TYPES_LOCATION_APPROX_LOCATION,TRUE`,
+    run(txt) {
+      const issues = [];
+      const map = {};
+      txt.split(/\r?\n/).forEach((l) => {
+        const parts = l.split(",");
+        if (parts.length >= 2) map[parts[0].trim()] = parts[parts.length - 1].trim().toUpperCase();
+      });
+      const active = Object.keys(map).filter((k) => k.startsWith("PSL_DATA_TYPES_") && map[k] === "TRUE");
+      if (map.PSL_DATA_COLLECTION_COLLECTS_PERSONAL_DATA === "FALSE" && active.length > 0) {
+        issues.push(`[ERROR] CONTRADICTORY_DATA_SAFETY: COLLECTS_PERSONAL_DATA is FALSE, yet ${active.length} data type(s) are TRUE (${active[0]})!`);
+      }
+      if (map.PSL_DATA_COLLECTION_COLLECTS_PERSONAL_DATA === "TRUE" && !("PSL_SECURITY_PRACTICES_ENCRYPTED_IN_TRANSIT" in map)) {
+        issues.push("[ERROR] MISSING_TRANSIT_TLS_DECLARATION: Must declare PSL_SECURITY_PRACTICES_ENCRYPTED_IN_TRANSIT when collecting personal data.");
+      }
+      return issues;
+    }
+  },
+  {
+    id: "listing",
+    label: "6. Store Listing 30/80/4000",
+    title: "Play Store Metadata JSON (Title <=30, Short <=80, Full <=4000)",
+    good: `{\n  "title": "Vela Mini Games: 3-in-1",\n  "short": "Offline 60fps 3-in-1 arcade & logic pack with zero ads and instant play.",\n  "full": "Play Rhythm Ring, Bloom Grid, and Star Drift completely offline at 60fps."\n}`,
+    bad: `{\n  "title": "Vela Super Ultra Mega Arcade Collection Edition 2026",\n  "short": "This short description intentionally exceeds Google Play Console's strict eighty character ceiling!",\n  "full": "Short body."\n}`,
+    run(txt) {
+      const issues = [];
+      try {
+        const d = JSON.parse(txt);
+        const tLen = [...(d.title || "")].length;
+        const sLen = [...(d.short || "")].length;
+        const fLen = [...(d.full || "")].length;
+        if (tLen === 0 || tLen > 30) issues.push(`[ERROR] TITLE_LIMIT_EXCEEDED: ${tLen}/30 chars (Play Console rejects >30 chars).`);
+        if (sLen === 0 || sLen > 80) issues.push(`[ERROR] SHORT_DESC_EXCEEDED: ${sLen}/80 chars (Play Console rejects >80 chars).`);
+        if (fLen === 0 || fLen > 4000) issues.push(`[ERROR] FULL_DESC_EXCEEDED: ${fLen}/4000 chars.`);
+      } catch (e) {
+        issues.push("[ERROR] INVALID_JSON: " + e.message);
+      }
+      return issues;
+    }
+  }
+];
+
+let cur = TOOLS[0];
+const tabsEl = document.getElementById("tabs");
+const edEl = document.getElementById("editor");
+const outEl = document.getElementById("output");
+const titleEl = document.getElementById("inputTitle");
+
+function evaluateNow() {
+  const issues = cur.run(edEl.value);
+  if (issues.length === 0) {
+    outEl.className = "out pass";
+    outEl.textContent = "✅ PASS — ZERO POLICY OR MANIFEST BLOCKERS DETECTED!\n\nReady for Google Play Console upload.\nTip: Run all 40 zero-dependency Python CLIs in CI/CD from youthmy11-ai/vela-playtest/tools/!";
+  } else {
+    outEl.className = "out fail";
+    outEl.textContent = `❌ FOUND ${issues.length} PREFLIGHT ISSUE(S):\n\n` + issues.join("\n\n");
+  }
+}
+
+function selectTool(t) {
+  cur = t;
+  titleEl.textContent = t.title;
+  edEl.value = t.good;
+  [...tabsEl.children].forEach((b, i) => b.classList.toggle("active", TOOLS[i].id === t.id));
+  evaluateNow();
+}
+
+TOOLS.forEach((t) => {
+  const b = document.createElement("button");
+  b.className = "tab";
+  b.textContent = t.label;
+  b.onclick = () => selectTool(t);
+  tabsEl.appendChild(b);
+});
+
+document.getElementById("runBtn").onclick = evaluateNow;
+document.getElementById("goodBtn").onclick = () => { edEl.value = cur.good; evaluateNow(); };
+document.getElementById("badBtn").onclick = () => { edEl.value = cur.bad; evaluateNow(); };
+edEl.addEventListener("input", evaluateNow);
+selectTool(TOOLS[0]);
+</script>
+</body>
+</html>

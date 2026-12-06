@@ -6,7 +6,7 @@
   <link rel="manifest" href="/android-studio/manifest.webmanifest">
   <meta name="theme-color" content="#7c5cff">
   <title>Lucci Digital Studio — Indie Android Games &amp; Offline Utilities</title>
-  <meta name="description" content="Explore 66 privacy-first offline Android games and utilities by Lucci Digital Studio. Join the free Vela Mini Games Google Play closed beta with 1-tap invite redemption.">
+  <meta name="description" content="Explore 72 privacy-first offline Android games and utilities by Lucci Digital Studio. Join the free Vela Mini Games Google Play closed beta with 1-tap invite redemption.">
   <style>
     :root { --bg:#0e0b1e; --panel:#181331; --card:#1f193d; --ink:#f6f4ff; --muted:#b5add4; --accent:#8b6dff; --mint:#3fe0b5; --border:#32295e; }
     * { box-sizing:border-box; }
@@ -59,8 +59,11 @@
       </a>
       <nav class="nav">
         <a href="/vela-playtest/">Vela Closed Beta</a>
-        <a href="#catalog">66 Apps &amp; Games</a>
+        <a href="#catalog">72 Apps &amp; Games</a>
         <a href="./dev-tools.html">Open-Source CLI Suite</a>
+        <a href="./play-preflight-bench.html">Play Preflight Bench</a>
+        <a href="./board-ai-arena.html">Board AI Arena</a>
+        <a href="./cli-playground.html">CLI Playground</a>
         <a href="./playlaunch-tracker.html">12-Tester Dev Tool</a>
         <a href="./puzzle-lab.html">KnotPop &amp; Prism</a>
         <a href="./arcade-hall.html">Arcade Hall</a>
@@ -98,12 +101,12 @@
 
     <div class="section-title" id="catalog">
       <div>
-        <h2>66 Native Android Products + Browser CLI Playground</h2>
+        <h2>72 Native Android Products (Platinum Milestone) + Browser CLI Lab</h2>
         <p>Built, verified on Android 8 (API 26) through Android 16 (API 36), and backed by transparent privacy disclosures.</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-        <input id="studio-search" type="search" placeholder="🔍 Search 66 apps (e.g. SQLite, Chess, QR, PCM...)" aria-label="Search 60 Android apps" style="padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#15102c;color:#fff;min-width:250px;font-size:13px">
-        <button type="button" class="btn-ghost" data-cat="all" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">All (66)</button>
+        <input id="studio-search" type="search" placeholder="🔍 Search 72 apps (e.g. SQLite, Chess, QR, PCM...)" aria-label="Search 60 Android apps" style="padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#15102c;color:#fff;min-width:250px;font-size:13px">
+        <button type="button" class="btn-ghost" data-cat="all" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">All (72)</button>
         <button type="button" class="btn-ghost" data-cat="arcade" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Arcade</button>
         <button type="button" class="btn-ghost" data-cat="puzzle" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Puzzle &amp; AI</button>
         <button type="button" class="btn-ghost" data-cat="dev" style="padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700">Dev &amp; Security</button>
@@ -959,6 +962,84 @@
           <a href="/android-studio/cli-playground.html">▶ Try Vector Safe-Zone in CLI Playground</a>
           <a href="./apps/svgpathlab.html">Details</a>
           <a href="/privacy/svgpathlab/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="battleshipvault">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">8×8 Naval Radar</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Sonar Fleet &amp; Hunt-Target AI</h3>
+          <p>Command tactical 8×8 naval sonar strikes backed by a mathematically optimal Checkerboard Parity &amp; Collinear Hunt-Target radar advisor.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/puzzle-lab.html">▶ Explore Strategy Puzzle Lab</a>
+          <a href="./apps/battleshipvault.html">Details</a>
+          <a href="/privacy/battleshipvault/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="proguardlab">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">R8 Shrinking Guard</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci R8 &amp; ProGuard Rule Auditor</h3>
+          <p>Audit Android proguard-rules.pro configurations offline before accidental '-keep class **' rules bloat your Play Store AAB.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/dev-tools.html">▶ Get android_proguard_keep_rule_auditor.py CLI</a>
+          <a href="./apps/proguardlab.html">Details</a>
+          <a href="/privacy/proguardlab/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="pongsynth">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">60fps Table Rally</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Neon Paddle &amp; Spin Rally</h3>
+          <p>Slice lateral Magnus-effect curve shots at 60fps against a responsive tracking AI paddle in a crisp zero-bloat neon arena.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/arcade-hall.html">▶ Play in Studio Arcade Hall</a>
+          <a href="./apps/pongsynth.html">Details</a>
+          <a href="/privacy/pongsynth/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="apksigvault">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">APK Sig Block 42</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci APK SigBlock v2/v3 Inspector</h3>
+          <p>Inspect binary APK Signature Scheme v2, v3, and 4KB Verity padding ID-value blocks completely offline for Android 11–16 compliance.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/dev-tools.html">▶ Get apk_aab_signing_block_v2_v3_inspector.py CLI</a>
+          <a href="./apps/apksigvault.html">Details</a>
+          <a href="/privacy/apksigvault/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="kakurovault">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Unique-Digit Cross Sums</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Kakuro &amp; Cross-Sum Solver</h3>
+          <p>Solve mathematical Kakuro cross-sum grids offline aided by an instant combinatorial Magic Partition reference and cell-by-cell hints.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/puzzle-lab.html">▶ Explore Math Puzzle Lab</a>
+          <a href="./apps/kakurovault.html">Details</a>
+          <a href="/privacy/kakurovault/">Privacy</a>
+        </div>
+      </article>
+
+      <article class="card" id="fastlanelab">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Platinum Milestone #72</span><span class="status st-live">Signed v0.1.0</span></div>
+          <h3>Lucci Fastlane &amp; Release Notes Studio</h3>
+          <p>Draft and validate multi-locale Google Play Console release notes (<en-US>, <vi>, etc.) offline against the strict 500-character &amp; no-HTML rules.</p>
+        </div>
+        <div class="card-links">
+          <a href="/android-studio/dev-tools.html">▶ Get fastlane_metadata_changelogs_validator.py CLI (#26)</a>
+          <a href="./apps/fastlanelab.html">Details</a>
+          <a href="/privacy/fastlanelab/">Privacy</a>
         </div>
       </article>
     </section>

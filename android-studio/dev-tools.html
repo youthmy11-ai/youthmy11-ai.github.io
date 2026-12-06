@@ -23,7 +23,7 @@
   <div class="wrap">
     <nav>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← 66-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← 72-App Studio Hub</a>
         <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
         <a class="btn" href="/android-studio/utility-lab.html">🛠️ 26-Tool Utility Lab</a>
       </div>
@@ -31,7 +31,7 @@
     </nav>
 
     <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
-    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>66 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>72 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
 
     <section class="card">
       <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
@@ -197,6 +197,27 @@ python3 protobuf_raw_wire_decoder.py --self-test</pre>
       <p style="color:var(--muted)">Flags oversized <code>&gt;200dp</code> vectors and <code>&gt;800</code>-char <code>pathData</code> strings while trimming excess float precision safely.</p>
       <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_vector_drawable_path_optimizer.py
 python3 android_vector_drawable_path_optimizer.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">24. <code>android_proguard_keep_rule_auditor.py</code> — Android R8 / ProGuard Bloat &amp; Stacktrace Auditor</h2>
+      <p style="color:var(--muted)">Flags overbroad <code>-keep class **</code> rules, global <code>-dontshrink</code> flags, unbalanced braces, and missing <code>LineNumberTable</code> preservation.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_proguard_keep_rule_auditor.py
+python3 android_proguard_keep_rule_auditor.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">25. <code>apk_aab_signing_block_v2_v3_inspector.py</code> — Binary APK Sig Block 42 (v2/v3) &amp; AAB Signature Inspector</h2>
+      <p style="color:var(--muted)">Inspects <code>APK Sig Block 42</code> v2/v3/Verity ID-value pairs and <code>META-INF/*.RSA</code> upload-key signatures without Java or <code>apksigner</code>.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/apk_aab_signing_block_v2_v3_inspector.py
+python3 apk_aab_signing_block_v2_v3_inspector.py --self-test</pre>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px">26. <code>fastlane_metadata_changelogs_validator.py</code> — Platinum #26 Fastlane Google Play Metadata &amp; Changelogs Validator</h2>
+      <p style="color:var(--muted)">Validates <code>fastlane/metadata/android/&lt;locale&gt;/</code> 30/80/4000 limits and <code>changelogs/&lt;versionCode&gt;.txt</code> 500-char / no-HTML rules.</p>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/fastlane_metadata_changelogs_validator.py
+python3 fastlane_metadata_changelogs_validator.py --self-test</pre>
     </section>
 
     <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">

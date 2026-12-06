@@ -1,50 +1,20 @@
-# Lucci Digital Studio — Native Offline-First Android Apps & Games (16 KB Page-Size Verified)
+# Lucci Digital Studio — 72 Air-Gapped 16 KB-Aligned Android Apps, 26 MIT Google Play CLIs & Vela 14-Day Playtest Hub
 
-> Publisher: Lucci Digital Studio (`https://youthmy11-ai.github.io/android-studio/`)
-> AdMob Seller Verification: `https://youthmy11-ai.github.io/app-ads.txt` (`pub-6777854913199706`)
-> Active 14-Day Android Closed Playtest: **Vela Mini Games** (`com.vela.arcade`) — Free 1-Tap Google Play Invite Codes at `https://youthmy11-ai.github.io/vela-playtest/`
+> Privacy-first Android application studio and open-source Google Play engineering toolkit by Lucci Digital Studio (`youthmy11-ai`). Ships 72 signed 16 KB ELF page-size aligned Android apps & games (Android 8 API 26 through Android 16 API 36), 4 interactive HTML5 browser labs (`Arcade Hall`, `Puzzle Lab`, `Utility Lab`, `CLI Playground`), 26 zero-dependency MIT Python 3.9+ Google Play Console preflight CLIs, and an open 1-Tap Google Play 14-Day Mutual Closed Testing Swap Hub for **Vela Mini Games** (`com.vela.arcade`).
 
-## Active Closed Beta — Seeking 12+ Android Testers (14 Days)
-- **Vela Mini Games (`com.vela.arcade`, v0.5.2, 8.8 MB, Android 8.0–16)**: Three offline 60fps mini-games (*Rhythm Ring*, *Bloom Grid*, *Star Drift*). Self-service 1-tap Google Play promo code portal & live HTML5 preview: https://youthmy11-ai.github.io/vela-playtest/ | Direct Opt-In: https://play.google.com/apps/testing/com.vela.arcade | Mutual 14-Day Dev Feedback Hub: https://github.com/youthmy11-ai/vela-playtest/issues
+## 1. Mutual 14-Day Google Play Closed Testing Swap (12+ Testers Cohort)
+- [Vela Mini Games 1-Tap Playtest Portal](https://youthmy11-ai.github.io/vela-playtest/): Instant 1-tap pre-filled Google Play Closed Testing promo code generator (`https://play.google.com/redeem?code=...`), PC-to-phone SVG QR code, and 60fps playable HTML5 browser preview (*Rhythm Ring*, *Bloom Grid*, *Star Drift*) — zero email form required.
+- [Direct Google Play Closed Track Opt-In (`com.vela.arcade`)](https://play.google.com/apps/testing/com.vela.arcade): Official Google Play closed beta opt-in page (8.8 MB offline 3-in-1 arcade bundle).
+- [1-Click Mutual 14-Day Tester Swap Issue Form](https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml): Submit your Android app's Google Group + Play testing URL for a verified 14+ consecutive day physical-device test swap.
 
-## Full 32-App Native Android Catalog
-1. **Vela Mini Games (`com.vela.arcade`)** — https://youthmy11-ai.github.io/android-studio/apps/vela.html
-2. **Lucci PhotoKit (`com.shopshot.studio`)** — Offline batch photo resizer, cropper & JPEG/WebP studio: https://youthmy11-ai.github.io/android-studio/apps/photokit.html
-3. **JobPocket (`com.jobpocket.app`)** — Offline client job income, cost & profit SQLite ledger: https://youthmy11-ai.github.io/android-studio/apps/jobpocket.html
-4. **KnotPop Game (`com.tungocnhan.knotpop`)** — Tactile geometric ribbon-untangling puzzle: https://youthmy11-ai.github.io/android-studio/apps/knotpop.html
-5. **Prism Logic Games (`com.prism.logicgames`)** — 86 handcrafted mirror-beam, pebble-run & tile-harmony puzzles: https://youthmy11-ai.github.io/android-studio/apps/prism.html
-6. **Merry Motion Games (`com.merrymotion.games`)** — 6-in-1 carnival skill mini-games: https://youthmy11-ai.github.io/android-studio/apps/merry.html
-7. **Lucci PaperKit (`com.tungocnhan.documentstudio`)** — On-device PDF packet builder, pixel-burn redaction & Latin OCR: https://youthmy11-ai.github.io/android-studio/apps/paperkit.html
-8. **Daylarder Pantry (`com.tungocnhan.daylarder`)** — Offline household pantry, expiry & SAF JSON backup tracker: https://youthmy11-ai.github.io/android-studio/apps/daylarder.html
-9. **Glimpollen Game (`com.tungocnhan.glimpollen`)** — 12-stage one-thumb botanical trajectory flight game: https://youthmy11-ai.github.io/android-studio/apps/glimpollen.html
-10. **Tidal Workshop Game (`com.tungocnhan.tidalworkshop`, v0.2.0)** — Deterministic coastal ferry, causeway & tidal energy strategy sim across 20 contracts in 4 chapters: https://youthmy11-ai.github.io/android-studio/apps/tidal.html
-11. **TamChuan Utility (`com.tungocnhan.tamchuan`, v0.2.0)** — Offline display refresh-rate viewer, 10-shot calibration journal & touch cadence stability logbook: https://youthmy11-ai.github.io/android-studio/apps/tamchuan.html
-12. **Daily Tiles / Ô Vui (`com.ovui.dailytiles`, v0.2.0)** — Solvable-guaranteed 3x3/4x4/5x5 sliding puzzles with IDA* optimal hints & full EN/VI support: https://youthmy11-ai.github.io/android-studio/apps/ovui.html
-13. **Lucci QR & Link Studio (`com.tungocnhan.qrstudio`, v0.1.0)** — Zero-internet ISO/IEC 18004 QR generator, UTM/fbclid tracking stripper & Punycode link inspector: https://youthmy11-ai.github.io/android-studio/apps/qrstudio.html
-14. **Lucci Logic Grid (`com.tungocnhan.logicgrid`, v0.1.0)** — Zero-internet Safe-Start Minesweeper & 12 handcrafted Nonogram Picross puzzles: https://youthmy11-ai.github.io/android-studio/apps/logicgrid.html
-15. **Lucci Focus & Habit Vault (`com.tungocnhan.focusvault`, v0.1.0)** — Zero-internet monotonic Pomodoro timer & 14-day continuous streak vault with CRC32 SAF JSON backup: https://youthmy11-ai.github.io/android-studio/apps/focusvault.html
-16. **Lucci PlayLaunch (`com.tungocnhan.playlaunch`, v0.1.0)** — Zero-internet Google Play 12-Tester × 14-Day cohort tracker, 30/80/4000 validator & 16 KB release checklist: https://youthmy11-ai.github.io/android-studio/apps/playlaunch.html (Free Web App: https://youthmy11-ai.github.io/android-studio/playlaunch-tracker.html )
-17. **Lucci Contrast Studio (`com.tungocnhan.contraststudio`, v0.1.0)** — Zero-internet W3C WCAG 2.1 contrast ratio inspector, AA shade auto-fixer & color-blindness simulator: https://youthmy11-ai.github.io/android-studio/apps/contraststudio.html
-18. **Lucci Beat & Tap Metronome (`com.tungocnhan.beatstudio`, v0.1.0)** — Zero-internet 44.1 kHz PCM studio metronome (30–240 BPM) & median Tap-Tempo estimator: https://youthmy11-ai.github.io/android-studio/apps/beatstudio.html
-19. **Lucci Reflex & Memory Matrix (`com.tungocnhan.reflexmatrix`, v0.1.0)** — Zero-permission 4×4 Chimp spatial sequence memory (Span 4–9) & millisecond visual reaction bench: https://youthmy11-ai.github.io/android-studio/apps/reflexmatrix.html
-20. **Lucci Markdown & Note Vault (`com.tungocnhan.notevault`, v0.1.0)** — Zero-internet offline Markdown note editor with XSS-safe HTML preview & SAF .md/.html export: https://youthmy11-ai.github.io/android-studio/apps/notevault.html
-21. **Lucci Cipher & Checksum Lab (`com.tungocnhan.cipherlab`, v0.1.0)** — Zero-internet SHA-256/SHA-512/CRC32 SAF file verifier, Base64URL codec & CSPRNG key generator: https://youthmy11-ai.github.io/android-studio/apps/cipherlab.html
-22. **Lucci JSON & Regex Studio (`com.tungocnhan.jsonstudio`, v0.1.0)** — Zero-internet recursive JSON validator, 2-space pretty-printer, minifier & Java Regex match bench: https://youthmy11-ai.github.io/android-studio/apps/jsonstudio.html
-23. **Lucci Unit & Aspect Vault (`com.tungocnhan.unitvault`, v0.1.0)** — Zero-permission Android dp↔px converter, GCD aspect-ratio simplifier & 16 KB page boundary rounder: https://youthmy11-ai.github.io/android-studio/apps/unitvault.html
-24. **Lucci Sudoku & Latin Vault (`com.tungocnhan.sudokuvault`, v0.1.0)** — Zero-permission unique-solution 6×6 & 9×9 Sudoku vault with instant 1-cell hints: https://youthmy11-ai.github.io/android-studio/apps/sudokuvault.html
-25. **Lucci Cron & Timezone Vault (`com.tungocnhan.cronvault`, v0.1.0)** — Zero-permission POSIX 5-field cron parser & UTC / GMT+7 / US schedule simulator: https://youthmy11-ai.github.io/android-studio/apps/cronvault.html
-26. **Lucci Subnet & CIDR Lab (`com.tungocnhan.subnetlab`, v0.1.0)** — Zero-permission unsigned 32-bit IPv4 CIDR subnet, wildcard mask & RFC 1918 / CGNAT calculator: https://youthmy11-ai.github.io/android-studio/apps/subnetlab.html
-27. **Lucci Base & Bitwise Studio (`com.tungocnhan.bitwisestudio`, v0.1.0)** — Zero-permission unsigned 64-bit HEX/DEC/BIN/OCT converter, Little/Big-Endian swapper & IEEE-754 float32 bit inspector: https://youthmy11-ai.github.io/android-studio/apps/bitwisestudio.html
-28. **Lucci JWT & PKCE Inspector (`com.tungocnhan.jwtinspector`, v0.1.0)** — Zero-permission offline RFC 7519 JWT decoder, alg=none security auditor & RFC 7636 OAuth2 PKCE S256 generator: https://youthmy11-ai.github.io/android-studio/apps/jwtinspector.html
-29. **Lucci Orbit & Gravity Golf (`com.tungocnhan.orbitgolf`, v0.1.0)** — Zero-permission 60fps Newtonian orbital slingshot physics golf across 12 galaxy holes: https://youthmy11-ai.github.io/android-studio/apps/orbitgolf.html
-30. **Lucci Chess Knight & Queens (`com.tungocnhan.chesspuzzle`, v0.1.0)** — Zero-permission 8-Queens non-attacking puzzle & 64-square Hamiltonian Knight's Tour board game: https://youthmy11-ai.github.io/android-studio/apps/chesspuzzle.html
-31. **Lucci Morse & NATO Signal Vault (`com.tungocnhan.morsevault`, v0.1.0)** — Zero-permission ITU-R M.1677-1 Morse encoder/decoder, ICAO NATO phonetics & 700 Hz CW PCM audio generator: https://youthmy11-ai.github.io/android-studio/apps/morsevault.html
-32. **Lucci TOTP & 2FA Vault (`com.tungocnhan.totpvault`, v0.1.0)** — Zero-permission air-gapped RFC 6238 TOTP 2FA authenticator & Base32 verifier: https://youthmy11-ai.github.io/android-studio/apps/totpvault.html
+## 2. Interactive Browser Labs (Zero Install, 100% Client-Side, Offline PWA Ready)
+- [72-App Android Studio Catalog](https://youthmy11-ai.github.io/android-studio/): Searchable & filterable catalog of all 72 Android apps & games with Schema.org `SoftwareApplication` metadata and verified HTTPS privacy policies.
+- [Air-Gapped Browser Android CLI Playground](https://youthmy11-ai.github.io/android-studio/cli-playground.html): Run `libs.versions.toml` audits, `.env` secret redaction, X.509 PEM SHA-256 `assetlinks.json` generation, WebView CSP/CORS checks, and `108dp` Adaptive Icon safe-zone validation directly in browser memory.
+- [Interactive Arcade Hall](https://youthmy11-ai.github.io/android-studio/arcade-hall.html): 60fps HTML5 playable arcade demos.
+- [Interactive Strategy & Logic Puzzle Lab](https://youthmy11-ai.github.io/android-studio/puzzle-lab.html): Playable Checkers, Connect-Four Alpha-Beta, Reversi, Lights-Out GF(2), Gomoku, Sudoku, Sokoban, Mastermind Knuth, Marienbad Nim, Nonogram, and Sliding Tiles.
+- [Air-Gapped Developer Utility Lab](https://youthmy11-ai.github.io/android-studio/utility-lab.html): Offline QR generator, WCAG contrast fixer, JWT/PKCE inspector, TOTP 2FA, CIDR calculator, SQLite query plan analyzer, Myers diff, and POSIX Cron simulator.
+- [PlayLaunch 12-Tester × 14-Day Cohort Tracker](https://youthmy11-ai.github.io/android-studio/playlaunch-tracker.html): Free browser cohort retention calculator for indie Google Play developers.
 
-## Interactive Zero-Install Browser Demos
-- Vela 3-in-1 Arcade Demo: https://youthmy11-ai.github.io/vela-playtest/#try-now
-- Arcade Hall (5 Games — Daily Tiles 15-Puzzle, Merry Paddle Rally, Glimpollen, Chimp Reflex Matrix & Orbit Gravity Golf): https://youthmy11-ai.github.io/android-studio/arcade-hall.html
-- Puzzle Lab (6 Modes — KnotPop, Prism Mirror Beam, Safe-Start Minesweeper, Nonogram, Mini-Sudoku & 8-Queens Chess): https://youthmy11-ai.github.io/android-studio/puzzle-lab.html
-- Offline Utility Lab (17 Client-Side Tools — Daylarder, JobPocket, TamChuan, QR Sanitizer, Focus Vault, WCAG Contrast, Markdown Vault, SHA-256 Cipher Lab, JSON Studio, Unit Vault, Cron Simulator, IPv4 CIDR Subnet Lab, PCM Beat Metronome, 64-Bit Bitwise/IEEE-754 Studio, Offline JWT/PKCE Inspector, Morse/NATO CW Player & Air-Gapped TOTP Verifier): https://youthmy11-ai.github.io/android-studio/utility-lab.html
-- Free Open-Source Google Play Console Preflight CLI Suite (16 KB ELF, Binary Manifest Auditor & 1-Tap Promo HTML Generator): https://youthmy11-ai.github.io/android-studio/dev-tools.html
-- Tidal Coastal Strategy Simulator: https://youthmy11-ai.github.io/android-studio/tidal-demo.html
+## 3. 26 Zero-Dependency MIT Python Google Play & Android Preflight CLIs
+- [Open-Source CLI Documentation & One-Line Downloads](https://youthmy11-ai.github.io/android-studio/dev-tools.html): Covers 16 KB ELF `p_align` verification, binary `.aab` `AndroidManifest.xml` auditing, `app-ads.txt` IAB validation, Play Store 30/80/4000 i18n limits, `108dp` Adaptive Icon safe zones, `.env` secret redaction, PEM `assetlinks.json` SHA-256 fingerprints, Play Data Safety manifest auditing, SQLite `EXPLAIN QUERY PLAN` indexing, Myers unified diff stats, IDN homograph detection, YAML Norway boolean linting, Dalvik `.dex` 64K method budgets, CSP/CORS headers, Gradle `libs.versions.toml`, schema-free Protobuf wire decoding, `VectorDrawable` float compaction, R8/ProGuard rule auditing, APK Signature Scheme v2/v3 block inspection, and Fastlane changelogs validation.
+- [Verified HTTPS Privacy Hub (All 72 Apps)](https://youthmy11-ai.github.io/privacy/): Transparent zero-permission / AdMob disclosures hosted with 99.99% uptime.
