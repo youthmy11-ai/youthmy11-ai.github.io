@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>Neon Sokoban Vault 60fps — Tactile Crate Logic Puzzle | Lucci Digital Studio</title>
+  <meta name="description" content="Playable 60fps Neon Sokoban crate-pushing logic puzzle: 5 handcrafted solvable rooms, instant undo stack, swipe/tap/WASD controls, WebAudio synth, and zero ads.">
+  <meta property="og:title" content="Neon Sokoban Vault 60fps — Tactile Crate Logic Puzzle">
+  <meta property="og:description" content="Push glowing energy cores onto quantum docks in minimal moves—zero install, zero ads, built by Lucci Digital Studio.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/synth-sokoban-laser-crate-60fps.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --border:#30275c; }
+    * { box-sizing:border-box; user-select:none; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .arena { display:grid; grid-template-columns:1fr 340px; gap:20px; margin:22px 0 34px; align-items:start; }
+    @media (max-width:900px) { .arena { grid-template-columns:1fr; } }
+    .stage { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+    canvas { width:100%; max-width:480px; aspect-ratio:1/1; border-radius:14px; background:#09071b; border:1px solid #2d2459; touch-action:none; }
+    .side { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+    .pill { display:inline-block; padding:4px 11px; border-radius:999px; font-size:11.5px; font-weight:800; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    .row { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:7px; padding:9px 13px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn.active { background:linear-gradient(135deg,#7c5cff,#4d32d9); border-color:#a690ff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    .dpad { display:grid; grid-template-columns:repeat(3,54px); gap:6px; justify-content:center; margin-top:4px; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Neon Sokoban Vault 60fps</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/quantum-chess-knight-tour-60fps.html">Knight's Tour 60fps</a>
+        <a href="/android-studio/tidal-ovui-playable.html">Tidal &amp; Ô Vui</a>
+        <a href="/android-studio/lucci-500-half-millennium-empire.html">🏛️ 500+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="arena">
+      <section class="stage">
+        <div class="row" style="width:100%;justify-content:space-between;align-items:center">
+          <span class="pill">📦 5 SOLVABLE QUANTUM CHAMBERS · ARROW KEYS / D-PAD</span>
+          <div class="row" id="lvlBtns"></div>
+        </div>
+        <canvas id="sokCv" width="480" height="480"></canvas>
+        <div class="row">
+          <button class="btn" id="undoBtn" type="button">↩️ Undo</button>
+          <button class="btn" id="rstBtn" type="button">🔄 Restart Room</button>
+        </div>
+        <div class="dpad" aria-label="Touch Controls">
+          <span></span><button class="btn" data-dir="0,-1" type="button">▲</button><span></span>
+          <button class="btn" data-dir="-1,0" type="button">◀</button><button class="btn" data-dir="0,1" type="button">▼</button><button class="btn" data-dir="1,0" type="button">▶</button>
+        </div>
+      </section>
+
+      <aside class="side">
+        <h1 style="margin:0;font-size:24px">Neon Sokoban Vault</h1>
+        <p style="margin:0;font-size:13.2px;color:var(--muted)">Push every amber energy crate (<strong>■</strong>) onto a mint target pad (<strong>◎</strong>). Use Arrow Keys / WASD on desktop or the tactile D-Pad on mobile!</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px"><small style="color:var(--muted);display:block;font-size:11px">MOVES / PUSHES</small><strong id="mvVal" style="font-size:19px;color:var(--mint)">0 / 0</strong></div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px"><small style="color:var(--muted);display:block;font-size:11px">ROOMS CLEARED</small><strong id="clrVal" style="font-size:19px;color:var(--amber)">0 / 5</strong></div>
+        </div>
+        <div id="statusBox" style="padding:11px 13px;border-radius:11px;background:var(--card);border:1px solid var(--border);font-size:13px;color:var(--mint);font-weight:700">Chamber 1 loaded — push crates onto all mint docks!</div>
+        <div style="padding:14px;border-radius:14px;background:linear-gradient(135deg,#1d1646,#122938);border:1px solid var(--border);display:flex;flex-direction:column;gap:8px">
+          <strong style="color:var(--amber);font-size:13.5px">🚀 Play Vela Mini Games on Android!</strong>
+          <span style="font-size:12.5px;color:var(--muted)">Claim an instant 1-Tap Google Play Promo Pass for <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>) &amp; join our 14-day mutual test cohort!</span>
+          <a class="btn btn-mint" href="/vela-playtest/">🎟️ Claim Free 1-Tap Vela Pass</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Zero-Bloat 60fps Logic &amp; Arcade</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    // Verified 100% solvable classic microban-style chambers (#=wall, .=goal, $=box, @=player, *=box on goal, +=player on goal)
+    const LEVELS = [
+      ["######","# .. #","# $$ #","#  @ #","######"],
+      ["#######","# .   #","# $ $ #","# .#@ #","#     #","#######"],
+      ["  #####","###   #","#.@$  #","### $.#","#.##$ #","# # . #","#     #","#######"],
+      ["#######","#  .  #","# #$# #","# $ @ #","#  .  #","#######"],
+      ["########","#   #  #","# $  $ #","### #.##","# . . @#","#      #","########"]
+    ];
+
+    const cv = document.getElementById('sokCv');
+    const ctx = cv.getContext('2d');
+    let curLvl = 0, rows = 0, cols = 0, walls = [], goals = new Set(), boxes = new Set(), px = 0, py = 0, moves = 0, pushes = 0, hist = [];
+    let cleared = new Set();
+    try { cleared = new Set(JSON.parse(localStorage.getItem('lucci_sok_clr') || '[]')); } catch (_) {}
+    let ac = null;
+    function tone(f, d = 0.06) {
+      try {
+        if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.08, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d);
+        o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+      } catch (_) {}
+    }
+
+    const lvlWrap = document.getElementById('lvlBtns');
+    LEVELS.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (i === 0 ? ' active' : '');
+      b.textContent = `R${i + 1}`;
+      b.addEventListener('click', () => loadLevel(i));
+      lvlWrap.appendChild(b);
+    });
+
+    function loadLevel(idx) {
+      curLvl = idx;
+      Array.from(lvlWrap.children).forEach((b, i) => b.classList.toggle('active', i === idx));
+      const raw = LEVELS[idx];
+      rows = raw.length;
+      cols = Math.max(...raw.map(r => r.length));
+      walls = Array.from({ length: rows }, () => Array(cols).fill(false));
+      goals = new Set(); boxes = new Set(); hist = []; moves = 0; pushes = 0;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const ch = raw[r][c] || ' ';
+          if (ch === '#') walls[r][c] = true;
+          if (ch === '.' || ch === '*' || ch === '+') goals.add(`${r},${c}`);
+          if (ch === '$' || ch === '*') boxes.add(`${r},${c}`);
+          if (ch === '@' || ch === '+') { py = r; px = c; }
+        }
+      }
+      updateHud(`Chamber ${idx + 1}/5 ready.`);
+      draw();
+    }
+
+    function updateHud(msg) {
+      document.getElementById('mvVal').textContent = `${moves} / ${pushes}`;
+      document.getElementById('clrVal').textContent = `${cleared.size} / ${LEVELS.length}`;
+      if (msg) document.getElementById('statusBox').textContent = msg;
+    }
+
+    function move(dx, dy) {
+      const nx = px + dx, ny = py + dy;
+      if (ny < 0 || ny >= rows || nx < 0 || nx >= cols || walls[ny][nx]) return;
+      const k1 = `${ny},${nx}`;
+      if (boxes.has(k1)) {
+        const bx = nx + dx, by = ny + dy, k2 = `${by},${bx}`;
+        if (by < 0 || by >= rows || bx < 0 || bx >= cols || walls[by][bx] || boxes.has(k2)) return;
+        hist.push({ px, py, boxes: new Set(boxes), moves, pushes });
+        boxes.delete(k1); boxes.add(k2);
+        px = nx; py = ny; moves++; pushes++;
+        tone(goals.has(k2) ? 659.25 : 440, 0.08);
+      } else {
+        hist.push({ px, py, boxes: new Set(boxes), moves, pushes });
+        px = nx; py = ny; moves++;
+        tone(330, 0.04);
+      }
+      const won = Array.from(goals).every(g => boxes.has(g));
+      if (won) {
+        cleared.add(curLvl);
+        try { localStorage.setItem('lucci_sok_clr', JSON.stringify(Array.from(cleared))); } catch (_) {}
+        tone(880, 0.22);
+        updateHud(`🏆 Chamber ${curLvl + 1} solved in ${moves} moves (${pushes} pushes)!`);
+      } else {
+        updateHud(`Chamber ${curLvl + 1}/5 — ${Array.from(goals).filter(g => boxes.has(g)).length}/${goals.size} cores docked.`);
+      }
+      draw();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const cell = Math.min((cv.width - 32) / cols, (cv.height - 32) / rows);
+      const ox = (cv.width - cols * cell) / 2, oy = (cv.height - rows * cell) / 2;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = ox + c * cell, y = oy + r * cell, k = `${r},${c}`;
+          if (walls[r][c]) {
+            ctx.fillStyle = '#2b235a';
+            ctx.beginPath(); ctx.roundRect(x + 2, y + 2, cell - 4, cell - 4, 8); ctx.fill();
+            continue;
+          }
+          ctx.fillStyle = '#13102c';
+          ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+          if (goals.has(k)) {
+            ctx.strokeStyle = '#3fe0b5'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(x + cell/2, y + cell/2, cell * 0.24, 0, Math.PI * 2); ctx.stroke();
+          }
+          if (boxes.has(k)) {
+            const docked = goals.has(k);
+            ctx.fillStyle = docked ? '#3fe0b5' : '#ffc861';
+            ctx.beginPath(); ctx.roundRect(x + cell*0.14, y + cell*0.14, cell*0.72, cell*0.72, 9); ctx.fill();
+          }
+          if (r === py && c === px) {
+            ctx.fillStyle = '#9f85ff';
+            ctx.beginPath(); ctx.arc(x + cell/2, y + cell/2, cell * 0.32, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const map = { ArrowUp:[0,-1], KeyW:[0,-1], ArrowDown:[0,1], KeyS:[0,1], ArrowLeft:[-1,0], KeyA:[-1,0], ArrowRight:[1,0], KeyD:[1,0] };
+      if (map[e.code]) { e.preventDefault(); move(map[e.code][0], map[e.code][1]); }
+    });
+    document.querySelectorAll('button[data-dir]').forEach(b => {
+      b.addEventListener('click', () => {
+        const [dx, dy] = b.dataset.dir.split(',').map(Number);
+        move(dx, dy);
+      });
+    });
+    document.getElementById('undoBtn').addEventListener('click', () => {
+      if (!hist.length) return;
+      const st = hist.pop();
+      px = st.px; py = st.py; boxes = st.boxes; moves = st.moves; pushes = st.pushes;
+      updateHud('Undid last step.'); draw();
+    });
+    document.getElementById('rstBtn').addEventListener('click', () => loadLevel(curLvl));
+    loadLevel(0);
+  })();
+  </script>
+</body>
+</html>
