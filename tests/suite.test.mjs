@@ -333,7 +333,16 @@ import {
   compileSloSpecBrowser,
   isSloGuardPro,
 } from "../assets/sloguard.js";
-import { matchesProductFilter } from "../assets/store.js";
+import {
+  auditHtmlAccessibilityBrowser,
+  computeContrastRatioBrowser,
+  isA11yGuardPro,
+} from "../assets/a11yguard.js";
+import {
+  compileCurlToSuitesBrowser,
+  isCurlTestPro,
+} from "../assets/curltest.js";
+import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -1401,6 +1410,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "aws-nat-gateway-s3-vpc-endpoint-cloud-finops-auditor-guide.html", url: "https://youthmy11-ai.github.io/aws-nat-gateway-s3-vpc-endpoint-cloud-finops-auditor-guide.html", category: "BusinessApplication" },
     { file: "sloguard.html", url: "https://youthmy11-ai.github.io/sloguard.html", category: "DeveloperApplication" },
     { file: "sre-error-budget-multi-window-burn-rate-prometheus-slo-guide.html", url: "https://youthmy11-ai.github.io/sre-error-budget-multi-window-burn-rate-prometheus-slo-guide.html", category: "DeveloperApplication" },
+    { file: "a11yguard.html", url: "https://youthmy11-ai.github.io/a11yguard.html", category: "DeveloperApplication" },
+    { file: "wcag-2-2-contrast-aria-european-accessibility-act-auditor-guide.html", url: "https://youthmy11-ai.github.io/wcag-2-2-contrast-aria-european-accessibility-act-auditor-guide.html", category: "DeveloperApplication" },
+    { file: "curltest.html", url: "https://youthmy11-ai.github.io/curltest.html", category: "DeveloperApplication" },
+    { file: "curl-to-playwright-k6-load-test-pytest-generator-guide.html", url: "https://youthmy11-ai.github.io/curl-to-playwright-k6-load-test-pytest-generator-guide.html", category: "DeveloperApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3830,6 +3843,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "github-actions-pull-request-target-script-injection-sha-pinning-guide.html",
     "aws-nat-gateway-s3-vpc-endpoint-cloud-finops-auditor-guide.html",
     "sre-error-budget-multi-window-burn-rate-prometheus-slo-guide.html",
+    "wcag-2-2-contrast-aria-european-accessibility-act-auditor-guide.html",
+    "curl-to-playwright-k6-load-test-pytest-generator-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3838,7 +3853,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 37, "index.html #technical-guides must display exactly 37 guide cards");
+  assert.equal(railCards.length, 39, "index.html #technical-guides must display exactly 39 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5109,4 +5124,44 @@ test("SloGuard Web App #41 synthesizes 14.4x / 6x / 1x Prometheus burn-rate rule
   assert.equal(validateLicenseKeyFormat(slKey), true);
   assert.equal(isSloGuardPro(slKey), true);
   assert.equal(isSloGuardPro(""), false);
+});
+
+test("A11yGuard Web App #42 audits WCAG 2.2 4.5:1 contrast, suggests accessible hex tokens, catches ARIA/zoom bugs, and validates AY Pro keys", () => {
+  assert.equal(computeContrastRatioBrowser("#FFFFFF", "#000000"), 21);
+  const bad = auditHtmlAccessibilityBrowser('<html><meta name="viewport" content="user-scalable=no"><img src="x.png"><button></button></html>', "#475569", "#0F172A");
+  assert.equal(bad.grade, "F");
+  assert.ok(computeContrastRatioBrowser(bad.suggestedFg, "#0F172A") >= 4.5);
+
+  const good = auditHtmlAccessibilityBrowser('<html lang="en"><img src="x.png" alt="ok"><button aria-label="Menu"></button></html>', "#F8FAFC", "#0F172A");
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const ayKey = generateLicenseKey("AY", "a11yguard-order-1");
+  assert.equal(validateLicenseKeyFormat(ayKey), true);
+  assert.equal(isA11yGuardPro(ayKey), true);
+  assert.equal(isA11yGuardPro(""), false);
+});
+
+test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Grafana k6 & pytest suites and validates CT Pro keys", () => {
+  const res = compileCurlToSuitesBrowser(
+    "curl 'https://api.acme.io/v1/pay' -H 'Authorization: Bearer live_jwt_secret_123' -H 'Cookie: sid=live_999' --json '{\"ok\":1}'"
+  );
+  assert.equal(res.method, "POST");
+  assert.equal(res.secretsParameterized, 2);
+  assert.doesNotMatch(res.playwrightSpecTs, /live_jwt_secret_123|live_999/);
+  assert.match(res.playwrightSpecTs, /process\.env\.API_TOKEN/);
+  assert.match(res.k6LoadJs, /p\(95\)<300/);
+
+  const ctKey = generateLicenseKey("CT", "curltest-order-1");
+  assert.equal(validateLicenseKeyFormat(ctKey), true);
+  assert.equal(isCurlTestPro(ctKey), true);
+  assert.equal(isCurlTestPro(""), false);
+});
+
+test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
+  const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
+  assert.equal(roi.suites, 36);
+  assert.equal(roi.standaloneUsd, 544);
+  assert.equal(roi.instantBundleSavingsUsd, 509);
+  assert.equal(roi.recommendBundle, true);
 });

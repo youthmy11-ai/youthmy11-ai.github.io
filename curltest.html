@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CurlTest &amp; cURL-to-Playwright, Grafana k6 &amp; Pytest Studio — Offline Secret-Safe Compiler</title>
+  <meta name="description" content="Convert Chrome DevTools 'Copy as cURL' commands 100% locally in RAM into Playwright API .spec.ts, Grafana k6 load tests (p95 < 300ms) & Python pytest suites with automatic Bearer/Cookie parameterization.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/curltest.html">
+  <meta property="og:title" content="CurlTest & cURL-to-Playwright, Grafana k6 & Pytest Studio">
+  <meta property="og:description" content="Turn raw DevTools cURL captures into secret-safe E2E & k6 load test suites offline.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/curltest.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CurlTest & cURL-to-Playwright, Grafana k6 & Pytest Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/curltest.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>CurlTest</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="curl-to-playwright-k6-load-test-pytest-generator-guide.html">cURL-to-Test Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/CurlTest-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #43 · COPY-AS-CURL TO PLAYWRIGHT + K6 LOAD + PYTEST COMPILER</span>
+          <h1>CurlTest &amp; Playwright / k6 / Pytest Studio</h1>
+          <p>Paste any DevTools <code>Copy as cURL</code> command in RAM to generate secret-sanitized <code>@playwright/test</code>, Grafana <code>k6</code> (<code>p95 &lt; 300ms</code>) &amp; Python <code>pytest</code> suites.</p>
+        </div>
+        <a href="downloads/CurlTest-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-Endpoint Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. DevTools `Copy as cURL` Command</h3>
+          <textarea id="ctInput" class="fs-input" rows="11" style="font-family:monospace;margin-top:8px;">curl 'https://api.acme.io/v1/orders' \
+  -X POST \
+  -H 'Authorization: Bearer sk_live_super_secret_token_999' \
+  -H 'Cookie: sid=live_session_cookie_123' \
+  -H 'Content-Type: application/json' \
+  --data-raw '{"sku":"BUNDLE","qty":1}'</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Secret-Safe Playwright, k6 &amp; Pytest</h3>
+              <span id="ctBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="ctRunBtn" class="fs-btn fs-btn-primary">Compile Suites</button>
+              <button type="button" id="ctCopyBtn" class="fs-btn fs-btn-secondary">Copy Playwright TS</button>
+            </div>
+          </div>
+          <pre id="ctOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:265px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { compileCurlToSuitesBrowser } from "./assets/curltest.js";
+
+    const inEl = document.getElementById("ctInput");
+    const badgeEl = document.getElementById("ctBadge");
+    const outEl = document.getElementById("ctOut");
+    let latest = null;
+
+    function run() {
+      latest = compileCurlToSuitesBrowser(inEl.value);
+      badgeEl.textContent = `${latest.method} · ${latest.secretsParameterized} SECRET(S) MOVED TO ENV VARS`;
+      outEl.textContent = `// --- PLAYWRIGHT API E2E (.spec.ts) ---\n${latest.playwrightSpecTs}\n\n// --- GRAFANA K6 LOAD TEST (k6-load.js) ---\n${latest.k6LoadJs}\n\n# --- PYTHON PYTEST + HTTPX (test_api.py) ---\n${latest.pytestPy}`;
+    }
+
+    document.getElementById("ctRunBtn").addEventListener("click", run);
+    document.getElementById("ctCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.playwrightSpecTs);
+      badgeEl.textContent = "COPIED PLAYWRIGHT SPEC!";
+    });
+    run();
+  </script>
+</body>
+</html>

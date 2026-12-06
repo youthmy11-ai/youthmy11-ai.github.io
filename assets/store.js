@@ -344,10 +344,10 @@ export function matchesProductFilter(cardText, query = "", category = "all") {
     return /jwt|csp|hsts|har|secret|envshield|envsync|piimask|gdpr|hipaa|gitaudit|pre-commit|kubeguard|podsecurity|graphql|terraguard|terraform|certwatch|x\.509|tls|pem|caa|ghactionsguard|pwn-request|supply-chain|iam|sbom|copyleft|spf|dmarc|redos|regex|hmac|waf|logpulse|docker|ufw/.test(hay);
   }
   if (cat === "devops") {
-    return /sql|sqlite|cron|openapi|specdiff|mockapi|msw|playwright|piimask|gitaudit|kubeguard|kubernetes|helm|graphql|terraguard|terraform|certwatch|tls|pem|ghactionsguard|workflows|ci\/cd|costguard|finops|nat gateway|sloguard|prometheus|burn-rate|openslo|i18n|locale|docker|compose|logpulse|nginx|mcp|csv|json|envsync|drift/.test(hay);
+    return /sql|sqlite|cron|openapi|specdiff|mockapi|msw|playwright|curltest|k6|pytest|a11yguard|wcag|eaa|accessibility|piimask|gitaudit|kubeguard|kubernetes|helm|graphql|terraguard|terraform|certwatch|tls|pem|ghactionsguard|workflows|ci\/cd|costguard|finops|nat gateway|sloguard|prometheus|burn-rate|openslo|i18n|locale|docker|compose|logpulse|nginx|mcp|csv|json|envsync|drift/.test(hay);
   }
   if (cat === "creator") {
-    return /shorts|video|subtitle|caption|voiceover|mediabrief|snappress|exif|qr|utm|playlaunch|android|docuclean|prompt|lead/.test(hay);
+    return /shorts|video|subtitle|caption|voiceover|mediabrief|snappress|exif|qr|utm|playlaunch|android|docuclean|prompt|lead|a11yguard|wcag|contrast/.test(hay);
   }
   if (cat === "web3") {
     return /cryptobill|invoice|wallet|eip-7702|safe|solana|evm|calldata|tokenguard|usdt|usdc|sow|brandguard|tokencost|costguard|finops/.test(hay);
@@ -392,6 +392,58 @@ function initProductCatalogFilter() {
   applyFilter();
 }
 
+export const ROI_WORKFLOW_PACKS = Object.freeze({
+  secops: { suites: 12, standaloneUsd: 180, annualSaasReplacedUsd: 2400 },
+  cloud_sre: { suites: 9, standaloneUsd: 135, annualSaasReplacedUsd: 1920 },
+  api_qa: { suites: 7, standaloneUsd: 105, annualSaasReplacedUsd: 1440 },
+  creator_growth: { suites: 8, standaloneUsd: 124, annualSaasReplacedUsd: 1380 },
+});
+
+export function computeBundleRoiSummary(selectedPackKeys = ["secops", "cloud_sre"]) {
+  const keys = Array.isArray(selectedPackKeys) ? selectedPackKeys : [];
+  let suites = 0;
+  let standaloneUsd = 0;
+  let annualSaasReplacedUsd = 0;
+  for (const k of keys) {
+    const p = ROI_WORKFLOW_PACKS[k];
+    if (p) {
+      suites += p.suites;
+      standaloneUsd += p.standaloneUsd;
+      annualSaasReplacedUsd += p.annualSaasReplacedUsd;
+    }
+  }
+  const bundlePriceUsd = 35;
+  const instantBundleSavingsUsd = Math.max(0, standaloneUsd - bundlePriceUsd);
+  return {
+    selectedCount: keys.length,
+    suites,
+    standaloneUsd,
+    annualSaasReplacedUsd,
+    bundlePriceUsd,
+    instantBundleSavingsUsd,
+    recommendBundle: standaloneUsd > bundlePriceUsd,
+  };
+}
+
+function initBundleRoiCalculator() {
+  const wrap = document.getElementById("bundleRoiCalculator");
+  if (!wrap) return;
+  const boxes = Array.from(wrap.querySelectorAll("[data-roi-pack]"));
+  const outEl = document.getElementById("bundleRoiSummaryText");
+  const update = () => {
+    const active = boxes.filter((b) => b.checked).map((b) => b.dataset.roiPack);
+    const res = computeBundleRoiSummary(active);
+    if (outEl) {
+      outEl.textContent =
+        res.suites > 0
+          ? `Selected ${res.suites} Pro Suites ($${res.standaloneUsd} standalone · replaces ~$${res.annualSaasReplacedUsd.toLocaleString()}/yr in SaaS) → Pay $35 once for ALL 36 Pro Suites (Save $${res.instantBundleSavingsUsd} immediately, or $509 vs full $544 catalog)!`
+          : "Select 1 or more engineering/creator tracks above to compare standalone vs $35 All-Access Bundle.";
+    }
+  };
+  for (const b of boxes) b.addEventListener("change", update);
+  update();
+}
+
 export function initStorefront() {
   if (typeof document === "undefined") return;
   if (document.body?.dataset.page !== "store") return;
@@ -400,6 +452,7 @@ export function initStorefront() {
   initMobileNav();
   initLiveDemoWidget();
   initProductCatalogFilter();
+  initBundleRoiCalculator();
   initInlineVerifierAndRails();
   bindCheckoutTriggers({ onUnlocked: refreshLicenseUi });
   refreshLicenseUi();
