@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play 16 KB Page-Size ELF Checker &amp; 12-Tester Closed Testing Portal Guide — PlayLaunch Studio</title>
+  <meta name="description" content="Verify Android .AAB and .APK 16 KB ELF PT_LOAD alignment offline, audit Manifest Data Safety permissions, and generate 4-language 1-Tap Google Play 12-tester promo code portals.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/google-play-16kb-page-size-12-tester-guide.html">
+  <meta property="og:title" content="Google Play 16 KB Page-Size ELF Checker & 12-Tester Closed Testing Guide">
+  <meta property="og:description" content="Offline .AAB/.APK 16 KB ELF alignment scanner, Data Safety permission auditor & 1-Tap 12-tester promo portal builder.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/google-play-16kb-page-size-12-tester-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PlayLaunch & Android 16KB Indie Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, macOS, Linux, Web",
+    "url": "https://youthmy11-ai.github.io/google-play-16kb-page-size-12-tester-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "How to Pass Google Play 16 KB ELF Page-Size Alignment & 12-Tester 14-Day Closed Testing",
+        "url": "https://youthmy11-ai.github.io/google-play-16kb-page-size-12-tester-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I check if my .aab or .apk supports 16 KB memory page sizes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every 64-bit arm64-v8a and x86_64 .so shared library inside your bundle must have ELF PT_LOAD segment alignment p_align >= 16384 (0x4000). PlayLaunch Studio inspects every .so inside your .aab/.apk offline without Android Studio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can indie developers recruit 12 testers for 14 days without collecting personal Gmail addresses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Export Promotional Codes from Google Play Console and convert them into a 1-Tap Redemption Portal (https://play.google.com/redeem?code=...) paired with your opt-in testing link so volunteers join in two taps."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>PlayLaunch 16KB</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="android-studio/playlaunch-tracker.html">Web Cohort Tracker</a>
+        <a href="downloads/PlayLaunch-Studio-v1.0.0.zip">Free Desktop ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <span class="fs-badge fs-badge-warn">ANDROID 15/16+ PLAY CONSOLE PRE-FLIGHT PLAYBOOK</span>
+      <h1 style="margin-top:10px;">Google Play 16 KB ELF Page-Size Checker &amp; 12-Tester Closed Testing Guide</h1>
+      <p class="fs-lead">
+        Google Play requires apps targeting Android 15+ with native code (`arm64-v8a` / `x86_64`) to align ELF `PT_LOAD` segments to **16 KB (`16384` bytes / `0x4000`)**, while personal developer accounts must retain **12 opted-in testers for 14 continuous days**. Use this playbook and **PlayLaunch Studio** to pass both gates on the first submission.
+      </p>
+
+      <div class="fs-card-actions" style="margin:18px 0 28px;">
+        <a href="downloads/PlayLaunch-Studio-v1.0.0.zip" class="fs-btn fs-btn-primary">Download PlayLaunch Studio v1.0.0 (Free MIT ZIP) ↓</a>
+        <a href="android-studio/playlaunch-tracker.html" class="fs-btn fs-btn-secondary">Open Browser 12-Tester Tracker →</a>
+        <a href="index.html#pricing" class="fs-btn fs-btn-secondary">Unlock 500-Code &amp; Batch Pro ($15) →</a>
+      </div>
+
+      <div class="cb-panel" style="margin-bottom:22px;">
+        <h2>1. Fixing 4 KB (`0x1000`) Native `.so` Rejections Across Engines</h2>
+        <div class="fs-pricing-table-wrap" style="margin-top:12px;">
+          <table class="fs-table">
+            <thead>
+              <tr>
+                <th>Build Stack</th>
+                <th>Minimum Version / Flag for 16 KB (`0x4000`)</th>
+                <th>Common Rejection Trap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Android NDK / CMake</strong></td>
+                <td>NDK <code>r28+</code> (default 16 KB) or NDK <code>r27</code> with <code>-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON</code></td>
+                <td>Prebuilt third-party `.aar` shipping legacy `0x1000` `lib*.so`</td>
+              </tr>
+              <tr>
+                <td><strong>Gradle / AGP</strong></td>
+                <td>Android Gradle Plugin <code>8.5.1+</code> uncompressed `jniLibs` page-aligned zipalign</td>
+                <td>Forcing `useLegacyPackaging = false` with old `zipalign`</td>
+              </tr>
+              <tr>
+                <td><strong>Clang / LLD Linker</strong></td>
+                <td><code>-Wl,-z,max-page-size=16384</code></td>
+                <td>Only compiling `arm64-v8a` while forgetting `x86_64` emulator ABI</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cb-panel">
+        <h2>2. Run Offline `.AAB` / `.APK` Audit &amp; 4-Language Promo Portal in 10 Seconds</h2>
+        <pre style="background:#090e1a;color:#7dd3fc;padding:16px;border-radius:10px;overflow-x:auto;">python -m playlaunch_studio.cli audit --bundle app-release.aab --package com.example.game --listing listing.json
+python -m playlaunch_studio.cli promo-portal --csv codes.csv --package com.example.game --title "My Game" --output index.html --cohort-csv cohort.csv</pre>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

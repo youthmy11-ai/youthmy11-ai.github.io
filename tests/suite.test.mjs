@@ -1216,6 +1216,9 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "tiktok-reels-9-16-subtitle-safe-zone-checker.html", url: "https://youthmy11-ai.github.io/tiktok-reels-9-16-subtitle-safe-zone-checker.html", category: "MultimediaApplication" },
     { file: "youtube-most-replayed-clipper-ai-dubbing-guide.html", url: "https://youthmy11-ai.github.io/youtube-most-replayed-clipper-ai-dubbing-guide.html", category: "MultimediaApplication" },
     { file: "mcp.html", url: "https://youthmy11-ai.github.io/mcp.html", category: "DeveloperApplication" },
+    { file: "promptvault.html", url: "https://youthmy11-ai.github.io/promptvault.html", category: "DeveloperApplication" },
+    { file: "google-play-16kb-page-size-12-tester-guide.html", url: "https://youthmy11-ai.github.io/google-play-16kb-page-size-12-tester-guide.html", category: "DeveloperApplication" },
+    { file: "cursorrules-claude-md-agents-md-prompt-compiler-guide.html", url: "https://youthmy11-ai.github.io/cursorrules-claude-md-agents-md-prompt-compiler-guide.html", category: "DeveloperApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3607,7 +3610,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
   assert.ok(guidesSectionMatch, "index.html missing #technical-guides section");
   const guidesHtml = guidesSectionMatch[0];
 
-  const expectedSevenGuides = [
+  const expectedNineGuides = [
     "ai-voiceover-script-duration-calculator-compliance-checker.html",
     "tiktok-reels-9-16-subtitle-safe-zone-checker.html",
     "youtube-most-replayed-clipper-ai-dubbing-guide.html",
@@ -3615,15 +3618,17 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "uspto-trademark-domain-brand-checker.html",
     "solana-token-2022-scanner.html",
     "evm-proxy-honeypot-scanner.html",
+    "google-play-16kb-page-size-12-tester-guide.html",
+    "cursorrules-claude-md-agents-md-prompt-compiler-guide.html",
   ];
-  for (const guideFile of expectedSevenGuides) {
+  for (const guideFile of expectedNineGuides) {
     assert.ok(
       guidesHtml.includes(`href="${guideFile}"`),
       `index.html #technical-guides missing "${guideFile}"`
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 7, "index.html #technical-guides must display exactly 7 guide cards");
+  assert.equal(railCards.length, 9, "index.html #technical-guides must display exactly 9 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4123,8 +4128,10 @@ test("PromptVault Web App #12 and PL/PV Pro SKUs compile templates, redact secre
 
   const pvKey = generateLicenseKey("PV", "promptvault-order-1");
   const plKey = generateLicenseKey("PL", "playlaunch-order-1");
+  const spKey = generateLicenseKey("SP", "snappress-order-1");
   assert.equal(validateLicenseKeyFormat(pvKey), true);
   assert.equal(validateLicenseKeyFormat(plKey), true);
+  assert.equal(validateLicenseKeyFormat(spKey), true);
 
   const proBatch = runPromptBatchMatrix("Hi {{contact}} at {{company}}", csv10, pvKey);
   assert.equal(proBatch.isPro, true);

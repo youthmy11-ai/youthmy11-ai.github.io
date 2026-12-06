@@ -93,6 +93,18 @@ export const PRODUCTS = Object.freeze({
     deliveryHint:
       "Unlocks 250-row browser CSV batching + 500-row Desktop PromptVault Studio Pro.",
   },
+  SP: {
+    sku: "SP",
+    name: "SnapPress & Storefront Asset Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline EXIF GPS stripper, WebP/PNG compressor & simultaneous multi-marketplace cover exporter (500 images/batch).",
+    launchUrl: "downloads/SnapPress-Studio-v1.0.0.zip",
+    repoUrl: "https://youthmy11-ai.github.io/#products",
+    deliveryHint:
+      "Download SnapPress Studio ZIP and unlock 500-image multi-preset exports + badge overlays offline.",
+  },
   BUNDLE: {
     sku: "BUNDLE",
     name: "All-Access Creator & Freelancer Bundle",
@@ -109,9 +121,9 @@ export const PRODUCTS = Object.freeze({
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 
