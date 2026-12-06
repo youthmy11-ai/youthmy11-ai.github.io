@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>npm &amp; PyPI Supply-Chain Security: Blocking postinstall Malware &amp; Dependency Confusion Guide (2026) — DepGuard</title>
+  <meta name="description" content="Harden Node.js npm/pnpm &amp; Python PyPI builds against postinstall credential-stealing scripts, --extra-index-url dependency confusion RCE, floating * versions &amp; unfrozen CI installs.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/npm-pypi-postinstall-dependency-confusion-supply-chain-guide.html">
+  <meta property="og:title" content="npm & PyPI postinstall Malware & Dependency Confusion Security Guide">
+  <meta property="og:description" content="Audit package.json, .npmrc & pip.conf supply-chain configs 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/npm-pypi-postinstall-dependency-confusion-supply-chain-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DepGuard & npm / PyPI Supply-Chain & Dependency-Confusion Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/npm-pypi-postinstall-dependency-confusion-supply-chain-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Defending CI/CD & Developer Laptops Against npm postinstall Stealers & PyPI --extra-index-url Dependency Confusion",
+        "url": "https://youthmy11-ai.github.io/npm-pypi-postinstall-dependency-confusion-supply-chain-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is pip --extra-index-url vulnerable to Dependency Confusion attacks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When --extra-index-url is used, pip queries both public PyPI and your private index and installs whichever index publishes the highest version number, allowing an attacker to register your internal package name on public PyPI at v99.0.0."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>DepGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="depguard.html">Open DepGuard Web →</a>
+        <a href="downloads/DepGuard-Studio-v1.0.0.zip">Desktop 100-Manifest ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">NPM · PNPM · YARN · PYPI · UV · DOCKER CI SUPPLY-CHAIN PLAYBOOK</span>
+      <h1 style="margin-top:10px;">Blocking `postinstall` Malware &amp; PyPI Dependency Confusion Before `npm ci`</h1>
+      <p class="fs-lead">Disable arbitrary lifecycle shell hooks via `ignore-scripts=true`, replace `--extra-index-url` with scoped proxies + `--require-hashes`, pin exact commit SHAs, and enforce frozen CI lockfiles.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Package Supply-Chain Defenses Enforced by DepGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>`ignore-scripts=true` Lifecycle Shield</strong>: Neutralizes `preinstall`/`postinstall` `.env` &amp; SSH key stealers.</li>
+          <li><strong>Zero `--extra-index-url` Confusion</strong>: Enforces single `--index-url` mirrors + `@scope:registry=` bindings.</li>
+          <li><strong>Immutable `sha512` &amp; Commit Pins</strong>: Rejects cleartext `http://` tarballs and mutable `#main` Git branches.</li>
+          <li><strong>Deterministic `npm ci --ignore-scripts`</strong>: Bans drift-prone `npm install` inside Dockerfiles and CI runners.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="depguard.html" class="fs-btn fs-btn-primary">Audit Supply Chain in Browser →</a>
+          <a href="downloads/DepGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-Manifest Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

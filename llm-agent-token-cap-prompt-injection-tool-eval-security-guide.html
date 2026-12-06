@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM &amp; AI Agent Denial-of-Wallet, System Prompt Injection &amp; Tool-Eval RCE Guide (2026) — LlmGuard</title>
+  <meta name="description" content="Protect OpenAI, Anthropic, Vercel AI SDK &amp; LangGraph agents against missing max_tokens wallet drains, system-role prompt interpolation, unvalidated tool-call eval() RCE &amp; unredacted PII logs.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/llm-agent-token-cap-prompt-injection-tool-eval-security-guide.html">
+  <meta property="og:title" content="LLM & AI Agent Token-Cap, Prompt-Injection & Tool-RCE Security Guide">
+  <meta property="og:description" content="Audit LLM & AI Agent handlers 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/llm-agent-token-cap-prompt-injection-tool-eval-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LlmGuard & AI Agent Wallet-Drain, Prompt-Shield & Tool-RCE Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/llm-agent-token-cap-prompt-injection-tool-eval-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Hardening Production AI Agents: Token Ceilings, Isolated User XML Tags, Strict Zod Tool Schemas & AbortSignal Timeouts",
+        "url": "https://youthmy11-ai.github.io/llm-agent-token-cap-prompt-injection-tool-eval-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why must untrusted user input never be interpolated inside role: 'system' messages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Frontier LLMs assign privileged instruction authority to the system message. Interpolating raw user strings into role: 'system' lets attackers override safety instructions and trigger unauthorized tool calls."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>LlmGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="llmguard.html">Open LlmGuard Web →</a>
+        <a href="downloads/LlmGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">OWASP LLM TOP 10 · OPENAI · ANTHROPIC · VERCEL AI SDK · LANGGRAPH</span>
+      <h1 style="margin-top:10px;">Stopping `$10k` Overnight LLM Wallet Drains, System-Prompt Overrides &amp; Tool-Call RCE</h1>
+      <p class="fs-lead">Enforce explicit `max_completion_tokens` / `maxOutputTokens` ceilings, isolate untrusted input inside `role: "user"`, validate tool-call JSON with `.strict()` schemas, and cap stream timeouts.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 OWASP LLM Top-10 Defenses Enforced by LlmGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Hard `max_completion_tokens` + Per-Tenant Budgets</strong>: Prevents Denial-of-Wallet (`LLM10`) runaway API bills.</li>
+          <li><strong>Immutable `system` Role + `<user_query>` Isolation</strong>: Blocks direct system-instruction hijacking (`LLM01`).</li>
+          <li><strong>Zero `eval()` / Shell Tool Execution</strong>: Validates tool arguments via `.strict()` Zod/Pydantic (`LLM06`).</li>
+          <li><strong>`AbortSignal.timeout(15000)` + Redacted Telemetry</strong>: Prevents hung serverless workers and PII log leaks.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="llmguard.html" class="fs-btn fs-btn-primary">Audit AI Agent Code in Browser →</a>
+          <a href="downloads/LlmGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
