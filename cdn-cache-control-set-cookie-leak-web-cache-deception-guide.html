@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CDN Set-Cookie Session Leaks &amp; Web Cache Deception Prevention Guide (2026) — CacheGuard</title>
+  <meta name="description" content="Stop Cloudflare, CloudFront, Fastly & Vercel Edge from caching authenticated user data or Set-Cookie headers: audit RFC 9111 Cache-Control & Vary directives offline.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/cdn-cache-control-set-cookie-leak-web-cache-deception-guide.html">
+  <meta property="og:title" content="CDN Set-Cookie Session Leaks & Web Cache Deception Guide">
+  <meta property="og:description" content="Audit HTTP Cache-Control & Vary headers 100% locally in RAM to prevent cross-user leaks.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/cdn-cache-control-set-cookie-leak-web-cache-deception-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CacheGuard & CDN Set-Cookie Leak & Web Cache Deception Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/cdn-cache-control-set-cookie-leak-web-cache-deception-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Preventing Cross-User Session Hijacks on Edge CDNs: Set-Cookie + s-maxage & Web Cache Deception",
+        "url": "https://youthmy11-ai.github.io/cdn-cache-control-set-cookie-leak-web-cache-deception-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Web Cache Deception steal authenticated user data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If an app router resolves '/account/settings/avatar.css' to the authenticated '/account/settings' page without 'Cache-Control: private, no-store', a CDN rule caching '*.css' stores the victim's private HTML publicly."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>CacheGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="cacheguard.html">Open CacheGuard Web →</a>
+        <a href="downloads/CacheGuard-Studio-v1.0.0.zip">Desktop 100-Endpoint ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">EDGE &amp; NEXT.JS SECOPS PLAYBOOK · CLOUDFLARE · VERCEL · CLOUDFRONT</span>
+      <h1 style="margin-top:10px;">Hardening Edge `Cache-Control` Against Cross-User Leaks</h1>
+      <p class="fs-lead">Verify authenticated, SWR, and immutable static asset headers 100% locally in RAM.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Edge Caching Rules Enforced by CacheGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Zero Public `Set-Cookie`</strong>: Blocks `Set-Cookie` paired with `public` or `s-maxage`.</li>
+          <li><strong>Web Cache Deception Defense</strong>: Enforces `private, no-store, no-cache, must-revalidate` on user routes.</li>
+          <li><strong>Explicit `Vary` Keys</strong>: Flags `Vary: *` and missing `Authorization` / `Cookie` cache keys.</li>
+          <li><strong>Optimal `stale-while-revalidate`</strong>: Synthesizes high-hit-ratio public SSR &amp; immutable asset headers.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="cacheguard.html" class="fs-btn fs-btn-primary">Audit Cache Headers in Browser →</a>
+          <a href="downloads/CacheGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-Endpoint Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
