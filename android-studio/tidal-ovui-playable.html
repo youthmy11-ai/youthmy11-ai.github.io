@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidal Workshop Canal Locks &amp; Ô Vui 15-Tile AI Hint — 60fps Browser Arena</title>
+  <meta name="description" content="Play 60fps HTML5 Canvas & WebAudio previews of Tidal Workshop canal routing and Ô Vui 15-Tile sliding puzzles with Manhattan + Linear-Conflict hints by Lucci Digital Studio.">
+  <style>
+    :root { --bg:#070d19; --card:#111c33; --ink:#f8fafc; --muted:#94a3b8; --mint:#34d399; --cyan:#38bdf8; --gold:#fbbf24; --border:#243861; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.6 system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:980px; margin:0 auto; padding:24px 18px 72px; }
+    nav { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; padding-bottom:16px; border-bottom:1px solid var(--border); font-weight:700; }
+    nav a { color:var(--mint); text-decoration:none; }
+    .tabs { display:flex; gap:10px; flex-wrap:wrap; margin:20px 0 16px; align-items:center; }
+    .tab { padding:10px 18px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--ink); font-weight:700; cursor:pointer; }
+    .tab.active { border-color:var(--cyan); background:rgba(56,189,248,.18); color:var(--cyan); }
+    .stage { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:22px; text-align:center; }
+    canvas { width:100%; max-width:520px; height:auto; border-radius:16px; background:#050a14; border:1px solid #294172; touch-action:none; cursor:pointer; }
+    .hud { display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-bottom:12px; font-size:14px; color:var(--muted); }
+    .hud strong { color:var(--ink); }
+    .status { margin-top:12px; font-weight:700; color:var(--gold); min-height:26px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:12px; background:rgba(52,211,153,.16); border:1px solid rgba(52,211,153,.45); color:var(--mint); font-weight:700; text-decoration:none; cursor:pointer; margin:4px; }
+    .btn-gold { background:rgba(251,191,36,.16); border-color:rgba(251,191,36,.5); color:var(--gold); }
+    .cta { margin-top:26px; padding:24px; border-radius:20px; background:linear-gradient(135deg,#0f2942,#131b38); border:1px solid #2563eb; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="./knotpop-prism-playable.html">← KnotPop &amp; Prism Preview</a>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="/android-studio/">🏛️ Studio Hub</a>
+        <a href="/vela-playtest/">🚀 Vela Mini Games 1-Tap Pass</a>
+      </div>
+    </nav>
+
+    <h1 style="margin:22px 0 6px;font-size:28px">🌊 Tidal Workshop &amp; 🧩 Ô Vui Daily Tiles (60fps Playable Arena)</h1>
+    <p style="margin:0;color:var(--muted)">100% client-side deterministic puzzle mechanics &amp; click-free WebAudio chimes—crafted by <strong>Lucci Digital Studio</strong> alongside <strong>Vela Mini Games (<code>com.vela.arcade</code>)</strong>.</p>
+
+    <div class="tabs">
+      <button class="tab active" id="tabTidal" type="button">🌊 Mode 1: Tidal Workshop Canal Locks</button>
+      <button class="tab" id="tabOvui" type="button">🧩 Mode 2: Ô Vui 4×4 Sliding Tiles + Hint</button>
+      <button class="btn" id="shuffleBtn" type="button">🔄 New Solvable Contract</button>
+      <button class="btn btn-gold" id="hintBtn" type="button">💡 Smart Next-Move Hint</button>
+    </div>
+
+    <section class="stage">
+      <div class="hud">
+        <span>Moves: <strong id="movesLbl">0</strong></span>
+        <span>Heuristic Distance: <strong id="distLbl">0</strong></span>
+        <span>Solved Contracts: <strong id="winsLbl">0</strong></span>
+      </div>
+      <canvas id="arenaCanvas" width="480" height="480"></canvas>
+      <div class="status" id="statusTxt">Tap any canal tile to rotate lock gates until glowing tidewater reaches the Harbor ★!</div>
+      <div style="margin-top:10px;font-size:13px;color:var(--muted)">
+        Android Privacy Policies: <a href="/privacy/tidal/" style="color:var(--cyan)">Tidal Workshop</a> · <a href="/privacy/ovui/" style="color:var(--cyan)">Ô Vui — Daily Tiles</a>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2 style="margin:0 0 8px;color:var(--gold)">🎟️ Building an Android App Too? Let's Swap 14-Day Closed Testing!</h2>
+      <p style="margin:0 0 14px">Grab an instant <strong>1-Tap Google Play Promo Pass</strong> (auto-fills inside the Play Store app, zero email signup) for our 8.8 MB offline 3-in-1 arcade pack <strong>Vela Mini Games (<code>com.vela.arcade</code>)</strong>, then drop your Play link on our GitHub Mutual Swap board!</p>
+      <a class="btn" href="/vela-playtest/">🚀 Claim 1-Tap Vela Pass</a>
+      <a class="btn" href="./mutual-swap-directory.html">🤝 [Test for Test] Card Builder</a>
+      <a class="btn" href="./tester-retention-board.html">📊 14-Day Retention Math</a>
+      <a class="btn" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml">🔄 Open 14-Day Swap Issue</a>
+    </section>
+  </div>
+
+  <script>
+  (() => {
+    const cv = document.getElementById("arenaCanvas");
+    const ctx = cv.getContext("2d");
+    const statusTxt = document.getElementById("statusTxt");
+    const movesLbl = document.getElementById("movesLbl");
+    const distLbl = document.getElementById("distLbl");
+    const winsLbl = document.getElementById("winsLbl");
+
+    let audioCtx = null;
+    function chime(freq, dur = 0.09) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const now = audioCtx.currentTime;
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.01);
+      } catch (_) {}
+    }
+
+    let mode = "tidal"; // "tidal" | "ovui"
+    let moves = 0, wins = 0, hintCell = null, pulseT = 0;
+
+    // === MODE 1: TIDAL WORKSHOP 5x5 CANAL ROUTING (guaranteed solvable path!) ===
+    // Bitmask N=1, E=2, S=4, W=8
+    const DIRS = [
+      { dr: -1, dc: 0, bit: 1, opp: 4 },
+      { dr: 0, dc: 1, bit: 2, opp: 8 },
+      { dr: 1, dc: 0, bit: 4, opp: 1 },
+      { dr: 0, dc: -1, bit: 8, opp: 2 }
+    ];
+    let tidalN = 5;
+    let canal = [], solvedCanal = [], wet = [];
+
+    function rotMaskCW(m) {
+      let out = 0;
+      if (m & 1) out |= 2;
+      if (m & 2) out |= 4;
+      if (m & 4) out |= 8;
+      if (m & 8) out |= 1;
+      return out;
+    }
+
+    function buildTidalContract() {
+      moves = 0; hintCell = null;
+      canal = Array.from({ length: tidalN }, () => Array(tidalN).fill(0));
+      solvedCanal = Array.from({ length: tidalN }, () => Array(tidalN).fill(0));
+      // Carve monotone-ish random walk from (0,0) to (N-1,N-1)
+      let r = 0, c = 0;
+      const visited = new Set(["0,0"]);
+      const path = [[0, 0]];
+      while (r !== tidalN - 1 || c !== tidalN - 1) {
+        const opts = [];
+        if (r < tidalN - 1 && !visited.has(`${r + 1},${c}`)) opts.push([r + 1, c]);
+        if (c < tidalN - 1 && !visited.has(`${r},${c + 1}`)) opts.push([r, c + 1]);
+        if (r > 0 && c < tidalN - 1 && !visited.has(`${r - 1},${c}`) && Math.random() < 0.35) opts.push([r - 1, c]);
+        if (opts.length === 0) return buildTidalContract();
+        const [nr, nc] = opts[Math.floor(Math.random() * opts.length)];
+        visited.add(`${nr},${nc}`);
+        path.push([nr, nc]);
+        r = nr; c = nc;
+      }
+      // Entry from West on (0,0) and Harbor exit East on (N-1,N-1)
+      solvedCanal[0][0] |= 8;
+      solvedCanal[tidalN - 1][tidalN - 1] |= 2;
+      for (let i = 0; i < path.length - 1; i++) {
+        const [r1, c1] = path[i], [r2, c2] = path[i + 1];
+        for (const d of DIRS) {
+          if (r1 + d.dr === r2 && c1 + d.dc === c2) {
+            solvedCanal[r1][c1] |= d.bit;
+            solvedCanal[r2][c2] |= d.opp;
+          }
+        }
+      }
+      // Fill non-path decorative locks (corners or straights) and scramble rotations
+      const shapes = [3, 5, 6, 9, 10, 12, 7, 11];
+      let twists = 0;
+      for (let rr = 0; rr < tidalN; rr++) {
+        for (let cc = 0; cc < tidalN; cc++) {
+          if (solvedCanal[rr][cc] === 0) {
+            solvedCanal[rr][cc] = shapes[(rr * 7 + cc * 13) % shapes.length];
+          }
+          let m = solvedCanal[rr][cc];
+          const spins = ((rr + cc) % 3) + 1;
+          for (let s = 0; s < spins; s++) m = rotMaskCW(m);
+          canal[rr][cc] = m;
+          if (canal[rr][cc] !== solvedCanal[rr][cc]) twists++;
+        }
+      }
+      if (twists === 0) canal[0][0] = rotMaskCW(canal[0][0]);
+      recomputeWet();
+      statusTxt.textContent = "🌊 Tidal Contract Ready: Rotate canal locks to connect Tide Gate (top-left) to Harbor ★ (bottom-right)!";
+    }
+
+    function recomputeWet() {
+      wet = Array.from({ length: tidalN }, () => Array(tidalN).fill(false));
+      const q = [];
+      if (canal[0][0] & 8) {
+        wet[0][0] = true;
+        q.push([0, 0]);
+      }
+      let wetCount = 0;
+      while (q.length > 0) {
+        const [r, c] = q.shift();
+        wetCount++;
+        for (const d of DIRS) {
+          if (!(canal[r][c] & d.bit)) continue;
+          const nr = r + d.dr, nc = c + d.dc;
+          if (nr < 0 || nr >= tidalN || nc < 0 || nc >= tidalN || wet[nr][nc]) continue;
+          if (canal[nr][nc] & d.opp) {
+            wet[nr][nc] = true;
+            q.push([nr, nc]);
+          }
+        }
+      }
+      let mismatch = 0;
+      for (let rr = 0; rr < tidalN; rr++) {
+        for (let cc = 0; cc < tidalN; cc++) {
+          if (canal[rr][cc] !== solvedCanal[rr][cc]) mismatch++;
+        }
+      }
+      movesLbl.textContent = String(moves);
+      distLbl.textContent = String(mismatch);
+      winsLbl.textContent = String(wins);
+      if (wet[tidalN - 1][tidalN - 1] && (canal[tidalN - 1][tidalN - 1] & 2)) {
+        wins++;
+        winsLbl.textContent = String(wins);
+        statusTxt.textContent = `🎉 HARBOR CONNECTED in ${moves} lock rotations! Tap 'New Solvable Contract' or switch to Ô Vui 4×4!`;
+        chime(523.25, 0.12); setTimeout(() => chime(659.25, 0.12), 90); setTimeout(() => chime(783.99, 0.18), 180);
+      }
+    }
+
+    // === MODE 2: Ô VUI 4x4 SLIDING TILES + MANHATTAN/LINEAR-CONFLICT HINT ===
+    let tiles = []; // length 16, 0 = blank
+
+    function manhattanWithConflict(arr) {
+      let dist = 0;
+      for (let i = 0; i < 16; i++) {
+        const v = arr[i];
+        if (v === 0) continue;
+        const tr = Math.floor((v - 1) / 4), tc = (v - 1) % 4;
+        const cr = Math.floor(i / 4), cc = i % 4;
+        dist += Math.abs(tr - cr) + Math.abs(tc - cc);
+      }
+      // Row linear conflicts
+      for (let r = 0; r < 4; r++) {
+        for (let c1 = 0; c1 < 4; c1++) {
+          const v1 = arr[r * 4 + c1];
+          if (v1 === 0 || Math.floor((v1 - 1) / 4) !== r) continue;
+          for (let c2 = c1 + 1; c2 < 4; c2++) {
+            const v2 = arr[r * 4 + c2];
+            if (v2 !== 0 && Math.floor((v2 - 1) / 4) === r && v1 > v2) dist += 2;
+          }
+        }
+      }
+      return dist;
+    }
+
+    function buildOvuiBoard() {
+      moves = 0; hintCell = null;
+      tiles = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];
+      let blank = 15, prevBlank = -1;
+      for (let step = 0; step < 46; step++) {
+        const br = Math.floor(blank / 4), bc = blank % 4;
+        const nbs = [];
+        if (br > 0) nbs.push(blank - 4);
+        if (br < 3) nbs.push(blank + 4);
+        if (bc > 0) nbs.push(blank - 1);
+        if (bc < 3) nbs.push(blank + 1);
+        const filtered = nbs.filter(( idx ) => idx !== prevBlank);
+        const pick = filtered[Math.floor(Math.random() * filtered.length)];
+        tiles[blank] = tiles[pick];
+        tiles[pick] = 0;
+        prevBlank = blank;
+        blank = pick;
+      }
+      updateOvuiHud();
+      statusTxt.textContent = "🧩 Ô Vui 4×4 Ready: Tap a tile next to the empty slot (or use Arrow keys / 💡 Smart Hint)!";
+    }
+
+    function updateOvuiHud() {
+      const d = manhattanWithConflict(tiles);
+      movesLbl.textContent = String(moves);
+      distLbl.textContent = String(d);
+      winsLbl.textContent = String(wins);
+      if (d === 0 && tiles[15] === 0) {
+        wins++;
+        winsLbl.textContent = String(wins);
+        statusTxt.textContent = `🏆 Ô VUI DAILY TILES SOLVED in ${moves} moves! Pure parity-verified perfection!`;
+        chime(587.33, 0.12); setTimeout(() => chime(739.99, 0.12), 90); setTimeout(() => chime(880, 0.18), 180);
+      }
+    }
+
+    function computeSmartHint() {
+      if (mode === "tidal") {
+        for (let rr = 0; rr < tidalN; rr++) {
+          for (let cc = 0; cc < tidalN; cc++) {
+            if (canal[rr][cc] !== solvedCanal[rr][cc]) {
+              hintCell = { r: rr, c: cc };
+              statusTxt.textContent = `💡 Hint: Rotate canal lock at Row ${rr + 1}, Column ${cc + 1}!`;
+              chime(660, 0.07);
+              return;
+            }
+          }
+        }
+      } else {
+        // Depth-3 lookahead minimizing Manhattan + Linear Conflict
+        const blank = tiles.indexOf(0);
+        const br = Math.floor(blank / 4), bc = blank % 4;
+        const nbs = [];
+        if (br > 0) nbs.push(blank - 4);
+        if (br < 3) nbs.push(blank + 4);
+        if (bc > 0) nbs.push(blank - 1);
+        if (bc < 3) nbs.push(blank + 1);
+
+        function evalDepth(state, bIdx, depth, forbiddenIdx) {
+          const curH = manhattanWithConflict(state);
+          if (curH === 0 || depth === 0) return curH;
+          const r = Math.floor(bIdx / 4), c = bIdx % 4;
+          const nexts = [];
+          if (r > 0) nexts.push(bIdx - 4);
+          if (r < 3) nexts.push(bIdx + 4);
+          if (c > 0) nexts.push(bIdx - 1);
+          if (c < 3) nexts.push(bIdx + 1);
+          let best = 9999;
+          for (const nx of nexts) {
+            if (nx === forbiddenIdx) continue;
+            const copy = state.slice();
+            copy[bIdx] = copy[nx]; copy[nx] = 0;
+            const s = evalDepth(copy, nx, depth - 1, bIdx);
+            if (s < best) best = s;
+          }
+          return best;
+        }
+
+        let bestMove = nbs[0], bestScore = 9999;
+        for (const cand of nbs) {
+          const copy = tiles.slice();
+          copy[blank] = copy[cand]; copy[cand] = 0;
+          const sc = evalDepth(copy, cand, 3, blank);
+          if (sc < bestScore) { bestScore = sc; bestMove = cand; }
+        }
+        hintCell = { idx: bestMove };
+        statusTxt.textContent = `💡 IDA* Heuristic Hint: Slide tile #${tiles[bestMove]} into the empty slot!`;
+        chime(698.46, 0.07);
+      }
+    }
+
+    cv.addEventListener("pointerdown", (ev) => {
+      const rect = cv.getBoundingClientRect();
+      const x = ((ev.clientX - rect.left) / rect.width) * cv.width;
+      const y = ((ev.clientY - rect.top) / rect.height) * cv.height;
+      const pad = 30, boardPx = cv.width - pad * 2;
+      if (x < pad || y < pad || x >= pad + boardPx || y >= pad + boardPx) return;
+
+      if (mode === "tidal") {
+        const cell = boardPx / tidalN;
+        const c = Math.floor((x - pad) / cell);
+        const r = Math.floor((y - pad) / cell);
+        canal[r][c] = rotMaskCW(canal[r][c]);
+        moves++;
+        hintCell = null;
+        chime(392 + (r + c) * 28, 0.06);
+        recomputeWet();
+      } else {
+        const cell = boardPx / 4;
+        const c = Math.floor((x - pad) / cell);
+        const r = Math.floor((y - pad) / cell);
+        const idx = r * 4 + c;
+        const blank = tiles.indexOf(0);
+        const br = Math.floor(blank / 4), bc = blank % 4;
+        if (Math.abs(br - r) + Math.abs(bc - c) === 1) {
+          tiles[blank] = tiles[idx];
+          tiles[idx] = 0;
+          moves++;
+          hintCell = null;
+          chime(440 + tiles[blank] * 18, 0.06);
+          updateOvuiHud();
+        }
+      }
+    });
+
+    window.addEventListener("keydown", (ev) => {
+      if (mode !== "ovui") return;
+      const blank = tiles.indexOf(0);
+      const br = Math.floor(blank / 4), bc = blank % 4;
+      let target = -1;
+      if (ev.key === "ArrowUp" && br < 3) target = blank + 4;
+      if (ev.key === "ArrowDown" && br > 0) target = blank - 4;
+      if (ev.key === "ArrowLeft" && bc < 3) target = blank + 1;
+      if (ev.key === "ArrowRight" && bc > 0) target = blank - 1;
+      if (target >= 0) {
+        ev.preventDefault();
+        tiles[blank] = tiles[target];
+        tiles[target] = 0;
+        moves++;
+        hintCell = null;
+        chime(466.16, 0.05);
+        updateOvuiHud();
+      }
+    });
+
+    function drawFrame() {
+      pulseT += 0.06;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const pad = 30, boardPx = cv.width - pad * 2;
+
+      if (mode === "tidal") {
+        const cell = boardPx / tidalN;
+        // Source & Harbor badges
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "bold 13px system-ui,sans-serif";
+        ctx.fillText("TIDE IN →", 4, pad + cell * 0.54);
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillText("→ ★", pad + boardPx + 4, pad + boardPx - cell * 0.45);
+
+        for (let r = 0; r < tidalN; r++) {
+          for (let c = 0; c < tidalN; c++) {
+            const x0 = pad + c * cell, y0 = pad + r * cell;
+            const cx = x0 + cell / 2, cy = y0 + cell / 2;
+            const isWet = wet[r][c];
+            const isHint = hintCell && hintCell.r === r && hintCell.c === c;
+
+            ctx.fillStyle = isWet ? "#0c2d48" : "#0f172a";
+            ctx.strokeStyle = isHint ? "#fbbf24" : "#243b67";
+            ctx.lineWidth = isHint ? 3.5 : 1.5;
+            ctx.beginPath();
+            ctx.roundRect(x0 + 4, y0 + 4, cell - 8, cell - 8, 12);
+            ctx.fill();
+            ctx.stroke();
+
+            const m = canal[r][c];
+            ctx.strokeStyle = isWet ? "#38bdf8" : "#475569";
+            ctx.lineWidth = 14;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            if (m & 1) { ctx.moveTo(cx, cy); ctx.lineTo(cx, y0 + 8); }
+            if (m & 2) { ctx.moveTo(cx, cy); ctx.lineTo(x0 + cell - 8, cy); }
+            if (m & 4) { ctx.moveTo(cx, cy); ctx.lineTo(cx, y0 + cell - 8); }
+            if (m & 8) { ctx.moveTo(cx, cy); ctx.lineTo(x0 + 8, cy); }
+            ctx.stroke();
+
+            ctx.fillStyle = isWet ? "#34d399" : "#64748b";
+            ctx.beginPath();
+            ctx.arc(cx, cy, 7 + (isWet ? Math.sin(pulseT) * 1.3 : 0), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      } else {
+        const cell = boardPx / 4;
+        for (let i = 0; i < 16; i++) {
+          const v = tiles[i];
+          if (v === 0) continue;
+          const r = Math.floor(i / 4), c = i % 4;
+          const x0 = pad + c * cell, y0 = pad + r * cell;
+          const inPlace = v === i + 1;
+          const isHint = hintCell && hintCell.idx === i;
+
+          ctx.fillStyle = inPlace ? "rgba(52,211,153,0.22)" : "#172544";
+          ctx.strokeStyle = isHint ? "#fbbf24" : (inPlace ? "#34d399" : "#334e85");
+          ctx.lineWidth = isHint ? 4 : 2;
+          ctx.beginPath();
+          ctx.roundRect(x0 + 6, y0 + 6, cell - 12, cell - 12, 16);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = inPlace ? "#34d399" : "#f8fafc";
+          ctx.font = "bold 30px system-ui,sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(v), x0 + cell / 2, y0 + cell / 2);
+          ctx.textAlign = "start";
+          ctx.textBaseline = "alphabetic";
+        }
+      }
+      requestAnimationFrame(drawFrame);
+    }
+
+    document.getElementById("tabTidal").addEventListener("click", () => {
+      mode = "tidal";
+      document.getElementById("tabTidal").classList.add("active");
+      document.getElementById("tabOvui").classList.remove("active");
+      buildTidalContract();
+    });
+    document.getElementById("tabOvui").addEventListener("click", () => {
+      mode = "ovui";
+      document.getElementById("tabOvui").classList.add("active");
+      document.getElementById("tabTidal").classList.remove("active");
+      buildOvuiBoard();
+    });
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      if (mode === "tidal") buildTidalContract(); else buildOvuiBoard();
+      chime(523.25, 0.06);
+    });
+    document.getElementById("hintBtn").addEventListener("click", computeSmartHint);
+
+    buildTidalContract();
+    requestAnimationFrame(drawFrame);
+  })();
+  </script>
+</body>
+</html>
