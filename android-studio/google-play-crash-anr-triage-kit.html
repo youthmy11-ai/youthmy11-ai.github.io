@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0d0a24">
+  <title>Android 16 Crash, Tombstone 16 KB &amp; ANR Instant Triage Kit — Lucci Digital Studio</title>
+  <meta name="description" content="100% client-side Google Play Android Vitals crash, native Tombstone 16 KB dlopen/SIGSEGV, ForegroundService, and ANR stacktrace root-cause analyzer with instant Kotlin/Gradle remediation snippets.">
+  <style>
+    :root { --bg:#080616; --panel:#14102e; --card:#1d1742; --ink:#f6f4ff; --muted:#b5add8; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#332a63; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:14.5px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 20% 0%,#261b58 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1150px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:22px 0 14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+    h1 { margin:4px 0 6px; font-size:clamp(23px,3.3vw,33px); line-height:1.18; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:30px; align-items:start; }
+    @media (max-width:900px) { .grid2 { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; }
+    textarea { width:100%; min-height:245px; padding:12px; border-radius:12px; border:1px solid var(--border); background:#0b081c; color:#fff; font:12.5px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
+    pre { margin:10px 0 0; padding:12px; border-radius:11px; background:#0b081c; border:1px solid var(--border); overflow-x:auto; font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--mint); white-space:pre-wrap; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:11px; }
+    .chip { padding:6px 11px; border-radius:9px; border:1px solid var(--border); background:var(--card); color:var(--ink); font-size:12px; font-weight:700; cursor:pointer; }
+    .chip:hover { border-color:var(--mint); color:var(--mint); }
+    .finding { background:var(--card); border-left:4px solid var(--coral); border-radius:12px; padding:14px; margin-bottom:12px; }
+    .finding.ok { border-left-color:var(--mint); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 15px; border-radius:11px; font-weight:800; font-size:13px; cursor:pointer; border:1px solid transparent; text-decoration:none; }
+    .btn-primary { background:linear-gradient(135deg,#3fe0b5,#1bb38a); color:#051b14; }
+    .btn-accent { background:linear-gradient(135deg,#7c5cff,#5436e0); color:#fff; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Android 16 Crash &amp; Tombstone Surgeon</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/aab-elf-surgeon.html">AAB 16KB Surgeon</a>
+        <a href="/android-studio/aab-proguard-retrace.html">R8 Retrace</a>
+        <a href="/android-studio/logic-vault-daily-brain-arena.html">Logic Vault Arena</a>
+        <a href="/android-studio/portfolio-1000-explorer.html">Portfolio Explorer</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">🩺 100% AIR-GAPPED IN BROWSER RAM · ZERO LOG UPLOAD · INSTANT KOTLIN/GRADLE FIXES</span>
+        <h1>Google Play Crash, 16 KB Tombstone &amp; ANR Triage Kit</h1>
+        <p style="margin:0;color:var(--muted);max-width:720px">Paste any Play Console stacktrace, native NDK tombstone, or ANR main-thread dump—instantly pinpoint Android 14–16 policy/page-size root causes and copy production-ready fixes without uploading proprietary logs.</p>
+      </div>
+      <a class="btn btn-primary" href="/vela-playtest/">🚀 Claim Vela 1-Tap Beta Pass</a>
+    </section>
+
+    <div class="grid2">
+      <div class="box">
+        <h2 style="margin:0 0 8px;font-size:17px">1. Paste Logcat / Play Vitals Trace or Load Preset</h2>
+        <div class="chips">
+          <button class="chip" data-sample="elf16" type="button">💥 16 KB dlopen / SIGSEGV</button>
+          <button class="chip" data-sample="fgs14" type="button">⏱️ Android 15 FGS Exception</button>
+          <button class="chip" data-sample="pi34" type="button">🔒 API 34 Mutable PendingIntent</button>
+          <button class="chip" data-sample="anr" type="button">🧊 Main-Thread ANR fsync</button>
+        </div>
+        <textarea id="traceIn" spellcheck="false"></textarea>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:11px">
+          <button class="btn btn-accent" id="btnRun" type="button">🔍 Diagnose Root Cause</button>
+          <button class="btn" style="background:var(--card);color:#fff" id="btnCopyReport" type="button">📋 Copy Markdown Triage Card</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2 style="margin:0 0 10px;font-size:17px">2. Deterministic Root-Cause &amp; Patch Prescription</h2>
+        <div id="resultsOut"></div>
+        <div style="margin-top:14px;padding-top:13px;border-top:1px solid var(--border);font-size:13px">
+          <strong style="color:var(--amber);display:block;margin-bottom:4px">🤝 Building an Android app on Google Play?</strong>
+          Swap 14-day closed testing with <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>, 8.8 MB zero-tracker offline arcade) via our <a href="/vela-playtest/" style="color:var(--mint);font-weight:700">1-Tap Pre-Filled Google Play Pass</a> and post your app on our <a href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml" style="color:var(--mint);font-weight:700" target="_blank" rel="noopener">Mutual 14-Day Swap Issue Form</a>!
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div>© 2026 Lucci Digital Studio · Zero Telemetry · Runs 100% Client-Side</div>
+      <div>
+        <a href="/android-studio/">Studio Hub</a> ·
+        <a href="/android-studio/android-16kb-aab-readiness-scorecard.html">16 KB Readiness Scorecard</a> ·
+        <a href="/privacy/vela/">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const SAMPLES = {
+      elf16: `java.lang.UnsatisfiedLinkError: dlopen failed: "/data/app/.../lib/arm64/libgamecore.so" program header/load segment 1 is not page-aligned (p_align 0x1000 < 0x4000 16384)\n    at java.lang.Runtime.loadLibrary0(Runtime.java:1087)\n    at java.lang.System.loadLibrary(System.java:1665)`,
+      fgs14: `android.app.MissingForegroundServiceTypeException: Starting FGS without a type  callerApp=ProcessRecord{9b21c com.example.sync} targetSdk=36\n    at android.app.ActivityThread.handleBindService(ActivityThread.java:4812)`,
+      pi34: `java.lang.IllegalArgumentException: com.example.iot: Targeting U+ (version 34 and above) disallows creating or retrieving a PendingIntent with FLAG_MUTABLE, an implicit Intent within and without FLAG_NO_CREATE and FLAG_ALLOW_UNSAFE_IMPLICIT_INTENT`,
+      anr: `"main" prio=5 tid=1 Waiting\n  at java.lang.Object.wait(Native method)\n  at android.app.SharedPreferencesImpl$EditorImpl.commitToMemory(SharedPreferencesImpl.java:512)\n  at android.app.ActivityThread.handleStopActivity(ActivityThread.java:5411)`
+    };
+
+    const RULES = [
+      {
+        id: 'ELF_16KB_UNALIGNED',
+        re: /(not page-aligned|0x1000|16384|0x4000|SEGV_MAPERR|UnsatisfiedLinkError.*dlopen)/i,
+        severity: 'CRITICAL (Google Play 16 KB Mandatory Gate)',
+        title: 'Unaligned 4 KB Native ELF64 PT_LOAD Segment on 16 KB Kernel',
+        why: 'One or more arm64-v8a/x86_64 .so libraries inside your bundle was linked with legacy 4 KB (0x1000) page alignment or compressed with legacy packaging.',
+        fix: `// 1. CMakeLists.txt (NDK r27+ is default; required on NDK r26 and custom LDFLAGS):\ntarget_link_options(gamecore PRIVATE "-Wl,-z,max-page-size=16384")\n\n// 2. app/build.gradle.kts:\nandroid {\n  packaging { jniLibs { useLegacyPackaging = false } }\n}\n// Verify locally in browser: /android-studio/aab-elf-surgeon.html`
+      },
+      {
+        id: 'FGS_API34_36_TYPE',
+        re: /(MissingForegroundServiceTypeException|ForegroundServiceDidNotStartInTimeException|ForegroundServiceStartNotAllowedException)/i,
+        severity: 'HIGH (Android 14–16 Foreground Service Crash)',
+        title: 'Missing Foreground Service Type or 5-Second startForeground() Deadline',
+        why: 'Android 14–16 requires both a specific android:foregroundServiceType in AndroidManifest.xml, its matching FOREGROUND_SERVICE_<TYPE> permission, and passing the type bitmask to ServiceCompat.startForeground().',
+        fix: `<!-- AndroidManifest.xml -->\n<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n<uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />\n<service android:name=".SyncService" android:foregroundServiceType="dataSync" android:exported="false" />\n\n// Kotlin:\nServiceCompat.startForeground(this, NOTIF_ID, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)`
+      },
+      {
+        id: 'MUTABLE_IMPLICIT_PI_API34',
+        re: /(FLAG_MUTABLE.*implicit Intent|Targeting U\+.*PendingIntent|Targeting S\+.*FLAG_IMMUTABLE)/i,
+        severity: 'HIGH (Android 12–16 PendingIntent Security Crash)',
+        title: 'Implicit Intent Paired With FLAG_MUTABLE (or Missing Mutability Flag)',
+        why: 'Android 14+ forbids FLAG_MUTABLE PendingIntents wrapping an implicit Intent (common in UsbManager.requestPermission and BroadcastReceivers). Default to FLAG_IMMUTABLE, or call .setPackage(context.packageName) when mutability is required.',
+        fix: `val intent = Intent(ACTION_USB_PERMISSION).setPackage(context.packageName)\nval flags = if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT else PendingIntent.FLAG_UPDATE_CURRENT\nval pi = PendingIntent.getBroadcast(context, 0, intent, flags)`
+      },
+      {
+        id: 'MAIN_THREAD_ANR_FSYNC',
+        re: /(SharedPreferencesImpl.*commit|QueuedWork\.waitToFinish|Input dispatching timed out|tid=1\s+(Blocked|Waiting))/i,
+        severity: 'HIGH (Play Vitals 0.47% ANR Bad-Behavior Threshold)',
+        title: 'Main-Thread Disk Flush / QueuedWork Stop-Activity Stall (ANR)',
+        why: 'Pending SharedPreferences.apply() writes flush synchronously inside Activity.onStop() via QueuedWork.waitToFinish(), or synchronous I/O blocked tid=1 past 5 seconds.',
+        fix: `// Migrate hot preferences to Jetpack DataStore on Dispatchers.IO:\nval Context.dataStore by preferencesDataStore(name = "settings")\nlifecycleScope.launch(Dispatchers.IO) {\n  context.dataStore.edit { prefs -> prefs[SCORE_KEY] = newScore }\n}`
+      },
+      {
+        id: 'BINDER_TRANSACTION_TOO_LARGE',
+        re: /(TransactionTooLargeException|data parcel size)/i,
+        severity: 'MEDIUM-HIGH (Binder 1 MB Shared Buffer Overflow)',
+        title: 'Oversized Bundle / RemoteViews Bitmap Crossing Binder IPC',
+        why: 'Android shares a 1 MB Binder buffer across all in-flight transactions for your process; large onSaveInstanceState Bundles, Intent extras, or unscaled AppWidget bitmaps throw TransactionTooLargeException.',
+        fix: `// Store only lightweight IDs in SavedStateHandle / Intent extras (< 50 KB),\n// and downsample Glance / RemoteViews widget bitmaps to <= 512px.`
+      }
+    ];
+
+    const traceIn = document.getElementById('traceIn');
+    const resultsOut = document.getElementById('resultsOut');
+    let lastMarkdown = '';
+
+    function analyze() {
+      const txt = traceIn.value.trim();
+      const hits = RULES.filter(r => r.re.test(txt));
+      resultsOut.innerHTML = '';
+      if (!hits.length) {
+        resultsOut.innerHTML = `<div class="finding ok"><strong>No Known Policy/16KB Signature Matched Yet</strong><p style="margin:6px 0 0;color:var(--muted);font-size:13px">Paste a full Java/Kotlin exception, NDK tombstone, or ANR trace (or click one of the 4 sample chips on the left).</p></div>`;
+        lastMarkdown = '### Android Triage Summary\n- Status: Custom trace (no standard API 34–36 / 16KB rule matched).';
+        return;
+      }
+      const md = ['### Android 16 & Play Vitals Root-Cause Triage'];
+      for (const h of hits) {
+        const div = document.createElement('div');
+        div.className = 'finding';
+        div.innerHTML = `<div style="font-size:11.5px;font-weight:800;color:var(--coral);text-transform:uppercase">${h.severity} · ${h.id}</div>
+          <h3 style="margin:4px 0 6px;font-size:16px">${h.title}</h3>
+          <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">${h.why}</p>
+          <pre>${h.fix.replace(/</g, '&lt;')}</pre>`;
+        resultsOut.appendChild(div);
+        md.push(`\n#### [${h.id}] ${h.title} (${h.severity})\n- **Root Cause:** ${h.why}\n\`\`\`kotlin\n${h.fix}\n\`\`\``);
+      }
+      md.push('\nTriaged via [Lucci Android 16 Crash & 16KB Triage Kit](https://youthmy11-ai.github.io/android-studio/google-play-crash-anr-triage-kit.html)');
+      lastMarkdown = md.join('\n');
+    }
+
+    document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+      traceIn.value = SAMPLES[b.dataset.sample];
+      analyze();
+    }));
+    document.getElementById('btnRun').addEventListener('click', analyze);
+    document.getElementById('btnCopyReport').addEventListener('click', (e) => {
+      navigator.clipboard.writeText(lastMarkdown).catch(() => {});
+      e.currentTarget.textContent = '✅ Copied Markdown Card!';
+      setTimeout(() => { e.currentTarget.textContent = '📋 Copy Markdown Triage Card'; }, 1600);
+    });
+
+    traceIn.value = SAMPLES.elf16;
+    analyze();
+  })();
+  </script>
+</body>
+</html>

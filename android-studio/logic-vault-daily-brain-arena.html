@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0d0a24">
+  <title>Logic &amp; Brain Vault 60fps Arena — Playable Futoshiki, Quantum Lights-Out &amp; Chimp Memory | Lucci Digital Studio</title>
+  <meta name="description" content="Play 3 zero-tracker daily logic &amp; spatial memory games in your browser—Futoshiki 4x4 Inequality Grid, Quantum Lights-Out 5x5, and Chimp Flash Memory—and claim a 1-Tap Google Play Pass for Vela Mini Games.">
+  <style>
+    :root { --bg:#080616; --panel:#14102e; --card:#1d1742; --ink:#f6f4ff; --muted:#b5add8; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#332a63; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 30% 0%,#261b58 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1100px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:22px 0 12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+    h1 { margin:4px 0 6px; font-size:clamp(24px,3.4vw,33px); line-height:1.18; }
+    .tabs { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 16px; }
+    .tab { padding:10px 16px; border-radius:12px; border:1px solid var(--border); background:var(--panel); color:var(--ink); font-weight:700; font-size:13.5px; cursor:pointer; }
+    .tab.active { background:linear-gradient(135deg,#7c5cff,#4f34db); border-color:#a691ff; color:#fff; }
+    .grid2 { display:grid; grid-template-columns:1fr 315px; gap:18px; align-items:start; margin-bottom:28px; }
+    @media (max-width:880px) { .grid2 { grid-template-columns:1fr; } }
+    .stage { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; min-height:420px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .hud { width:100%; display:flex; justify-content:space-between; font-weight:700; font-size:13px; color:var(--mint); margin-bottom:14px; }
+    .board-lights { display:grid; grid-template-columns:repeat(5,58px); gap:8px; margin:10px 0; }
+    .cell-light { width:58px; height:58px; border-radius:12px; border:1px solid var(--border); background:#110d29; cursor:pointer; transition:.14s; font-weight:800; font-size:18px; color:#061b15; display:flex; align-items:center; justify-content:center; }
+    .cell-light.on { background:linear-gradient(135deg,#3fe0b5,#1fc79b); box-shadow:0 0 18px rgba(63,224,181,.45); border-color:#7ff5d6; }
+    .futo-grid { display:grid; grid-template-columns:repeat(7,44px); gap:4px; align-items:center; justify-items:center; margin:8px 0; }
+    .futo-cell { width:44px; height:44px; border-radius:10px; border:1px solid #453880; background:var(--card); color:#fff; font-weight:800; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .futo-cell.fixed { background:#2b2259; color:var(--amber); cursor:default; }
+    .futo-sign { font-weight:900; color:var(--mint); font-size:16px; }
+    .chimp-grid { display:grid; grid-template-columns:repeat(6,52px); gap:8px; margin:10px 0; }
+    .chimp-cell { width:52px; height:52px; border-radius:11px; border:1px solid #2b2356; background:#0e0b22; color:#fff; font-weight:900; font-size:19px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+    .chimp-cell.masked { background:linear-gradient(135deg,#7c5cff,#5637e3); color:transparent; border-color:#a58fff; }
+    .chimp-cell.active { background:var(--card); border-color:var(--mint); }
+    .btn-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 15px; border-radius:11px; font-weight:800; font-size:13px; cursor:pointer; border:1px solid transparent; text-decoration:none; }
+    .btn-primary { background:linear-gradient(135deg,#3fe0b5,#1ab38a); color:#051b14; }
+    .btn-ghost { background:var(--card); border-color:var(--border); color:#fff; }
+    .side { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:14px; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Logic &amp; Brain Vault Arena</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/space-arcade-60fps-trilogy.html">Space Arcade 60fps</a>
+        <a href="/android-studio/ancient-strategy-ai-arena.html">Ancient Board AI</a>
+        <a href="/android-studio/android-device-matrix-planner.html">12-Tester Matrix</a>
+        <a href="/android-studio/portfolio-1000-explorer.html">Portfolio Explorer</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">🧠 ZERO ADS · 100% GUARANTEED SOLVABLE · INSTANT BROWSER PLAY</span>
+        <h1>Logic &amp; Spatial Memory Vault</h1>
+        <p style="margin:0;color:var(--muted);max-width:700px">Sharpen deductive logic and working memory with three deterministic puzzles from our offline Android collection—and grab a free 1-Tap closed beta pass for <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>).</p>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" data-m="lights" type="button">💡 1. Quantum Lights-Out 5×5</button>
+      <button class="tab" data-m="futo" type="button">🔢 2. Futoshiki 4×4 Inequality</button>
+      <button class="tab" data-m="chimp" type="button">🧠 3. Chimp Spatial Flash</button>
+    </div>
+
+    <div class="grid2">
+      <div class="stage">
+        <div class="hud">
+          <span id="hudL">QUANTUM LIGHTS-OUT</span>
+          <span id="hudM">MOVES: 0</span>
+          <span id="hudR">SOLVED: 0</span>
+        </div>
+        <div id="mount"></div>
+        <div id="statusMsg" style="margin-top:10px;font-weight:700;font-size:13.5px;color:var(--amber);min-height:22px;text-align:center"></div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="btnNew" type="button">↻ New Solvable Board</button>
+          <button class="btn btn-ghost" id="btnHint" type="button">💡 Smart Hint</button>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div>
+          <h2 style="margin:0 0 6px;font-size:18px" id="sideTitle">💡 Quantum Lights-Out 5×5</h2>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)" id="sideDesc">Tapping any tile flips itself plus its 4 orthogonal neighbors. Extinguish every glowing emerald cell—every generated board has a guaranteed GF(2) solution!</p>
+        </div>
+        <div style="padding:13px;border-radius:13px;background:var(--card);border:1px solid var(--border);font-size:13px">
+          <strong style="color:var(--mint);display:block;margin-bottom:4px">📱 Play Offline on Android!</strong>
+          Help us cross Google Play's 12-tester / 14-day milestone for <strong>Vela Mini Games</strong> (8.8 MB native offline 3-in-1 game pack)—we test fellow indie apps back daily for all 14+ days!
+        </div>
+        <a class="btn btn-primary" href="/vela-playtest/">🚀 Claim 1-Tap Google Play Pass</a>
+        <a class="btn btn-ghost" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml" target="_blank" rel="noopener">🤝 Submit Mutual 14-Day App Swap</a>
+      </aside>
+    </div>
+
+    <footer>
+      <div>© 2026 Lucci Digital Studio · 100% Client-Side Logic &amp; WebAudio · Zero Tracking</div>
+      <div>
+        <a href="/android-studio/">Studio Hub</a> ·
+        <a href="/android-studio/tidal-ovui-playable.html">Ô Vui &amp; Tidal Lab</a> ·
+        <a href="/privacy/vela/">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    let audioCtx = null;
+    function tone(f = 523.25, d = 0.08) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.055, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + d);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + d);
+      } catch (_) {}
+    }
+
+    const mount = document.getElementById('mount');
+    const msg = document.getElementById('statusMsg');
+    const hudL = document.getElementById('hudL'), hudM = document.getElementById('hudM'), hudR = document.getElementById('hudR');
+    let mode = 'lights', solvedTotal = 0;
+
+    // 1. Lights-Out 5x5 with exact solution tracker
+    let loGrid = [], loSol = [], loMoves = 0;
+    function flipLo(g, r, c) {
+      for (const [dr, dc] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]) {
+        const nr = r + dr, nc = c + dc;
+        if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5) g[nr][nc] ^= 1;
+      }
+    }
+    function initLights() {
+      loGrid = Array.from({ length: 5 }, () => Array(5).fill(0));
+      loSol = Array.from({ length: 5 }, () => Array(5).fill(0));
+      loMoves = 0;
+      for (let k = 0; k < 7; k++) {
+        const r = Math.floor(Math.random() * 5), c = Math.floor(Math.random() * 5);
+        flipLo(loGrid, r, c);
+        loSol[r][c] ^= 1;
+      }
+      if (loGrid.flat().every(v => v === 0)) { flipLo(loGrid, 2, 2); loSol[2][2] ^= 1; }
+      msg.textContent = 'Extinguish all emerald nodes!';
+      renderLights();
+    }
+    function renderLights(hintRC = null) {
+      mount.innerHTML = '';
+      const b = document.createElement('div');
+      b.className = 'board-lights';
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 5; c++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cell-light' + (loGrid[r][c] ? ' on' : '');
+          if (hintRC && hintRC[0] === r && hintRC[1] === c) btn.textContent = '★';
+          btn.addEventListener('click', () => {
+            flipLo(loGrid, r, c);
+            loSol[r][c] ^= 1;
+            loMoves++;
+            tone(loGrid[r][c] ? 587.33 : 440, 0.06);
+            if (loGrid.flat().every(v => v === 0)) {
+              solvedTotal++;
+              msg.textContent = `🎉 QUANTUM MATRIX CLEARED IN ${loMoves} MOVES!`;
+              tone(783.99, 0.14);
+            }
+            renderLights();
+          });
+          b.appendChild(btn);
+        }
+      }
+      mount.appendChild(b);
+      hudL.textContent = 'QUANTUM LIGHTS-OUT 5×5';
+      hudM.textContent = `MOVES: ${loMoves}`;
+      hudR.textContent = `SOLVED: ${solvedTotal}`;
+    }
+
+    // 2. Futoshiki 4x4 Inequality
+    let fSol = [], fCur = [], fFixed = [], fSignsH = [], fSignsV = [];
+    function initFuto() {
+      const base = [[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]];
+      const perm = [1,2,3,4].sort(() => Math.random() - 0.5);
+      fSol = base.map(row => row.map(v => perm[v - 1]));
+      if (Math.random() < 0.5) fSol.reverse();
+      fFixed = Array.from({ length: 4 }, () => Array(4).fill(false));
+      fCur = Array.from({ length: 4 }, () => Array(4).fill(0));
+      for (let k = 0; k < 4; k++) {
+        const r = k, c = Math.floor(Math.random() * 4);
+        fFixed[r][c] = true; fCur[r][c] = fSol[r][c];
+      }
+      fSignsH = Array.from({ length: 4 }, (_, r) => Array.from({ length: 3 }, (__, c) => Math.random() < 0.45 ? (fSol[r][c] < fSol[r][c + 1] ? '<' : '>') : ''));
+      fSignsV = Array.from({ length: 3 }, (_, r) => Array.from({ length: 4 }, (__, c) => Math.random() < 0.45 ? (fSol[r][c] < fSol[r + 1][c] ? '∧' : '∨') : ''));
+      msg.textContent = 'Click cells to cycle 1 → 4 while obeying every inequality sign!';
+      renderFuto();
+    }
+    function checkFutoWin() {
+      for (let r = 0; r < 4; r++) {
+        const rs = new Set(), cs = new Set();
+        for (let c = 0; c < 4; c++) {
+          if (!fCur[r][c] || !fCur[c][r]) return false;
+          rs.add(fCur[r][c]); cs.add(fCur[c][r]);
+        }
+        if (rs.size !== 4 || cs.size !== 4) return false;
+      }
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+        if (fSignsH[r][c] === '<' && !(fCur[r][c] < fCur[r][c + 1])) return false;
+        if (fSignsH[r][c] === '>' && !(fCur[r][c] > fCur[r][c + 1])) return false;
+      }
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+        if (fSignsV[r][c] === '∧' && !(fCur[r][c] < fCur[r + 1][c])) return false;
+        if (fSignsV[r][c] === '∨' && !(fCur[r][c] > fCur[r + 1][c])) return false;
+      }
+      return true;
+    }
+    function renderFuto() {
+      mount.innerHTML = '';
+      const g = document.createElement('div');
+      g.className = 'futo-grid';
+      for (let gr = 0; gr < 7; gr++) {
+        for (let gc = 0; gc < 7; gc++) {
+          const r = Math.floor(gr / 2), c = Math.floor(gc / 2);
+          if (gr % 2 === 0 && gc % 2 === 0) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'futo-cell' + (fFixed[r][c] ? ' fixed' : '');
+            b.textContent = fCur[r][c] ? String(fCur[r][c]) : '';
+            if (!fFixed[r][c]) {
+              b.addEventListener('click', () => {
+                fCur[r][c] = (fCur[r][c] + 1) % 5;
+                tone(440 + fCur[r][c] * 55, 0.06);
+                if (checkFutoWin()) { solvedTotal++; msg.textContent = '🎉 FUTOSHIKI LATIN INEQUALITY SOLVED!'; tone(880, 0.15); }
+                renderFuto();
+              });
+            }
+            g.appendChild(b);
+          } else if (gr % 2 === 0 && gc % 2 === 1) {
+            const s = document.createElement('span'); s.className = 'futo-sign'; s.textContent = fSignsH[r][c]; g.appendChild(s);
+          } else if (gr % 2 === 1 && gc % 2 === 0) {
+            const s = document.createElement('span'); s.className = 'futo-sign'; s.textContent = fSignsV[r][c]; g.appendChild(s);
+          } else {
+            g.appendChild(document.createElement('span'));
+          }
+        }
+      }
+      mount.appendChild(g);
+      hudL.textContent = 'FUTOSHIKI 4×4 INEQUALITY';
+      hudM.textContent = 'LATIN 1..4';
+      hudR.textContent = `SOLVED: ${solvedTotal}`;
+    }
+
+    // 3. Chimp Spatial Working Memory
+    let chLevel = 5, chExpected = 1, chMasked = false, chMap = new Map();
+    function initChimp() {
+      chExpected = 1; chMasked = false; chMap.clear();
+      const slots = Array.from({ length: 24 }, (_, i) => i).sort(() => Math.random() - 0.5).slice(0, chLevel);
+      slots.forEach((idx, i) => chMap.set(idx, i + 1));
+      msg.textContent = `Memorize 1..${chLevel}, then tap #1 to mask and clear in ascending order!`;
+      renderChimp();
+    }
+    function renderChimp() {
+      mount.innerHTML = '';
+      const g = document.createElement('div');
+      g.className = 'chimp-grid';
+      for (let i = 0; i < 24; i++) {
+        const d = document.createElement('button');
+        d.type = 'button';
+        const num = chMap.get(i);
+        if (!num) {
+          d.className = 'chimp-cell'; d.disabled = true;
+        } else {
+          d.className = 'chimp-cell ' + (chMasked ? 'masked' : 'active');
+          d.textContent = chMasked ? '•' : String(num);
+          d.addEventListener('click', () => {
+            if (num === chExpected) {
+              chMap.delete(i);
+              if (chExpected === 1 && chLevel > 1) chMasked = true;
+              chExpected++;
+              tone(440 + num * 60, 0.07);
+              if (chMap.size === 0) {
+                solvedTotal++;
+                chLevel = Math.min(10, chLevel + 1);
+                msg.textContent = `⚡ FLAWLESS MEMORY! Advancing to ${chLevel} Tiles...`;
+                tone(1046.5, 0.14);
+                setTimeout(initChimp, 900);
+                return;
+              }
+              renderChimp();
+            } else {
+              chLevel = Math.max(4, chLevel - 1);
+              msg.textContent = `Missed #${chExpected}! Resetting to ${chLevel} Tiles...`;
+              tone(155, 0.18);
+              chMasked = false;
+              renderChimp();
+              setTimeout(initChimp, 1000);
+            }
+          });
+        }
+        g.appendChild(d);
+      }
+      mount.appendChild(g);
+      hudL.textContent = 'CHIMP SPATIAL FLASH';
+      hudM.textContent = `TILES: ${chLevel}`;
+      hudR.textContent = `SOLVED: ${solvedTotal}`;
+    }
+
+    function setMode(m) {
+      mode = m;
+      document.querySelectorAll('.tabs .tab').forEach(b => b.classList.toggle('active', b.dataset.m === m));
+      if (m === 'lights') {
+        document.getElementById('sideTitle').textContent = '💡 Quantum Lights-Out 5×5';
+        document.getElementById('sideDesc').textContent = 'Every tap toggles a 5-cell orthogonal cross. Use Smart Hint anytime to highlight a guaranteed GF(2) optimal move!';
+        initLights();
+      } else if (m === 'futo') {
+        document.getElementById('sideTitle').textContent = '🔢 Futoshiki 4×4 Inequality';
+        document.getElementById('sideDesc').textContent = 'Fill each row and column with 1–4 without repeats while honoring every <, >, ∧, and ∨ inequality constraint!';
+        initFuto();
+      } else {
+        document.getElementById('sideTitle').textContent = '🧠 Chimp Spatial Flash';
+        document.getElementById('sideDesc').textContent = 'Inspired by Kyoto University primate working-memory benchmarks: once you tap #1, tiles mask instantly!';
+        initChimp();
+      }
+    }
+
+    document.querySelectorAll('.tabs .tab').forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
+    document.getElementById('btnNew').addEventListener('click', () => setMode(mode));
+    document.getElementById('btnHint').addEventListener('click', () => {
+      if (mode === 'lights') {
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) if (loSol[r][c]) { renderLights([r, c]); return; }
+      } else if (mode === 'futo') {
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (fCur[r][c] !== fSol[r][c]) {
+          fCur[r][c] = fSol[r][c];
+          if (checkFutoWin()) { solvedTotal++; msg.textContent = '🎉 FUTOSHIKI SOLVED!'; }
+          renderFuto(); return;
+        }
+      } else {
+        chMasked = false; renderChimp();
+      }
+    });
+
+    initLights();
+  })();
+  </script>
+</body>
+</html>
