@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KnotPop Planar Untangle &amp; Prism Laser Garden — 60fps Browser Preview</title>
+  <meta name="description" content="Play 60fps HTML5 Canvas & WebAudio previews of KnotPop topological untangle puzzles and Prism Logic optical mirror grids by Lucci Digital Studio.">
+  <style>
+    :root { --bg:#080c18; --card:#131b31; --ink:#f8fafc; --muted:#94a3b8; --mint:#34d399; --gold:#fbbf24; --pink:#f472b6; --border:#27365e; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.6 system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:980px; margin:0 auto; padding:24px 18px 72px; }
+    nav { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; padding-bottom:16px; border-bottom:1px solid var(--border); font-weight:700; }
+    nav a { color:var(--mint); text-decoration:none; }
+    .tabs { display:flex; gap:10px; flex-wrap:wrap; margin:22px 0 16px; }
+    .tab { padding:10px 18px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--ink); font-weight:700; cursor:pointer; }
+    .tab.active { border-color:var(--mint); background:rgba(52,211,153,.18); color:var(--mint); }
+    .stage { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:22px; text-align:center; }
+    canvas { width:100%; max-width:560px; height:auto; border-radius:16px; background:#050811; border:1px solid #2b3c6b; touch-action:none; cursor:pointer; }
+    .status { margin-top:12px; font-weight:700; color:var(--gold); min-height:26px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:12px; background:rgba(52,211,153,.16); border:1px solid rgba(52,211,153,.45); color:var(--mint); font-weight:700; text-decoration:none; cursor:pointer; margin:6px; }
+    .cta { margin-top:26px; padding:24px; border-radius:20px; background:linear-gradient(135deg,#1e1b4b,#0f172a); border:1px solid #4f46e5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="./empire-command-search.html">← Command Search Palette</a>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="/android-studio/">🏛️ Studio Hub</a>
+        <a href="/vela-playtest/">🚀 Vela Mini Games 1-Tap Pass</a>
+      </div>
+    </nav>
+
+    <h1 style="margin:22px 0 6px;font-size:28px">🧩 KnotPop Untangle &amp; Prism Laser Garden (60fps Preview)</h1>
+    <p style="margin:0;color:var(--muted)">Zero ads, zero trackers, pure deterministic geometry &amp; WebAudio harmonic chimes—built by the same indie studio behind <strong>Vela Mini Games (<code>com.vela.arcade</code>)</strong>.</p>
+
+    <div class="tabs">
+      <button class="tab active" id="tabKnot" type="button">🪢 Mode 1: KnotPop Planar Untangle</button>
+      <button class="tab" id="tabPrism" type="button">💎 Mode 2: Prism Laser Mirror Grid</button>
+      <button class="btn" id="newBtn" type="button">🔄 New Solvable Level</button>
+    </div>
+
+    <section class="stage">
+      <canvas id="gameCanvas" width="560" height="420"></canvas>
+      <div class="status" id="statusTxt">Drag glowing nodes until ZERO red edge crossings remain!</div>
+    </section>
+
+    <section class="cta">
+      <h2 style="margin:0 0 8px;color:var(--gold)">🎮 Enjoy Crisp Offline Mini-Games? Help Vela Reach Google Play Production!</h2>
+      <p style="margin:0 0 14px">Tap below to claim a free 1-Tap Google Play Promo Pass for <strong>Vela Mini Games</strong> (8.8 MB, 3 arcade modes in 1). If you're also running a 12-tester × 14-day closed test, open a GitHub Swap Issue and we'll install yours right back!</p>
+      <a class="btn" href="/vela-playtest/">🎟️ Claim 1-Tap Vela Pass</a>
+      <a class="btn" href="./mutual-swap-directory.html">🤝 Mutual Swap Card Builder</a>
+      <a class="btn" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml">🔄 Open 14-Day Swap Issue</a>
+    </section>
+  </div>
+
+  <script>
+    const cv = document.getElementById("gameCanvas");
+    const ctx = cv.getContext("2d");
+    const statusTxt = document.getElementById("statusTxt");
+    let mode = "knot";
+    let audioCtx = null;
+
+    function chime(freq) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+        osc.connect(g).connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.19);
+      } catch (_) {}
+    }
+
+    // --- MODE 1: KnotPop Planar Graph Untangle ---
+    let nodes = [];
+    let edges = [];
+    let dragIdx = -1;
+
+    function ccw(A, B, C) { return (C.y - A.y) * (B.x - A.x) > (B.y - A.y) * (C.x - A.x); }
+    function segCross(A, B, C, D) {
+      return ccw(A, C, D) !== ccw(B, C, D) && ccw(A, B, C) !== ccw(A, B, D);
+    }
+
+    function initKnot() {
+      const n = 7;
+      // Construct a guaranteed planar wheel/chord graph on circle, then scramble positions!
+      edges = [];
+      for (let i = 0; i < n; i++) edges.push([i, (i + 1) % n]);
+      edges.push([0, 2], [2, 4], [4, 6]);
+      nodes = [];
+      for (let i = 0; i < n; i++) {
+        const ang = ((i * 3) % n) * (Math.PI * 2 / n) + 0.35;
+        nodes.push({
+          x: 280 + Math.cos(ang) * 155,
+          y: 210 + Math.sin(ang) * 145
+        });
+      }
+      if (countCrossings() === 0) {
+        const tmp = nodes[1]; nodes[1] = nodes[4]; nodes[4] = tmp;
+      }
+      updateKnotStatus();
+    }
+
+    function countCrossings() {
+      let c = 0;
+      for (let i = 0; i < edges.length; i++) {
+        for (let j = i + 1; j < edges.length; j++) {
+          const [a, b] = edges[i], [u, v] = edges[j];
+          if (a === u || a === v || b === u || b === v) continue;
+          if (segCross(nodes[a], nodes[b], nodes[u], nodes[v])) c++;
+        }
+      }
+      return c;
+    }
+
+    function updateKnotStatus() {
+      const c = countCrossings();
+      if (c === 0) {
+        statusTxt.textContent = "🏆 SOLVED! Planar Graph Achieved (0 Crossings) — Click 'New Solvable Level' or Try Prism Laser!";
+        chime(660);
+      } else {
+        statusTxt.textContent = `🪢 Active Crossings: ${c} — Drag nodes until all lines turn emerald!`;
+      }
+    }
+
+    // --- MODE 2: Prism Laser Mirror Grid (5x5) ---
+    const G = 5;
+    let grid = []; // 0 empty, 1 '/', 2 '\', 3 crystal target
+    let targetsLit = 0;
+
+    function initPrism() {
+      grid = Array.from({ length: G }, () => Array(G).fill(0));
+      // Deterministic solvable mirror layout: laser enters (row=2, col=0) heading RIGHT (dr=0, dc=1)
+      grid[2][1] = 1; // '/' -> UP
+      grid[0][1] = 2; // '\' -> LEFT? Wait: UP (-1,0) hitting '\' -> (0,-1) LEFT; hitting '/' -> (0,1) RIGHT!
+      // Let's place clean rotated mirrors that player clicks to orient!
+      grid[2][1] = 2; // player clicks to toggle '/' vs '\'
+      grid[0][1] = 1;
+      grid[0][4] = 2;
+      grid[4][4] = 1;
+      grid[4][2] = 3; // Crystal #1
+      grid[0][3] = 3; // Crystal #2 (pass-through crystal!)
+      evalPrism();
+    }
+
+    function traceLaser() {
+      let r = 2, c = 0, dr = 0, dc = 1;
+      const pts = [{ x: 105, y: 65 + r * 72 + 36 }];
+      const hitSet = new Set();
+      for (let step = 0; step < 32; step++) {
+        if (r < 0 || r >= G || c < 0 || c >= G) break;
+        const cx = 135 + c * 72, cy = 65 + r * 72 + 36;
+        pts.push({ x: cx, y: cy });
+        const cell = grid[r][c];
+        if (cell === 3) hitSet.add(`${r},${c}`);
+        else if (cell === 1) { // '/' mirror: (dr, dc) -> (-dc, -dr)
+          const ndr = -dc, ndc = -dr; dr = ndr; dc = ndc;
+        } else if (cell === 2) { // '\' mirror: (dr, dc) -> (dc, dr)
+          const ndr = dc, ndc = dr; dr = ndr; dc = ndc;
+        }
+        r += dr; c += dc;
+      }
+      pts.push({ x: 135 + c * 72, y: 65 + r * 72 + 36 });
+      return { pts, hitCount: hitSet.size };
+    }
+
+    function evalPrism() {
+      const res = traceLaser();
+      targetsLit = res.hitCount;
+      if (targetsLit === 2) {
+        statusTxt.textContent = "💎 PRISM SOLVED! Both Emeralds Illuminated by Laser Beam!";
+        chime(784);
+      } else {
+        statusTxt.textContent = `💎 Crystals Lit: ${targetsLit} / 2 — Tap cyan mirror tiles to rotate 90°!`;
+      }
+    }
+
+    function pointerPos(e) {
+      const rect = cv.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (cv.width / rect.width),
+        y: (clientY - rect.top) * (cv.height / rect.height)
+      };
+    }
+
+    cv.addEventListener("pointerdown", (e) => {
+      const p = pointerPos(e);
+      if (mode === "knot") {
+        dragIdx = nodes.findIndex((n) => Math.hypot(n.x - p.x, n.y - p.y) < 26);
+        if (dragIdx >= 0) chime(440);
+      } else {
+        const c = Math.floor((p.x - 99) / 72);
+        const r = Math.floor((p.y - 65) / 72);
+        if (r >= 0 && r < G && c >= 0 && c < G && (grid[r][c] === 1 || grid[r][c] === 2)) {
+          grid[r][c] = grid[r][c] === 1 ? 2 : 1;
+          chime(523);
+          evalPrism();
+        }
+      }
+    });
+    cv.addEventListener("pointermove", (e) => {
+      if (mode === "knot" && dragIdx >= 0) {
+        const p = pointerPos(e);
+        nodes[dragIdx].x = Math.max(36, Math.min(cv.width - 36, p.x));
+        nodes[dragIdx].y = Math.max(36, Math.min(cv.height - 36, p.y));
+      }
+    });
+    window.addEventListener("pointerup", () => {
+      if (mode === "knot" && dragIdx >= 0) {
+        dragIdx = -1;
+        updateKnotStatus();
+      }
+    });
+
+    function draw() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      if (mode === "knot") {
+        const crossed = new Set();
+        for (let i = 0; i < edges.length; i++) {
+          for (let j = i + 1; j < edges.length; j++) {
+            const [a, b] = edges[i], [u, v] = edges[j];
+            if (a === u || a === v || b === u || b === v) continue;
+            if (segCross(nodes[a], nodes[b], nodes[u], nodes[v])) { crossed.add(i); crossed.add(j); }
+          }
+        }
+        edges.forEach(([a, b], idx) => {
+          ctx.beginPath();
+          ctx.moveTo(nodes[a].x, nodes[a].y);
+          ctx.lineTo(nodes[b].x, nodes[b].y);
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = crossed.has(idx) ? "#f43f5e" : "#34d399";
+          ctx.stroke();
+        });
+        nodes.forEach((n, idx) => {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, idx === dragIdx ? 18 : 14, 0, Math.PI * 2);
+          ctx.fillStyle = idx === dragIdx ? "#fbbf24" : "#38bdf8";
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = "#fff";
+          ctx.stroke();
+        });
+      } else {
+        for (let r = 0; r < G; r++) {
+          for (let c = 0; c < G; c++) {
+            const x = 99 + c * 72, y = 65 + r * 72;
+            ctx.strokeStyle = "#1e293b";
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(x, y, 72, 72);
+            const cell = grid[r][c];
+            if (cell === 1 || cell === 2) {
+              ctx.beginPath();
+              ctx.lineWidth = 5;
+              ctx.strokeStyle = "#38bdf8";
+              if (cell === 1) { ctx.moveTo(x + 14, y + 58); ctx.lineTo(x + 58, y + 14); }
+              else { ctx.moveTo(x + 14, y + 14); ctx.lineTo(x + 58, y + 58); }
+              ctx.stroke();
+            } else if (cell === 3) {
+              ctx.beginPath();
+              ctx.arc(x + 36, y + 36, 15, 0, Math.PI * 2);
+              ctx.fillStyle = targetsLit === 2 ? "#34d399" : "#fbbf24";
+              ctx.fill();
+            }
+          }
+        }
+        const { pts } = traceLaser();
+        ctx.beginPath();
+        pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = "#f472b6";
+        ctx.stroke();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    document.getElementById("tabKnot").addEventListener("click", () => {
+      mode = "knot";
+      document.getElementById("tabKnot").classList.add("active");
+      document.getElementById("tabPrism").classList.remove("active");
+      initKnot();
+    });
+    document.getElementById("tabPrism").addEventListener("click", () => {
+      mode = "prism";
+      document.getElementById("tabPrism").classList.add("active");
+      document.getElementById("tabKnot").classList.remove("active");
+      initPrism();
+    });
+    document.getElementById("newBtn").addEventListener("click", () => {
+      if (mode === "knot") {
+        nodes.sort(() => Math.random() - 0.5);
+        initKnot();
+      } else {
+        initPrism();
+      }
+    });
+
+    initKnot();
+    requestAnimationFrame(draw);
+  </script>
+</body>
+</html>
