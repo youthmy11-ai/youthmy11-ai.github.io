@@ -358,6 +358,14 @@ import {
   auditOAuthFlowBrowser,
   isOAuthGuardPro,
 } from "../assets/oauthguard.js";
+import {
+  auditKafkaStreamConfigBrowser,
+  isKafkaPulsePro,
+} from "../assets/kafkapulse.js";
+import {
+  auditSshdConfigBrowser,
+  isSshGuardPro,
+} from "../assets/sshguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1439,6 +1447,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "oauthguard.html", url: "https://youthmy11-ai.github.io/oauthguard.html", category: "SecurityApplication" },
     { file: "oauth-2-1-pkce-s256-redirect-uri-csrf-security-guide.html", url: "https://youthmy11-ai.github.io/oauth-2-1-pkce-s256-redirect-uri-csrf-security-guide.html", category: "SecurityApplication" },
     { file: "sarif-github-code-scanning-offline-devsecops-action-guide.html", url: "https://youthmy11-ai.github.io/sarif-github-code-scanning-offline-devsecops-action-guide.html", category: "SecurityApplication" },
+    { file: "kafkapulse.html", url: "https://youthmy11-ai.github.io/kafkapulse.html", category: "DeveloperApplication" },
+    { file: "kafka-redpanda-rebalance-storm-partition-sizing-dlq-guide.html", url: "https://youthmy11-ai.github.io/kafka-redpanda-rebalance-storm-partition-sizing-dlq-guide.html", category: "DeveloperApplication" },
+    { file: "sshguard.html", url: "https://youthmy11-ai.github.io/sshguard.html", category: "SecurityApplication" },
+    { file: "openssh-sshd-config-cis-bastion-ed25519-hardening-guide.html", url: "https://youthmy11-ai.github.io/openssh-sshd-config-cis-bastion-ed25519-hardening-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3875,6 +3887,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "nginx-alias-path-traversal-reverse-proxy-ssrf-hardening-guide.html",
     "oauth-2-1-pkce-s256-redirect-uri-csrf-security-guide.html",
     "sarif-github-code-scanning-offline-devsecops-action-guide.html",
+    "kafka-redpanda-rebalance-storm-partition-sizing-dlq-guide.html",
+    "openssh-sshd-config-cis-bastion-ed25519-hardening-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3883,7 +3897,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 44, "index.html #technical-guides must display exactly 44 guide cards");
+  assert.equal(railCards.length, 46, "index.html #technical-guides must display exactly 46 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5190,9 +5204,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 40);
-  assert.equal(roi.standaloneUsd, 604);
-  assert.equal(roi.instantBundleSavingsUsd, 569);
+  assert.equal(roi.suites, 42);
+  assert.equal(roi.standaloneUsd, 634);
+  assert.equal(roi.instantBundleSavingsUsd, 599);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -5263,4 +5277,36 @@ test("OAuthGuard Web App #47 blocks Implicit flows & wildcard redirects, mints W
   assert.equal(validateLicenseKeyFormat(oaKey), true);
   assert.equal(isOAuthGuardPro(oaKey), true);
   assert.equal(isOAuthGuardPro(""), false);
+});
+
+test("KafkaPulse Web App #48 catches rebalance storms & acks=1 loss, calculates partitions, and validates KP Pro keys", () => {
+  const bad = auditKafkaStreamConfigBrowser(
+    "acks=1\nnum.partitions=4\nconsumer.instances=8\nmax.poll.records=500\nmax.poll.interval.ms=60000\nhandler.p99.ms=200\n"
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "KAFKA_REBALANCE_STORM_TRAP"));
+
+  const good = auditKafkaStreamConfigBrowser(`${bad.hardenedProperties}\nhandler.p99.ms=200\ntarget.msg.per.sec=100\n`);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const kpKey = generateLicenseKey("KP", "kafkapulse-order-1");
+  assert.equal(validateLicenseKeyFormat(kpKey), true);
+  assert.equal(isKafkaPulsePro(kpKey), true);
+  assert.equal(isKafkaPulsePro(""), false);
+});
+
+test("SshGuard Web App #49 blocks PermitRootLogin & PasswordAuthentication, outputs Post-Quantum drop-in, and validates SH Pro keys", () => {
+  const bad = auditSshdConfigBrowser("PermitRootLogin yes\nPasswordAuthentication yes\nPubkeyAcceptedAlgorithms +ssh-rsa\n");
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "SSH_ROOT_LOGIN_NOT_DISABLED"));
+
+  const good = auditSshdConfigBrowser(bad.hardenedSshdConf);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const shKey = generateLicenseKey("SH", "sshguard-order-1");
+  assert.equal(validateLicenseKeyFormat(shKey), true);
+  assert.equal(isSshGuardPro(shKey), true);
+  assert.equal(isSshGuardPro(""), false);
 });

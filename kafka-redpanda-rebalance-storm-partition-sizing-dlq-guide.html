@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kafka &amp; Redpanda Rebalance Storms, Partition Sizing &amp; Dead-Letter Queue Guide (2026) — KafkaPulse</title>
+  <meta name="description" content="Stop Kafka ConsumerGroup rebalance storms (max.poll.records vs max.poll.interval.ms), eliminate acks=1 data loss, size topic partitions accurately & configure poison-pill DLQs offline.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/kafka-redpanda-rebalance-storm-partition-sizing-dlq-guide.html">
+  <meta property="og:title" content="Kafka & Redpanda Rebalance Storms, Partition Sizing & DLQ Guide">
+  <meta property="og:description" content="Calculate partition counts and eliminate ConsumerGroup rebalance storms offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/kafka-redpanda-rebalance-storm-partition-sizing-dlq-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KafkaPulse & Kafka / Redpanda Rebalance-Storm, Partition & DLQ Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/kafka-redpanda-rebalance-storm-partition-sizing-dlq-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Why Default max.poll.records=500 Triggers Endless Kafka Rebalance Storms (And How to Size Partitions)",
+        "url": "https://youthmy11-ai.github.io/kafka-redpanda-rebalance-storm-partition-sizing-dlq-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What triggers a Kafka ConsumerGroup rebalance storm?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When max.poll.records multiplied by your p99 handler latency exceeds max.poll.interval.ms, the broker evicts the consumer before commitSync finishes, causing another consumer to re-fetch the exact same slow batch in an infinite loop."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>KafkaPulse Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="kafkapulse.html">Open KafkaPulse Web →</a>
+        <a href="downloads/KafkaPulse-Studio-v1.0.0.zip">Desktop 100-Topic ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">DISTRIBUTED SYSTEMS &amp; STREAMING PLAYBOOK · KAFKA &amp; REDPANDA</span>
+      <h1 style="margin-top:10px;">Eliminating Rebalance Storms, Broker Failover Data Loss &amp; Idle Pods</h1>
+      <p class="fs-lead">Validate producer durability, consumer poll budgets, and topic partition math 100% locally.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Production Streaming Invariants Checked by KafkaPulse</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Poll Budget Math</strong>: Ensures `max.poll.records * p99_ms < 0.8 * max.poll.interval.ms` with `CooperativeStickyAssignor`.</li>
+          <li><strong>Zero-Loss Quorum</strong>: Requires `acks=all`, `enable.idempotence=true`, `replication.factor=3`, and `min.insync.replicas=2`.</li>
+          <li><strong>Partition-to-Pod Alignment</strong>: Flags `consumer.instances > num.partitions` where extra Kubernetes pods sit 100% idle.</li>
+          <li><strong>Poison-Pill Dead-Letter Queues</strong>: Verifies bounded retry handoffs to `<topic>.dlq`.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="kafkapulse.html" class="fs-btn fs-btn-primary">Audit Kafka Config in Browser →</a>
+          <a href="downloads/KafkaPulse-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-Topic Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -280,6 +280,8 @@
         <a href="pgmigrate.html">PgMigrate</a>
         <a href="nginxguard.html">NginxGuard</a>
         <a href="oauthguard.html">OAuthGuard</a>
+        <a href="kafkapulse.html">KafkaPulse</a>
+        <a href="sshguard.html">SshGuard</a>
         <a href="desktop-studios.html">Desktop Hub</a>
         <a href="mcp.html">MCP Server</a>
       </nav>
@@ -374,7 +376,7 @@
 
         <div class="cb-panel" id="storeCatalogFilterBar" style="margin-bottom:18px;padding:14px 16px;">
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
-            <input id="storeToolSearch" type="search" class="fs-input" placeholder="Instant filter across 52 tools: nginx, oauth, pkce, redis, postgres, wcag, curl, k6, finops, slo..." style="max-width:460px;flex:1 1 280px;">
+            <input id="storeToolSearch" type="search" class="fs-input" placeholder="Instant filter across 54 tools: kafka, ssh, nginx, oauth, pkce, redis, postgres, wcag, curl, k6..." style="max-width:460px;flex:1 1 280px;">
             <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
               <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-cat-filter="all">All</button>
               <button type="button" class="fs-btn fs-btn-sm fs-btn-secondary" data-cat-filter="secops">AppSec &amp; SecOps</button>
@@ -475,28 +477,28 @@
           <article class="fs-card fs-card-featured">
             <div>
               <div class="fs-card-top">
-                <span class="fs-badge fs-badge-warn">BEST VALUE · SAVE $569</span>
+                <span class="fs-badge fs-badge-warn">BEST VALUE · SAVE $599</span>
                 <span class="fs-badge fs-badge-success" data-sku-owned="BUNDLE" hidden>OWNED · ALL-ACCESS ✓</span>
               </div>
               <h3>All-Access Creator &amp; Freelancer Bundle</h3>
               <p class="fs-card-desc">
-                Unlock ALL 40 Pro licenses + 47 web apps in ForgeSuite Studio with one universal lifetime key: AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard, RegexBench, EnvSync, PiiMask, MockApi, GitAudit, KubeGuard, GraphqlGuard, TerraGuard, CertWatch, GhActionsGuard, CostGuard, SloGuard, A11yGuard, CurlTest, RedisGuard, PgMigrate, NginxGuard, OAuthGuard &amp; CryptoBill Pro!
+                Unlock ALL 42 Pro licenses + 49 web apps in ForgeSuite Studio with one universal lifetime key: AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff, LocaleSync, LicenseAudit, SqlExplain, HeaderGuard, ComposeGuard, LogPulse, JwtAuth, DnsGuard, RegexBench, EnvSync, PiiMask, MockApi, GitAudit, KubeGuard, GraphqlGuard, TerraGuard, CertWatch, GhActionsGuard, CostGuard, SloGuard, A11yGuard, CurlTest, RedisGuard, PgMigrate, NginxGuard, OAuthGuard, KafkaPulse, SshGuard &amp; CryptoBill Pro!
               </p>
               <div class="fs-price-row">
                 <span class="fs-price-main">$35</span>
-                <span class="fs-price-compare">$604</span>
+                <span class="fs-price-compare">$634</span>
                 <span class="fs-price-term">Lifetime All-Access</span>
               </div>
               <ul class="fs-feature-list">
-                <li>Unlocks all 47 client-side web apps + Pro batch matrices</li>
-                <li>Master offline key for all 39 Desktop GUI &amp; Chrome MV3 Suites</li>
+                <li>Unlocks all 49 client-side web apps + Pro batch matrices</li>
+                <li>Master offline key for all 41 Desktop GUI &amp; Chrome MV3 Suites</li>
                 <li>Future v1.x feature updates across every tool included</li>
                 <li>Watch 3-step live GIF demos in <a href="desktop-studios.html" style="text-decoration:underline;">Desktop Hub</a></li>
               </ul>
             </div>
             <div class="fs-card-actions">
               <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Get Bundle ($35)</button>
-              <a href="desktop-studios.html" class="fs-btn fs-btn-ghost">39 Desktop Demos →</a>
+              <a href="desktop-studios.html" class="fs-btn fs-btn-ghost">41 Desktop Demos →</a>
             </div>
           </article>
 
@@ -1795,13 +1797,67 @@
               <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="OA">Buy Pro ($15)</button>
             </div>
           </article>
+
+          <!-- 53. KafkaPulse & Event-Streaming Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-warn">NEW KAFKA + REDPANDA SRE · V1.0.0</span>
+                <span class="fs-badge fs-badge-muted">DLQ · PARTITIONS · ISR</span>
+              </div>
+              <h3>KafkaPulse Streaming Studio</h3>
+              <p class="fs-card-desc">
+                Audit Apache Kafka &amp; Redpanda <code>.properties</code> offline to stop <code>max.poll.interval.ms</code> rebalance storms, <code>acks=1</code> data loss &amp; idle pods.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Topic Lite · Pro 100-Topic Cluster ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Validates worst-case poll batch vs <code>max.poll.interval.ms</code></li>
+                <li>Computes partition counts &amp; enforces <code>acks=all</code> + DLQ</li>
+                <li>100-topic cluster scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="kafkapulse.html" class="fs-btn fs-btn-primary">Open KafkaPulse Web →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="KP">Buy Pro ($15)</button>
+            </div>
+          </article>
+
+          <!-- 54. SshGuard & CIS OpenSSH Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-success">NEW CIS OPENSSH + PQC · V1.0.0</span>
+                <span class="fs-badge fs-badge-muted">SSHD · ED25519 · BASTION</span>
+              </div>
+              <h3>SshGuard OpenSSH Studio</h3>
+              <p class="fs-card-desc">
+                Audit Linux <code>/etc/ssh/sshd_config</code> offline to block <code>PermitRootLogin</code>, password brute-force, lateral TCP tunnels &amp; SHA-1 keys.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Host Lite · Pro 100-Server Fleet ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Exports Post-Quantum <code>sntrup761x25519</code> <code>99-hardened.conf</code></li>
+                <li>Caps <code>MaxAuthTries 3</code> &amp; disables X11/TCP pivoting</li>
+                <li>100-server Ansible / GitOps fleet scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="sshguard.html" class="fs-btn fs-btn-primary">Open SshGuard Web →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="SH">Buy Pro ($15)</button>
+            </div>
+          </article>
         </div>
 
         <!-- TECHNICAL SECURITY, CREATOR MEDIA & STARTUP LAUNCH GUIDES -->
         <div class="cb-panel" id="technical-guides" style="margin-top:26px;">
           <div class="cb-panel-head">
             <div>
-              <span class="fs-badge fs-badge-accent">44 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
+              <span class="fs-badge fs-badge-accent">46 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
               <h3 style="margin-top:6px;">Creator Media, Security Forensics &amp; Startup Launch Playbooks</h3>
             </div>
             <a href="mcp.html" class="fs-btn fs-btn-sm fs-btn-secondary">Automate via MCP v1.6.0 →</a>
@@ -2029,6 +2085,16 @@
               <span class="fs-badge fs-badge-warn">CI GUARD · 7-ENGINE SARIF 2.1.0</span>
               <strong style="display:block;margin-top:8px;">7-Engine GitHub SARIF Code Scanning Guide →</strong>
               <small class="inv-muted">Unify Actions, Terraform, FinOps, K8s, SQL, Redis &amp; Nginx in PRs.</small>
+            </a>
+            <a href="kafka-redpanda-rebalance-storm-partition-sizing-dlq-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-warn">KAFKAPULSE · REBALANCE + DLQ</span>
+              <strong style="display:block;margin-top:8px;">Kafka &amp; Redpanda Rebalance &amp; Partition Guide →</strong>
+              <small class="inv-muted">Prevent poll timeouts, <code>acks=1</code> loss &amp; idle consumer pods.</small>
+            </a>
+            <a href="openssh-sshd-config-cis-bastion-ed25519-hardening-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-success">SSHGUARD · CIS OPENSSH + PQC</span>
+              <strong style="display:block;margin-top:8px;">OpenSSH CIS Level-2 &amp; Post-Quantum Guide →</strong>
+              <small class="inv-muted">Lock down <code>sshd_config</code>, drop <code>ssh-rsa</code> &amp; enable PQC KEX.</small>
             </a>
           </div>
         </div>
@@ -2301,20 +2367,20 @@
             <h2>Free / Community vs Pro Lifetime Editions</h2>
             <p>Start free with zero credit card required. Upgrade any tool once for permanent Pro capability.</p>
           </div>
-          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 40 Pro Suites for $35</button>
+          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 42 Pro Suites for $35</button>
         </div>
 
         <div class="cb-panel" id="bundleRoiCalculator" style="margin-bottom:20px;padding:16px 18px;">
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
             <div>
               <span class="fs-badge fs-badge-warn">INTERACTIVE STACK &amp; SAAS ROI CALCULATOR</span>
-              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 40 Pro Suites for $35 once:</strong>
+              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 42 Pro Suites for $35 once:</strong>
             </div>
-            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $569) →</button>
+            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $599) →</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;">
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> AppSec, OAuth, Redis, JWT &amp; Actions (14 Suites · $210)</label>
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> Nginx, Terraform, K8s, TLS, FinOps &amp; SRE (10 Suites · $150)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> AppSec, SSH, OAuth, Redis &amp; Actions (15 Suites · $225)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> Kafka, Nginx, Terraform, K8s &amp; SRE (11 Suites · $165)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="api_qa"> Postgres DDL, OpenAPI, GraphQL &amp; k6 (8 Suites · $120)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="creator_growth"> Shorts, Leads, WCAG, SEO &amp; Billing (8 Suites · $124)</label>
           </div>
@@ -2614,10 +2680,24 @@
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="OA">Checkout</button></td>
               </tr>
               <tr>
+                <td><strong>KafkaPulse &amp; Event-Streaming Studio (v1.0.0)</strong></td>
+                <td>Single topic rebalance, durability &amp; partition calculator</td>
+                <td>100-topic Kafka/Redpanda cluster reliability scanner</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="KP">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>SshGuard &amp; CIS OpenSSH Studio (v1.0.0)</strong></td>
+                <td>Single sshd_config CIS check &amp; Post-Quantum 99-hardened.conf</td>
+                <td>100-server OpenSSH bastion &amp; VPS fleet auditor</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="SH">Checkout</button></td>
+              </tr>
+              <tr>
                 <td><strong>All-Access Bundle</strong></td>
-                <td>Access all 47 Free Web Apps &amp; 40 MIT Community ZIPs</td>
-                <td>All 40 Pro Licenses unlocked under one master lifetime key (Save $569)</td>
-                <td><strong>$35</strong> <span class="fs-price-compare">$604</span></td>
+                <td>Access all 49 Free Web Apps &amp; 42 MIT Community ZIPs</td>
+                <td>All 42 Pro Licenses unlocked under one master lifetime key (Save $599)</td>
+                <td><strong>$35</strong> <span class="fs-price-compare">$634</span></td>
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Get Bundle</button></td>
               </tr>
             </tbody>
@@ -2702,7 +2782,9 @@
                     <option value="PG">PgMigrate Zero-Downtime SQL Pro ($15)</option>
                     <option value="NG">NginxGuard Reverse-Proxy Studio Pro ($15)</option>
                     <option value="OA">OAuthGuard OAuth 2.1 PKCE Studio Pro ($15)</option>
-                    <option value="BUNDLE">All-Access Bundle ($35 · Save $569)</option>
+                    <option value="KP">KafkaPulse Event-Streaming Studio Pro ($15)</option>
+                    <option value="SH">SshGuard CIS OpenSSH Studio Pro ($15)</option>
+                    <option value="BUNDLE">All-Access Bundle ($35 · Save $599)</option>
                   </select>
                 </label>
                 <label class="fs-field">
@@ -2857,6 +2939,8 @@
         <a href="pgmigrate.html">PgMigrate</a>
         <a href="nginxguard.html">NginxGuard</a>
         <a href="oauthguard.html">OAuthGuard</a>
+        <a href="kafkapulse.html">KafkaPulse</a>
+        <a href="sshguard.html">SshGuard</a>
         <a href="desktop-studios.html">Desktop Hub</a>
         <a href="mcp.html">MCP Server</a>
         <a href="https://github.com/youthmy11-ai/autoshorts-studio" target="_blank" rel="noopener noreferrer">AutoShorts Studio</a>

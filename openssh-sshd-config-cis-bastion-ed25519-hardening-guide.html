@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenSSH sshd_config CIS Level-2, Ed25519 &amp; Post-Quantum Hardening Guide (2026) — SshGuard</title>
+  <meta name="description" content="Lock down Linux VPS & cloud bastion /etc/ssh/sshd_config offline: disable PermitRootLogin & PasswordAuthentication, block TCP/X11 pivoting, drop SHA-1 ssh-rsa & enable sntrup761x25519.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/openssh-sshd-config-cis-bastion-ed25519-hardening-guide.html">
+  <meta property="og:title" content="OpenSSH sshd_config CIS Level-2, Ed25519 & Post-Quantum Hardening Guide">
+  <meta property="og:description" content="Audit Linux sshd_config 100% locally in RAM and generate CIS Level-2 99-hardened.conf drop-ins.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/openssh-sshd-config-cis-bastion-ed25519-hardening-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SshGuard & CIS Level-2 OpenSSH sshd_config Hardening Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/openssh-sshd-config-cis-bastion-ed25519-hardening-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Hardening Linux OpenSSH 9+ Servers Against Brute-Force Botnets, Lateral Tunnels & Harvest-Now-Decrypt-Later",
+        "url": "https://youthmy11-ai.github.io/openssh-sshd-config-cis-bastion-ed25519-hardening-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why should OpenSSH servers enable sntrup761x25519-sha512@openssh.com?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hybrid Streamlined NTRU Prime + X25519 key exchange protects interactive SSH sessions and file transfers against Harvest-Now-Decrypt-Later quantum traffic recording with negligible handshake overhead."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>SshGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="sshguard.html">Open SshGuard Web →</a>
+        <a href="downloads/SshGuard-Studio-v1.0.0.zip">Desktop 100-Server ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">LINUX &amp; CLOUD BASTION SECOPS PLAYBOOK · CIS OPENSSH BENCHMARK</span>
+      <h1 style="margin-top:10px;">Hardening `/etc/ssh/sshd_config` Across Linux &amp; GPU Fleets</h1>
+      <p class="fs-lead">Audit `sshd_config` 100% locally in RAM and deploy `/etc/ssh/sshd_config.d/99-hardened.conf` safely.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 CIS Level-2 Controls Enforced by SshGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Zero-Password + No-Root Entry</strong>: Enforces `PermitRootLogin no`, `PasswordAuthentication no`, and `KbdInteractiveAuthentication no`.</li>
+          <li><strong>Brute-Force &amp; Grace Throttling</strong>: Caps `MaxAuthTries 3` and `LoginGraceTime 20` (mitigating unauthenticated connection exhaustion).</li>
+          <li><strong>Pivot Containment</strong>: Disables `X11Forwarding`, `AllowTcpForwarding`, and `AllowAgentForwarding` on non-bastion compute nodes.</li>
+          <li><strong>Modern AEAD + Post-Quantum KEX</strong>: Enforces `sntrup761x25519-sha512@openssh.com` and `chacha20-poly1305@openssh.com`.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="sshguard.html" class="fs-btn fs-btn-primary">Audit sshd_config in Browser →</a>
+          <a href="downloads/SshGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-Server Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
