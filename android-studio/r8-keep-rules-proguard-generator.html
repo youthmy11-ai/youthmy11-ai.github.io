@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0920">
+  <title>Android R8 Full-Mode Keep-Rule Surgeon &amp; ProGuard Generator | Lucci Digital Studio</title>
+  <meta name="description" content="Generate minimal, surgical R8 Full-Mode proguard-rules.pro keep rules for Kotlinx Serialization, Retrofit/Gson/Moshi, JNI C++, Enum values, Room &amp; Play Billing—without bloating your AAB.">
+  <meta property="og:title" content="Android R8 Full-Mode Keep-Rule Surgeon &amp; ProGuard Generator">
+  <meta property="og:description" content="Stop release-only R8 crashes with surgical -keepclassmembers rules instead of -keep class **. 100% client-side.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/r8-keep-rules-proguard-generator.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b3abd6; --accent:#8b6dff; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#30275c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 62%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .hero { padding:22px 0 14px; display:grid; grid-template-columns:1fr 330px; gap:18px; align-items:center; }
+    @media (max-width:920px) { .hero { grid-template-columns:1fr; } }
+    h1 { margin:6px 0 8px; font-size:clamp(24px,3.5vw,34px); line-height:1.18; }
+    .pill { display:inline-block; padding:4px 11px; border-radius:999px; font-size:11.5px; font-weight:800; background:rgba(63,224,181,.14); color:var(--mint); border:1px solid rgba(63,224,181,.35); }
+    .grid { display:grid; grid-template-columns:400px 1fr; gap:18px; margin:16px 0 32px; align-items:start; }
+    @media (max-width:920px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:11px; }
+    .chk { display:flex; align-items:flex-start; gap:10px; padding:9px 11px; border-radius:10px; background:var(--card); border:1px solid var(--border); cursor:pointer; font-size:13.2px; }
+    .chk input { margin-top:4px; accent-color:var(--mint); }
+    input[type="text"] { width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--border); background:#09071a; color:#fff; font:600 13.5px ui-monospace,monospace; }
+    pre { margin:0; padding:14px; border-radius:12px; background:#060512; border:1px solid #272052; color:#cdfdf0; font-size:12.3px; overflow-x:auto; line-height:1.55; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:10px 14px; border-radius:11px; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--card); color:#fff; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>R8 Full-Mode Keep-Rule Surgeon</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">Vela 1-Tap Playtest</a>
+        <a href="/android-studio/lucci-flagship-6-in-1-showcase.html">6 Flagships Hub</a>
+        <a href="/android-studio/compose-recomposition-skippability-surgeon.html">Compose Surgeon</a>
+        <a href="/android-studio/aab-proguard-retrace.html">R8 Retrace</a>
+        <a href="/android-studio/cli-1000-interactive-explorer.html">1,000+ CLI Explorer</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">🗜️ AGP 9.0 R8 FULL MODE · ZERO BLOAT KEEP RULES · SOURCEFILE LINE NUMBERS</span>
+        <h1>Android R8 Full-Mode Keep-Rule Surgeon</h1>
+        <p style="margin:0;color:var(--muted);max-width:680px">Stop release-only <code>NullPointerException</code> and <code>ClassCastException</code> crashes under AGP 8/9 R8 Full Mode—without resorting to destructive <code>-dontobfuscate</code> or <code>-keep class **</code> rules.</p>
+      </div>
+      <aside class="box" style="background:linear-gradient(135deg,#1d1646,#122938)">
+        <div style="font-weight:800;color:var(--amber);font-size:13px">🤝 Swap 14-Day Closed Testing!</div>
+        <p style="margin:0;font-size:12.8px;color:var(--muted)">Install <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>, R8-shrunk to 8.8 MB) via our 1-Tap Pass &amp; post your link—we test back daily!</p>
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Claim 1-Tap Vela Pass</a>
+      </aside>
+    </section>
+
+    <div class="grid">
+      <section class="box">
+        <h2 style="margin:0;font-size:18px">1. Select Libraries &amp; Reflection Surfaces</h2>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px">Base Package Namespace</div>
+          <input id="pkgIn" type="text" value="com.vela.arcade">
+        </div>
+        <label class="chk"><input type="checkbox" value="kxserial" checked><span><strong>Kotlinx Serialization (`@Serializable`)</strong><br><small style="color:var(--muted)">Keep `$serializer` &amp; `Companion` under R8 Full Mode</small></span></label>
+        <label class="chk"><input type="checkbox" value="gson" checked><span><strong>Retrofit + Gson / Reflection DTOs</strong><br><small style="color:var(--muted)">Preserve generic `Signature` + `@Keep` / `.network.dto.**` fields</small></span></label>
+        <label class="chk"><input type="checkbox" value="jni" checked><span><strong>NDK / JNI Native Callbacks (`CalledByNative`)</strong><br><small style="color:var(--muted)">Keep C++ `GetMethodID` / `RegisterNatives` entrypoints (16 KB NDK)</small></span></label>
+        <label class="chk"><input type="checkbox" value="enums"><span><strong>Kotlin / Java `enum` Serialization</strong><br><small style="color:var(--muted)">Keep `values()` &amp; `valueOf(String)` for Enum path/JSON lookup</small></span></label>
+        <label class="chk"><input type="checkbox" value="parcel"><span><strong>`Parcelable` `CREATOR` Static Field</strong><br><small style="color:var(--muted)">Prevent Bundle `BadParcelableException` across process death</small></span></label>
+        <label class="chk"><input type="checkbox" value="retrace" checked><span><strong>Play Console Crash Retrace Line Numbers</strong><br><small style="color:var(--muted)">Rename `SourceFile` while preserving `LineNumberTable`</small></span></label>
+      </section>
+
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 style="margin:0;font-size:18px">2. Generated Surgical `proguard-rules.pro`</h2>
+          <button id="copyBtn" class="btn btn-mint" type="button">📋 Copy `proguard-rules.pro`</button>
+        </div>
+        <pre id="rulesOut"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Zero Uploads · Pure Client-Side Engineering</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Linters</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const pkgIn = document.getElementById('pkgIn');
+    const out = document.getElementById('rulesOut');
+    const boxes = Array.from(document.querySelectorAll('.chk input'));
+
+    function buildRules() {
+      const pkg = (pkgIn.value.trim() || 'com.example.app').replace(/[^a-zA-Z0-9_.]/g, '');
+      const on = new Set(boxes.filter(b => b.checked).map(b => b.value));
+      const parts = [
+        `# Surgical R8 Full-Mode Rules for ${pkg}`,
+        `# Generated by Lucci Digital Studio R8 Surgeon (Zero blanket -keep class **)`
+      ];
+      if (on.has('retrace')) {
+        parts.push(
+          `\n# Preserve Play Console stacktrace line numbers while hiding file paths`,
+          `-renamesourcefileattribute SourceFile`,
+          `-keepattributes SourceFile,LineNumberTable`
+        );
+      }
+      if (on.has('kxserial')) {
+        parts.push(
+          `\n# Kotlinx Serialization (AGP 8/9 R8 Full Mode safe)`,
+          `-keepattributes *Annotation*, InnerClasses`,
+          `-dontnote kotlinx.serialization.AnnotationsKt`,
+          `-keepclassmembers class kotlinx.serialization.json.** { *** Companion; }`,
+          `-keepclasseswithmembers class kotlinx.serialization.json.** { kotlinx.serialization.KSerializer serializer(...); }`,
+          `-keep,includedescriptorclasses class ${pkg}.**$$serializer { *; }`,
+          `-keepclassmembers class ${pkg}.** { *** Companion; }`,
+          `-keepclasseswithmembers class ${pkg}.** { kotlinx.serialization.KSerializer serializer(...); }`
+        );
+      }
+      if (on.has('gson')) {
+        parts.push(
+          `\n# Retrofit / Gson Reflection DTOs (scope strictly to .dto / @SerializedName)`,
+          `-keepattributes Signature, *Annotation*, EnclosingMethod`,
+          `-keepclassmembers,allowobfuscation class ${pkg}.**.dto.** {`,
+          `    <fields>;`,
+          `    <init>();`,
+          `}`,
+          `-keepclassmembers class * {`,
+          `    @com.google.gson.annotations.SerializedName <fields>;`,
+          `}`
+        );
+      }
+      if (on.has('jni')) {
+        parts.push(
+          `\n# JNI / NDK 16 KB Native Methods & Upcalls`,
+          `-keepclasseswithmembernames,includedescriptorclasses class * {`,
+          `    native <methods>;`,
+          `}`,
+          `-keep @androidx.annotation.Keep class * { *; }`,
+          `-keepclassmembers class * { @androidx.annotation.Keep *; }`
+        );
+      }
+      if (on.has('enums')) {
+        parts.push(
+          `\n# Preserve Enum lookup tables`,
+          `-keepclassmembers enum ${pkg}.** {`,
+          `    public static **[] values();`,
+          `    public static ** valueOf(java.lang.String);`,
+          `}`
+        );
+      }
+      if (on.has('parcel')) {
+        parts.push(
+          `\n# Parcelable CREATOR fields`,
+          `-keepclassmembers class * implements android.os.Parcelable {`,
+          `    public static final ** CREATOR;`,
+          `}`
+        );
+      }
+      out.textContent = parts.join('\n');
+    }
+
+    pkgIn.addEventListener('input', buildRules);
+    boxes.forEach(b => b.addEventListener('change', buildRules));
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(out.textContent);
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = '✅ Copied Rules!';
+        setTimeout(() => { btn.textContent = '📋 Copy `proguard-rules.pro`'; }, 1700);
+      } catch (_) {}
+    });
+    buildRules();
+  })();
+  </script>
+</body>
+</html>
