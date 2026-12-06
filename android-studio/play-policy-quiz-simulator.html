@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play Console First-Try Approval Simulator — 12-Gate Rejection Diagnostic</title>
+  <meta name="description" content="Interactive 12-gate diagnostic simulator for Android indie developers: test whether your .aab will pass Google Play Console review on the first submission (16 KB ELF, targetSdk 35/36, Data Safety, Account Deletion, 12x14 Closed Test).">
+  <style>
+    :root { --bg:#0b0918; --panel:#16122c; --card:#1f193d; --ink:#f6f4ff; --muted:#b3abd2; --mint:#3fe0b5; --warn:#fbbf24; --bad:#fb7185; --border:#332a60; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:1060px; margin:0 auto; padding:26px 20px 68px; }
+    nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); font-weight:700; }
+    nav a { color:var(--mint); text-decoration:none; }
+    h1 { font-size:clamp(26px,4vw,38px); margin:22px 0 8px; }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:22px; margin-top:18px; }
+    .gate { display:flex; align-items:flex-start; gap:12px; padding:11px 14px; background:var(--card); border:1px solid var(--border); border-radius:12px; margin-bottom:10px; cursor:pointer; }
+    .gate input { transform:scale(1.25); margin-top:4px; }
+    .cta-btn { border:1px solid rgba(63,224,181,.45); background:rgba(63,224,181,.16); color:var(--mint); font:700 14px system-ui,sans-serif; padding:10px 16px; border-radius:12px; text-decoration:none; display:inline-flex; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="/android-studio/">← Lucci Android Studio Hub</a>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="/android-studio/aab-elf-surgeon.html">AAB 16KB Surgeon</a>
+        <a href="/android-studio/data-safety-wizard.html">Data Safety Wizard</a>
+        <a href="/vela-playtest/">🚀 Vela 1-Tap Closed Test Swap</a>
+      </div>
+    </nav>
+
+    <h1>🚦 Will Your Android App Pass Google Play Review on Try #1?</h1>
+    <p style="color:var(--muted);margin:0">Check off every engineering &amp; policy gate your release satisfies below to calculate your <strong>First-Try Play Review Survival Score</strong>.</p>
+
+    <div class="box">
+      <div id="scoreBanner" style="font-size:22px;font-weight:800;margin-bottom:16px"></div>
+      <div id="gatesList"></div>
+    </div>
+
+    <div class="box">
+      <h2 style="margin:0 0 8px;font-size:20px">🤝 Working on Gate #12 (12+ Testers × 14 Consecutive Days)?</h2>
+      <p style="margin:0 0 14px;color:var(--muted)">Don't risk a single-day opt-out resetting your 14-day clock! Claim a <strong>1-Tap Pre-Filled Google Play Pass</strong> for our 8.8 MB offline 3-in-1 arcade bundle <strong>Vela Mini Games (<code>com.vela.arcade</code>)</strong> and submit your app on our GitHub Swap Issue Form—we stay opted in on physical Android devices for all 14+ days!</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="cta-btn" href="/vela-playtest/">🎮 Claim 1-Tap Vela Pass</a>
+        <a class="cta-btn" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml">📋 Submit Mutual 14-Day Swap</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GATES = [
+      ["targetSdk >= 35/36 configured in module build.gradle(.kts)", true],
+      ["All native arm64-v8a .so ELF64 PT_LOAD segments aligned to 16 KB (0x4000)", true],
+      ["Live HTTPS Privacy Policy page explicitly names Package ID, Publisher & Support Email", true],
+      ["Signed with dedicated Upload Key (RSA-2048/4096, post-2033 validity) + Play App Signing", true],
+      ["Zero SslErrorHandler.proceed() or file:// cross-origin WebView vulnerabilities", true],
+      ["Every <activity>/<service>/<receiver> with intent-filter declares explicit android:exported", true],
+      ["Android 14+ Foreground Services declare matching foregroundServiceType & permission", true],
+      ["Zero unapproved QUERY_ALL_PACKAGES, READ_SMS, or USE_EXACT_ALARM permissions", true],
+      ["If app supports account creation: both in-app & HTTPS web Account Deletion URLs live", true],
+      ["If AdMob/Analytics used: AD_ID declared & Data Safety matches SDK behavior", true],
+      ["Store Listing Title <=30, Short <=80, Adaptive Icon within 66dp safe zone", true],
+      ["Personal Developer Account: 16+ opted-in Closed Testers held for 14 consecutive days", false]
+    ];
+
+    const listEl = document.getElementById("gatesList");
+    listEl.innerHTML = GATES.map(([txt, def], i) =>
+      `<label class="gate"><input type="checkbox" ${def ? "checked" : ""} onchange="recalc()"><span><b>Gate #${i + 1}:</b> ${txt}</span></label>`
+    ).join("");
+
+    function recalc() {
+      const boxes = Array.from(listEl.querySelectorAll("input"));
+      const passed = boxes.filter(b => b.checked).length;
+      const pct = Math.round((passed / boxes.length) * 100);
+      const bEl = document.getElementById("scoreBanner");
+      bEl.style.color = pct === 100 ? "#3fe0b5" : (pct >= 80 ? "#fbbf24" : "#fb7185");
+      bEl.textContent = `Readiness Score: ${passed}/${boxes.length} Gates (${pct}%) — ` +
+        (pct === 100 ? "✅ Production Submission Ready!" : "⚠ Fix unchecked gates above before clicking Submit for Review!");
+    }
+    recalc();
+  </script>
+</body>
+</html>
