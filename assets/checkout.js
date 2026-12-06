@@ -165,25 +165,49 @@ export const PRODUCTS = Object.freeze({
     deliveryHint:
       "Unlocks DataVault Web Pro (10,000 rows) + 1,000,000-row Desktop SQLite WAL Importer immediately.",
   },
+  HS: {
+    sku: "HS",
+    name: "HarShield & Support Bundle Sanitizer Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline Chrome/Firefox .HAR & .LOG credential scrubber stripping Cookies, Bearer JWTs, OAuth tokens & passwords.",
+    launchUrl: "harshield.html",
+    repoUrl: "https://youthmy11-ai.github.io/harshield.html",
+    deliveryHint:
+      "Unlocks 100-file Support Bundle Batch Scrubber & SHA-256 Compliance Certificate exports immediately.",
+  },
+  CP: {
+    sku: "CP",
+    name: "CronPulse & Job Scheduler Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline 5-field Cron simulator, :00 thundering-herd fleet auditor & systemd / GitHub Actions / Windows exporter.",
+    launchUrl: "cronpulse.html",
+    repoUrl: "https://youthmy11-ai.github.io/cronpulse.html",
+    deliveryHint:
+      "Unlocks 200-job CSV fleet collision auditor & 20-run horizon simulator immediately.",
+  },
   BUNDLE: {
     sku: "BUNDLE",
     name: "All-Access Creator & Freelancer Bundle",
     priceUsd: 35,
-    compareAtUsd: 49,
-    savingsUsd: 14,
+    compareAtUsd: 199,
+    savingsUsd: 164,
     billing: "Lifetime All-Access",
     tagline:
-      "Includes CryptoBill Forge Pro + AutoShorts Studio Pro + WebLead & Table Extractor Pro.",
-    launchUrl: "cryptobill.html",
+      "Unlocks ALL 13 Pro Licenses + 20 Web Apps ($199 combined value): AutoShorts, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse & CryptoBill Pro.",
+    launchUrl: "desktop-studios.html",
     repoUrl: "https://github.com/youthmy11-ai",
     deliveryHint:
-      "Instantly unlocks CryptoBill Forge Pro in-browser and covers all 3 Pro products.",
+      "Instantly unlocks every ForgeSuite Web Pro app AND all 12 Desktop/MV3 Pro Suites ($199 combined value)!",
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 

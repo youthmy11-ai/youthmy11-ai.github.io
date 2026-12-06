@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Sanitize Chrome .HAR Files Before Sending to Support (Strip Cookies &amp; JWTs) — HarShield</title>
+  <meta name="description" content="Prevent session hijacking from DevTools .HAR support attachments. Strip Cookie, Set-Cookie, Authorization Bearer JWTs, OAuth tokens, and passwords offline.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/sanitize-chrome-har-file-remove-cookies-tokens-guide.html">
+  <meta property="og:title" content="How to Sanitize Chrome .HAR Files Before Sharing With Support">
+  <meta property="og:description" content="Strip live session cookies, JWTs, and form passwords from .HAR network captures 100% locally.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/sanitize-chrome-har-file-remove-cookies-tokens-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HarShield & Support Bundle Sanitizer Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/sanitize-chrome-har-file-remove-cookies-tokens-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Preventing Account Takeover When Sharing Chrome DevTools .HAR Captures With Vendor Support",
+        "url": "https://youthmy11-ai.github.io/sanitize-chrome-har-file-remove-cookies-tokens-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why are raw Chrome DevTools .HAR files dangerous to attach to support tickets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Even though Chrome 130+ omits some Cookie headers by default when clicking Export HAR, Export HAR (with sensitive data), Firefox HAR exports, postData JSON bodies, URL access_token params, and response JSON payloads still contain live session tokens that grant full account takeover."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What must a .HAR sanitizer preserve so engineers can still debug the bug?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep HTTP status codes, request/response timings, URL paths, and JSON object keys intact while replacing sensitive header, cookie, query, and body values with deterministic [REDACTED_...] placeholders."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>HarShield Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="harshield.html">Open HarShield Web →</a>
+        <a href="downloads/HarShield-Studio-v1.0.0.zip">Desktop Batch ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-warn">SECOPS &amp; SUPPORT HYGIENE PLAYBOOK · ZERO SESSION LEAKS</span>
+      <h1 style="margin-top:10px;">How to Scrub Session Cookies, Bearer JWTs &amp; Passwords From <code>.HAR</code> Files Offline</h1>
+      <p class="fs-lead">Major enterprise breaches have started from a single unredacted <code>.har</code> attachment in a third-party support ticket. Sanitize every network capture locally before uploading.</p>
+
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>6 Hidden Places Secrets Hide Inside a <code>.HAR</code> Capture</h2>
+        <ul class="fs-feature-list">
+          <li><code>request.headers</code> &amp; <code>response.headers</code> (<code>Cookie</code>, <code>Set-Cookie</code>, <code>Authorization</code>, <code>X-CSRF-Token</code>)</li>
+          <li><code>request.cookies[]</code> &amp; <code>response.cookies[]</code> structured arrays</li>
+          <li><code>request.url</code> &amp; <code>request.queryString[]</code> (<code>?access_token=...</code>, <code>?code=...</code>, <code>?api_key=...</code>)</li>
+          <li><code>request.postData.text</code> &amp; <code>params[]</code> (login passwords, GraphQL variables, Stripe keys)</li>
+          <li><code>response.content.text</code> (newly minted <code>id_token</code>, <code>refresh_token</code>, customer PII)</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="harshield.html" class="fs-btn fs-btn-primary">Scrub .HAR in Browser Now →</a>
+          <a href="downloads/HarShield-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop Sanitizer ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CronPulse Cron Simulator &amp; systemd / GitHub Actions / Cloudflare Cron Exporter</title>
+  <meta name="description" content="Simulate exact next UTC runs for 5-field POSIX cron expressions, detect DOM/DOW OR-traps & :00 thundering herds, and export hardened systemd timers & GitHub Actions YAML.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/cronpulse.html">
+  <meta property="og:title" content="CronPulse Cron Simulator & systemd / GitHub Actions Exporter">
+  <meta property="og:description" content="Simulate cron schedules, catch POSIX OR-traps, and generate systemd timers & GitHub Actions YAML locally.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/cronpulse.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CronPulse & Job Scheduler Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/cronpulse.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>CronPulse</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="cron-expression-systemd-timer-github-actions-generator-guide.html">Cron &amp; systemd Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/CronPulse-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-accent">WEB APP #20 · CRON SIMULATOR + SYSTEMD / ACTIONS / WRANGLER EXPORTER</span>
+          <h1>CronPulse &amp; Job Scheduler Studio</h1>
+          <p>Preview exact upcoming UTC timestamps, detect POSIX <code>DOM + DOW</code> OR-traps &amp; minute <code>:00</code> thundering-herd spikes, and export hardened <code>systemd</code>, GitHub Actions &amp; Cloudflare Worker manifests.</p>
+        </div>
+        <a href="downloads/CronPulse-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">200-Job Desktop Auditor (Free ZIP) ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:20px;align-items:start;">
+        <div class="cb-panel">
+          <h3>1. Cron Expression &amp; Command</h3>
+          <label class="fs-field" style="margin-top:8px;">
+            <span class="fs-field-label">5-Field Cron or Macro (<code>@hourly</code>, <code>@daily</code>, <code>*/15 9-17 * * 1-5</code>)</span>
+            <input id="cpCron" type="text" class="fs-input" style="font-family:monospace;" value="*/15 9-17 * * 1-5">
+          </label>
+          <div class="cb-grid-2" style="margin-top:10px;">
+            <label class="fs-field">
+              <span class="fs-field-label">Job Slug</span>
+              <input id="cpName" type="text" class="fs-input" value="sync-billing-ledger">
+            </label>
+            <label class="fs-field">
+              <span class="fs-field-label">systemd Jitter (Seconds)</span>
+              <input id="cpJitter" type="number" class="fs-input" value="30">
+            </label>
+          </div>
+          <label class="fs-field" style="margin-top:10px;">
+            <span class="fs-field-label">Target Command</span>
+            <input id="cpCmd" type="text" class="fs-input" style="font-family:monospace;" value="/usr/bin/python3 /opt/jobs/sync_ledger.py">
+          </label>
+          <div class="fs-card-actions" style="margin-top:14px;">
+            <button type="button" id="cpSimBtn" class="fs-btn fs-btn-primary">Simulate Runs &amp; Build Units</button>
+          </div>
+        </div>
+
+        <div class="cb-panel">
+          <h3>2. Next Scheduled Runs &amp; Multi-Platform Manifests</h3>
+          <div id="cpStatus" class="fs-badge fs-badge-success" style="margin:8px 0;">READY · 100% OFFLINE</div>
+          <pre id="cpOut" style="background:#0b1222;padding:14px;border-radius:10px;overflow:auto;max-height:360px;font-size:12px;"></pre>
+          <div class="fs-card-actions" style="margin-top:12px;">
+            <a href="downloads/CronPulse-Studio-v1.0.0.zip" class="fs-btn fs-btn-sm fs-btn-secondary">Download Desktop Fleet Studio ↓</a>
+            <a href="index.html#pricing" class="fs-btn fs-btn-sm fs-btn-primary">Unlock Pro ($15 / $35) →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { buildSchedulerBundle, simulateNextCronRuns } from "./assets/cronpulse.js";
+
+    const cronEl = document.getElementById("cpCron");
+    const nameEl = document.getElementById("cpName");
+    const jitterEl = document.getElementById("cpJitter");
+    const cmdEl = document.getElementById("cpCmd");
+    const statusEl = document.getElementById("cpStatus");
+    const outEl = document.getElementById("cpOut");
+
+    function run() {
+      try {
+        const sim = simulateNextCronRuns(cronEl.value, { count: 6, startIso: new Date().toISOString() });
+        const b = buildSchedulerBundle(nameEl.value, cronEl.value, cmdEl.value, jitterEl.value);
+        statusEl.textContent = `NORMALIZED: ${sim.normalized} · ${sim.warnings.length} WARNINGS`;
+        outEl.textContent = [
+          "=== NEXT 6 SCHEDULED RUNS ===",
+          ...sim.runs.map((r) => `• ${r}`),
+          "",
+          "=== HYGIENE CHECK ===",
+          ...(sim.warnings.length ? sim.warnings.map((w) => `! ${w}`) : ["✓ Clean schedule (no OR-trap or :00 spike)."]),
+          "",
+          `=== ${b.slug}.service ===`,
+          b.systemdService,
+          `=== ${b.slug}.timer ===`,
+          b.systemdTimer,
+          "=== GitHub Actions (.yml) ===",
+          b.githubActionsYml,
+          "=== Cloudflare wrangler.toml ===",
+          b.wranglerToml,
+        ].join("\n");
+      } catch (err) {
+        statusEl.textContent = `SYNTAX ERROR · ${err.message || err}`;
+      }
+    }
+
+    document.getElementById("cpSimBtn").addEventListener("click", run);
+    run();
+  </script>
+</body>
+</html>

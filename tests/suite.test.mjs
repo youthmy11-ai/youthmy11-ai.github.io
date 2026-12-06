@@ -225,6 +225,17 @@ import {
   maskPiiCell,
   parseCsvMatrix,
 } from "../assets/datavault.js";
+import {
+  isHarShieldPro,
+  sanitizeHarOrLogInput,
+  scrubTextCredentials,
+} from "../assets/harshield.js";
+import {
+  buildSchedulerBundle,
+  isCronPulsePro,
+  parseCronExpression,
+  simulateNextCronRuns,
+} from "../assets/cronpulse.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -1265,6 +1276,11 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "utm-campaign-qr-code-vcard-wifi-generator-guide.html", url: "https://youthmy11-ai.github.io/utm-campaign-qr-code-vcard-wifi-generator-guide.html", category: "BusinessApplication" },
     { file: "datavault.html", url: "https://youthmy11-ai.github.io/datavault.html", category: "DeveloperApplication" },
     { file: "csv-json-to-sql-schema-sqlite-converter-guide.html", url: "https://youthmy11-ai.github.io/csv-json-to-sql-schema-sqlite-converter-guide.html", category: "DeveloperApplication" },
+    { file: "harshield.html", url: "https://youthmy11-ai.github.io/harshield.html", category: "SecurityApplication" },
+    { file: "sanitize-chrome-har-file-remove-cookies-tokens-guide.html", url: "https://youthmy11-ai.github.io/sanitize-chrome-har-file-remove-cookies-tokens-guide.html", category: "SecurityApplication" },
+    { file: "desktop-studios.html", url: "https://youthmy11-ai.github.io/desktop-studios.html", category: "DeveloperApplication" },
+    { file: "cronpulse.html", url: "https://youthmy11-ai.github.io/cronpulse.html", category: "DeveloperApplication" },
+    { file: "cron-expression-systemd-timer-github-actions-generator-guide.html", url: "https://youthmy11-ai.github.io/cron-expression-systemd-timer-github-actions-generator-guide.html", category: "DeveloperApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3671,6 +3687,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html",
     "utm-campaign-qr-code-vcard-wifi-generator-guide.html",
     "csv-json-to-sql-schema-sqlite-converter-guide.html",
+    "sanitize-chrome-har-file-remove-cookies-tokens-guide.html",
+    "cron-expression-systemd-timer-github-actions-generator-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3679,7 +3697,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 14, "index.html #technical-guides must display exactly 14 guide cards");
+  assert.equal(railCards.length, 16, "index.html #technical-guides must display exactly 16 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4348,4 +4366,62 @@ test("DataVault Web App #18 parses RFC-4180 CSV, infers SQLite/Postgres/MySQL ty
   );
   assert.match(sqlRes.sql, /DOUBLE PRECISION/);
   assert.match(sqlRes.sql, /a\*\*\*@acme\.io/);
+});
+
+test("HarShield Web App #19 & desktop-studios.html scrub .HAR cookies/JWTs/passwords, preserve status codes, and validate HS Pro keys", () => {
+  const rawHar = JSON.stringify({
+    log: {
+      version: "1.2",
+      entries: [
+        {
+          request: {
+            method: "POST",
+            url: "https://api.example.com/auth?access_token=secret_tok_1",
+            headers: [
+              { name: "Cookie", value: "sid=live_cookie_1" },
+              { name: "Authorization", value: "Bearer secret_bearer_jwt_token_12345" },
+            ],
+            postData: { text: JSON.stringify({ email: "user@acme.io", password: "Password999!", ok: "keep" }) },
+          },
+          response: { status: 200, headers: [{ name: "Set-Cookie", value: "sid=rot_1" }] },
+        },
+      ],
+    },
+  });
+
+  const res = sanitizeHarOrLogInput(rawHar, { maskPii: true });
+  assert.equal(res.mode, "har");
+  assert.ok(res.totalRedactions >= 5);
+  assert.doesNotMatch(res.sanitizedOutput, /live_cookie_1|secret_bearer_jwt|Password999!|secret_tok_1|user@acme\.io/);
+  assert.match(res.sanitizedOutput, /"status": 200/);
+  assert.match(res.sanitizedOutput, /\\"ok\\":\\"keep\\"/);
+
+  assert.match(scrubTextCredentials("key=sk-proj-1234567890abcdefghijklmnop"), /\[REDACTED_OPENAI_KEY\]/);
+
+  const hsKey = generateLicenseKey("HS", "harshield-order-1");
+  assert.equal(validateLicenseKeyFormat(hsKey), true);
+  assert.equal(isHarShieldPro(hsKey), true);
+  assert.equal(isHarShieldPro(""), false);
+});
+
+test("CronPulse Web App #20 simulates UTC runs, flags POSIX OR-traps & :00 spikes, exports systemd/Actions units, and validates CP Pro keys", () => {
+  const sim = simulateNextCronRuns("*/15 9-10 * * 1-5", { count: 3, startIso: "2026-12-07T09:00:00Z" });
+  assert.deepEqual(sim.runs, [
+    "2026-12-07 09:15 UTC",
+    "2026-12-07 09:30 UTC",
+    "2026-12-07 09:45 UTC",
+  ]);
+
+  const orTrap = parseCronExpression("0 0 15 * 5");
+  assert.equal(orTrap.warnings.length, 2);
+
+  const units = buildSchedulerBundle("Daily Sync", "@daily", "/usr/bin/sync", 45);
+  assert.match(units.systemdService, /NoNewPrivileges=true/);
+  assert.match(units.systemdTimer, /RandomizedDelaySec=45/);
+  assert.match(units.githubActionsYml, /cron: '0 0 \* \* \*'/);
+
+  const cpKey = generateLicenseKey("CP", "cronpulse-order-1");
+  assert.equal(validateLicenseKeyFormat(cpKey), true);
+  assert.equal(isCronPulsePro(cpKey), true);
+  assert.equal(isCronPulsePro(""), false);
 });
