@@ -486,6 +486,14 @@ import {
   auditRedirectCodeBrowser,
   isRedirectGuardPro,
 } from "../assets/redirectguard.js";
+import {
+  auditCmdCodeBrowser,
+  isCmdGuardPro,
+} from "../assets/cmdguard.js";
+import {
+  auditCsvCodeBrowser,
+  isCsvGuardPro,
+} from "../assets/csvguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1607,6 +1615,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "ssti-jinja2-ejs-sandbox-template-injection-rce-guide.html", url: "https://youthmy11-ai.github.io/ssti-jinja2-ejs-sandbox-template-injection-rce-guide.html", category: "SecurityApplication" },
     { file: "redirectguard.html", url: "https://youthmy11-ai.github.io/redirectguard.html", category: "SecurityApplication" },
     { file: "open-redirect-host-header-poisoning-oauth-callback-security-guide.html", url: "https://youthmy11-ai.github.io/open-redirect-host-header-poisoning-oauth-callback-security-guide.html", category: "SecurityApplication" },
+    { file: "cmdguard.html", url: "https://youthmy11-ai.github.io/cmdguard.html", category: "SecurityApplication" },
+    { file: "os-command-injection-shell-true-argument-flag-injection-guide.html", url: "https://youthmy11-ai.github.io/os-command-injection-shell-true-argument-flag-injection-guide.html", category: "SecurityApplication" },
+    { file: "csvguard.html", url: "https://youthmy11-ai.github.io/csvguard.html", category: "SecurityApplication" },
+    { file: "csv-formula-injection-dde-rfc4180-streaming-export-guide.html", url: "https://youthmy11-ai.github.io/csv-formula-injection-dde-rfc4180-streaming-export-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -4069,6 +4081,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "xml-xxe-billion-laughs-xslt-xpath-injection-security-guide.html",
     "ssti-jinja2-ejs-sandbox-template-injection-rce-guide.html",
     "open-redirect-host-header-poisoning-oauth-callback-security-guide.html",
+    "os-command-injection-shell-true-argument-flag-injection-guide.html",
+    "csv-formula-injection-dde-rfc4180-streaming-export-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4077,7 +4091,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 76, "index.html #technical-guides must display exactly 76 guide cards");
+  assert.equal(railCards.length, 78, "index.html #technical-guides must display exactly 78 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5384,9 +5398,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 72);
-  assert.equal(roi.standaloneUsd, 1084);
-  assert.equal(roi.instantBundleSavingsUsd, 1049);
+  assert.equal(roi.suites, 74);
+  assert.equal(roi.standaloneUsd, 1114);
+  assert.equal(roi.instantBundleSavingsUsd, 1079);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6051,4 +6065,42 @@ test("RedirectGuard Web App #79 blocks Open Redirects, //evil.com bypasses, X-Fo
   assert.equal(validateLicenseKeyFormat(rdKey), true);
   assert.equal(isRedirectGuardPro(rdKey), true);
   assert.equal(isRedirectGuardPro(""), false);
+});
+
+test("CmdGuard Landmark Web App #80 blocks shell=True / execSync RCE, git --upload-pack flag injection, LD_PRELOAD hijacks & missing timeouts, and validates CM Pro keys", () => {
+  const bad = auditCmdCodeBrowser(
+    'subprocess.run(f"ffmpeg -i {req_in} out.mp4", shell=True)\nexecSync(`convert ${req.query.a} t.png`, { env: { ...process.env, ...req.body.env } });\nexecFile("git", ["ls-remote", req.body.repoUrl]);'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "CM_SHELL_TRUE_OR_CHILD_PROCESS_EXEC_RCE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CM_ARGUMENT_FLAG_INJECTION_MISSING_DOUBLE_DASH"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CM_MISSING_SUBPROCESS_TIMEOUT_ZOMBIE_DOS"));
+
+  const good = auditCmdCodeBrowser(bad.hardenedCmd);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const cmKey = generateLicenseKey("CM", "cmdguard-order-1");
+  assert.equal(validateLicenseKeyFormat(cmKey), true);
+  assert.equal(isCmdGuardPro(cmKey), true);
+  assert.equal(isCmdGuardPro(""), false);
+});
+
+test("CsvGuard Web App #81 (74 Commercial Suites & Save $1,079 Bundle) blocks =CMD DDE formula injection, .join(',') quoting bugs, findMany() OOMs & password_hash leaks, and validates CV Pro keys", () => {
+  const bad = auditCsvCodeBrowser(
+    'const u = await prisma.user.findMany();\nconst r = u.map((x) => `${x.id},${x.name},${x.password_hash}`).join("\\n");\nres.setHeader("Content-Type", "text/csv");'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "CV_EXCEL_DDE_FORMULA_INJECTION_UNESCAPED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CV_UNBOUNDED_IN_MEMORY_EXPORT_OOM"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CV_SENSITIVE_HASH_OR_SECRET_COLUMN_EXPORTED"));
+
+  const good = auditCsvCodeBrowser(bad.hardenedCsv);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const cvKey = generateLicenseKey("CV", "csvguard-order-1");
+  assert.equal(validateLicenseKeyFormat(cvKey), true);
+  assert.equal(isCsvGuardPro(cvKey), true);
+  assert.equal(isCsvGuardPro(""), false);
 });
