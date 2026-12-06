@@ -430,6 +430,14 @@ import {
   auditPoolConfigBrowser,
   isPoolGuardPro,
 } from "../assets/poolguard.js";
+import {
+  auditRlsSqlBrowser,
+  isRlsGuardPro,
+} from "../assets/rlsguard.js";
+import {
+  auditEdgeConfigBrowser,
+  isEdgeGuardPro,
+} from "../assets/edgeguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1523,6 +1531,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "mcp-server-tool-poisoning-prompt-injection-security-auditor-guide.html", url: "https://youthmy11-ai.github.io/mcp-server-tool-poisoning-prompt-injection-security-auditor-guide.html", category: "SecurityApplication" },
     { file: "cacheguard.html", url: "https://youthmy11-ai.github.io/cacheguard.html", category: "SecurityApplication" },
     { file: "cdn-cache-control-set-cookie-leak-web-cache-deception-guide.html", url: "https://youthmy11-ai.github.io/cdn-cache-control-set-cookie-leak-web-cache-deception-guide.html", category: "SecurityApplication" },
+    { file: "rlsguard.html", url: "https://youthmy11-ai.github.io/rlsguard.html", category: "SecurityApplication" },
+    { file: "supabase-postgresql-rls-user-metadata-security-definer-guide.html", url: "https://youthmy11-ai.github.io/supabase-postgresql-rls-user-metadata-security-definer-guide.html", category: "SecurityApplication" },
+    { file: "edgeguard.html", url: "https://youthmy11-ai.github.io/edgeguard.html", category: "SecurityApplication" },
+    { file: "nextjs-middleware-cve-2025-29927-cloudflare-workers-security-guide.html", url: "https://youthmy11-ai.github.io/nextjs-middleware-cve-2025-29927-cloudflare-workers-security-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3971,6 +3983,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "cors-credential-reflection-null-origin-vary-cache-security-guide.html",
     "webauthn-passkey-rpid-challenge-replay-windows-hello-guide.html",
     "protobuf-grpc-tag-reuse-wire-breaking-reflection-security-guide.html",
+    "supabase-postgresql-rls-user-metadata-security-definer-guide.html",
+    "nextjs-middleware-cve-2025-29927-cloudflare-workers-security-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3979,7 +3993,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 62, "index.html #technical-guides must display exactly 62 guide cards");
+  assert.equal(railCards.length, 64, "index.html #technical-guides must display exactly 64 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5286,9 +5300,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 58);
-  assert.equal(roi.standaloneUsd, 874);
-  assert.equal(roi.instantBundleSavingsUsd, 839);
+  assert.equal(roi.suites, 60);
+  assert.equal(roi.standaloneUsd, 904);
+  assert.equal(roi.instantBundleSavingsUsd, 869);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -5686,4 +5700,43 @@ test("PoolGuard Web App #65 (Landmark 120th Node Test) catches max_connections e
   assert.equal(validateLicenseKeyFormat(pbKey), true);
   assert.equal(isPoolGuardPro(pbKey), true);
   assert.equal(isPoolGuardPro(""), false);
+});
+
+test("RlsGuard Web App #66 blocks public tables missing RLS, client SERVICE_ROLE leaks & user_metadata escalation, and validates RL Pro keys", () => {
+  const bad = auditRlsSqlBrowser(
+    "-- NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY=eyJ...\nCREATE TABLE public.invoices (id uuid, user_id uuid);\nCREATE POLICY p ON public.orders USING (auth.uid() = user_id OR (auth.jwt() -> 'user_metadata' ->> 'role') = 'admin');\nCREATE FUNCTION public.fn() RETURNS void LANGUAGE plpgsql SECURITY DEFINER AS $$ BEGIN END; $$;"
+  );
+  assert.equal(bad.grade, "F");
+  assert.deepEqual(bad.unprotectedTables, ["invoices"]);
+  assert.ok(bad.findings.some((f) => f.ruleId === "RL_PUBLIC_TABLE_MISSING_ENABLE_RLS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "RL_CLIENT_EXPOSED_SUPABASE_SERVICE_ROLE_KEY"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "RL_USER_METADATA_PRIVILEGE_ESCALATION"));
+
+  const good = auditRlsSqlBrowser(bad.hardenedRlsSql);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const rlKey = generateLicenseKey("RL", "rlsguard-order-1");
+  assert.equal(validateLicenseKeyFormat(rlKey), true);
+  assert.equal(isRlsGuardPro(rlKey), true);
+  assert.equal(isRlsGuardPro(""), false);
+});
+
+test("EdgeGuard Web App #67 (Landmark 60th Pro Suite) blocks Next.js CVE-2025-29927 subrequest bypasses, atob() JWT decodes & wrangler.toml [vars] secrets, and validates EG Pro keys", () => {
+  const bad = auditEdgeConfigBrowser(
+    '// "next": "14.2.10"\nexport function middleware(req) {\n  if (req.nextUrl.pathname.includes(".")) return NextResponse.next();\n  const p = JSON.parse(atob(req.cookies.get("t").split(".")[1]));\n  return fetch(req.url);\n}\n[vars]\nOPENAI_API_KEY = "wrk_secret_PlaintextWranglerVar998877"'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "EG_NEXTJS_CVE_2025_29927_SUBREQUEST_AUTH_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "EG_UNVERIFIED_JWT_DECODE_IN_EDGE_MIDDLEWARE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "EG_WRANGLER_TOML_PLAINTEXT_SECRET_VARS"));
+
+  const good = auditEdgeConfigBrowser(bad.hardenedEdge);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const egKey = generateLicenseKey("EG", "edgeguard-order-1");
+  assert.equal(validateLicenseKeyFormat(egKey), true);
+  assert.equal(isEdgeGuardPro(egKey), true);
+  assert.equal(isEdgeGuardPro(""), false);
 });

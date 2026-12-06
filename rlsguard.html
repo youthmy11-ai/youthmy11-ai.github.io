@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RlsGuard &amp; Supabase / PostgreSQL Row-Level Security, user_metadata &amp; SECURITY DEFINER Studio</title>
+  <meta name="description" content="Audit Supabase &amp; PostgreSQL schema migrations and Row-Level Security (RLS) policies 100% locally in RAM to block exposed public tables, NEXT_PUBLIC_ service_role leaks, user_metadata privilege escalation &amp; SECURITY DEFINER hijacks.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/rlsguard.html">
+  <meta property="og:title" content="RlsGuard & Supabase / PostgreSQL RLS Security Studio">
+  <meta property="og:description" content="Audit Supabase & PostgreSQL RLS policies 100% offline in RAM to block missing RLS, service_role leaks & user_metadata escalation.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/rlsguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RlsGuard & Supabase / PostgreSQL RLS Security Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/rlsguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>RlsGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="supabase-postgresql-rls-user-metadata-security-definer-guide.html">Supabase RLS Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/RlsGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #66 · SUPABASE + POSTGRESQL RLS, USER_METADATA &amp; SECURITY DEFINER AUDITOR</span>
+          <h1>RlsGuard &amp; Supabase / Postgres RLS Studio</h1>
+          <p>Paste Supabase / PostgreSQL <code>.sql</code> migrations &amp; <code>.env</code> snippets in local RAM to block exposed PostgREST <code>public</code> tables, client <code>SERVICE_ROLE</code> leaks, mutable <code>user_metadata</code> admin spoofing &amp; uncached <code>auth.uid()</code> scans.</p>
+        </div>
+        <a href="downloads/RlsGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-Migration Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste Supabase / PostgreSQL Schema &amp; RLS SQL</h3>
+          <textarea id="rlInput" class="fs-input" rows="11" style="font-family:monospace;margin-top:8px;">-- env: NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIs...
+CREATE TABLE public.customer_invoices (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL,
+  amount_cents integer NOT NULL
+);
+
+CREATE POLICY "admin_or_owner" ON public.orders
+  FOR ALL TO authenticated
+  USING (auth.uid() = user_id OR (auth.jwt() -> 'user_metadata' ->> 'role') = 'admin');
+
+CREATE FUNCTION public.promote_tenant() RETURNS void
+  LANGUAGE plpgsql SECURITY DEFINER AS $$
+BEGIN UPDATE public.orders SET paid = true; END; $$;</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. RLS Security Audit &amp; InitPlan Blueprint</h3>
+              <span id="rlBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="rlRunBtn" class="fs-btn fs-btn-primary">Audit RLS SQL</button>
+              <button type="button" id="rlCopyBtn" class="fs-btn fs-btn-secondary">Copy Hardened RLS</button>
+            </div>
+          </div>
+          <pre id="rlOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditRlsSqlBrowser } from "./assets/rlsguard.js";
+
+    const inEl = document.getElementById("rlInput");
+    const badgeEl = document.getElementById("rlBadge");
+    const outEl = document.getElementById("rlOut");
+    let latest = null;
+
+    function run() {
+      latest = auditRlsSqlBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] Every public table has RLS enabled, app_metadata enforced, search_path='' locked & InitPlan cached!";
+      outEl.textContent = `${list}\n\n${latest.hardenedRlsSql}`;
+    }
+
+    document.getElementById("rlRunBtn").addEventListener("click", run);
+    document.getElementById("rlCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedRlsSql);
+      badgeEl.textContent = "COPIED HARDENED RLS SQL!";
+    });
+    run();
+  </script>
+</body>
+</html>

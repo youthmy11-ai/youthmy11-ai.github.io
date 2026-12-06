@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supabase &amp; PostgreSQL Row-Level Security (RLS), user_metadata &amp; SECURITY DEFINER Guide (2026) — RlsGuard</title>
+  <meta name="description" content="Eliminate exposed PostgREST public tables, NEXT_PUBLIC_ service_role key leaks, mutable user_metadata admin escalation, unpinned SECURITY DEFINER search_path &amp; slow per-row auth.uid() scans.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/supabase-postgresql-rls-user-metadata-security-definer-guide.html">
+  <meta property="og:title" content="Supabase & PostgreSQL RLS, user_metadata & SECURITY DEFINER Security Guide">
+  <meta property="og:description" content="Audit Supabase & PostgreSQL RLS policies 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/supabase-postgresql-rls-user-metadata-security-definer-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RlsGuard & Supabase / PostgreSQL RLS Security Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/supabase-postgresql-rls-user-metadata-security-definer-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Hardening Supabase & PostgreSQL Multi-Tenant RLS: app_metadata Authorization, Locked SECURITY DEFINER & InitPlan Caching",
+        "url": "https://youthmy11-ai.github.io/supabase-postgresql-rls-user-metadata-security-definer-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is checking user_metadata inside a Supabase RLS policy a critical privilege-escalation vulnerability?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any authenticated user can mutate their own user_metadata from the browser via supabase.auth.updateUser({ data: { role: 'admin' } }). Authorization roles must live strictly inside server-controlled app_metadata."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>RlsGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="rlsguard.html">Open RlsGuard Web →</a>
+        <a href="downloads/RlsGuard-Studio-v1.0.0.zip">Desktop 100-SQL ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">SUPABASE · POSTGREST · NEON · POSTGRESQL MULTI-TENANT PLAYBOOK</span>
+      <h1 style="margin-top:10px;">Preventing Supabase RLS Breaches, `user_metadata` Escalation &amp; Slow `auth.uid()` Scans</h1>
+      <p class="fs-lead">Verify every `public` table has Row-Level Security enabled, ban client-exposed `service_role` keys, lock `SECURITY DEFINER` search paths, and cache `(select auth.uid())` via Postgres `InitPlan`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Supabase &amp; Postgres RLS Guardrails Enforced by RlsGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Zero Exposed `public.*` Tables</strong>: Flags any `CREATE TABLE public.*` missing `ENABLE ROW LEVEL SECURITY`.</li>
+          <li><strong>`app_metadata` Only</strong>: Blocks client-writable `user_metadata` (`raw_user_meta_data`) inside `CREATE POLICY` expressions.</li>
+          <li><strong>Locked `SECURITY DEFINER`</strong>: Enforces `SET search_path = ''` to prevent schema-shadowing privilege escalation.</li>
+          <li><strong>`InitPlan` `(select auth.uid())` Caching</strong>: Cuts RLS query latency `10x–100x` on million-row multi-tenant tables.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="rlsguard.html" class="fs-btn fs-btn-primary">Audit RLS Policies in Browser →</a>
+          <a href="downloads/RlsGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-SQL Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
