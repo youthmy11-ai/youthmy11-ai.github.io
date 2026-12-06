@@ -297,6 +297,15 @@ import {
   compileOpenApiToMocksBrowser,
   isMockApiPro,
 } from "../assets/mockapi.js";
+import {
+  auditGitDiffBrowser,
+  isGitAuditPro,
+} from "../assets/gitaudit.js";
+import {
+  auditK8sManifestBrowser,
+  buildHardenedK8sSnippetBrowser,
+  isKubeGuardPro,
+} from "../assets/kubeguard.js";
 import { matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -3778,6 +3787,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "dotenv-config-drift-missing-keys-kubernetes-configmap-guide.html",
     "gdpr-hipaa-deterministic-pii-anonymizer-synthetic-data-guide.html",
     "openapi-json-mock-server-chaos-latency-cors-guide.html",
+    "git-pre-commit-secret-scanner-large-file-hook-guide.html",
+    "kubernetes-pod-security-standards-resource-limits-auditor-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3786,7 +3797,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 29, "index.html #technical-guides must display exactly 29 guide cards");
+  assert.equal(railCards.length, 31, "index.html #technical-guides must display exactly 31 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4853,4 +4864,41 @@ test("MockApi Web App #33 compiles OpenAPI $ref schemas into typed MSW v2 & Play
   assert.equal(validateLicenseKeyFormat(maKey), true);
   assert.equal(isMockApiPro(maKey), true);
   assert.equal(isMockApiPro(""), false);
+});
+
+test("GitAudit Web App #34 blocks staged .env files, AWS keys, conflict markers & wrong contractor emails and validates GA Pro keys", () => {
+  const bad = auditGitDiffBrowser(
+    ["+++ b/.env.local", "+AWS=AKIAIOSFODNN7EXAMPLE", "+" + "<".repeat(7) + " HEAD"].join("\n"),
+    "client.io",
+    "me@gmail.com"
+  );
+  assert.equal(bad.blockedCommit, true);
+  assert.match(bad.precommitHookSh, /#!\/usr\/bin\/env sh/);
+
+  const good = auditGitDiffBrowser("+++ b/src/index.js\n+export const x = 1;\n", "client.io", "dev@client.io");
+  assert.equal(good.blockedCommit, false);
+  assert.equal(good.hygieneScore, 100);
+
+  const gaKey = generateLicenseKey("GA", "gitaudit-order-1");
+  assert.equal(validateLicenseKeyFormat(gaKey), true);
+  assert.equal(isGitAuditPro(gaKey), true);
+  assert.equal(isGitAuditPro(""), false);
+});
+
+test("KubeGuard Web App #35 grades Kubernetes Restricted PSS & OOM limits A+ to F and validates KG Pro keys", () => {
+  const bad = auditK8sManifestBrowser(
+    "kind: Deployment\nmetadata:\n  name: api\nspec:\n  hostNetwork: true\n  containers:\n    - image: nginx:latest\n      privileged: true\n"
+  );
+  assert.equal(bad.grade, "F");
+
+  const good = auditK8sManifestBrowser(
+    "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: safe\nspec:\n" + buildHardenedK8sSnippetBrowser()
+  );
+  assert.equal(good.clusterScore, 100);
+  assert.equal(good.grade, "A+");
+
+  const kgKey = generateLicenseKey("KG", "kubeguard-order-1");
+  assert.equal(validateLicenseKeyFormat(kgKey), true);
+  assert.equal(isKubeGuardPro(kgKey), true);
+  assert.equal(isKubeGuardPro(""), false);
 });

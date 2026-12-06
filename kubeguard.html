@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KubeGuard &amp; Kubernetes PodSecurity / Resource Limit Studio — Offline K8s YAML Auditor</title>
+  <meta name="description" content="Audit Kubernetes, Helm, and Kustomize YAML manifests 100% locally against Restricted Pod Security Standards, CPU/memory OOM limits, and readiness probes.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/kubeguard.html">
+  <meta property="og:title" content="KubeGuard & Kubernetes PodSecurity / Resource Limit Studio">
+  <meta property="og:description" content="Catch privileged pods, hostPath escapes, ConfigMap secrets & missing memory limits offline.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/kubeguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KubeGuard & Kubernetes PodSecurity / Resource Limit Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/kubeguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>KubeGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="kubernetes-pod-security-standards-resource-limits-auditor-guide.html">K8s Security Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/KubeGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #35 · K8S RESTRICTED PODSECURITY + OOM RESOURCE LIMITS + PROBES</span>
+          <h1>KubeGuard &amp; Kubernetes Manifest Security Studio</h1>
+          <p>Audit EKS, GKE, AKS &amp; k3s YAML manifests locally in RAM to block <code>privileged: true</code>, <code>hostPath</code> escapes, ConfigMap secrets &amp; missing CPU/memory limits.</p>
+        </div>
+        <a href="downloads/KubeGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-Manifest GitOps Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Multi-Document (`---`) Kubernetes YAML</h3>
+          <textarea id="kgInput" class="fs-input" rows="11" style="font-family:monospace;margin-top:8px;">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-api
+spec:
+  template:
+    spec:
+      hostNetwork: true
+      containers:
+        - name: api
+          image: nginx:latest
+          securityContext:
+            privileged: true
+      volumes:
+        - name: host-root
+          hostPath:
+            path: /</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Cluster Readiness Grade &amp; Hardened Patch</h3>
+              <span id="kgBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="kgRunBtn" class="fs-btn fs-btn-primary">Audit K8s YAML</button>
+              <button type="button" id="kgCopyBtn" class="fs-btn fs-btn-secondary">Copy Hardened Spec</button>
+            </div>
+          </div>
+          <pre id="kgOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:265px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditK8sManifestBrowser } from "./assets/kubeguard.js";
+
+    const inEl = document.getElementById("kgInput");
+    const badgeEl = document.getElementById("kgBadge");
+    const outEl = document.getElementById("kgOut");
+    let latest = null;
+
+    function run() {
+      latest = auditK8sManifestBrowser(inEl.value);
+      badgeEl.textContent = `GRADE: ${latest.grade} (${latest.clusterScore}/100) · FINDINGS: ${latest.findings.length}`;
+      outEl.textContent = `${latest.markdownReport}\n\n--- HARDENED RESTRICTED PSS SNIPPET ---\n${latest.hardenedSnippetYaml}`;
+    }
+
+    document.getElementById("kgRunBtn").addEventListener("click", run);
+    document.getElementById("kgCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedSnippetYaml);
+      badgeEl.textContent = "COPIED HARDENED K8S SPEC!";
+    });
+    run();
+  </script>
+</body>
+</html>

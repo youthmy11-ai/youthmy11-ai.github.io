@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitAudit &amp; Pre-Commit Secret, Conflict &amp; Identity Guard — Offline Git Hook Builder</title>
+  <meta name="description" content="Audit staged unified git diffs 100% locally in RAM. Block leaked AWS/OpenAI/SSH keys, .env files, merge conflicts & wrong author emails, and export POSIX pre-commit hooks.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/gitaudit.html">
+  <meta property="og:title" content="GitAudit & Pre-Commit Secret, Conflict & Identity Guard Studio">
+  <meta property="og:description" content="Prevent accidental .env pushes, secret leaks & personal email commits 100% locally.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/gitaudit.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GitAudit & Pre-Commit Secret, Conflict & Binary Guard Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/gitaudit.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>GitAudit</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="git-pre-commit-secret-scanner-large-file-hook-guide.html">Pre-Commit Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/GitAudit-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #34 · GIT DIFF SECRET BLOCKER + CONFLICT GUARD + POSIX HOOK BUILDER</span>
+          <h1>GitAudit &amp; Pre-Commit Repo Guard Studio</h1>
+          <p>Scan staged <code>git diff</code> patches locally in RAM for AWS/OpenAI/SSH keys, <code>.env</code> artifacts, conflict markers &amp; wrong author domains, and generate a zero-dependency <code>.git/hooks/pre-commit</code> script.</p>
+        </div>
+        <a href="downloads/GitAudit-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">50-Repo Workspace Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Required Domain, Author &amp; Unified Diff</h3>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <input id="gaDomain" type="text" class="fs-input" value="clientcorp.io" placeholder="Required email domain" style="font-family:monospace;flex:1;">
+            <input id="gaAuthor" type="text" class="fs-input" value="freelancer@gmail.com" placeholder="Current git user.email" style="font-family:monospace;flex:1;">
+          </div>
+          <textarea id="gaInput" class="fs-input" rows="8" style="font-family:monospace;margin-top:8px;"></textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Gate Verdict &amp; POSIX Hook</h3>
+              <span id="gaBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="gaRunBtn" class="fs-btn fs-btn-primary">Audit Diff</button>
+              <button type="button" id="gaCopyHookBtn" class="fs-btn fs-btn-secondary">Copy pre-commit</button>
+            </div>
+          </div>
+          <pre id="gaOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:265px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditGitDiffBrowser } from "./assets/gitaudit.js";
+
+    const domEl = document.getElementById("gaDomain");
+    const authEl = document.getElementById("gaAuthor");
+    const inEl = document.getElementById("gaInput");
+    const badgeEl = document.getElementById("gaBadge");
+    const outEl = document.getElementById("gaOut");
+    let latest = null;
+
+    inEl.value = [
+      "diff --git a/.env.production b/.env.production",
+      "+++ b/.env.production",
+      "+AWS_KEY=AKIAIOSFODNN7EXAMPLE",
+      "+DB_URI=postgres://admin:SuperSecret99@db.internal:5432/prod",
+      "+" + "<".repeat(7) + " HEAD",
+    ].join("\n");
+
+    function run() {
+      latest = auditGitDiffBrowser(inEl.value, domEl.value, authEl.value);
+      badgeEl.textContent = `${latest.blockedCommit ? "BLOCKED" : "CLEAN"} · SCORE: ${latest.hygieneScore}/100 · FINDINGS: ${latest.findings.length}`;
+      outEl.textContent = `${latest.markdownReport}\n\n--- .GIT/HOOKS/PRE-COMMIT ---\n${latest.precommitHookSh}`;
+    }
+
+    document.getElementById("gaRunBtn").addEventListener("click", run);
+    document.getElementById("gaCopyHookBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.precommitHookSh);
+      badgeEl.textContent = "COPIED .GIT/HOOKS/PRE-COMMIT!";
+    });
+    run();
+  </script>
+</body>
+</html>

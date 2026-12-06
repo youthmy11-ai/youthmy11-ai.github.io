@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubernetes Restricted Pod Security Standards &amp; OOM Resource Limits Guide (2026) — KubeGuard</title>
+  <meta name="description" content="Harden Kubernetes Deployments, StatefulSets, and Helm charts offline against Restricted Pod Security Standards, hostPath escapes, and OOM-kill resource starvation.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/kubernetes-pod-security-standards-resource-limits-auditor-guide.html">
+  <meta property="og:title" content="Kubernetes Restricted Pod Security Standards & OOM Resource Limits Guide">
+  <meta property="og:description" content="Audit EKS, GKE, AKS & k3s manifests offline with zero cluster credentials.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/kubernetes-pod-security-standards-resource-limits-auditor-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KubeGuard & Kubernetes PodSecurity / Resource Limit Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/kubernetes-pod-security-standards-resource-limits-auditor-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Enforcing Kubernetes Restricted Pod Security Standards, Immutable Image Tags, and OOM Resource Guards Offline",
+        "url": "https://youthmy11-ai.github.io/kubernetes-pod-security-standards-resource-limits-auditor-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does the Kubernetes Restricted Pod Security Standard require?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pods must set runAsNonRoot: true, allowPrivilegeEscalation: false, drop ALL Linux capabilities, use a RuntimeDefault or Localhost seccompProfile, and avoid hostNetwork, hostPID, hostIPC, and hostPath volumes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do missing readinessProbes cause 502 errors during rolling updates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Without a readinessProbe, kube-proxy adds new pods to Service endpoints the millisecond the container process starts, before the HTTP server finishes binding ports or warming connection pools."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>KubeGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="kubeguard.html">Open KubeGuard Web →</a>
+        <a href="downloads/KubeGuard-Studio-v1.0.0.zip">Desktop 100-Manifest ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">CLOUD-NATIVE SRE &amp; K8S SECOPS PLAYBOOK · ZERO KUBECONFIG NEEDED</span>
+      <h1 style="margin-top:10px;">Hardening Kubernetes Manifests Before GitOps Merge</h1>
+      <p class="fs-lead">Scan Helm `template` outputs and Kustomize overlays 100% locally to prevent node breakouts, noisy-neighbor OOM evictions, and `:latest` rollout drift.</p>
+
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Pre-Merge Kubernetes Checks</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Restricted PodSecurity</strong>: Blocks `privileged: true`, `hostNetwork`, `hostPath`, and root UID containers.</li>
+          <li><strong>Resource Requests &amp; Limits</strong>: Prevents unbounded memory leaks from starving kubelet on shared worker nodes.</li>
+          <li><strong>Zero-Downtime Rollout Probes</strong>: Ensures `readinessProbe` gates Service traffic until boot completes.</li>
+          <li><strong>ConfigMap Credential Guard</strong>: Flags plaintext `DB_PASSWORD` or `API_KEY` keys outside `Secret` stores.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="kubeguard.html" class="fs-btn fs-btn-primary">Audit K8s YAML in Browser →</a>
+          <a href="downloads/KubeGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-Manifest Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
