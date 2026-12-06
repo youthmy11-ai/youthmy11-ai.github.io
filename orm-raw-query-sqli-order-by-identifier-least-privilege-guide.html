@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORM Raw-Query SQL Injection ($queryRawUnsafe), Dynamic ORDER BY &amp; DB Least-Privilege Guide (2026) — SqliGuard</title>
+  <meta name="description" content="Harden Prisma, SQLAlchemy, Knex &amp; Drizzle applications against $queryRawUnsafe / text() SQL injection, dynamic ORDER BY boolean extraction, LIKE wildcard DoS &amp; postgres superuser RCE.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/orm-raw-query-sqli-order-by-identifier-least-privilege-guide.html">
+  <meta property="og:title" content="ORM Raw-Query SQL Injection ($queryRawUnsafe), ORDER BY & DB Role Guide">
+  <meta property="og:description" content="Audit Prisma, SQLAlchemy, Knex & Drizzle SQL queries 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/orm-raw-query-sqli-order-by-identifier-least-privilege-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SqliGuard & ORM Raw-Query SQLi ($queryRawUnsafe), ORDER BY & DB Role Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/orm-raw-query-sqli-order-by-identifier-least-privilege-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Why Modern ORMs Still Suffer SQL Injection: $queryRawUnsafe, Dynamic ORDER BY Columns & Superuser Connections",
+        "url": "https://youthmy11-ai.github.io/orm-raw-query-sqli-order-by-identifier-least-privilege-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why can't SQL bind parameters ($1 / ?) protect dynamic ORDER BY column names?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SQL bind parameters only bind scalar literal values, never column identifiers or ASC/DESC keywords. Developers who fall back to string interpolation in ORDER BY expose boolean-blind CASE WHEN SQL injection unless sort keys are mapped through a static allowlist dictionary."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>SqliGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="sqliguard.html">Open SqliGuard Web →</a>
+        <a href="downloads/SqliGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #79 · LANDMARK 75TH PRO SUITE · $QUERYRAW · ORDER BY MAP · NOBYPASSRLS</span>
+      <h1 style="margin-top:10px;">Eliminating ORM Raw-Query SQL Injection, `ORDER BY` Blind Extraction &amp; Superuser DB Escalation</h1>
+      <p class="fs-lead">Replace `$queryRawUnsafe` and `text(f"...")` with tagged templates / bind params, map `ORDER BY` keys via static allowlists, escape `%`/`_` in `ILIKE`, and run on `NOBYPASSRLS` roles.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 SQL Security Guardrails Enforced by SqliGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Ban Raw String Interpolation</strong>: Catches `$queryRawUnsafe`, `knex.raw`, `sqlalchemy.text(f"...")`, and `cursor.execute(f"...")`.</li>
+          <li><strong>Static `ORDER BY` Identifier Allowlists</strong>: Blocks `(CASE WHEN ...)` boolean-blind extraction via sort query parameters.</li>
+          <li><strong>Escaped `LIKE` / `ILIKE` Wildcards</strong>: Neutralizes `%` and `_` metacharacters before search queries hit large tables.</li>
+          <li><strong>Least-Privilege DB Runtime Roles</strong>: Flags `postgres://postgres:` and `mysql://root:` URIs that bypass RLS and enable `COPY TO PROGRAM`.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="sqliguard.html" class="fs-btn fs-btn-primary">Audit ORM / SQL Code in Browser →</a>
+          <a href="downloads/SqliGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

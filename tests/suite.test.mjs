@@ -494,6 +494,14 @@ import {
   auditCsvCodeBrowser,
   isCsvGuardPro,
 } from "../assets/csvguard.js";
+import {
+  auditSqliCodeBrowser,
+  isSqliGuardPro,
+} from "../assets/sqliguard.js";
+import {
+  auditAbacCodeBrowser,
+  isAbacGuardPro,
+} from "../assets/abacguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1619,6 +1627,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "os-command-injection-shell-true-argument-flag-injection-guide.html", url: "https://youthmy11-ai.github.io/os-command-injection-shell-true-argument-flag-injection-guide.html", category: "SecurityApplication" },
     { file: "csvguard.html", url: "https://youthmy11-ai.github.io/csvguard.html", category: "SecurityApplication" },
     { file: "csv-formula-injection-dde-rfc4180-streaming-export-guide.html", url: "https://youthmy11-ai.github.io/csv-formula-injection-dde-rfc4180-streaming-export-guide.html", category: "SecurityApplication" },
+    { file: "sqliguard.html", url: "https://youthmy11-ai.github.io/sqliguard.html", category: "SecurityApplication" },
+    { file: "orm-raw-query-sqli-order-by-identifier-least-privilege-guide.html", url: "https://youthmy11-ai.github.io/orm-raw-query-sqli-order-by-identifier-least-privilege-guide.html", category: "SecurityApplication" },
+    { file: "abacguard.html", url: "https://youthmy11-ai.github.io/abacguard.html", category: "SecurityApplication" },
+    { file: "owasp-api1-bola-idor-multi-tenant-abac-header-spoof-guide.html", url: "https://youthmy11-ai.github.io/owasp-api1-bola-idor-multi-tenant-abac-header-spoof-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -4083,6 +4095,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "open-redirect-host-header-poisoning-oauth-callback-security-guide.html",
     "os-command-injection-shell-true-argument-flag-injection-guide.html",
     "csv-formula-injection-dde-rfc4180-streaming-export-guide.html",
+    "orm-raw-query-sqli-order-by-identifier-least-privilege-guide.html",
+    "owasp-api1-bola-idor-multi-tenant-abac-header-spoof-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4091,7 +4105,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 78, "index.html #technical-guides must display exactly 78 guide cards");
+  assert.equal(railCards.length, 80, "index.html #technical-guides must display exactly 80 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5398,9 +5412,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 74);
-  assert.equal(roi.standaloneUsd, 1114);
-  assert.equal(roi.instantBundleSavingsUsd, 1079);
+  assert.equal(roi.suites, 76);
+  assert.equal(roi.standaloneUsd, 1144);
+  assert.equal(roi.instantBundleSavingsUsd, 1109);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6103,4 +6117,42 @@ test("CsvGuard Web App #81 (74 Commercial Suites & Save $1,079 Bundle) blocks =C
   assert.equal(validateLicenseKeyFormat(cvKey), true);
   assert.equal(isCsvGuardPro(cvKey), true);
   assert.equal(isCsvGuardPro(""), false);
+});
+
+test("SqliGuard Web App #82 (Landmark 75th Commercial Pro Suite) blocks $queryRawUnsafe SQLi, dynamic ORDER BY blind extraction, LIKE DoS & superuser DB roles, and validates SQ Pro keys", () => {
+  const bad = auditSqliCodeBrowser(
+    'const d = "postgresql://postgres:p@db:5432/s";\nawait prisma.$queryRawUnsafe(`SELECT * FROM inv WHERE t ILIKE \'%${req.query.q}%\' ORDER BY ${req.query.sort}`);'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "SQ_RAW_QUERY_STRING_INTERPOLATION_SQLI"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SQ_DYNAMIC_ORDER_BY_OR_IDENTIFIER_INJECTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SQ_SUPERUSER_DB_ROLE_IN_APP_RUNTIME"));
+
+  const good = auditSqliCodeBrowser(bad.hardenedSqli);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const sqKey = generateLicenseKey("SQ", "sqliguard-order-1");
+  assert.equal(validateLicenseKeyFormat(sqKey), true);
+  assert.equal(isSqliGuardPro(sqKey), true);
+  assert.equal(isSqliGuardPro(""), false);
+});
+
+test("AbacGuard Web App #83 (Landmark 80th SEO Guide & Save $1,109 Bundle) blocks OWASP API1 BOLA / IDOR, x-tenant-id spoofing, client role escalation & sequential IDs, and validates AB Pro keys", () => {
+  const bad = auditAbacCodeBrowser(
+    'const o = req.headers["x-tenant-id"];\nif (req.body.role === "admin") await prisma.invoice.findUnique({ where: { id: Number(req.params.id) } });'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "AB_SINGLE_ID_LOOKUP_MISSING_TENANT_SCOPE_IDOR"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AB_UNTRUSTED_HEADER_OR_BODY_TENANT_ID_SPOOF"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AB_CLIENT_ROLE_OR_ISADMIN_TRUSTED_FROM_REQUEST"));
+
+  const good = auditAbacCodeBrowser(bad.hardenedAbac);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const abKey = generateLicenseKey("AB", "abacguard-order-1");
+  assert.equal(validateLicenseKeyFormat(abKey), true);
+  assert.equal(isAbacGuardPro(abKey), true);
+  assert.equal(isAbacGuardPro(""), false);
 });
