@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zip-Slip RCE, Tar Symlink-Escape &amp; 42.zip Bomb Security Guide (2026) — ZipGuard</title>
+  <meta name="description" content="Eliminate archive extraction RCE &amp; disk bombs: replace raw extractall() with per-member canonical realpath checks, reject S_IFLNK/tar symlinks &amp; enforce uncompressed byte quotas.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/zip-slip-tar-symlink-escape-archive-bomb-security-guide.html">
+  <meta property="og:title" content="Zip-Slip RCE, Tar Symlink-Escape & 42.zip Bomb Security Guide">
+  <meta property="og:description" content="Audit ZIP & TAR extraction pipelines 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/zip-slip-tar-symlink-escape-archive-bomb-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ZipGuard & Zip-Slip, Tar Symlink-Escape & Archive Bomb Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/zip-slip-tar-symlink-escape-archive-bomb-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Stopping CVE-2018-1002200 Zip-Slip RCE, Two-Stage Tar Symlink Escapes & 42.zip Quota Bombs",
+        "url": "https://youthmy11-ai.github.io/zip-slip-tar-symlink-escape-archive-bomb-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does a two-stage symlink archive bypass naive '../' string checks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Entry 1 creates a relative symlink 'uploads/cfg -> /etc' with zero '..' segments. Entry 2 writes 'uploads/cfg/cron.d/pwn', following the symlink outside the sandbox unless S_IFLNK/issym() members are rejected and canonical realpath is verified."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>ZipGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="zipguard.html">Open ZipGuard Web →</a>
+        <a href="downloads/ZipGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #87 · LANDMARK 90TH WEB APP · ZIP-SLIP · TAR SYMLINK · 42.ZIP</span>
+      <h1 style="margin-top:10px;">Preventing Zip-Slip RCE, Tar Symlink Escapes &amp; Uncompressed Archive Bombs</h1>
+      <p class="fs-lead">Never call raw `extractall()` or `extractAllTo()` on untrusted `.zip`/`.tar.gz` uploads — stream members individually, reject `S_IFLNK`/`issym()` links, and cap cumulative uncompressed bytes.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Archive Guardrails Enforced by ZipGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Per-Member Canonical Containment</strong>: Blocks `extractall()` `../../` Zip-Slip code overwrites (`CVE-2018-1002200`).</li>
+          <li><strong>Symlink &amp; Hardlink Rejection</strong>: Stops two-stage `0o120000` / `issym()` / `islnk()` sandbox escapes.</li>
+          <li><strong>Uncompressed Byte &amp; Entry Quotas</strong>: Neutralizes `42.zip` petabyte expansion bombs (`<= 128 MB`, `<= 500` entries).</li>
+          <li><strong>Absolute &amp; Drive-Prefix Blocking</strong>: Rejects leading `/` and `C:` Windows member names.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="zipguard.html" class="fs-btn fs-btn-primary">Audit Archive Unpackers in Browser →</a>
+          <a href="downloads/ZipGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

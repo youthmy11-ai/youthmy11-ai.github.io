@@ -526,6 +526,14 @@ import {
   auditDosCodeBrowser,
   isDosGuardPro,
 } from "../assets/dosguard.js";
+import {
+  auditZipCodeBrowser,
+  isZipGuardPro,
+} from "../assets/zipguard.js";
+import {
+  auditLogCodeBrowser,
+  isLogGuardPro,
+} from "../assets/logguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1667,6 +1675,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "path-traversal-cwe22-pathlib-realpath-symlink-security-guide.html", url: "https://youthmy11-ai.github.io/path-traversal-cwe22-pathlib-realpath-symlink-security-guide.html", category: "SecurityApplication" },
     { file: "dosguard.html", url: "https://youthmy11-ai.github.io/dosguard.html", category: "SecurityApplication" },
     { file: "owasp-api4-payload-oom-pagination-zlib-pixel-bomb-guide.html", url: "https://youthmy11-ai.github.io/owasp-api4-payload-oom-pagination-zlib-pixel-bomb-guide.html", category: "SecurityApplication" },
+    { file: "zipguard.html", url: "https://youthmy11-ai.github.io/zipguard.html", category: "SecurityApplication" },
+    { file: "zip-slip-tar-symlink-escape-archive-bomb-security-guide.html", url: "https://youthmy11-ai.github.io/zip-slip-tar-symlink-escape-archive-bomb-security-guide.html", category: "SecurityApplication" },
+    { file: "logguard.html", url: "https://youthmy11-ai.github.io/logguard.html", category: "SecurityApplication" },
+    { file: "owasp-a09-crlf-log-forging-ansi-escape-secret-redaction-guide.html", url: "https://youthmy11-ai.github.io/owasp-a09-crlf-log-forging-ansi-escape-secret-redaction-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -4139,6 +4151,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "owasp-api3-bopla-mass-assignment-dto-data-exposure-guide.html",
     "path-traversal-cwe22-pathlib-realpath-symlink-security-guide.html",
     "owasp-api4-payload-oom-pagination-zlib-pixel-bomb-guide.html",
+    "zip-slip-tar-symlink-escape-archive-bomb-security-guide.html",
+    "owasp-a09-crlf-log-forging-ansi-escape-secret-redaction-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4147,7 +4161,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 86, "index.html #technical-guides must display exactly 86 guide cards");
+  assert.equal(railCards.length, 88, "index.html #technical-guides must display exactly 88 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5454,9 +5468,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 82);
-  assert.equal(roi.standaloneUsd, 1234);
-  assert.equal(roi.instantBundleSavingsUsd, 1199);
+  assert.equal(roi.suites, 84);
+  assert.equal(roi.standaloneUsd, 1264);
+  assert.equal(roi.instantBundleSavingsUsd, 1229);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6314,4 +6328,44 @@ test("DosGuard Web App #89 (82 Pro Suites, 44-Engine SARIF v2.8 & Save $1,199 Bu
   assert.equal(validateLicenseKeyFormat(doKey), true);
   assert.equal(isDosGuardPro(doKey), true);
   assert.equal(isDosGuardPro(""), false);
+});
+
+test("ZipGuard Landmark Web App #90 blocks extractall() Zip-Slip RCE, two-stage tar/zip symlink escapes & 42.zip bombs, and validates ZP Pro keys", () => {
+  const bad = auditZipCodeBrowser(
+    'with zipfile.ZipFile(p, "r") as zf:\n    zf.extractall(dest)\n'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "ZP_ZIP_TAR_EXTRACTION_MISSING_MEMBER_CONTAINMENT"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "ZP_ARCHIVE_SYMLINK_OR_HARDLINK_ESCAPE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "ZP_UNBOUNDED_UNCOMPRESSED_SIZE_OR_ENTRY_BOMB"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "ZP_LEADING_SLASH_OR_DRIVE_LETTER_MEMBER_NAME"));
+
+  const good = auditZipCodeBrowser(bad.hardenedZip);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const zpKey = generateLicenseKey("ZP", "zipguard-order-1");
+  assert.equal(validateLicenseKeyFormat(zpKey), true);
+  assert.equal(isZipGuardPro(zpKey), true);
+  assert.equal(isZipGuardPro(""), false);
+});
+
+test("LogGuard Web App #91 (84 Pro Suites, 46-Engine SARIF v2.9 & Crossing $1,200 Savings -> Save $1,229 Bundle) blocks CRLF log forging, req.headers secret leaks, ANSI escapes & err.stack JSON, and validates LF Pro keys", () => {
+  const bad = auditLogCodeBrowser(
+    'console.log(`login ${req.body.u}`);\nlogger.info({ headers: req.headers, body: req.body });\nres.status(500).json({ stack: err.stack });'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "LF_CRLF_NEWLINE_LOG_FORGING_INJECTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "LF_FULL_HEADERS_OR_BODY_SECRET_LOGGED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "LF_ANSI_ESCAPE_SEQUENCE_TERMINAL_INJECTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "LF_DEBUG_STACK_TRACE_LEAKED_IN_ERROR_RESPONSE"));
+
+  const good = auditLogCodeBrowser(bad.hardenedLog);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const lfKey = generateLicenseKey("LF", "logguard-order-1");
+  assert.equal(validateLicenseKeyFormat(lfKey), true);
+  assert.equal(isLogGuardPro(lfKey), true);
+  assert.equal(isLogGuardPro(""), false);
 });
