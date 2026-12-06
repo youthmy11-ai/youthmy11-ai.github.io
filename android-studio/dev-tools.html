@@ -23,7 +23,7 @@
   <div class="wrap">
     <nav>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← 374-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← 383-App Studio Hub</a>
         <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
         <a class="btn" href="/android-studio/utility-lab.html">🛠️ 26-Tool Utility Lab</a>
       </div>
@@ -31,7 +31,7 @@
     </nav>
 
     <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
-    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>374 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>383 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
 
     <section class="card">
       <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
@@ -1264,6 +1264,31 @@ python3 android_onnx_tflite_jni_so_16kb_upgrade_version_auditor.py --self-test</
       <h2 style="margin:0 0 8px">235. <code>lucci_235_cli_camerax_vision_16kb_privacy_certifier.py</code> — CameraX &amp; On-Device Vision 16 KB Readiness Certifier (#235)</h2>
       <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/lucci_235_cli_camerax_vision_16kb_privacy_certifier.py
 python3 lucci_235_cli_camerax_vision_16kb_privacy_certifier.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">236. <code>android_chromebook_touchscreen_required_manifest_auditor.py</code> — Chromebook &amp; Desktop Play Store android.hardware.touchscreen Auditor</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_chromebook_touchscreen_required_manifest_auditor.py
+python3 android_chromebook_touchscreen_required_manifest_auditor.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">237. <code>android_tv_leanback_banner_320x180_dpad_manifest_validator.py</code> — Android TV Leanback Banner &amp; D-Pad Focus Manifest Validator</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_tv_leanback_banner_320x180_dpad_manifest_validator.py
+python3 android_tv_leanback_banner_320x180_dpad_manifest_validator.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">238. <code>android_hardware_keyboard_tab_focus_navigation_linter.py</code> — Android Physical Keyboard &amp; D-Pad Focusable Ring Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_hardware_keyboard_tab_focus_navigation_linter.py
+python3 android_hardware_keyboard_tab_focus_navigation_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">239. <code>android_camera_feature_required_false_tablet_filter_linter.py</code> — Google Play <uses-permission CAMERA> Implicit Hardware Filter Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_camera_feature_required_false_tablet_filter_linter.py
+python3 android_camera_feature_required_false_tablet_filter_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">240. <code>lucci_240_cli_multi_device_reach_eligibility_certifier.py</code> — Google Play Device Catalog Reach &amp; Form-Factor Certifier (#240)</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/lucci_240_cli_multi_device_reach_eligibility_certifier.py
+python3 lucci_240_cli_multi_device_reach_eligibility_certifier.py --self-test</pre>
     </section>
 
     <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">
