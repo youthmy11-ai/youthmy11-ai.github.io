@@ -23,7 +23,7 @@
   <div class="wrap">
     <nav>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← 383-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← 392-App Studio Hub</a>
         <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
         <a class="btn" href="/android-studio/utility-lab.html">🛠️ 26-Tool Utility Lab</a>
       </div>
@@ -31,7 +31,7 @@
     </nav>
 
     <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
-    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>383 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>392 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
 
     <section class="card">
       <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
@@ -1289,6 +1289,31 @@ python3 android_camera_feature_required_false_tablet_filter_linter.py --self-tes
       <h2 style="margin:0 0 8px">240. <code>lucci_240_cli_multi_device_reach_eligibility_certifier.py</code> — Google Play Device Catalog Reach &amp; Form-Factor Certifier (#240)</h2>
       <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/lucci_240_cli_multi_device_reach_eligibility_certifier.py
 python3 lucci_240_cli_multi_device_reach_eligibility_certifier.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">241. <code>google_play_publisher_v3_edits_commit_orphan_linter.py</code> — Google Play Publisher API v3 Edits Commit &amp; Retry Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/google_play_publisher_v3_edits_commit_orphan_linter.py
+python3 google_play_publisher_v3_edits_commit_orphan_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">242. <code>google_play_versioncode_monotonic_multi_abi_auditor.py</code> — Google Play Monotonic versionCode &amp; Track Shadowing Auditor</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/google_play_versioncode_monotonic_multi_abi_auditor.py
+python3 google_play_versioncode_monotonic_multi_abi_auditor.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">243. <code>google_play_inappproducts_price_micros_currency_validator.py</code> — Google Play Billing priceMicros &amp; Regional Minimum Validator</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/google_play_inappproducts_price_micros_currency_validator.py
+python3 google_play_inappproducts_price_micros_currency_validator.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">244. <code>fastlane_supply_metadata_changelogs_500_utf8_auditor.py</code> — Fastlane Supply metadata/android Changelogs &amp; Images Auditor</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/fastlane_supply_metadata_changelogs_500_utf8_auditor.py
+python3 fastlane_supply_metadata_changelogs_500_utf8_auditor.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">245. <code>lucci_245_cli_zero_touch_play_deployment_certifier.py</code> — Zero-Touch Google Play CI/CD Deployment Certifier (#245)</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/lucci_245_cli_zero_touch_play_deployment_certifier.py
+python3 lucci_245_cli_zero_touch_play_deployment_certifier.py --self-test</pre>
     </section>
 
     <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">
