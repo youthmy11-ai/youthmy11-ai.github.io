@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Motion, Glimpollen &amp; Daylarder — 60fps Playable Web Lab | Lucci Digital Studio</title>
+  <meta name="description" content="Playable 60fps HTML5 Web Lab for Glimpollen Twilight Flight, Merry Motion Ring Catch, and Daylarder FIFO Shelf Optimizer by Lucci Digital Studio — plus 1-Tap Google Play Closed Testing for Vela Mini Games." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/android-studio/merry-glimpollen-arcade.html" />
+  <style>
+    :root {
+      --bg: #080d1a;
+      --panel: #10192e;
+      --border: #223357;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --green: #34d399;
+      --pink: #f472b6;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #132142 0%, var(--bg) 65%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 20px 16px 56px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .topnav {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .topnav a {
+      color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      padding: 6px 11px; border-radius: 8px; background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .topnav a.cta {
+      background: linear-gradient(135deg, #10b981, #059669); color: #04130d; border-color: #34d399; font-weight: 800;
+    }
+    .hero {
+      background: linear-gradient(145deg, rgba(16,25,46,0.95), rgba(11,18,34,0.95));
+      border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 20px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.4);
+    }
+    .badge {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--gold); background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.35);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(1.45rem, 2.8vw, 2.1rem); margin-bottom: 8px; }
+    .sub { color: var(--muted); max-width: 820px; font-size: 0.96rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+    .tab-btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.92rem; transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #60a5fa; color: #fff;
+      box-shadow: 0 6px 20px rgba(37,99,235,0.35);
+    }
+    .stage-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 860px) { .stage-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    }
+    canvas {
+      width: 100%; max-width: 600px; height: auto; aspect-ratio: 4 / 3; display: block; margin: 0 auto;
+      background: #050914; border-radius: 12px; border: 1px solid #2b4270; touch-action: manipulation; cursor: pointer;
+    }
+    .hud {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 10px; font-size: 0.9rem; font-weight: 700;
+    }
+    .btn {
+      cursor: pointer; border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 0.88rem;
+      background: #1e293b; color: var(--text); border: 1px solid #334155;
+    }
+    .btn-primary { background: var(--accent); color: #061220; border-color: var(--accent); }
+    .pantry-row {
+      display: grid; grid-template-columns: 1.4fr 0.8fr 0.8fr auto; gap: 8px; margin-bottom: 8px; align-items: center;
+    }
+    input, select {
+      background: #091020; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; width: 100%;
+    }
+    .pantry-item {
+      display: flex; justify-content: space-between; align-items: center; padding: 9px 12px;
+      border-radius: 10px; background: #0a1224; border: 1px solid #1e2f52; margin-top: 8px; font-size: 0.88rem;
+    }
+    .pill { padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .pill-urgent { background: rgba(244,63,94,0.18); color: #fda4af; border: 1px solid rgba(244,63,94,0.4); }
+    .pill-soon { background: rgba(251,191,36,0.16); color: #fde68a; border: 1px solid rgba(251,191,36,0.4); }
+    .pill-safe { background: rgba(52,211,153,0.15); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
+    .vela-box {
+      margin-top: 16px; padding: 16px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(56,189,248,0.12));
+      border: 1px solid rgba(52,211,153,0.4);
+    }
+    .vela-box h3 { font-size: 1.04rem; margin-bottom: 6px; color: #6ee7b7; }
+    .links-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .links-list a {
+      color: var(--text); text-decoration: none; font-size: 0.83rem; padding: 6px 10px;
+      border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav" aria-label="Studio Navigation">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a href="/android-studio/">← Android Studio Hub</a>
+        <a href="/android-studio/arcade-hall.html">Arcade Hall</a>
+        <a href="/android-studio/tester-retention-board.html">14-Day Retention Board</a>
+        <a href="/android-studio/cli-100-catalog.html">100 MIT CLIs</a>
+      </div>
+      <a class="cta" href="/vela-playtest/">Join Vela Mini Games 1-Tap Playtest →</a>
+    </nav>
+
+    <header class="hero">
+      <span class="badge">Zero-Dependency 60fps Web Lab · Android 16 KB Aligned Portfolio</span>
+      <h1>Glimpollen, Merry Motion &amp; Daylarder — Interactive Web Showcase</h1>
+      <p class="sub">
+        Test-drive three flagship Android experiences from <strong>Lucci Digital Studio</strong> right inside your browser with zero installs or trackers:
+        <strong>Glimpollen Twilight Flight</strong> (physics spore &amp; 5-petal nectar bloom), <strong>Merry Motion Orbital Catch</strong> (60fps reflex ring timing),
+        and <strong>Daylarder FIFO Optimizer</strong> (household shelf-life planner).
+      </p>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" id="tab-glim" onclick="switchMode('glim')">🌸 1. Glimpollen Flight (60fps)</button>
+        <button class="tab-btn" id="tab-merry" onclick="switchMode('merry')">⚡ 2. Merry Motion Pulse (60fps)</button>
+        <button class="tab-btn" id="tab-daylarder" onclick="switchMode('daylarder')">🥫 3. Daylarder FIFO Calculator</button>
+      </div>
+    </header>
+
+    <div class="stage-grid">
+      <section class="card" id="canvas-card">
+        <div class="hud">
+          <span id="mode-title">🌸 Glimpollen: Tap / Click / Space to Gust Upward through Twilight Wind</span>
+          <div>
+            <span id="score-label" style="color:var(--gold);margin-right:10px;">Nectar: 0 · Stars: ☆☆☆</span>
+            <button class="btn" onclick="toggleAudio()" id="sound-btn">🔊 Synth ON</button>
+            <button class="btn btn-primary" onclick="resetGame()">Restart</button>
+          </div>
+        </div>
+        <canvas id="gameCanvas" width="600" height="450"></canvas>
+      </section>
+
+      <section class="card hidden" id="pantry-card">
+        <h2 style="font-size:1.15rem;margin-bottom:8px;">🥫 Daylarder — FIFO Household Shelf-Life &amp; Rotation Lab</h2>
+        <p style="color:var(--muted);font-size:0.88rem;margin-bottom:12px;">
+          Modelled directly on <code>com.tungocnhan.daylarder</code> (v0.2.0, 16 KB ELF-aligned offline Android app). Ranks pantry stock by First-In-First-Out urgency and computes waste-prevention priority.
+        </p>
+        <div class="pantry-row">
+          <input id="item-name" type="text" placeholder="Item (e.g. Oat Milk 1L)" value="Greek Yogurt Tub" />
+          <input id="item-days" type="number" min="-5" max="365" value="3" title="Days until expiry" />
+          <select id="item-zone">
+            <option value="Fridge">Fridge</option>
+            <option value="Pantry">Pantry</option>
+            <option value="Freezer">Freezer</option>
+          </select>
+          <button class="btn btn-primary" onclick="addPantryItem()">+ Add</button>
+        </div>
+        <div id="pantry-stats" style="font-size:0.86rem;color:var(--accent);font-weight:700;margin:8px 0;"></div>
+        <div id="pantry-list"></div>
+      </section>
+
+      <aside class="card">
+        <h2 style="font-size:1.1rem;margin-bottom:8px;">📱 Native Android Technical Specs</h2>
+        <ul style="padding-left:18px;color:var(--muted);font-size:0.88rem;display:grid;gap:6px;">
+          <li><strong>Glimpollen (`com.tungocnhan.glimpollen` v0.2.0):</strong> 16 Twilight Gardens verified by deterministic physics solver (`FlightChecks`), 5-stage blooming flora, 16 KB page-aligned AAB.</li>
+          <li><strong>Merry Motion (`com.merrymotion.games` v0.3.0):</strong> 6 skill mini-games at locked 60fps frame pacing with synthesized pentatonic feedback.</li>
+          <li><strong>Daylarder (`com.tungocnhan.daylarder` v0.2.0):</strong> 100% offline pantry ledger with zero cloud telemetry and instant FIFO sorting.</li>
+        </ul>
+
+        <div class="vela-box">
+          <h3>🤝 Help Us Unlock Production: Vela Mini Games (12 Testers × 14 Days)</h3>
+          <p style="font-size:0.86rem;color:var(--text);">
+            Enjoyed our 60fps mini-games? Our sister title <strong>Vela Mini Games (`com.vela.arcade`)</strong> is in active Google Play Closed Testing with free <strong>1-Tap Promo Codes</strong> (`?code=` auto-fill + PC-to-Phone QR). We gladly test fellow indie developers' apps back for all 14 consecutive days!
+          </p>
+          <div class="links-list">
+            <a href="/vela-playtest/" style="background:#10b981;color:#04130d;font-weight:800;border-color:#34d399;">🚀 Open 1-Tap Vela Playtest</a>
+            <a href="/android-studio/tester-retention-board.html">📊 14-Day Swap Tracker</a>
+            <a href="https://github.com/youthmy11-ai/vela-playtest" rel="noopener">⭐ GitHub Mutual Swap</a>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div style="font-size:0.8rem;color:var(--muted);font-weight:700;margin-bottom:6px;">OFFICIAL PRIVACY POLICIES (HTTPS 200):</div>
+          <div class="links-list">
+            <a href="/privacy/vela/">Vela Privacy</a>
+            <a href="/privacy/glimpollen/">Glimpollen Privacy</a>
+            <a href="/privacy/merry/">Merry Motion Privacy</a>
+            <a href="/privacy/daylarder/">Daylarder Privacy</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    let currentMode = 'glim';
+    let audioEnabled = true;
+    let audioCtx = null;
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function playTone(freq, dur = 0.09, type = 'sine', gainVal = 0.06) {
+      if (!audioEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      document.getElementById('sound-btn').textContent = audioEnabled ? '🔊 Synth ON' : '🔇 Muted';
+    }
+
+    // Mode 1: Glimpollen Twilight Flight
+    const glim = {
+      x: 130, y: 220, vy: 0, nectar: 0, tick: 0,
+      flowers: [], particles: []
+    };
+
+    // Mode 2: Merry Motion Orbital Pulse
+    const merry = {
+      angle: 0, speed: 0.042, targetStart: 0.8, targetArc: 0.65,
+      score: 0, combo: 0, best: 0, flash: 0
+    };
+
+    function spawnFlowers() {
+      glim.flowers = [];
+      for (let i = 0; i < 4; i++) {
+        glim.flowers.push({
+          x: 240 + i * 145,
+          y: 95 + ((i * 83) % 250),
+          bloom: 0.4 + (i % 3) * 0.25,
+          collected: false
+        });
+      }
+    }
+
+    function resetGame() {
+      if (currentMode === 'glim') {
+        glim.x = 130; glim.y = 220; glim.vy = -1.5; glim.nectar = 0; glim.tick = 0; glim.particles = [];
+        spawnFlowers();
+      } else if (currentMode === 'merry') {
+        merry.angle = 0; merry.speed = 0.042; merry.score = 0; merry.combo = 0; merry.flash = 0;
+        merry.targetStart = Math.random() * Math.PI * 1.5;
+      }
+      updateScoreHud();
+    }
+
+    function updateScoreHud() {
+      const el = document.getElementById('score-label');
+      if (currentMode === 'glim') {
+        const stars = glim.nectar >= 12 ? '★★★' : glim.nectar >= 6 ? '★★☆' : glim.nectar >= 2 ? '★☆☆' : '☆☆☆';
+        el.textContent = `Nectar: ${glim.nectar} · Stars: ${stars}`;
+      } else if (currentMode === 'merry') {
+        el.textContent = `Score: ${merry.score} · Combo: x${merry.combo} · Best: ${merry.best}`;
+      }
+    }
+
+    function handleAction() {
+      if (currentMode === 'glim') {
+        glim.vy = -4.6;
+        playTone(523.25, 0.08, 'sine', 0.05);
+        for (let i = 0; i < 5; i++) {
+          glim.particles.push({ x: glim.x - 6, y: glim.y + 4, vx: -1.5 - Math.random() * 1.5, vy: (Math.random() - 0.5) * 2, life: 24 });
+        }
+      } else if (currentMode === 'merry') {
+        const norm = ((merry.angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        let diff = norm - merry.targetStart;
+        if (diff < 0) diff += Math.PI * 2;
+        if (diff <= merry.targetArc) {
+          merry.combo += 1;
+          merry.score += 10 * merry.combo;
+          if (merry.score > merry.best) merry.best = merry.score;
+          merry.speed = Math.min(0.095, merry.speed + 0.003) * (merry.combo % 2 === 0 ? -1 : 1);
+          if (Math.abs(merry.speed) < 0.042) merry.speed = 0.042;
+          merry.targetStart = (merry.targetStart + 1.4 + Math.random() * 2.2) % (Math.PI * 2);
+          merry.targetArc = Math.max(0.36, 0.68 - merry.combo * 0.02);
+          merry.flash = 12;
+          const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
+          playTone(notes[merry.combo % notes.length], 0.12, 'triangle', 0.07);
+        } else {
+          merry.combo = 0;
+          merry.speed = 0.042;
+          merry.targetArc = 0.65;
+          merry.flash = -12;
+          playTone(196.0, 0.16, 'sawtooth', 0.05);
+        }
+        updateScoreHud();
+      }
+    }
+
+    canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); handleAction(); });
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && currentMode !== 'daylarder' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        handleAction();
+      }
+    });
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.getElementById('tab-glim').classList.toggle('active', mode === 'glim');
+      document.getElementById('tab-merry').classList.toggle('active', mode === 'merry');
+      document.getElementById('tab-daylarder').classList.toggle('active', mode === 'daylarder');
+      document.getElementById('canvas-card').classList.toggle('hidden', mode === 'daylarder');
+      document.getElementById('pantry-card').classList.toggle('hidden', mode !== 'daylarder');
+      document.getElementById('mode-title').textContent = mode === 'glim'
+        ? '🌸 Glimpollen: Tap / Click / Space to Gust Upward through Twilight Wind'
+        : '⚡ Merry Motion: Tap / Space When the Glowing Orb Enters the Emerald Arc!';
+      if (mode !== 'daylarder') resetGame();
+      else renderPantry();
+    }
+
+    function stepAndDraw() {
+      if (currentMode === 'glim') {
+        glim.tick++;
+        const windY = Math.sin(glim.tick * 0.03) * 0.06;
+        glim.vy = Math.min(4.2, glim.vy + 0.17 + windY);
+        glim.y += glim.vy;
+        if (glim.y < 24) { glim.y = 24; glim.vy = 0.5; }
+        if (glim.y > 426) { glim.y = 426; glim.vy = -3.2; }
+
+        const grad = ctx.createLinearGradient(0, 0, 0, 450);
+        grad.addColorStop(0, '#0b132b');
+        grad.addColorStop(1, '#1c2541');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 600, 450);
+
+        // Wind ribbons
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+        ctx.lineWidth = 2;
+        for (let r = 0; r < 4; r++) {
+          ctx.beginPath();
+          for (let x = 0; x <= 600; x += 30) {
+            const y = 80 + r * 95 + Math.sin((x + glim.tick * 2.5) * 0.02 + r) * 14;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // Flowers
+        for (const f of glim.flowers) {
+          f.x -= 2.15;
+          f.bloom = Math.min(1, f.bloom + 0.004);
+          if (f.x < -30) {
+            f.x = 630;
+            f.y = 75 + Math.random() * 290;
+            f.collected = false;
+            f.bloom = 0.35;
+          }
+          const dx = f.x - glim.x, dy = f.y - glim.y;
+          if (!f.collected && Math.hypot(dx, dy) < 32) {
+            f.collected = true;
+            glim.nectar++;
+            updateScoreHud();
+            playTone(659.25 + (glim.nectar % 5) * 60, 0.11, 'triangle', 0.07);
+            for (let k = 0; k < 10; k++) {
+              glim.particles.push({ x: f.x, y: f.y, vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4, life: 28 });
+            }
+          }
+          // Draw 5-petal twilight flower
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          const scale = f.collected ? 0.45 : (0.65 + f.bloom * 0.4);
+          ctx.scale(scale, scale);
+          for (let p = 0; p < 5; p++) {
+            ctx.rotate((Math.PI * 2) / 5);
+            ctx.fillStyle = f.collected ? 'rgba(148,163,184,0.35)' : 'rgba(244, 114, 182, 0.85)';
+            ctx.beginPath();
+            ctx.ellipse(0, -14, 7, 13, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = f.collected ? '#475569' : '#fbbf24';
+          ctx.beginPath();
+          ctx.arc(0, 0, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Particles
+        for (let i = glim.particles.length - 1; i >= 0; i--) {
+          const pt = glim.particles[i];
+          pt.x += pt.vx; pt.y += pt.vy; pt.life--;
+          ctx.fillStyle = `rgba(251, 191, 36, ${pt.life / 28})`;
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, 3, 0, Math.PI * 2); ctx.fill();
+          if (pt.life <= 0) glim.particles.splice(i, 1);
+        }
+
+        // Glowing pollen spore
+        const glow = ctx.createRadialGradient(glim.x, glim.y, 3, glim.x, glim.y, 24);
+        glow.addColorStop(0, '#fef08a');
+        glow.addColorStop(0.5, 'rgba(56, 189, 248, 0.65)');
+        glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath(); ctx.arc(glim.x, glim.y, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(glim.x, glim.y, 8, 0, Math.PI * 2); ctx.fill();
+      } else if (currentMode === 'merry') {
+        merry.angle += merry.speed;
+        ctx.fillStyle = merry.flash > 0 ? '#07221c' : merry.flash < 0 ? '#280a14' : '#060b18';
+        if (merry.flash > 0) merry.flash--;
+        if (merry.flash < 0) merry.flash++;
+        ctx.fillRect(0, 0, 600, 450);
+
+        const cx = 300, cy = 225, R = 145;
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 20;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+        // Target emerald arc
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 22;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, merry.targetStart, merry.targetStart + merry.targetArc);
+        ctx.stroke();
+
+        // Orbiting orb
+        const ox = cx + Math.cos(merry.angle) * R;
+        const oy = cy + Math.sin(merry.angle) * R;
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(ox, oy, 14, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 22px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`COMBO x${merry.combo}`, cx, cy - 6);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '14px system-ui, sans-serif';
+        ctx.fillText('Tap or Press Space inside Green Arc', cx, cy + 22);
+      }
+      requestAnimationFrame(stepAndDraw);
+    }
+
+    // Mode 3: Daylarder FIFO Calculator
+    let pantryItems = [
+      { name: 'Fresh Spinach Bag', days: 1, zone: 'Fridge' },
+      { name: 'Free-Range Eggs (12)', days: 6, zone: 'Fridge' },
+      { name: 'Rolled Oats 1kg', days: 45, zone: 'Pantry' },
+      { name: 'Frozen Edamame', days: 90, zone: 'Freezer' }
+    ];
+
+    function addPantryItem() {
+      const name = document.getElementById('item-name').value.trim();
+      const days = parseInt(document.getElementById('item-days').value, 10);
+      const zone = document.getElementById('item-zone').value;
+      if (!name || Number.isNaN(days)) return;
+      pantryItems.push({ name, days, zone });
+      document.getElementById('item-name').value = '';
+      playTone(587.33, 0.08, 'triangle', 0.05);
+      renderPantry();
+    }
+
+    function removePantryIdx(idx) {
+      pantryItems.splice(idx, 1);
+      renderPantry();
+    }
+
+    function renderPantry() {
+      pantryItems.sort((a, b) => a.days - b.days);
+      const urgent = pantryItems.filter(i => i.days <= 2).length;
+      const soon = pantryItems.filter(i => i.days > 2 && i.days <= 7).length;
+      document.getElementById('pantry-stats').textContent =
+        `FIFO Queue: ${pantryItems.length} items · Cook First (≤2d): ${urgent} · This Week (3–7d): ${soon}`;
+      const list = document.getElementById('pantry-list');
+      list.innerHTML = pantryItems.map((it, idx) => {
+        const cls = it.days <= 2 ? 'pill-urgent' : it.days <= 7 ? 'pill-soon' : 'pill-safe';
+        const tag = it.days < 0 ? `Expired ${Math.abs(it.days)}d ago` : it.days === 0 ? 'Use Today!' : `${it.days}d left`;
+        return `<div class="pantry-item">
+          <div><strong>${it.name.replace(/[<>&]/g, '')}</strong> <span style="color:var(--muted);">· ${it.zone}</span></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="pill ${cls}">${tag}</span>
+            <button class="btn" style="padding:4px 8px;font-size:0.78rem;" onclick="removePantryIdx(${idx})">Used ✓</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    spawnFlowers();
+    updateScoreHud();
+    requestAnimationFrame(stepAndDraw);
+  </script>
+</body>
+</html>

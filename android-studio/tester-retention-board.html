@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14-Day Google Play Closed Testing Cohort &amp; Mutual Swap Board | Lucci Digital Studio</title>
+  <meta name="description" content="Free offline-first 14-Day Google Play Closed Testing Cohort Retention Board &amp; Mutual Swap Proof Generator for indie Android developers (12+ Testers requirement)." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/android-studio/tester-retention-board.html" />
+  <style>
+    :root {
+      --bg: #070d19;
+      --panel: #0f192d;
+      --border: #233559;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 80% 0%, #112445 0%, var(--bg) 65%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 20px 16px 60px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .topnav {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .topnav a {
+      color: var(--accent); text-decoration: none; font-size: 0.88rem; font-weight: 600;
+      padding: 6px 11px; border-radius: 8px; background: rgba(56,189,248,0.09); border: 1px solid rgba(56,189,248,0.25);
+    }
+    .topnav a.cta {
+      background: linear-gradient(135deg, #10b981, #059669); color: #04130d; border-color: #34d399; font-weight: 800;
+    }
+    .hero {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(1.4rem, 2.7vw, 2.05rem); margin-bottom: 8px; }
+    .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    .kpi {
+      background: #091122; border: 1px solid #1d2f52; border-radius: 12px; padding: 12px; text-align: center;
+    }
+    .kpi .num { font-size: 1.5rem; font-weight: 800; }
+    .kpi .lbl { font-size: 0.78rem; color: var(--muted); }
+    input, textarea {
+      width: 100%; background: #081020; color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 9px 11px; font-size: 0.88rem;
+    }
+    .btn {
+      cursor: pointer; border: 1px solid #334155; background: #1e293b; color: var(--text);
+      padding: 8px 13px; border-radius: 9px; font-weight: 700; font-size: 0.85rem;
+    }
+    .btn-primary { background: var(--accent); color: #051322; border-color: var(--accent); }
+    .btn-green { background: var(--green); color: #04140e; border-color: var(--green); }
+    .partner-row {
+      background: #091122; border: 1px solid #1e3158; border-radius: 12px; padding: 12px; margin-top: 10px;
+    }
+    .days-grid {
+      display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; margin-top: 8px;
+    }
+    .day-cell {
+      cursor: pointer; text-align: center; font-size: 0.72rem; font-weight: 700; padding: 6px 0;
+      border-radius: 6px; background: #111c33; border: 1px solid #253963; color: var(--muted); user-select: none;
+    }
+    .day-cell.done {
+      background: rgba(52,211,153,0.22); border-color: var(--green); color: #6ee7b7;
+    }
+    .vela-banner {
+      margin-top: 16px; padding: 16px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(56,189,248,0.12));
+      border: 1px solid rgba(52,211,153,0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a href="/android-studio/">← Android Studio Hub</a>
+        <a href="/android-studio/merry-glimpollen-arcade.html">60fps Web Lab</a>
+        <a href="/android-studio/playlaunch-tracker.html">PlayLaunch Tracker</a>
+        <a href="/android-studio/promo-pass-generator.html">Promo Code Pass</a>
+      </div>
+      <a class="cta" href="/vela-playtest/">1-Tap Vela Closed Testing →</a>
+    </nav>
+
+    <header class="hero">
+      <h1 style="color:#f8fafc;">📊 14-Day Google Play Closed Testing Cohort &amp; Mutual Swap Cockpit</h1>
+      <p style="color:var(--muted);font-size:0.94rem;">
+        Built for indie Android developers navigating Google Play's <strong>12 Testers × 14 Consecutive Days</strong> gate.
+        Track every mutual-swap app in your cohort offline (`localStorage` only — zero data leaves your browser), calculate your drop-off buffer, and generate ready-to-post daily check-in proof for <code>r/AndroidClosedTesting</code>, <code>r/TestersCommunity</code>, and GitHub Issues.
+      </p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h2 style="font-size:1.1rem;">🤝 Active 14-Day Mutual-Swap Cohort</h2>
+          <button class="btn" onclick="exportCohortJson()">⬇ Export JSON Backup</button>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="num" id="kpi-count" style="color:var(--accent);">0</div>
+            <div class="lbl">Active Testers / Partners</div>
+          </div>
+          <div class="kpi">
+            <div class="num" id="kpi-buffer" style="color:var(--amber);">Need +12</div>
+            <div class="lbl">16-Tester Safety Buffer</div>
+          </div>
+          <div class="kpi">
+            <div class="num" id="kpi-streak" style="color:var(--green);">0 / 14</div>
+            <div class="lbl">Avg Consecutive Days</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.2fr 1.2fr auto;gap:8px;margin-bottom:10px;">
+          <input id="partner-app" type="text" placeholder="Partner App Name (e.g. Realm of Kings)" />
+          <input id="partner-pkg" type="text" placeholder="Package / Handle (e.g. @dev_partner)" />
+          <button class="btn btn-primary" onclick="addPartner()">+ Add Swap</button>
+        </div>
+
+        <div id="cohort-list"></div>
+      </section>
+
+      <aside class="card">
+        <h2 style="font-size:1.08rem;margin-bottom:8px;">📝 Instant Mutual-Swap Proof Generator</h2>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;">
+          Copy a clean, non-spammy daily progress note for your mutual-testing partner thread on Reddit or GitHub:
+        </p>
+        <div style="display:grid;gap:8px;margin-bottom:10px;">
+          <input id="my-app-name" type="text" value="Vela Mini Games (com.vela.arcade)" oninput="renderProof()" />
+          <input id="my-app-url" type="text" value="https://youthmy11-ai.github.io/vela-playtest/" oninput="renderProof()" />
+          <textarea id="proof-box" rows="6" readonly></textarea>
+          <button class="btn btn-green" onclick="copyProof()" id="copy-btn">📋 Copy Mutual-Swap Reply</button>
+        </div>
+
+        <div class="vela-banner">
+          <h3 style="font-size:1rem;color:#6ee7b7;margin-bottom:6px;">🎮 Need +1 Reliable 14-Day Tester Right Now?</h3>
+          <p style="font-size:0.85rem;margin-bottom:10px;">
+            Install <strong>Vela Mini Games (`com.vela.arcade`)</strong> using a free 1-Tap Promo Code (no Google Group friction!) and open an Issue on our GitHub repo — we keep every mutual partner's app installed &amp; opened across all 14 consecutive days.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="/vela-playtest/" class="btn btn-green" style="text-decoration:none;">🚀 1-Tap Redeem Vela</a>
+            <a href="https://github.com/youthmy11-ai/vela-playtest/issues" class="btn" style="text-decoration:none;" rel="noopener">💬 Post Swap on GitHub</a>
+            <a href="/privacy/vela/" class="btn" style="text-decoration:none;">🔒 Vela Privacy</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'lucci_14day_cohort_v1';
+    let cohort = [];
+
+    function loadCohort() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) cohort = JSON.parse(raw);
+      } catch (_) {}
+      if (!Array.isArray(cohort) || cohort.length === 0) {
+        cohort = [
+          { app: 'Vela Mini Games (Anchor)', pkg: 'com.vela.arcade', days: [1,1,1,1,1,0,0,0,0,0,0,0,0,0] },
+          { app: 'Sample Partner #1 (Edit/Remove)', pkg: 'r/AndroidClosedTesting', days: [1,1,1,0,0,0,0,0,0,0,0,0,0,0] }
+        ];
+      }
+    }
+
+    function saveCohort() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cohort)); } catch (_) {}
+    }
+
+    function addPartner() {
+      const app = document.getElementById('partner-app').value.trim();
+      const pkg = document.getElementById('partner-pkg').value.trim() || 'indie.partner';
+      if (!app) return;
+      cohort.unshift({ app, pkg, days: [1,0,0,0,0,0,0,0,0,0,0,0,0,0] });
+      document.getElementById('partner-app').value = '';
+      document.getElementById('partner-pkg').value = '';
+      saveCohort();
+      renderAll();
+    }
+
+    function toggleDay(pIdx, dIdx) {
+      cohort[pIdx].days[dIdx] = cohort[pIdx].days[dIdx] ? 0 : 1;
+      saveCohort();
+      renderAll();
+    }
+
+    function removePartner(pIdx) {
+      cohort.splice(pIdx, 1);
+      saveCohort();
+      renderAll();
+    }
+
+    function renderProof() {
+      const myApp = document.getElementById('my-app-name').value.trim();
+      const myUrl = document.getElementById('my-app-url').value.trim();
+      const first = cohort[0] || { app: 'your app', days: [1] };
+      const doneCount = first.days.filter(Boolean).length;
+      document.getElementById('proof-box').value =
+        `Installed and tested ${first.app} today (Day ${Math.max(1, doneCount)}/14 logged on my retention checklist — keeping it installed for all 14 consecutive days!).\n\n` +
+        `If you have 30 seconds to swap back, here is my offline arcade ${myApp} with 1-Tap free Google Play Promo Codes (no email group needed): ${myUrl}`;
+    }
+
+    function copyProof() {
+      const el = document.getElementById('proof-box');
+      el.select();
+      navigator.clipboard?.writeText(el.value).catch(() => document.execCommand('copy'));
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = '✅ Copied to Clipboard!';
+      setTimeout(() => { btn.textContent = '📋 Copy Mutual-Swap Reply'; }, 1800);
+    }
+
+    function exportCohortJson() {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), cohort }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'play-14day-cohort-backup.json';
+      a.click();
+    }
+
+    function renderAll() {
+      const count = cohort.length;
+      document.getElementById('kpi-count').textContent = String(count);
+      const bufEl = document.getElementById('kpi-buffer');
+      if (count >= 16) {
+        bufEl.textContent = 'SAFE (16+)';
+        bufEl.style.color = 'var(--green)';
+      } else if (count >= 12) {
+        bufEl.textContent = `+${16 - count} to Buffer`;
+        bufEl.style.color = 'var(--amber)';
+      } else {
+        bufEl.textContent = `Need +${12 - count}`;
+        bufEl.style.color = 'var(--rose)';
+      }
+      const avgDays = count ? (cohort.reduce((s, p) => s + p.days.filter(Boolean).length, 0) / count).toFixed(1) : '0.0';
+      document.getElementById('kpi-streak').textContent = `${avgDays} / 14`;
+
+      const container = document.getElementById('cohort-list');
+      container.innerHTML = cohort.map((p, pIdx) => {
+        const dDone = p.days.filter(Boolean).length;
+        const cells = p.days.map((v, dIdx) =>
+          `<div class="day-cell ${v ? 'done' : ''}" onclick="toggleDay(${pIdx}, ${dIdx})" title="Click to toggle Day ${dIdx + 1}">D${dIdx + 1}</div>`
+        ).join('');
+        return `<div class="partner-row">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div><strong>${p.app.replace(/[<>&]/g, '')}</strong> <span style="color:var(--muted);font-size:0.82rem;">· ${p.pkg.replace(/[<>&]/g, '')} (${dDone}/14 days)</span></div>
+            <button class="btn" style="padding:3px 8px;font-size:0.76rem;" onclick="removePartner(${pIdx})">✕</button>
+          </div>
+          <div class="days-grid">${cells}</div>
+        </div>`;
+      }).join('');
+      renderProof();
+    }
+
+    loadCohort();
+    renderAll();
+  </script>
+</body>
+</html>

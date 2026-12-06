@@ -23,7 +23,7 @@
   <div class="wrap">
     <nav>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/android-studio/">← 174-App Studio Hub</a>
+        <a class="btn" href="/android-studio/">← 180-App Studio Hub</a>
         <a class="btn" href="/android-studio/playlaunch-tracker.html">📊 12-Tester Cohort Tracker</a>
         <a class="btn" href="/android-studio/utility-lab.html">🛠️ 26-Tool Utility Lab</a>
       </div>
@@ -31,7 +31,7 @@
     </nav>
 
     <h1 style="margin:0 0 10px">🧰 Free Open-Source Google Play Console Preflight Suite</h1>
-    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>174 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
+    <p style="color:var(--muted);margin:0 0 26px">Built while shipping <strong>180 native 16 KB-aligned Android apps &amp; games</strong> at Lucci Digital Studio. Every Python CLI below uses <strong>zero external dependencies</strong> (Python 3.9+ standard library only) under the MIT license.</p>
 
     <section class="card">
       <h2 style="margin:0 0 8px">1. <code>android_16kb_play_preflight.py</code> — 16 KB ELF Page-Size &amp; 30/80/4000 Store Validator</h2>
@@ -539,6 +539,56 @@ python3 android_kotlin_coroutines_globalscope_leak_linter.py --self-test</pre>
       <h2 style="margin:0 0 8px">90. 🚦 <code>lucci_90_cli_markdown_pr_comment_bot_formatter.py</code> — MILESTONE CLI #90: GitHub PR Preflight Summary Formatter</h2>
       <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/lucci_90_cli_markdown_pr_comment_bot_formatter.py
 python3 lucci_90_cli_markdown_pr_comment_bot_formatter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">91. <code>android_16_back_progress_predictive_animator_linter.py</code> — Android 14–16 OnBackAnimationCallback Cancel Guard</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_16_back_progress_predictive_animator_linter.py
+python3 android_16_back_progress_predictive_animator_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">92. <code>google_play_store_listing_custom_cpp_url_validator.py</code> — Play Console Custom Store Listing URL Validator</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/google_play_store_listing_custom_cpp_url_validator.py
+python3 google_play_store_listing_custom_cpp_url_validator.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">93. <code>android_apk_dex_string_pool_secret_scanner.py</code> — Binary DEX Hardcoded API Secret Scanner</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_apk_dex_string_pool_secret_scanner.py
+python3 android_apk_dex_string_pool_secret_scanner.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">94. <code>android_gradle_wrapper_jar_sha256_integrity_verifier.py</code> — Gradle Wrapper Supply-Chain SHA-256 Verifier</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_gradle_wrapper_jar_sha256_integrity_verifier.py
+python3 android_gradle_wrapper_jar_sha256_integrity_verifier.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">95. <code>google_play_app_integrity_verdict_policy_simulator.py</code> — Google Play Integrity API Verdict Simulator</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/google_play_app_integrity_verdict_policy_simulator.py
+python3 google_play_app_integrity_verdict_policy_simulator.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">96. <code>android_16_foreground_service_short_service_timeout_linter.py</code> — Android 14–16 shortService 3-Minute Timeout Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_16_foreground_service_short_service_timeout_linter.py
+python3 android_16_foreground_service_short_service_timeout_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">97. <code>google_play_ad_network_mediation_app_ads_deduplicator.py</code> — IAB app-ads.txt Multi-Network Deduplicator</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/google_play_ad_network_mediation_app_ads_deduplicator.py
+python3 google_play_ad_network_mediation_app_ads_deduplicator.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">98. <code>android_permission_max_sdk_version_32_storage_linter.py</code> — Legacy Storage maxSdkVersion=32 Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_permission_max_sdk_version_32_storage_linter.py
+python3 android_permission_max_sdk_version_32_storage_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">99. <code>android_strings_xml_apostrophe_unescaped_aapt2_linter.py</code> — Android strings.xml Unescaped Apostrophe Linter</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/android_strings_xml_apostrophe_unescaped_aapt2_linter.py
+python3 android_strings_xml_apostrophe_unescaped_aapt2_linter.py --self-test</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">100. <code>lucci_100_cli_century_megapack_manifest_and_badge_generator.py</code> — 🏆👑 GRAND CENTURY CLI #100: 100-Tool SHA-256 Inventory &amp; SVG Badge</h2>
+      <pre>curl -sLO https://raw.githubusercontent.com/youthmy11-ai/vela-playtest/main/tools/lucci_100_cli_century_megapack_manifest_and_badge_generator.py
+python3 lucci_100_cli_century_megapack_manifest_and_badge_generator.py --self-test</pre>
     </section>
 
     <section class="card" style="background:linear-gradient(135deg,#1e1b4b,#132a3e);border-color:#38bdf8">

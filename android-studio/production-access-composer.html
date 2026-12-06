@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Play "Apply for Production" 3-Part Questionnaire Composer | Lucci Digital Studio</title>
+  <meta name="description" content="Free offline Google Play Console Production Access Questionnaire Composer &amp; Rejection-Risk Scorer after 12 Testers × 14 Consecutive Days closed testing." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/android-studio/production-access-composer.html" />
+  <style>
+    :root {
+      --bg: #070c18;
+      --panel: #10192d;
+      --border: #22345a;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #13254a 0%, var(--bg) 65%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 16px 60px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .topnav {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .topnav a {
+      color: var(--accent); text-decoration: none; font-size: 0.88rem; font-weight: 600;
+      padding: 6px 11px; border-radius: 8px; background: rgba(56,189,248,0.09); border: 1px solid rgba(56,189,248,0.25);
+    }
+    .topnav a.cta {
+      background: linear-gradient(135deg, #10b981, #059669); color: #04130d; border-color: #34d399; font-weight: 800;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(1.4rem, 2.7vw, 2.05rem); margin-bottom: 8px; }
+    .grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-weight: 700; font-size: 0.92rem; margin: 12px 0 6px; }
+    textarea, input {
+      width: 100%; background: #081020; color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; font-family: inherit;
+    }
+    .counter { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .btn {
+      cursor: pointer; border: 1px solid #334155; background: #1e293b; color: var(--text);
+      padding: 9px 14px; border-radius: 9px; font-weight: 700; font-size: 0.86rem;
+    }
+    .btn-green { background: var(--green); color: #04140e; border-color: var(--green); }
+    .btn-primary { background: var(--accent); color: #051322; border-color: var(--accent); }
+    .score-box {
+      padding: 16px; border-radius: 14px; background: #091122; border: 1px solid #1e3158; margin-bottom: 14px;
+    }
+    .check-item { font-size: 0.85rem; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a href="/android-studio/">← Android Studio Hub</a>
+        <a href="/android-studio/tester-retention-board.html">14-Day Cohort Board</a>
+        <a href="/android-studio/merry-glimpollen-arcade.html">60fps Web Lab</a>
+        <a href="/android-studio/play-policy-quiz-simulator.html">Play Policy Quiz</a>
+      </div>
+      <a class="cta" href="/vela-playtest/">1-Tap Vela Closed Testing →</a>
+    </nav>
+
+    <header class="card">
+      <h1>🏆 Google Play Console "Apply for Production" 3-Part Questionnaire Composer</h1>
+      <p style="color:var(--muted);font-size:0.94rem;">
+        Completing 12 testers × 14 days is only half the gate: Google Play reviewers manually evaluate your 3 Production Access answers and reject generic one-liners with <em>"More testing required"</em>. Draft evidence-backed answers offline (`localStorage` only) with live specificity &amp; character-budget checks.
+      </p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h2 style="font-size:1.08rem;">✍️ 3-Part Production Access Dossier</h2>
+          <button class="btn btn-primary" onclick="loadHighScoreTemplate()">✨ Load Proven Indie Template</button>
+        </div>
+
+        <label for="q1">1. Tester Recruitment &amp; Engagement Methodology (Target: 220–300 chars)</label>
+        <textarea id="q1" rows="4" oninput="evaluateDossier()"></textarea>
+        <div class="counter"><span id="q1-hint">Mention channels, device diversity &amp; daily tasks</span><span id="q1-len">0 / 300</span></div>
+
+        <label for="q2">2. Actionable Feedback Collected &amp; Releases Shipped During Closed Test (Target: 220–300 chars)</label>
+        <textarea id="q2" rows="4" oninput="evaluateDossier()"></textarea>
+        <div class="counter"><span id="q2-hint">Cite specific versionCode bumps, UI/FPS fixes &amp; 0 crashes</span><span id="q2-len">0 / 300</span></div>
+
+        <label for="q3">3. Target Audience, Value Proposition &amp; Production Readiness (Target: 220–300 chars)</label>
+        <textarea id="q3" rows="4" oninput="evaluateDossier()"></textarea>
+        <div class="counter"><span id="q3-hint">Cite Android Vitals (0% ANR/Crash), 16 KB alignment &amp; privacy compliance</span><span id="q3-len">0 / 300</span></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+          <button class="btn btn-green" onclick="copyMarkdownDossier()" id="copy-md-btn">📋 Copy Full Markdown Dossier</button>
+          <button class="btn" onclick="downloadMarkdownDossier()">⬇ Download .md File</button>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="score-box">
+          <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;font-weight:700;">Reviewer Readiness Score</div>
+          <div id="readiness-score" style="font-size:2rem;font-weight:800;color:var(--green);margin:4px 0;">0 / 100</div>
+          <div id="readiness-verdict" style="font-size:0.86rem;color:var(--muted);">Evaluating specificity signals...</div>
+        </div>
+
+        <div id="signals-list" style="margin-bottom:16px;"></div>
+
+        <div style="padding:15px;border-radius:14px;background:linear-gradient(135deg,rgba(16,185,129,0.16),rgba(56,189,248,0.12));border:1px solid rgba(52,211,153,0.45);">
+          <h3 style="font-size:0.98rem;color:#6ee7b7;margin-bottom:6px;">🤝 Still Building Your 12+ Tester Cohort?</h3>
+          <p style="font-size:0.84rem;margin-bottom:10px;">
+            Grab a free <strong>1-Tap Promo Pass</strong> for <strong>Vela Mini Games (`com.vela.arcade`)</strong> and post your app on our GitHub Mutual Swap board — we test back across all 14 consecutive days!
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="/vela-playtest/" class="btn btn-green" style="text-decoration:none;">🚀 1-Tap Vela Pass</a>
+            <a href="https://github.com/youthmy11-ai/vela-playtest/issues" class="btn" style="text-decoration:none;" rel="noopener">💬 GitHub Swap</a>
+            <a href="/privacy/vela/" class="btn" style="text-decoration:none;">🔒 Vela Privacy</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    function loadHighScoreTemplate() {
+      document.getElementById('q1').value =
+        'Recruited 16+ real Android users across r/AndroidClosedTesting, DEV Community, and GitHub via 1-Tap Promo Codes across Samsung, Pixel & Xiaomi devices (Android 11–16). Tracked daily gameplay sessions and structured GitHub/Reddit bug reports over 14 consecutive days.';
+      document.getElementById('q2').value =
+        'Testers flagged small touch hitboxes on 6.1" screens, audio focus overlap, and edge-to-edge inset padding on Android 15/16. We shipped v0.5.2 (versionCode 8) expanding tap targets >=48dp, tuning 60fps frame pacing, and verifying 16 KB page alignment with 0 crashes.';
+      document.getElementById('q3').value =
+        'Built for casual arcade players seeking offline, zero-tracking 60fps mini-games. Production readiness is verified via Pre-Launch Reports (0 crashes, 0% ANR in Android Vitals), full 16 KB ELF alignment, accurate Data Safety disclosures, and live HTTPS Privacy Policy.';
+      evaluateDossier();
+    }
+
+    function evaluateDossier() {
+      const q1 = document.getElementById('q1').value.trim();
+      const q2 = document.getElementById('q2').value.trim();
+      const q3 = document.getElementById('q3').value.trim();
+      const joined = `${q1} ${q2} ${q3}`;
+
+      [['q1', q1], ['q2', q2], ['q3', q3]].forEach(([id, txt]) => {
+        const el = document.getElementById(`${id}-len`);
+        el.textContent = `${txt.length} / 300`;
+        el.style.color = (txt.length >= 160 && txt.length <= 300) ? 'var(--green)' : (txt.length > 300 ? 'var(--rose)' : 'var(--amber)');
+      });
+
+      const checks = [
+        { ok: q1.length >= 160 && q1.length <= 300, label: 'Q1 length within sweet spot (160–300 chars)' },
+        { ok: q2.length >= 160 && q2.length <= 300, label: 'Q2 length within sweet spot (160–300 chars)' },
+        { ok: q3.length >= 160 && q3.length <= 300, label: 'Q3 length within sweet spot (160–300 chars)' },
+        { ok: /android\s*1[1-6]|pixel|samsung|xiaomi|device/i.test(q1), label: 'Mentions concrete Android OS / device matrix' },
+        { ok: /v\d+\.\d+|versioncode|48dp|60fps|inset|fix/i.test(q2), label: 'Cites specific version bump & concrete engineering fixes' },
+        { ok: /anr|crash|vitals|pre-launch|16\s*kb|privacy/i.test(q3), label: 'Cites Android Vitals / Pre-Launch / 16 KB readiness evidence' }
+      ];
+
+      const pts = Math.round((checks.filter(c => c.ok).length / checks.length) * 100);
+      const sEl = document.getElementById('readiness-score');
+      sEl.textContent = `${pts} / 100`;
+      sEl.style.color = pts >= 85 ? 'var(--green)' : pts >= 60 ? 'var(--amber)' : 'var(--rose)';
+      document.getElementById('readiness-verdict').textContent = pts >= 85
+        ? '✅ Strong, evidence-backed Production Access submission!'
+        : '⚠️ Add concrete version numbers, device diversity, or Vitals metrics.';
+
+      document.getElementById('signals-list').innerHTML = checks.map(c =>
+        `<div class="check-item">${c.ok ? '✅' : '⬜'} ${c.label}</div>`
+      ).join('');
+    }
+
+    function buildMarkdown() {
+      return `# Google Play Production Access Questionnaire Dossier\n\n` +
+        `## 1. Tester Recruitment & Engagement\n${document.getElementById('q1').value.trim()}\n\n` +
+        `## 2. Feedback Collected & Updates Shipped\n${document.getElementById('q2').value.trim()}\n\n` +
+        `## 3. Target Audience & Production Readiness\n${document.getElementById('q3').value.trim()}\n`;
+    }
+
+    function copyMarkdownDossier() {
+      navigator.clipboard?.writeText(buildMarkdown());
+      const b = document.getElementById('copy-md-btn');
+      b.textContent = '✅ Copied Markdown Dossier!';
+      setTimeout(() => { b.textContent = '📋 Copy Full Markdown Dossier'; }, 1800);
+    }
+
+    function downloadMarkdownDossier() {
+      const blob = new Blob([buildMarkdown()], { type: 'text/markdown' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'google-play-production-access-dossier.md';
+      a.click();
+    }
+
+    loadHighScoreTemplate();
+  </script>
+</body>
+</html>
