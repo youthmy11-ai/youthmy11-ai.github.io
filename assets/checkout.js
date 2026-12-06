@@ -129,6 +129,18 @@ export const PRODUCTS = Object.freeze({
     deliveryHint:
       "Unlocks SchemaSEO Web Pro starter pack + 250-page Desktop SchemaSEO Studio Pro immediately.",
   },
+  HR: {
+    sku: "HR",
+    name: "HookReplay & Webhook HMAC Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline Stripe, GitHub, Lemon Squeezy & Shopify HMAC-SHA256 webhook signer, verifier & 1,000-event SQLite listener.",
+    launchUrl: "hookreplay.html",
+    repoUrl: "https://youthmy11-ai.github.io/hookreplay.html",
+    deliveryHint:
+      "Unlocks HookReplay Pro 1,000-event SQLite WAL capture server & QA replay exports immediately.",
+  },
   BUNDLE: {
     sku: "BUNDLE",
     name: "All-Access Creator & Freelancer Bundle",
@@ -145,9 +157,9 @@ export const PRODUCTS = Object.freeze({
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stripe, GitHub, Lemon Squeezy &amp; Shopify Webhook HMAC-SHA256 Verification Guide (2026) — HookReplay</title>
+  <meta name="description" content="Practical developer guide to verifying Stripe-Signature (t=...,v1=...), GitHub X-Hub-Signature-256, Lemon Squeezy X-Signature, and Shopify Base64 HMAC webhooks locally.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html">
+  <meta property="og:title" content="Stripe, GitHub, Lemon Squeezy & Shopify Webhook HMAC Verification Guide">
+  <meta property="og:description" content="Prevent webhook spoofing, raw-body whitespace bugs, and 300s timestamp replay attacks locally.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HookReplay & Webhook HMAC Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "How to Verify and Replay Stripe, GitHub, Lemon Squeezy & Shopify HMAC-SHA256 Webhooks Offline",
+        "url": "https://youthmy11-ai.github.io/stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does Stripe webhook HMAC verification fail even with the right whsec_ secret?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The #1 cause is JSON re-serialization: Express, FastAPI, or Next.js middleware parses the JSON body and re-stringifies it, changing whitespace or key order. Always compute HMAC-SHA256 over `${timestamp}.${rawRequestBytes}` before JSON parsing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do GitHub, Lemon Squeezy, and Shopify webhook HMAC headers differ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GitHub prefixes lowercase hex with sha256= in X-Hub-Signature-256; Lemon Squeezy sends raw lowercase hex in X-Signature; Shopify encodes the raw 32-byte SHA-256 HMAC digest as Base64 in X-Shopify-Hmac-Sha256."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>HookReplay Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="hookreplay.html">Open HookReplay Web →</a>
+        <a href="downloads/HookReplay-Studio-v1.0.0.zip">Desktop Listener ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-accent">WEBHOOK SECURITY PLAYBOOK · STRIPE · GITHUB · LEMON SQUEEZY · SHOPIFY</span>
+      <h1 style="margin-top:10px;">Verifying &amp; Replaying HMAC-SHA256 Webhooks Locally Without Paid Cloud Tunnels</h1>
+      <p class="fs-lead">Eliminate signature mismatches, JSON middleware whitespace bugs, and replay vulnerabilities across payment and CI/CD webhooks using 100% local tools.</p>
+
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>1. Exact Header Formats Across the Big 4 Providers</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Stripe (<code>Stripe-Signature</code>)</strong>: Signs <code>${unix_timestamp}.${raw_body}</code> with HMAC-SHA256 hex -> <code>t=1765001200,v1=9c4e...</code> (enforce <code>&lt;= 300s</code> replay tolerance).</li>
+          <li><strong>GitHub (<code>X-Hub-Signature-256</code>)</strong>: Signs <code>raw_body</code> with HMAC-SHA256 hex -> <code>sha256=4b82...</code>.</li>
+          <li><strong>Lemon Squeezy / Whop (<code>X-Signature</code>)</strong>: Signs <code>raw_body</code> with HMAC-SHA256 lowercase hex (no prefix).</li>
+          <li><strong>Shopify (<code>X-Shopify-Hmac-Sha256</code>)</strong>: Signs <code>raw_body</code> with HMAC-SHA256 and encodes the 32 raw digest bytes as <strong>Base64</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>2. Test Signatures Instantly in Browser or Local SQLite Server</h2>
+        <p>Never paste production <code>whsec_...</code> secrets or customer PII payloads into random third-party online HMAC calculators that log requests server-side.</p>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="hookreplay.html" class="fs-btn fs-btn-primary">Launch HookReplay Web Verifier →</a>
+          <a href="downloads/HookReplay-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download Local SQLite Capture Server (Free ZIP) ↓</a>
+          <a href="index.html#pricing" class="fs-btn fs-btn-ghost">Get Pro 1,000-Event Vault ($15) →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

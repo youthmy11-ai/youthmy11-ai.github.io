@@ -206,6 +206,13 @@ import {
   buildStarterLlmsPack,
   isSchemaSeoPro,
 } from "../assets/schemaseo.js";
+import {
+  buildWebhookCurlCommand,
+  isHookReplayPro,
+  redactWebhookSecrets,
+  signWebhookBrowser,
+  verifyWebhookBrowser,
+} from "../assets/hookreplay.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -1240,6 +1247,8 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "docuclean.html", url: "https://youthmy11-ai.github.io/docuclean.html", category: "BusinessApplication" },
     { file: "schemaseo.html", url: "https://youthmy11-ai.github.io/schemaseo.html", category: "DeveloperApplication" },
     { file: "llms-txt-json-ld-ai-search-seo-auditor-guide.html", url: "https://youthmy11-ai.github.io/llms-txt-json-ld-ai-search-seo-auditor-guide.html", category: "DeveloperApplication" },
+    { file: "hookreplay.html", url: "https://youthmy11-ai.github.io/hookreplay.html", category: "DeveloperApplication" },
+    { file: "stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html", url: "https://youthmy11-ai.github.io/stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html", category: "DeveloperApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3643,6 +3652,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "cursorrules-claude-md-agents-md-prompt-compiler-guide.html",
     "whop-gumroad-payhip-product-cover-size-exif-stripper-guide.html",
     "llms-txt-json-ld-ai-search-seo-auditor-guide.html",
+    "stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3651,7 +3661,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 11, "index.html #technical-guides must display exactly 11 guide cards");
+  assert.equal(railCards.length, 12, "index.html #technical-guides must display exactly 12 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4235,4 +4245,42 @@ test("SchemaSEO Web App #15 validates JSON-LD, flags blocked AI crawlers, builds
   assert.equal(isSchemaSeoPro(ssKey), true);
   assert.equal(isSchemaSeoPro(bundleKey), true);
   assert.equal(isSchemaSeoPro(""), false);
+});
+
+test("HookReplay Web App #16 signs & verifies Stripe/GitHub/Shopify HMACs via WebCrypto, redacts secrets, and validates HR Pro keys", async () => {
+  const payload = '{"id":"evt_live_1","type":"invoice.paid"}';
+  const secret = "whsec_unit_test_browser_key";
+
+  const stripeSig = await signWebhookBrowser("stripe", secret, payload, 1765001000);
+  assert.equal(stripeSig.headerName, "Stripe-Signature");
+  const okStripe = await verifyWebhookBrowser("stripe", secret, payload, stripeSig.signature, {
+    toleranceSec: 300,
+    nowSec: 1765001120,
+  });
+  assert.equal(okStripe.valid, true);
+
+  const staleStripe = await verifyWebhookBrowser("stripe", secret, payload, stripeSig.signature, {
+    toleranceSec: 300,
+    nowSec: 1765009999,
+  });
+  assert.equal(staleStripe.valid, false);
+
+  const ghSig = await signWebhookBrowser("github", secret, payload);
+  assert.match(ghSig.signature, /^sha256=[0-9a-f]{64}$/);
+  assert.equal((await verifyWebhookBrowser("github", secret, payload, ghSig.signature)).valid, true);
+
+  const shopSig = await signWebhookBrowser("shopify", secret, payload);
+  assert.equal((await verifyWebhookBrowser("shopify", secret, payload, shopSig.signature)).valid, true);
+
+  const redacted = redactWebhookSecrets('token=sk-proj-1234567890abcdefghijklmnop wh=whsec_1234567890abcdef1234');
+  assert.match(redacted, /\[REDACTED_OPENAI_KEY\]/);
+  assert.match(redacted, /\[REDACTED_STRIPE_WHSEC\]/);
+
+  const curlCmd = buildWebhookCurlCommand("http://127.0.0.1:8787/hook", stripeSig.headerName, stripeSig.signature, payload);
+  assert.match(curlCmd, /curl -X POST/);
+
+  const hrKey = generateLicenseKey("HR", "hookreplay-order-1");
+  assert.equal(validateLicenseKeyFormat(hrKey), true);
+  assert.equal(isHookReplayPro(hrKey), true);
+  assert.equal(isHookReplayPro(""), false);
 });

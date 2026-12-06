@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HookReplay &amp; Webhook HMAC Studio — Offline Stripe, GitHub &amp; Lemon Squeezy Signature Verifier</title>
+  <meta name="description" content="100% client-side HMAC-SHA256 webhook signer, verifier, secret redactor, and cURL replay builder for Stripe, GitHub, Lemon Squeezy, Whop, and Shopify.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/hookreplay.html">
+  <meta property="og:title" content="HookReplay & Webhook HMAC Studio — Offline Webhook Signer & Verifier">
+  <meta property="og:description" content="Sign, verify, redact, and replay Stripe, GitHub, Lemon Squeezy, Whop & Shopify webhooks locally.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/hookreplay.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HookReplay & Webhook HMAC Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/hookreplay.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>HookReplay</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html">Webhook HMAC Guide</a>
+        <a href="envshield.html">EnvShield</a>
+        <a href="downloads/HookReplay-Studio-v1.0.0.zip">Desktop Server ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #16 · STRIPE / GITHUB / LEMON SQUEEZY / SHOPIFY HMAC</span>
+          <h1>HookReplay &amp; Webhook HMAC Studio</h1>
+          <p>Sign, verify, redact, and build deterministic <code>curl</code> replay commands for <code>Stripe-Signature</code>, <code>X-Hub-Signature-256</code>, <code>X-Signature</code>, and <code>X-Shopify-Hmac-Sha256</code> 100% locally via WebCrypto.</p>
+        </div>
+        <a href="downloads/HookReplay-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Local Capture Server (Free ZIP) ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:20px;align-items:start;">
+        <div class="cb-panel">
+          <h3>1. Provider, Signing Secret &amp; JSON Body</h3>
+          <div class="cb-grid-2" style="margin-top:8px;">
+            <label class="fs-field">
+              <span class="fs-field-label">Webhook Provider</span>
+              <select id="hrProvider" class="fs-select">
+                <option value="stripe">Stripe (Stripe-Signature: t=...,v1=...)</option>
+                <option value="github">GitHub (X-Hub-Signature-256: sha256=...)</option>
+                <option value="lemonsqueezy">Lemon Squeezy / Whop Hex (X-Signature)</option>
+                <option value="shopify">Shopify Base64 (X-Shopify-Hmac-Sha256)</option>
+              </select>
+            </label>
+            <label class="fs-field">
+              <span class="fs-field-label">Signing Secret (Stays in Browser Memory)</span>
+              <input id="hrSecret" type="text" class="fs-input" value="whsec_local_sandbox_secret_2026">
+            </label>
+          </div>
+          <label class="fs-field" style="margin-top:10px;">
+            <span class="fs-field-label">Target Local Endpoint URL</span>
+            <input id="hrUrl" type="text" class="fs-input" value="http://127.0.0.1:8787/webhooks/stripe">
+          </label>
+          <label class="fs-field" style="margin-top:10px;">
+            <span class="fs-field-label">Raw Webhook Body (Exact Bytes Matter for HMAC!)</span>
+            <textarea id="hrBody" class="fs-input" rows="6" style="font-family:monospace;">{"id":"evt_test_2026","type":"checkout.session.completed","data":{"object":{"amount_total":1500,"currency":"usd","customer_email":"buyer@example.com"}}}</textarea>
+          </label>
+          <label class="fs-field" style="margin-top:10px;">
+            <span class="fs-field-label">Signature Header (Generated or Paste Incoming Header to Verify)</span>
+            <input id="hrSig" type="text" class="fs-input" style="font-family:monospace;" placeholder="t=1765001200,v1=...">
+          </label>
+          <div class="fs-card-actions" style="margin-top:12px;">
+            <button type="button" id="hrSignBtn" class="fs-btn fs-btn-primary">Sign &amp; Generate cURL</button>
+            <button type="button" id="hrVerifyBtn" class="fs-btn fs-btn-secondary">Verify Signature</button>
+            <button type="button" id="hrRedactBtn" class="fs-btn fs-btn-ghost">Redact Leaked Tokens</button>
+          </div>
+        </div>
+
+        <div class="cb-panel">
+          <h3>2. Verification Verdict &amp; Replay Command</h3>
+          <div id="hrStatus" class="fs-badge fs-badge-accent" style="margin:8px 0;">READY · ZERO SERVER UPLOADS</div>
+          <pre id="hrOut" style="background:#0b1222;padding:14px;border-radius:10px;overflow:auto;max-height:330px;font-size:13px;"></pre>
+          <div class="fs-verify-box" style="margin-top:14px;">
+            <span class="fs-field-label">Need a Local HTTP Capture Listener + 1,000-Event SQLite Replay Vault?</span>
+            <div class="fs-card-actions" style="margin-top:8px;">
+              <a href="downloads/HookReplay-Studio-v1.0.0.zip" class="fs-btn fs-btn-sm fs-btn-secondary">Download Desktop Studio (MIT Free) ↓</a>
+              <a href="index.html#pricing" class="fs-btn fs-btn-sm fs-btn-primary">Unlock Pro ($15 / $35 Bundle) →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import {
+      buildWebhookCurlCommand,
+      redactWebhookSecrets,
+      signWebhookBrowser,
+      verifyWebhookBrowser,
+    } from "./assets/hookreplay.js";
+
+    const provEl = document.getElementById("hrProvider");
+    const secEl = document.getElementById("hrSecret");
+    const urlEl = document.getElementById("hrUrl");
+    const bodyEl = document.getElementById("hrBody");
+    const sigEl = document.getElementById("hrSig");
+    const statusEl = document.getElementById("hrStatus");
+    const outEl = document.getElementById("hrOut");
+
+    async function doSign() {
+      const signed = await signWebhookBrowser(provEl.value, secEl.value, bodyEl.value);
+      sigEl.value = signed.signature;
+      statusEl.textContent = `SIGNED · ${signed.headerName}`;
+      outEl.textContent = buildWebhookCurlCommand(urlEl.value, signed.headerName, signed.signature, bodyEl.value);
+    }
+
+    document.getElementById("hrSignBtn").addEventListener("click", doSign);
+    document.getElementById("hrVerifyBtn").addEventListener("click", async () => {
+      const ver = await verifyWebhookBrowser(provEl.value, secEl.value, bodyEl.value, sigEl.value);
+      statusEl.textContent = ver.valid ? `VALID SIGNATURE (${ver.provider.toUpperCase()})` : `INVALID · ${ver.reason}`;
+      outEl.textContent = JSON.stringify(ver, null, 2);
+    });
+    document.getElementById("hrRedactBtn").addEventListener("click", () => {
+      bodyEl.value = redactWebhookSecrets(bodyEl.value);
+      statusEl.textContent = "REDACTED SENSITIVE TOKENS IN PAYLOAD";
+    });
+    doSign();
+  </script>
+</body>
+</html>
