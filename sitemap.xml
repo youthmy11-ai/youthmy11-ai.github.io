@@ -981,6 +981,21 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/snake-synth-grid-hamiltonian-60fps.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/nonogram-picross-pixel-logic-60fps.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/android-baseline-profile-macrobenchmark-generator.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://youthmy11-ai.github.io/android-studio/google-play-closed-testing-optin-qr-flyer-studio.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -8081,6 +8096,101 @@
   </url>
   <url>
     <loc>https://youthmy11-ai.github.io/android-studio/apps/health633deck.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/jetpack-proto-datastore-corruption-lab.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/nimblecoins/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/nimblecoins.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/protolite/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/protolite.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/quantumspin60/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/quantumspin60.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/corrupthandl/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/corrupthandl.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/multiprocds/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/multiprocds.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/prefs2proto/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/prefs2proto.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/atomicwrite/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/atomicwrite.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/wirevarint/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/wirevarint.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/privacy/proto642deck/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/android-studio/apps/proto642deck.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#08071a">
+  <title>Neon Cyber-Snake 20x20 Arena &amp; BFS Tail-Safe AI Auto-Pilot 60fps | Lucci Digital Studio</title>
+  <meta name="description" content="Play 60fps Neon Cyber-Snake or toggle the live BFS Shortest-Path + Tail-Reachability AI Auto-Pilot with pentatonic WebAudio synth.">
+  <meta property="og:title" content="Neon Cyber-Snake 20x20 & BFS Tail-Safe AI Arena (60fps)">
+  <meta property="og:description" content="Play manually or watch real-time BFS + Tail-Safety pathfinding conquer the 20x20 grid at 60fps.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/snake-synth-grid-hamiltonian-60fps.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1b163d; --ink:#f5f3ff; --muted:#b5add9; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#31285f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 65%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .layout { display:grid; grid-template-columns:1fr 340px; gap:20px; margin:20px 0 36px; align-items:start; }
+    @media (max-width:900px) { .layout { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; }
+    canvas { width:100%; max-width:520px; aspect-ratio:1/1; display:block; margin:0 auto; border-radius:14px; background:#09071d; border:1px solid #3c3178; }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px; }
+    .btn { padding:9px 13px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; }
+    .btn-active { border-color:var(--amber); color:var(--amber); }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Neon Cyber-Snake &amp; BFS AI</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+        <a href="./neon-hex-reflex-duel-60fps.html">⚡ Neon Orbit</a>
+        <a href="./space-arcade-60fps-trilogy.html">🛸 Space Arcade</a>
+        <a href="./lucci-600-sexcentenary-monument.html">🏛️ 600+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+          <strong id="hudTxt" style="color:var(--mint)">WASD / Arrows to steer · Or toggle 🤖 BFS AI!</strong>
+          <span style="font-size:13px;color:var(--muted)">Score: <strong id="scVal" style="color:#fff">0</strong> · Best: <strong id="hiVal" style="color:var(--amber)">0</strong></span>
+        </div>
+
+        <canvas id="snk" width="520" height="520" aria-label="Cyber Snake 20x20 Arena"></canvas>
+
+        <div class="controls">
+          <button class="btn" id="aiBtn" type="button">🤖 AI Auto-Pilot: OFF</button>
+          <button class="btn" id="spdBtn" type="button">⚡ Speed: Normal</button>
+          <button class="btn" id="rstBtn" type="button">🔄 Restart</button>
+        </div>
+        <div class="controls" aria-label="Touch D-Pad">
+          <button class="btn" data-dir="0,-1" type="button">⬆️ Up</button>
+          <button class="btn" data-dir="-1,0" type="button">⬅️ Left</button>
+          <button class="btn" data-dir="0,1" type="button">⬇️ Down</button>
+          <button class="btn" data-dir="1,0" type="button">➡️ Right</button>
+        </div>
+      </section>
+
+      <aside class="box">
+        <h1 style="margin:0 0 8px;font-size:20px">Tail-Safe BFS Pathfinding</h1>
+        <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted)">Greedy shortest-path Snake bots trap themselves inside their own coils. Our built-in AI simulates each candidate path and verifies its own tail remains reachable before committing:</p>
+        <ul style="margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:13.5px">
+          <li><strong>Step 1:</strong> BFS shortest path from head to energy orb; simulate virtual snake &amp; verify virtual tail reachability.</li>
+          <li><strong>Step 2 (Fallback):</strong> Follow longest-Step neighbor toward the moving tail until a safe corridor opens.</li>
+          <li><strong>Pentatonic Synth:</strong> Harmonic WebAudio notes scale with combo length.</li>
+        </ul>
+        <div style="padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--border)">
+          <strong style="display:block;margin-bottom:6px;color:var(--mint)">🤝 Indie Android 14-Day Test Swap</strong>
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted)">Grab a free 1-Tap Google Play Promo Pass for <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>) and swap 14-day closed testing!</p>
+          <a class="btn btn-mint" style="width:100%;display:inline-flex;justify-content:center" href="/vela-playtest/">🎟️ Join Vela 1-Tap Closed Beta</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · 60fps Offline Arcade &amp; AI Showcase</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub Open-Source</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const N = 20;
+    const cv = document.getElementById('snk');
+    const ctx = cv.getContext('2d');
+    const scEl = document.getElementById('scVal');
+    const hiEl = document.getElementById('hiVal');
+    const hud = document.getElementById('hudTxt');
+    const aiBtn = document.getElementById('aiBtn');
+    const spdBtn = document.getElementById('spdBtn');
+
+    const SCALE = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3];
+    let snake = [], dir = { x: 1, y: 0 }, nextDir = { x: 1, y: 0 }, food = { x: 14, y: 10 };
+    let score = 0, best = 0, aiOn = false, fast = false, dead = false, lastStep = 0, ac = null;
+
+    function note(idx) {
+      try {
+        if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state === 'suspended') ac.resume();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'triangle';
+        o.frequency.value = SCALE[idx % SCALE.length];
+        g.gain.setValueAtTime(0.07, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.09);
+        o.connect(g); g.connect(ac.destination);
+        o.start(); o.stop(ac.currentTime + 0.09);
+      } catch (_) {}
+    }
+
+    function spawnFood(body) {
+      const occ = new Set(body.map(p => `${p.x},${p.y}`));
+      const free = [];
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!occ.has(`${x},${y}`)) free.push({ x, y });
+      return free.length ? free[Math.floor(Math.random() * free.length)] : { x: 0, y: 0 };
+    }
+
+    function reset() {
+      snake = [{ x: 6, y: 10 }, { x: 5, y: 10 }, { x: 4, y: 10 }];
+      dir = { x: 1, y: 0 }; nextDir = { x: 1, y: 0 };
+      food = spawnFood(snake);
+      score = 0; dead = false;
+      scEl.textContent = '0';
+      hud.style.color = '#3fe0b5';
+      hud.textContent = aiOn ? '🤖 BFS Tail-Safe AI Steering Live!' : 'WASD / Arrows to steer · Or toggle 🤖 BFS AI!';
+    }
+
+    function bfsPath(start, goal, blockedSet) {
+      const q = [start];
+      const prev = new Map([[`${start.x},${start.y}`, null]]);
+      const dirs = [{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}];
+      while (q.length) {
+        const cur = q.shift();
+        if (cur.x === goal.x && cur.y === goal.y) {
+          const path = [];
+          let k = `${cur.x},${cur.y}`;
+          while (prev.get(k) !== null) {
+            const [px, py] = k.split(',').map(Number);
+            path.push({ x: px, y: py });
+            k = prev.get(k);
+          }
+          return path.reverse();
+        }
+        for (const d of dirs) {
+          const nx = cur.x + d.x, ny = cur.y + d.y, nk = `${nx},${ny}`;
+          if (nx < 0 || nx >= N || ny < 0 || ny >= N) continue;
+          if (blockedSet.has(nk) && !(nx === goal.x && ny === goal.y)) continue;
+          if (!prev.has(nk)) { prev.set(nk, `${cur.x},${cur.y}`); q.push({ x: nx, y: ny }); }
+        }
+      }
+      return null;
+    }
+
+    function computeAiDir() {
+      const head = snake[0], tail = snake[snake.length - 1];
+      const bodyNoTail = new Set(snake.slice(0, -1).map(p => `${p.x},${p.y}`));
+      const toFood = bfsPath(head, food, bodyNoTail);
+      if (toFood && toFood.length) {
+        const sim = [...toFood.slice().reverse(), ...snake].slice(0, snake.length + 1);
+        const simTail = sim[sim.length - 1];
+        const simBlocked = new Set(sim.slice(0, -1).map(p => `${p.x},${p.y}`));
+        if (bfsPath(sim[0], simTail, simBlocked)) {
+          return { x: toFood[0].x - head.x, y: toFood[0].y - head.y };
+        }
+      }
+      const dirs = [{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}];
+      let bestMove = null, maxDist = -1;
+      for (const d of dirs) {
+        const nx = head.x + d.x, ny = head.y + d.y;
+        if (nx < 0 || nx >= N || ny < 0 || ny >= N || bodyNoTail.has(`${nx},${ny}`)) continue;
+        const nextSnake = [{ x: nx, y: ny }, ...snake.slice(0, -1)];
+        const nbSet = new Set(nextSnake.slice(0, -1).map(p => `${p.x},${p.y}`));
+        const pTail = bfsPath(nextSnake[0], nextSnake[nextSnake.length - 1], nbSet);
+        if (pTail) {
+          const dist = Math.abs(nx - food.x) + Math.abs(ny - food.y);
+          if (dist > maxDist) { maxDist = dist; bestMove = d; }
+        }
+      }
+      if (bestMove) return bestMove;
+      for (const d of dirs) {
+        const nx = head.x + d.x, ny = head.y + d.y;
+        if (nx >= 0 && nx < N && ny >= 0 && ny < N && !bodyNoTail.has(`${nx},${ny}`)) return d;
+      }
+      return dir;
+    }
+
+    function step() {
+      if (dead) return;
+      dir = aiOn ? computeAiDir() : nextDir;
+      const nx = snake[0].x + dir.x, ny = snake[0].y + dir.y;
+      const willEat = nx === food.x && ny === food.y;
+      const checkBody = willEat ? snake : snake.slice(0, -1);
+      if (nx < 0 || nx >= N || ny < 0 || ny >= N || checkBody.some(p => p.x === nx && p.y === ny)) {
+        dead = true;
+        hud.style.color = '#ff6b8b';
+        hud.textContent = `💥 Crashed at ${score} pts · Hit Restart or toggle AI!`;
+        return;
+      }
+      snake.unshift({ x: nx, y: ny });
+      if (willEat) {
+        score += 10;
+        if (score > best) { best = score; hiEl.textContent = best; }
+        scEl.textContent = score;
+        note(score / 10);
+        food = spawnFood(snake);
+      } else {
+        snake.pop();
+      }
+    }
+
+    function draw(now) {
+      const interval = fast ? 45 : (aiOn ? 58 : 105);
+      if (now - lastStep >= interval) { step(); lastStep = now; }
+
+      const W = cv.width, cell = W / N;
+      ctx.fillStyle = '#09071d';
+      ctx.fillRect(0, 0, W, W);
+
+      ctx.strokeStyle = 'rgba(139,109,255,0.10)';
+      for (let i = 1; i < N; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, W);
+        ctx.moveTo(0, i * cell); ctx.lineTo(W, i * cell);
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc((food.x + 0.5) * cell, (food.y + 0.5) * cell, cell * 0.38, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffc861';
+      ctx.fill();
+
+      snake.forEach((p, idx) => {
+        ctx.fillStyle = idx === 0 ? '#8efce0' : '#24c89b';
+        ctx.fillRect(p.x * cell + 2, p.y * cell + 2, cell - 4, cell - 4);
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    function tryTurn(dx, dy) {
+      if (dx === -dir.x && dy === -dir.y) return;
+      nextDir = { x: dx, y: dy };
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { tryTurn(0, -1); e.preventDefault(); }
+      else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { tryTurn(0, 1); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { tryTurn(-1, 0); e.preventDefault(); }
+      else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { tryTurn(1, 0); e.preventDefault(); }
+    });
+    document.querySelectorAll('[data-dir]').forEach(b => {
+      b.addEventListener('click', () => {
+        const [dx, dy] = b.getAttribute('data-dir').split(',').map(Number);
+        tryTurn(dx, dy);
+      });
+    });
+
+    aiBtn.addEventListener('click', () => {
+      aiOn = !aiOn;
+      aiBtn.textContent = `🤖 AI Auto-Pilot: ${aiOn ? 'ON' : 'OFF'}`;
+      aiBtn.classList.toggle('btn-active', aiOn);
+      if (dead) reset();
+    });
+    spdBtn.addEventListener('click', () => {
+      fast = !fast;
+      spdBtn.textContent = `⚡ Speed: ${fast ? 'Turbo' : 'Normal'}`;
+      spdBtn.classList.toggle('btn-active', fast);
+    });
+    document.getElementById('rstBtn').addEventListener('click', reset);
+
+    reset();
+    requestAnimationFrame(draw);
+  })();
+  </script>
+</body>
+</html>
