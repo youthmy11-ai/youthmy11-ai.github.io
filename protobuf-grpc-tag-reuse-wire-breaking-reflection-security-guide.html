@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protobuf Field-Tag Reuse, Wire Corruption &amp; gRPC Reflection Security Guide (2026) — GrpcGuard</title>
+  <meta name="description" content="Prevent silent binary Protobuf wire corruption from reused field tags, disable production gRPC server reflection, enforce mTLS & cap MaxRecvMsgSize OOM limits.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/protobuf-grpc-tag-reuse-wire-breaking-reflection-security-guide.html">
+  <meta property="og:title" content="Protobuf Tag-Reuse Wire Corruption & gRPC Security Guide">
+  <meta property="og:description" content="Audit .proto contracts and gRPC server options 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/protobuf-grpc-tag-reuse-wire-breaking-reflection-security-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GrpcGuard & Protobuf Wire-Compatibility Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/protobuf-grpc-tag-reuse-wire-breaking-reflection-security-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Preventing Protobuf Binary Wire Corruption and Hardening Production gRPC Servers",
+        "url": "https://youthmy11-ai.github.io/protobuf-grpc-tag-reuse-wire-breaking-reflection-security-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does reusing a deleted Protobuf field number corrupt production gRPC traffic?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Protobuf encodes messages on the wire using numeric field tags and 3-bit wire types rather than field names. Reusing tag 2 from int64 (varint) as string (length-delimited) causes rolling-deploy peers to misparse or drop frames."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>GrpcGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="grpcguard.html">Open GrpcGuard Web →</a>
+        <a href="downloads/GrpcGuard-Studio-v1.0.0.zip">Desktop 100-Proto ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">MICROSERVICES &amp; RPC SECOPS PLAYBOOK · PROTOBUF · GO · RUST · NODE</span>
+      <h1 style="margin-top:10px;">Hardening Protobuf Contracts &amp; gRPC Transports Offline</h1>
+      <p class="fs-lead">Enforce `reserved` tags, mTLS credentials, and bounded frame sizes across every service.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 gRPC &amp; Protobuf Rules Enforced by GrpcGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>`reserved` Tag Enforcement</strong>: Prevents retired numeric tags from being reassigned during rolling deploys.</li>
+          <li><strong>Mandatory mTLS Transport</strong>: Blocks `insecure.NewCredentials()` and `createInsecure()` cleartext channels.</li>
+          <li><strong>Production Reflection Lock</strong>: Stops `reflection.Register` from leaking internal RPC schemas.</li>
+          <li><strong>4 MB Frame Ceiling</strong>: Caps `MaxRecvMsgSize` and flags unbounded `repeated bytes` OOM vectors.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="grpcguard.html" class="fs-btn fs-btn-primary">Audit .proto in Browser →</a>
+          <a href="downloads/GrpcGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-Proto Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

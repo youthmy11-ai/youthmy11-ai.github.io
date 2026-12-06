@@ -398,6 +398,14 @@ import {
   auditCorsConfigBrowser,
   isCorsGuardPro,
 } from "../assets/corsguard.js";
+import {
+  auditPasskeyCodeBrowser,
+  isPasskeyGuardPro,
+} from "../assets/passkeyguard.js";
+import {
+  auditGrpcSpecBrowser,
+  isGrpcGuardPro,
+} from "../assets/grpcguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -3937,6 +3945,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "stripe-webhook-idempotency-floating-point-cents-revenue-leak-guide.html",
     "clickhouse-duckdb-bigquery-parquet-partition-finops-guide.html",
     "cors-credential-reflection-null-origin-vary-cache-security-guide.html",
+    "webauthn-passkey-rpid-challenge-replay-windows-hello-guide.html",
+    "protobuf-grpc-tag-reuse-wire-breaking-reflection-security-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3945,7 +3955,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 54, "index.html #technical-guides must display exactly 54 guide cards");
+  assert.equal(railCards.length, 56, "index.html #technical-guides must display exactly 56 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5252,9 +5262,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 50);
-  assert.equal(roi.standaloneUsd, 754);
-  assert.equal(roi.instantBundleSavingsUsd, 719);
+  assert.equal(roi.suites, 52);
+  assert.equal(roi.standaloneUsd, 784);
+  assert.equal(roi.instantBundleSavingsUsd, 749);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -5503,4 +5513,40 @@ test("CorsGuard Web App #57 (Landmark 50th Pro Suite) blocks credential reflecti
   assert.equal(validateLicenseKeyFormat(crKey), true);
   assert.equal(isCorsGuardPro(crKey), true);
   assert.equal(isCorsGuardPro(""), false);
+});
+
+test("PasskeyGuard Web App #58 blocks dynamic expectedOrigin, replayable challenges & missing COSE -257 Windows Hello support, and validates PK Pro keys", () => {
+  const bad = auditPasskeyCodeBrowser(
+    'const o = { rpID: "https://acme.io", challenge: "static-123", userVerification: "discouraged", supportedAlgorithmIDs: [-7] };\nverifyAuthenticationResponse({ expectedOrigin: req.headers.origin });'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "PK_DYNAMIC_EXPECTED_ORIGIN_PHISHING_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "PK_MISSING_RS256_BREAKS_WINDOWS_HELLO"));
+
+  const good = auditPasskeyCodeBrowser(bad.hardenedPasskeyCode);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const pkKey = generateLicenseKey("PK", "passkeyguard-order-1");
+  assert.equal(validateLicenseKeyFormat(pkKey), true);
+  assert.equal(isPasskeyGuardPro(pkKey), true);
+  assert.equal(isPasskeyGuardPro(""), false);
+});
+
+test("GrpcGuard Web App #59 catches Protobuf retired tag reuse wire corruption, insecure creds & reflection, and validates GP Pro keys", () => {
+  const bad = auditGrpcSpecBrowser(
+    'syntax = "proto3";\nmessage M {\n  // old: int64 x = 2;\n  string y = 2;\n  repeated bytes b = 3;\n}\n// insecure.NewCredentials()\n// reflection.Register(s)'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "GRPC_PROTO_TAG_REUSE_WIRE_CORRUPTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "GRPC_PLAINTEXT_INSECURE_CREDENTIALS"));
+
+  const good = auditGrpcSpecBrowser(bad.hardenedProto);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const gpKey = generateLicenseKey("GP", "grpcguard-order-1");
+  assert.equal(validateLicenseKeyFormat(gpKey), true);
+  assert.equal(isGrpcGuardPro(gpKey), true);
+  assert.equal(isGrpcGuardPro(""), false);
 });

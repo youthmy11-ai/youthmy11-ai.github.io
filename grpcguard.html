@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GrpcGuard &amp; Protobuf Wire-Compatibility, Tag-Reuse &amp; Reflection Studio</title>
+  <meta name="description" content="Audit Protobuf .proto schemas &amp; Go/Node/Rust gRPC server configs 100% locally in RAM to block wire-corrupting field tag reuse, cleartext credentials, reflection leaks &amp; OOM frame bombs.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/grpcguard.html">
+  <meta property="og:title" content="GrpcGuard & Protobuf Wire-Compatibility Studio">
+  <meta property="og:description" content="Catch Protobuf field-tag wire corruption, gRPC reflection leaks & OOM frame bombs offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/grpcguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GrpcGuard & Protobuf Wire-Compatibility Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/grpcguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>GrpcGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="protobuf-grpc-tag-reuse-wire-breaking-reflection-security-guide.html">gRPC &amp; Proto Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/GrpcGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #59 · PROTOBUF WIRE-COMPATIBILITY, TAG-REUSE &amp; GRPC SECURITY AUDITOR</span>
+          <h1>GrpcGuard &amp; Protobuf Contract Studio</h1>
+          <p>Paste <code>.proto</code> schemas and Go/Node/Rust gRPC server options in local RAM to stop silent binary wire corruption from reused tags, <code>insecure</code> channels &amp; public reflection.</p>
+        </div>
+        <a href="downloads/GrpcGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-Proto Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste `.proto` &amp; Server Options</h3>
+          <textarea id="gpInput" class="fs-input" rows="11" style="font-family:monospace;margin-top:8px;">syntax = "proto3";
+message ChargeRequest {
+  string customer_id = 1;
+  // DELETED: int64 legacy_cents = 2;
+  string currency_note = 2;
+  repeated bytes attachments = 3;
+}
+// grpc.NewServer(grpc.Creds(insecure.NewCredentials()))
+// reflection.Register(srv)</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Wire-Safety Audit &amp; `reserved` `.proto`</h3>
+              <span id="gpBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="gpRunBtn" class="fs-btn fs-btn-primary">Audit .proto</button>
+              <button type="button" id="gpCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe .proto</button>
+            </div>
+          </div>
+          <pre id="gpOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditGrpcSpecBrowser } from "./assets/grpcguard.js";
+
+    const inEl = document.getElementById("gpInput");
+    const badgeEl = document.getElementById("gpBadge");
+    const outEl = document.getElementById("gpOut");
+    let latest = null;
+
+    function run() {
+      latest = auditGrpcSpecBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] Protobuf wire tags, reserved guards, and gRPC transport verified!";
+      outEl.textContent = `${list}\n\n${latest.hardenedProto}`;
+    }
+
+    document.getElementById("gpRunBtn").addEventListener("click", run);
+    document.getElementById("gpCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedProto);
+      badgeEl.textContent = "COPIED HARDENED .PROTO!";
+    });
+    run();
+  </script>
+</body>
+</html>
