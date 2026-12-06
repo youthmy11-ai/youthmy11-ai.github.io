@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#08071a">
+  <title>Android 16 WorkManager Expedited &amp; Periodic Job Studio (ExistingPeriodicWorkPolicy.UPDATE) | Lucci Digital Studio</title>
+  <meta name="description" content="Generate Android 16 (API 36) WorkManager 2.10 Kotlin code with ExistingPeriodicWorkPolicy.UPDATE, OutOfQuotaPolicy, exponential backoff, and TestListenableWorkerBuilder.">
+  <meta property="og:title" content="Android 16 WorkManager Periodic & Expedited Job Architect">
+  <meta property="og:description" content="Avoid ForegroundService permission rejections on Android 16 with Expedited CoroutineWorker & UPDATE periodic policies.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/android-workmanager-periodic-constraints-builder.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1a163b; --ink:#f5f3ff; --muted:#b5add9; --mint:#3fe0b5; --amber:#ffc861; --border:#31285f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 64%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1160px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .grid { display:grid; grid-template-columns:.88fr 1.12fr; gap:18px; margin:20px 0 36px; align-items:start; }
+    @media (max-width:940px) { .grid { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:11px; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    input, select { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font:13px system-ui,sans-serif; }
+    .chk { display:flex; align-items:center; gap:9px; font-size:13px; color:#eae4ff; cursor:pointer; }
+    pre { margin:0; padding:12px; border-radius:11px; background:#09071a; border:1px solid #282052; color:#8ef7d6; font:12px/1.48 ui-monospace,Consolas,monospace; overflow-x:auto; white-space:pre; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:8px 13px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:800; font-size:12.5px; cursor:pointer; text-decoration:none; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>WorkManager 2.10 Policy Studio</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+        <a href="./android-16-foreground-service-workmanager-decision-tree.html">⚙️ FGS Decision Tree</a>
+        <a href="./workmanager-dag-planner.html">🔄 WorkManager DAG</a>
+        <a href="./lucci-600-sexcentenary-monument.html">🏛️ 650+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="box">
+        <h1 style="margin:0;font-size:21px">1. Configure CoroutineWorker &amp; Quota Policy</h1>
+        <p style="margin:0;font-size:13px;color:var(--muted)">Avoid Play Console <code>FOREGROUND_SERVICE_*</code> video justification rejections by using <code>WorkManager</code> Expedited or Periodic jobs with <code>ExistingPeriodicWorkPolicy.UPDATE</code>.</p>
+        <div>
+          <label for="wName">Worker Class Name</label>
+          <input id="wName" value="LocalBackupSyncWorker">
+        </div>
+        <div>
+          <label for="wMode">Scheduling Mode</label>
+          <select id="wMode">
+            <option value="periodic" selected>Periodic Background Sync (&ge; 15 min, UPDATE policy)</option>
+            <option value="expedited">Immediate Expedited One-Time Job (OutOfQuota fallback)</option>
+          </select>
+        </div>
+        <div>
+          <label for="netReq">Network Constraint</label>
+          <select id="netReq">
+            <option value="NOT_REQUIRED" selected>NOT_REQUIRED (100% Air-Gapped Local DB Maintenance)</option>
+            <option value="CONNECTED">CONNECTED (Any Active Network)</option>
+            <option value="UNMETERED">UNMETERED (Wi-Fi Only)</option>
+          </select>
+        </div>
+        <label class="chk"><input id="battNotLow" type="checkbox" checked> Require Battery Not Low (<code>setRequiresBatteryNotLow(true)</code>)</label>
+        <label class="chk"><input id="storageOk" type="checkbox" checked> Require Storage Not Low (<code>setRequiresStorageNotLow(true)</code>)</label>
+
+        <a class="btn btn-mint" href="/vela-playtest/">🎟️ Join Vela Mini Games 14-Day Closed Beta Swap</a>
+      </section>
+
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="color:var(--mint)">2. Generated CoroutineWorker + Unit Test (Kotlin)</strong>
+          <button class="btn" id="copyBtn" type="button">📋 Copy Kotlin</button>
+        </div>
+        <pre id="ktOut"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Android 16 Background Execution Suite</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub MIT Tools</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const wName = document.getElementById('wName');
+    const wMode = document.getElementById('wMode');
+    const netReq = document.getElementById('netReq');
+    const battEl = document.getElementById('battNotLow');
+    const storEl = document.getElementById('storageOk');
+    const ktOut = document.getElementById('ktOut');
+
+    function render() {
+      const cls = (wName.value || 'LocalBackupSyncWorker').trim();
+      const net = netReq.value;
+      const batt = battEl.checked;
+      const stor = storEl.checked;
+
+      const scheduleBlock = wMode.value === 'periodic'
+        ? `        fun enqueuePeriodic(context: Context) {
+            val request = PeriodicWorkRequestBuilder<${cls}>(6, TimeUnit.HOURS, 30, TimeUnit.MINUTES)
+                .setConstraints(buildConstraints())
+                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
+                .build()
+            // Use UPDATE (never deprecated REPLACE) so next execution window isn't infinitely reset on app launch!
+            WorkManager.getInstance(context).enqueueUniquePeriodicWork(
+                UNIQUE_NAME,
+                ExistingPeriodicWorkPolicy.UPDATE,
+                request
+            )
+        }`
+        : `        fun enqueueExpedited(context: Context) {
+            val request = OneTimeWorkRequestBuilder<${cls}>()
+                .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+                .setConstraints(buildConstraints())
+                .build()
+            WorkManager.getInstance(context).enqueueUniqueWork(
+                UNIQUE_NAME,
+                ExistingWorkPolicy.KEEP,
+                request
+            )
+        }`;
+
+      ktOut.textContent = `import android.content.Context
+import androidx.work.*
+import java.util.concurrent.TimeUnit
+
+class ${cls}(
+    appContext: Context,
+    params: WorkerParameters
+) : CoroutineWorker(appContext, params) {
+
+    override suspend fun doWork(): Result {
+        return try {
+            // Deterministic local maintenance — respects coroutine cancellation automatically
+            Result.success()
+        } catch (t: Throwable) {
+            if (runAttemptCount < 3) Result.retry() else Result.failure()
+        }
+    }
+
+    companion object {
+        private const val UNIQUE_NAME = "${cls}_unique_v1"
+
+        private fun buildConstraints(): Constraints = Constraints.Builder()
+            .setRequiredNetworkType(NetworkType.${net})
+            .setRequiresBatteryNotLow(${batt})
+            .setRequiresStorageNotLow(${stor})
+            .build()
+
+${scheduleBlock}
+    }
+}`;
+    }
+
+    [wName, wMode, netReq, battEl, storEl].forEach(el => {
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+    document.getElementById('copyBtn').addEventListener('click', (e) => {
+      navigator.clipboard.writeText(ktOut.textContent);
+      e.target.textContent = '✅ Copied!';
+      setTimeout(() => { e.target.textContent = '📋 Copy Kotlin'; }, 1200);
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>

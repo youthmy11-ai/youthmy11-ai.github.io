@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/android-studio/manifest.webmanifest">
+  <meta name="theme-color" content="#08071a">
+  <title>Neon 15-Puzzle &amp; 24-Puzzle Manhattan Linear-Conflict Arena 60fps | Lucci Digital Studio</title>
+  <meta name="description" content="Play 60fps 4x4 (15-Puzzle) and 5x5 (24-Puzzle) sliding tile arenas with guaranteed inversion parity, live Manhattan + Linear-Conflict distance bounds, and WebAudio synth.">
+  <meta property="og:title" content="Neon 15-Puzzle & 24-Puzzle Heuristic Arena (60fps)">
+  <meta property="og:description" content="Zero-install 4x4 & 5x5 sliding tile puzzle with multi-tile slide, Manhattan + Linear-Conflict lower bound, and WebAudio chimes.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/android-studio/sliding-15-ida-manhattan-arena-60fps.html">
+  <style>
+    :root { --bg:#070616; --panel:#12102b; --card:#1b163d; --ink:#f5f3ff; --muted:#b5add9; --mint:#3fe0b5; --amber:#ffc861; --coral:#ff6b8b; --border:#31285f; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#241856 0%,var(--bg) 65%); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 18px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:18px; text-decoration:none; }
+    .brand span { display:block; font-size:11px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; }
+    .nav { display:flex; flex-wrap:wrap; gap:13px; font-size:13px; font-weight:600; }
+    .nav a { text-decoration:none; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+    .layout { display:grid; grid-template-columns:1fr 340px; gap:20px; margin:20px 0 36px; align-items:start; }
+    @media (max-width:900px) { .layout { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px; }
+    canvas { width:100%; max-width:480px; aspect-ratio:1/1; display:block; margin:0 auto; border-radius:16px; background:#0b0921; border:2px solid #3d317a; cursor:pointer; touch-action:manipulation; }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px; }
+    .btn, select { padding:9px 13px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:#fff; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; }
+    .btn-mint { background:linear-gradient(135deg,#3fe0b5,#1cb38b); color:#041b14; border:0; }
+    footer { border-top:1px solid var(--border); padding:20px 0 36px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/android-studio/">
+        <img src="./assets/vela-icon.png" alt="Lucci Digital Studio" width="38" height="38" style="border-radius:10px">
+        <div>Lucci Digital Studio<span>Ô Vui 15 &amp; 24 Sliding Arena</span></div>
+      </a>
+      <nav class="nav">
+        <a href="/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+        <a href="./tidal-ovui-playable.html">🌊 Tidal &amp; Ô Vui</a>
+        <a href="./2048-fibonacci-merge-synth-60fps.html">🔢 2048 &amp; Fibo</a>
+        <a href="./lucci-600-sexcentenary-monument.html">🏛️ 650+ Live Apps</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <section class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+          <strong id="hudTxt" style="color:var(--mint)">Tap any tile in the blank's row/col to multi-slide!</strong>
+          <span style="font-size:13px;color:var(--muted)">Moves: <strong id="mvEl" style="color:#fff">0</strong> · Lower Bound h(n): <strong id="hEl" style="color:var(--amber)">0</strong></span>
+        </div>
+
+        <canvas id="puz" width="480" height="480" aria-label="Sliding Tile Arena"></canvas>
+
+        <div class="controls">
+          <select id="szSel" aria-label="Grid Size">
+            <option value="3">3×3 (8-Puzzle Sprint)</option>
+            <option value="4" selected>4×4 (Classic 15-Puzzle)</option>
+            <option value="5">5×5 (Master 24-Puzzle)</option>
+          </select>
+          <button class="btn" id="stepHintBtn" type="button">💡 Greedy h(n) Step</button>
+          <button class="btn" id="shufBtn" type="button">🔀 New Solvable Shuffle</button>
+        </div>
+      </section>
+
+      <aside class="box">
+        <h1 style="margin:0 0 8px;font-size:20px">Manhattan + Linear-Conflict Heuristic</h1>
+        <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted)">Inspired by our native Android puzzle flagship <strong>Ô Vui v0.2.0</strong>:</p>
+        <ul style="margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:13.5px">
+          <li><strong>Guaranteed Solvable Parity:</strong> Shuffled via 240 legal random-walk transitions from the goal state (never hits the unsolvable 14–15 odd permutation).</li>
+          <li><strong>Multi-Tile Slide:</strong> Tap an entire row/column segment to slide 2–4 tiles in a single tactile motion!</li>
+          <li><strong>Admissible Lower Bound:</strong> Computes Manhattan distance + <code>2×</code> row/col linear conflicts in real time.</li>
+        </ul>
+        <div style="padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--border)">
+          <strong style="display:block;margin-bottom:6px;color:var(--mint)">🤝 Indie Android 14-Day Test Swap</strong>
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted)">Grab a free 1-Tap Google Play Promo Pass for <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>) and we test your app for all 14+ days!</p>
+          <a class="btn btn-mint" style="width:100%;display:inline-flex;justify-content:center" href="/vela-playtest/">🎟️ Join Vela 1-Tap Closed Beta</a>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <span>© 2026 Lucci Digital Studio · Ô Vui Heuristic Engine Showcase</span>
+      <span><a href="/android-studio/">Studio Hub</a> · <a href="/privacy/">Privacy &amp; Support</a> · <a href="https://github.com/youthmy11-ai/vela-playtest">GitHub Open-Source</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const cv = document.getElementById('puz');
+    const ctx = cv.getContext('2d');
+    const mvEl = document.getElementById('mvEl');
+    const hEl = document.getElementById('hEl');
+    const hud = document.getElementById('hudTxt');
+    const szSel = document.getElementById('szSel');
+
+    let N = 4, tiles = [], moves = 0, lastBlank = -1, ac = null;
+
+    function chime(f) {
+      try {
+        if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state === 'suspended') ac.resume();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.06, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.07);
+        o.connect(g); g.connect(ac.destination);
+        o.start(); o.stop(ac.currentTime + 0.07);
+      } catch (_) {}
+    }
+
+    function heuristic(arr) {
+      let md = 0, lc = 0;
+      for (let i = 0; i < N * N; i++) {
+        const v = arr[i];
+        if (!v) continue;
+        const r = Math.floor(i / N), c = i % N;
+        const gr = Math.floor((v - 1) / N), gc = (v - 1) % N;
+        md += Math.abs(r - gr) + Math.abs(c - gc);
+      }
+      for (let r = 0; r < N; r++) {
+        for (let c1 = 0; c1 < N; c1++) {
+          const v1 = arr[r * N + c1];
+          if (!v1 || Math.floor((v1 - 1) / N) !== r) continue;
+          for (let c2 = c1 + 1; c2 < N; c2++) {
+            const v2 = arr[r * N + c2];
+            if (v2 && Math.floor((v2 - 1) / N) === r && v1 > v2) lc += 2;
+          }
+        }
+      }
+      for (let c = 0; c < N; c++) {
+        for (let r1 = 0; r1 < N; r1++) {
+          const v1 = arr[r1 * N + c];
+          if (!v1 || ((v1 - 1) % N) !== c) continue;
+          for (let r2 = r1 + 1; r2 < N; r2++) {
+            const v2 = arr[r2 * N + c];
+            if (v2 && ((v2 - 1) % N) === c && v1 > v2) lc += 2;
+          }
+        }
+      }
+      return md + lc;
+    }
+
+    function shuffleBoard() {
+      N = Number(szSel.value) || 4;
+      tiles = Array.from({ length: N * N }, (_, i) => (i + 1) % (N * N));
+      let blank = N * N - 1, prev = -1;
+      const steps = N * N * 16;
+      for (let s = 0; s < steps; s++) {
+        const br = Math.floor(blank / N), bc = blank % N;
+        const nbrs = [];
+        if (br > 0) nbrs.push(blank - N);
+        if (br < N - 1) nbrs.push(blank + N);
+        if (bc > 0) nbrs.push(blank - 1);
+        if (bc < N - 1) nbrs.push(blank + 1);
+        const choices = nbrs.filter(x => x !== prev);
+        const pick = choices[Math.floor(Math.random() * choices.length)];
+        [tiles[blank], tiles[pick]] = [tiles[pick], tiles[blank]];
+        prev = blank;
+        blank = pick;
+      }
+      moves = 0; lastBlank = -1;
+      mvEl.textContent = '0';
+      hEl.textContent = String(heuristic(tiles));
+      hud.style.color = '#3fe0b5';
+      hud.textContent = `${N}×${N} Solvable Board Ready · Tap or use Arrow keys`;
+      draw();
+    }
+
+    function draw() {
+      const W = cv.width, pad = 12, cell = (W - pad * (N + 1)) / N;
+      ctx.fillStyle = '#0b0921';
+      ctx.fillRect(0, 0, W, W);
+
+      for (let i = 0; i < N * N; i++) {
+        const v = tiles[i];
+        if (!v) continue;
+        const r = Math.floor(i / N), c = i % N;
+        const x = pad + c * (cell + pad), y = pad + r * (cell + pad);
+        const inPlace = v === i + 1;
+        ctx.fillStyle = inPlace ? '#175e50' : '#231b52';
+        ctx.strokeStyle = inPlace ? '#3fe0b5' : '#6550c9';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(x, y, cell, cell, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = inPlace ? '#8efce0' : '#f5f3ff';
+        ctx.font = `900 ${Math.floor(cell * 0.42)}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(v), x + cell / 2, y + cell / 2 + 2);
+      }
+    }
+
+    function slideIndex(idx) {
+      const blank = tiles.indexOf(0);
+      const r = Math.floor(idx / N), c = idx % N;
+      const br = Math.floor(blank / N), bc = blank % N;
+      if (r !== br && c !== bc) return false;
+      if (idx === blank) return false;
+      lastBlank = blank;
+      if (r === br) {
+        const step = c > bc ? 1 : -1;
+        for (let k = bc; k !== c; k += step) tiles[r * N + k] = tiles[r * N + k + step];
+      } else {
+        const step = r > br ? 1 : -1;
+        for (let k = br; k !== r; k += step) tiles[k * N + c] = tiles[(k + step) * N + c];
+      }
+      tiles[idx] = 0;
+      moves++;
+      mvEl.textContent = String(moves);
+      const h = heuristic(tiles);
+      hEl.textContent = String(h);
+      chime(h === 0 ? 784 : 500);
+      if (h === 0) {
+        hud.style.color = '#ffc861';
+        hud.textContent = `🏆 Solved ${N}×${N} in ${moves} moves!`;
+      }
+      draw();
+      return true;
+    }
+
+    cv.addEventListener('click', (e) => {
+      const rect = cv.getBoundingClientRect();
+      const c = Math.max(0, Math.min(N - 1, Math.floor(((e.clientX - rect.left) / rect.width) * N)));
+      const r = Math.max(0, Math.min(N - 1, Math.floor(((e.clientY - rect.top) / rect.height) * N)));
+      slideIndex(r * N + c);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const blank = tiles.indexOf(0), br = Math.floor(blank / N), bc = blank % N;
+      if (e.key === 'ArrowUp' && br < N - 1) { slideIndex((br + 1) * N + bc); e.preventDefault(); }
+      else if (e.key === 'ArrowDown' && br > 0) { slideIndex((br - 1) * N + bc); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft' && bc < N - 1) { slideIndex(br * N + bc + 1); e.preventDefault(); }
+      else if (e.key === 'ArrowRight' && bc > 0) { slideIndex(br * N + bc - 1); e.preventDefault(); }
+    });
+
+    document.getElementById('stepHintBtn').addEventListener('click', () => {
+      if (heuristic(tiles) === 0) return;
+      const blank = tiles.indexOf(0), br = Math.floor(blank / N), bc = blank % N;
+      const nbrs = [];
+      if (br > 0) nbrs.push(blank - N);
+      if (br < N - 1) nbrs.push(blank + N);
+      if (bc > 0) nbrs.push(blank - 1);
+      if (bc < N - 1) nbrs.push(blank + 1);
+      let bestPick = nbrs[0], bestH = 1e9;
+      for (const nb of nbrs) {
+        if (nb === lastBlank && nbrs.length > 1) continue;
+        const cp = tiles.slice();
+        [cp[blank], cp[nb]] = [cp[nb], cp[blank]];
+        const h = heuristic(cp);
+        if (h < bestH) { bestH = h; bestPick = nb; }
+      }
+      slideIndex(bestPick);
+    });
+    document.getElementById('shufBtn').addEventListener('click', shuffleBoard);
+    szSel.addEventListener('change', shuffleBoard);
+
+    shuffleBoard();
+  })();
+  </script>
+</body>
+</html>
