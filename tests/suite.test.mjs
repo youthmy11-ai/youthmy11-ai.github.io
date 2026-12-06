@@ -213,6 +213,12 @@ import {
   signWebhookBrowser,
   verifyWebhookBrowser,
 } from "../assets/hookreplay.js";
+import {
+  buildAndAuditUtmLink,
+  buildVcardQrPayload,
+  buildWifiQrPayload,
+  isQrCampaignPro,
+} from "../assets/qrcampaign.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -1249,6 +1255,8 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "llms-txt-json-ld-ai-search-seo-auditor-guide.html", url: "https://youthmy11-ai.github.io/llms-txt-json-ld-ai-search-seo-auditor-guide.html", category: "DeveloperApplication" },
     { file: "hookreplay.html", url: "https://youthmy11-ai.github.io/hookreplay.html", category: "DeveloperApplication" },
     { file: "stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html", url: "https://youthmy11-ai.github.io/stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html", category: "DeveloperApplication" },
+    { file: "qrcampaign.html", url: "https://youthmy11-ai.github.io/qrcampaign.html", category: "BusinessApplication" },
+    { file: "utm-campaign-qr-code-vcard-wifi-generator-guide.html", url: "https://youthmy11-ai.github.io/utm-campaign-qr-code-vcard-wifi-generator-guide.html", category: "BusinessApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3653,6 +3661,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "whop-gumroad-payhip-product-cover-size-exif-stripper-guide.html",
     "llms-txt-json-ld-ai-search-seo-auditor-guide.html",
     "stripe-github-lemon-squeezy-webhook-hmac-verifier-guide.html",
+    "utm-campaign-qr-code-vcard-wifi-generator-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3661,7 +3670,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 12, "index.html #technical-guides must display exactly 12 guide cards");
+  assert.equal(railCards.length, 13, "index.html #technical-guides must display exactly 13 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4283,4 +4292,24 @@ test("HookReplay Web App #16 signs & verifies Stripe/GitHub/Shopify HMACs via We
   assert.equal(validateLicenseKeyFormat(hrKey), true);
   assert.equal(isHookReplayPro(hrKey), true);
   assert.equal(isHookReplayPro(""), false);
+});
+
+test("QrCampaign Web App #17 strips PII from GA4 UTMs, renders permanent SVG QR codes, formats Wi-Fi/vCard payloads, and validates QC Pro keys", () => {
+  const audited = buildAndAuditUtmLink("https://youthmy11-ai.github.io/?email=buyer@acme.io&ref=affiliate1", {
+    utmSource: "Product Box",
+    utmMedium: "QR Print",
+    utmCampaign: "Winter 2026",
+  });
+  assert.equal(audited.piiStripped, 1);
+  assert.doesNotMatch(audited.finalUrl, /buyer%40acme\.io|buyer@acme\.io/);
+  assert.match(audited.finalUrl, /utm_source=product_box/);
+  assert.match(audited.qrSvg, /<svg/);
+
+  assert.equal(buildWifiQrPayload("GuestNet", "Pass;123"), "WIFI:T:WPA;S:GuestNet;P:Pass\\;123;H:false;;");
+  assert.match(buildVcardQrPayload({ fullName: "Min Lucci", email: "youthmy11@gmail.com" }), /BEGIN:VCARD/);
+
+  const qcKey = generateLicenseKey("QC", "qrcampaign-order-1");
+  assert.equal(validateLicenseKeyFormat(qcKey), true);
+  assert.equal(isQrCampaignPro(qcKey), true);
+  assert.equal(isQrCampaignPro(""), false);
 });

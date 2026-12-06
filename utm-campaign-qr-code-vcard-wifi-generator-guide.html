@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Static Never-Expiring QR Codes, UTM Hygiene &amp; Wi-Fi / vCard 3.0 Spec Guide (2026) — QrCampaign</title>
+  <meta name="description" content="Avoid dynamic QR subscription lock-in on printed packaging. Learn ISO/IEC 18004 vector SVG sizing, GA4 UTM snake_case hygiene, WIFI:T:WPA, and vCard 3.0 formats.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/utm-campaign-qr-code-vcard-wifi-generator-guide.html">
+  <meta property="og:title" content="Static Never-Expiring QR Codes, GA4 UTM Hygiene & Wi-Fi / vCard Guide">
+  <meta property="og:description" content="Generate permanent print-ready SVG QR codes and clean UTM tracking links locally without monthly fees.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/utm-campaign-qr-code-vcard-wifi-generator-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QrCampaign & UTM Link Card Studio",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/utm-campaign-qr-code-vcard-wifi-generator-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Why Printed Packaging Should Use Static UTM Vector QR Codes Instead of Paid Redirect Proxies",
+        "url": "https://youthmy11-ai.github.io/utm-campaign-qr-code-vcard-wifi-generator-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do 'free' QR codes from online generators stop working after 14 days?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many online QR sites secretly encode their own paid redirect shortlink instead of your URL, then disable redirects unless you pay $29/month. Static ISO/IEC 18004 QR codes encode your own domain + UTM parameters directly so they never expire."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the exact payload syntax for Wi-Fi Auto-Join QR codes on iOS and Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use WIFI:T:WPA;S:<SSID>;P:<Password>;H:false;; escaping backslashes, semicolons, commas, and colons with a leading backslash."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>QrCampaign Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="qrcampaign.html">Open QrCampaign Web →</a>
+        <a href="downloads/QrCampaign-Studio-v1.0.0.zip">Desktop Batch ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">PACKAGING &amp; GA4 ATTRIBUTION PLAYBOOK · ZERO REDIRECT LOCK-IN</span>
+      <h1 style="margin-top:10px;">Permanent Vector SVG QR Codes, Clean GA4 UTMs &amp; Wi-Fi / vCard Payloads</h1>
+      <p class="fs-lead">Never let a third-party `$29/mo` redirect proxy hold 10,000 printed product boxes hostage. Encode your own domain + normalized GA4 UTM parameters directly in crisp vector SVG.</p>
+
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>1. Three Golden Rules for Print QR &amp; GA4 Attribution</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Always Keep a 4-Module Quiet Zone</strong>: Never crop flush against the 3 finder squares (`margin >= 4` light modules).</li>
+          <li><strong>Enforce Lowercase `snake_case` UTMs</strong>: GA4 treats `QR_Box` and `qr_box` as two separate traffic sources — normalize before encoding.</li>
+          <li><strong>Strip PII Before Generating Links</strong>: Passing `email=` or `phone=` in query strings violates Google Analytics terms and leaks customer PII in referrer headers.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="qrcampaign.html" class="fs-btn fs-btn-primary">Launch QrCampaign Web Studio →</a>
+          <a href="downloads/QrCampaign-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 500-Row Desktop Studio (Free ZIP) ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

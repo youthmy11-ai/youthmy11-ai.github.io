@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QrCampaign &amp; UTM Studio — Never-Expiring Vector QR, Wi-Fi &amp; vCard Generator</title>
+  <meta name="description" content="Generate permanent offline SVG QR codes, audit UTM links for PII leaks, and create Wi-Fi auto-join & vCard 3.0 contact QR cards with zero monthly fees.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/qrcampaign.html">
+  <meta property="og:title" content="QrCampaign & UTM Studio — Permanent Offline Vector QR Builder">
+  <meta property="og:description" content="Audit UTM parameters, strip PII leaks, and export crisp SVG QR codes, Wi-Fi cards & vCards locally.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/qrcampaign.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QrCampaign & UTM Link Card Studio",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/qrcampaign.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>QrCampaign</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="utm-campaign-qr-code-vcard-wifi-generator-guide.html">QR &amp; UTM Guide</a>
+        <a href="cryptobill.html">CryptoBill</a>
+        <a href="downloads/QrCampaign-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #17 · STATIC NEVER-EXPIRING SVG QR + UTM HYGIENE AUDITOR</span>
+          <h1>QrCampaign &amp; UTM Link Card Studio</h1>
+          <p>Build permanent ISO/IEC 18004 vector QR codes for UTM marketing links, Wi-Fi auto-join cards, and vCard 3.0 digital business cards — zero redirect middleman, zero subscription lock-in.</p>
+        </div>
+        <a href="downloads/QrCampaign-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">500-Row Desktop Batch (Free ZIP) ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:20px;align-items:start;">
+        <div class="cb-panel">
+          <h3>1. Destination URL &amp; UTM Campaign Taxonomy</h3>
+          <label class="fs-field" style="margin-top:8px;">
+            <span class="fs-field-label">Destination URL</span>
+            <input id="qcUrl" type="url" class="fs-input" value="https://youthmy11-ai.github.io/">
+          </label>
+          <div class="cb-grid-2" style="margin-top:10px;">
+            <label class="fs-field">
+              <span class="fs-field-label">utm_source</span>
+              <input id="qcSource" type="text" class="fs-input" value="product_box">
+            </label>
+            <label class="fs-field">
+              <span class="fs-field-label">utm_medium</span>
+              <input id="qcMedium" type="text" class="fs-input" value="qr_print">
+            </label>
+          </div>
+          <div class="cb-grid-2" style="margin-top:10px;">
+            <label class="fs-field">
+              <span class="fs-field-label">utm_campaign</span>
+              <input id="qcCampaign" type="text" class="fs-input" value="winter_launch_2026">
+            </label>
+            <label class="fs-field">
+              <span class="fs-field-label">utm_content (Optional)</span>
+              <input id="qcContent" type="text" class="fs-input" value="insert_card_a">
+            </label>
+          </div>
+          <div class="fs-card-actions" style="margin-top:14px;">
+            <button type="button" id="qcBuildBtn" class="fs-btn fs-btn-primary">Audit UTM &amp; Render Vector QR</button>
+            <button type="button" id="qcDownloadSvgBtn" class="fs-btn fs-btn-secondary">Download Crisp .SVG</button>
+          </div>
+          <pre id="qcAuditOut" style="background:#0b1222;padding:12px;border-radius:10px;margin-top:12px;font-size:12px;overflow:auto;"></pre>
+        </div>
+
+        <div class="cb-panel" style="text-align:center;">
+          <h3>2. Print-Ready Vector SVG Preview</h3>
+          <div id="qcQrWrap" style="max-width:260px;margin:14px auto;background:#fff;padding:12px;border-radius:12px;"></div>
+          <p class="inv-muted" style="font-size:13px;">Direct static payload encoded in pure client-side Reed-Solomon QR — never expires even 10 years after printing.</p>
+          <div class="fs-card-actions" style="justify-content:center;margin-top:12px;">
+            <a href="downloads/QrCampaign-Studio-v1.0.0.zip" class="fs-btn fs-btn-sm fs-btn-secondary">Desktop CSV Batch ZIP ↓</a>
+            <a href="index.html#pricing" class="fs-btn fs-btn-sm fs-btn-primary">Unlock 500-Row Pro ($15) →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { buildAndAuditUtmLink } from "./assets/qrcampaign.js";
+
+    const urlEl = document.getElementById("qcUrl");
+    const srcEl = document.getElementById("qcSource");
+    const medEl = document.getElementById("qcMedium");
+    const cmpEl = document.getElementById("qcCampaign");
+    const cntEl = document.getElementById("qcContent");
+    const outEl = document.getElementById("qcAuditOut");
+    const wrapEl = document.getElementById("qcQrWrap");
+    let latestSvg = "";
+
+    function render() {
+      try {
+        const res = buildAndAuditUtmLink(urlEl.value, {
+          utmSource: srcEl.value,
+          utmMedium: medEl.value,
+          utmCampaign: cmpEl.value,
+          utmContent: cntEl.value,
+        });
+        latestSvg = res.qrSvg;
+        wrapEl.innerHTML = res.qrSvg;
+        outEl.textContent = JSON.stringify(
+          { finalUrl: res.finalUrl, piiStripped: res.piiStripped, warnings: res.warnings },
+          null,
+          2
+        );
+      } catch (err) {
+        outEl.textContent = String(err.message || err);
+      }
+    }
+
+    document.getElementById("qcBuildBtn").addEventListener("click", render);
+    document.getElementById("qcDownloadSvgBtn").addEventListener("click", () => {
+      if (!latestSvg) return;
+      const blob = new Blob([latestSvg], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "campaign-qr.svg";
+      a.click();
+    });
+    render();
+  </script>
+</body>
+</html>

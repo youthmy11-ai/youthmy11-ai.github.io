@@ -141,6 +141,18 @@ export const PRODUCTS = Object.freeze({
     deliveryHint:
       "Unlocks HookReplay Pro 1,000-event SQLite WAL capture server & QA replay exports immediately.",
   },
+  QC: {
+    sku: "QC",
+    name: "QrCampaign & UTM Link Card Studio Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Permanent offline ISO/IEC 18004 vector SVG QR generator, GA4 UTM PII hygiene auditor & 500-row CSV campaign batcher.",
+    launchUrl: "qrcampaign.html",
+    repoUrl: "https://youthmy11-ai.github.io/qrcampaign.html",
+    deliveryHint:
+      "Unlocks QrCampaign Pro 500-row CSV vector QR campaign batch exports immediately.",
+  },
   BUNDLE: {
     sku: "BUNDLE",
     name: "All-Access Creator & Freelancer Bundle",
@@ -157,9 +169,9 @@ export const PRODUCTS = Object.freeze({
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 
