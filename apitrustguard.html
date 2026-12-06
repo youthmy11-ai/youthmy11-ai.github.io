@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApiTrustGuard &amp; OWASP API10 Upstream TLS, Timeout, Schema &amp; Redirect-Token Studio</title>
+  <meta name="description" content="Audit Node.js &amp; Python third-party API clients 100% locally in RAM to block OWASP API10:2023 disabled TLS verification, missing AbortSignal timeouts, 302 redirect Bearer leaks &amp; unvalidated JSON.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/apitrustguard.html">
+  <meta property="og:title" content="ApiTrustGuard & OWASP API10 Upstream TLS, Timeout, Schema & Redirect-Token Studio">
+  <meta property="og:description" content="Audit outbound third-party API clients 100% offline in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/apitrustguard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ApiTrustGuard & OWASP API10 Upstream TLS, Timeout, Schema & Redirect-Token Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/apitrustguard.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>ApiTrustGuard</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="owasp-api10-upstream-tls-timeout-redirect-token-schema-guide.html">OWASP API10 Upstream Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/ApiTrustGuard-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #93 · LANDMARK 90TH GUIDE · OWASP API10:2023 UPSTREAM TRUST</span>
+          <h1>ApiTrustGuard &amp; Outbound API10 Security Studio</h1>
+          <p>Paste Node.js <code>fetch</code>/<code>axios</code> or Python <code>requests</code>/<code>httpx</code> clients in local RAM to block <code>rejectUnauthorized: false</code> MITM, hung sockets missing <code>AbortSignal.timeout()</code>, <code>302</code> Bearer token leaks &amp; unvalidated upstream JSON.</p>
+        </div>
+        <a href="downloads/ApiTrustGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste Outbound Partner / Webhook / LLM Client</h3>
+          <textarea id="atInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+const insecureAgent = new https.Agent({ rejectUnauthorized: false });
+
+export async function syncPartnerAccount(prisma, accountId, partnerToken) {
+  const res = await fetch("https://partner-crm.io/v1/accounts/" + accountId, {
+    headers: { Authorization: `Bearer ${partnerToken}` },
+  });
+  const partnerData = await res.json();
+  return prisma.account.update({ where: { id: accountId }, data: partnerData });
+}</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. OWASP API10 Audit &amp; Pinned Contract Blueprint</h3>
+              <span id="atBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="atRunBtn" class="fs-btn fs-btn-primary">Audit Upstream Client</button>
+              <button type="button" id="atCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="atOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditApiTrustCodeBrowser } from "./assets/apitrustguard.js";
+
+    const inEl = document.getElementById("atInput");
+    const badgeEl = document.getElementById("atBadge");
+    const outEl = document.getElementById("atOut");
+    let latest = null;
+
+    function run() {
+      latest = auditApiTrustCodeBrowser(inEl.value);
+      badgeEl.textContent = `GRADE ${latest.grade} (${latest.score}/100) · ${latest.findings.length} ISSUE(S)`;
+      const list = latest.findings.length
+        ? latest.findings.map((f) => `[${f.severity.toUpperCase()}] ${f.ruleId}: ${f.title}\n  Fix: ${f.remediation}`).join("\n\n")
+        : "[PASS] Strict TLS, 5s AbortSignal timeout, redirect:'error' & Zod contract verified!";
+      outEl.textContent = `${list}\n\n${latest.hardenedApiTrust}`;
+    }
+
+    document.getElementById("atRunBtn").addEventListener("click", run);
+    document.getElementById("atCopyBtn").addEventListener("click", () => {
+      if (!latest) run();
+      navigator.clipboard.writeText(latest.hardenedApiTrust);
+      badgeEl.textContent = "COPIED HARDENED API10 CLIENT!";
+    });
+    run();
+  </script>
+</body>
+</html>

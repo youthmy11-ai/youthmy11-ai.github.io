@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OWASP API5:2023 Admin-Route BFLA, X-HTTP-Method-Override &amp; Actuator Guide (2026) — BflaGuard</title>
+  <meta name="description" content="Eliminate OWASP API5:2023 Broken Function Level Authorization: enforce default-deny admin routers, disable X-HTTP-Method-Override verb smuggling &amp; isolate /actuator/heapdump endpoints.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/owasp-api5-bfla-admin-route-method-override-actuator-guide.html">
+  <meta property="og:title" content="OWASP API5 Admin-Route BFLA, Method-Override & Actuator Security Guide">
+  <meta property="og:description" content="Audit OWASP API5 router authorization 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/owasp-api5-bfla-admin-route-method-override-actuator-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BflaGuard & OWASP API5 Admin-Route BFLA, Method-Override & Actuator Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/owasp-api5-bfla-admin-route-method-override-actuator-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Stopping OWASP API5:2023 Broken Function Level Authorization, Verb Smuggling & Public Heapdump Leaks",
+        "url": "https://youthmy11-ai.github.io/owasp-api5-bfla-admin-route-method-override-actuator-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does X-HTTP-Method-Override bypass API gateway authorization rules?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When an API gateway permits POST /api/users/* for standard users while blocking DELETE, methodOverride('X-HTTP-Method-Override') rewrites req.method to DELETE inside the backend after the gateway check passes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>BflaGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="bflaguard.html">Open BflaGuard Web →</a>
+        <a href="downloads/BflaGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GUIDE #89 · LANDMARK 85TH PRO SUITE · OWASP API5:2023 BFLA</span>
+      <h1 style="margin-top:10px;">Preventing OWASP API5 Admin BFLA, HTTP Method-Override Bypasses &amp; Exposed Debug Routes</h1>
+      <p class="fs-lead">Group administrative routes onto a dedicated default-deny router (`adminRouter.use(requireCapability(...))`), disable `methodOverride`, and isolate `/actuator` / `/debug/pprof` ports.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Function-Level Guardrails Enforced by BflaGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Admin &amp; Backoffice Capability Gates</strong>: Blocks unguarded `/api/admin/*` and `/internal/*` endpoints.</li>
+          <li><strong>HTTP Verb-Smuggling Elimination</strong>: Flags `X-HTTP-Method-Override` and `_method` middleware.</li>
+          <li><strong>Actuator &amp; Pprof Memory Protection</strong>: Catches public `/actuator/heapdump`, `/actuator/env` &amp; `/debug/pprof` leaks.</li>
+          <li><strong>Destructive `DELETE` Chain Checks</strong>: Requires explicit owner/role capabilities on `.delete()` routes.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="bflaguard.html" class="fs-btn fs-btn-primary">Audit Router ACLs in Browser →</a>
+          <a href="downloads/BflaGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

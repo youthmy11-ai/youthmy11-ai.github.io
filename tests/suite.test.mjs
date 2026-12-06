@@ -534,6 +534,14 @@ import {
   auditLogCodeBrowser,
   isLogGuardPro,
 } from "../assets/logguard.js";
+import {
+  auditBflaCodeBrowser,
+  isBflaGuardPro,
+} from "../assets/bflaguard.js";
+import {
+  auditApiTrustCodeBrowser,
+  isApiTrustGuardPro,
+} from "../assets/apitrustguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -1679,6 +1687,10 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "zip-slip-tar-symlink-escape-archive-bomb-security-guide.html", url: "https://youthmy11-ai.github.io/zip-slip-tar-symlink-escape-archive-bomb-security-guide.html", category: "SecurityApplication" },
     { file: "logguard.html", url: "https://youthmy11-ai.github.io/logguard.html", category: "SecurityApplication" },
     { file: "owasp-a09-crlf-log-forging-ansi-escape-secret-redaction-guide.html", url: "https://youthmy11-ai.github.io/owasp-a09-crlf-log-forging-ansi-escape-secret-redaction-guide.html", category: "SecurityApplication" },
+    { file: "bflaguard.html", url: "https://youthmy11-ai.github.io/bflaguard.html", category: "SecurityApplication" },
+    { file: "owasp-api5-bfla-admin-route-method-override-actuator-guide.html", url: "https://youthmy11-ai.github.io/owasp-api5-bfla-admin-route-method-override-actuator-guide.html", category: "SecurityApplication" },
+    { file: "apitrustguard.html", url: "https://youthmy11-ai.github.io/apitrustguard.html", category: "SecurityApplication" },
+    { file: "owasp-api10-upstream-tls-timeout-redirect-token-schema-guide.html", url: "https://youthmy11-ai.github.io/owasp-api10-upstream-tls-timeout-redirect-token-schema-guide.html", category: "SecurityApplication" },
   ];
 
   for (const page of toolPages) {
@@ -4153,6 +4165,8 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "owasp-api4-payload-oom-pagination-zlib-pixel-bomb-guide.html",
     "zip-slip-tar-symlink-escape-archive-bomb-security-guide.html",
     "owasp-a09-crlf-log-forging-ansi-escape-secret-redaction-guide.html",
+    "owasp-api5-bfla-admin-route-method-override-actuator-guide.html",
+    "owasp-api10-upstream-tls-timeout-redirect-token-schema-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -4161,7 +4175,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 88, "index.html #technical-guides must display exactly 88 guide cards");
+  assert.equal(railCards.length, 90, "index.html #technical-guides must display exactly 90 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5468,9 +5482,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 84);
-  assert.equal(roi.standaloneUsd, 1264);
-  assert.equal(roi.instantBundleSavingsUsd, 1229);
+  assert.equal(roi.suites, 86);
+  assert.equal(roi.standaloneUsd, 1294);
+  assert.equal(roi.instantBundleSavingsUsd, 1259);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -6368,4 +6382,44 @@ test("LogGuard Web App #91 (84 Pro Suites, 46-Engine SARIF v2.9 & Crossing $1,20
   assert.equal(validateLicenseKeyFormat(lfKey), true);
   assert.equal(isLogGuardPro(lfKey), true);
   assert.equal(isLogGuardPro(""), false);
+});
+
+test("BflaGuard Web App #92 (Landmark 85th Commercial Pro Suite) blocks unguarded /api/admin routes, X-HTTP-Method-Override verb smuggling, /actuator/heapdump & unguarded DELETEs, and validates BF Pro keys", () => {
+  const bad = auditBflaCodeBrowser(
+    'app.use(methodOverride("X-HTTP-Method-Override"));\napp.post("/api/admin/refund", async (req, res) => {});\napp.get("/actuator/heapdump", fn);\napp.delete("/api/workspaces/:id", async (req, res) => {});'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "BF_ADMIN_ROUTE_MISSING_ROLE_GUARD"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "BF_HTTP_METHOD_OVERRIDE_MIDDLEWARE_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "BF_EXPOSED_ACTUATOR_OR_DEBUG_ENDPOINT"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "BF_DESTRUCTIVE_DELETE_MISSING_AUTH_MIDDLEWARE"));
+
+  const good = auditBflaCodeBrowser(bad.hardenedBfla);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const bfKey = generateLicenseKey("BF", "bflaguard-order-1");
+  assert.equal(validateLicenseKeyFormat(bfKey), true);
+  assert.equal(isBflaGuardPro(bfKey), true);
+  assert.equal(isBflaGuardPro(""), false);
+});
+
+test("ApiTrustGuard Web App #93 (Landmark 90th Technical SEO Guide, 48-Engine SARIF v3.0 & Save $1,259 Bundle) blocks disabled TLS verify, missing AbortSignal timeouts, 302 redirect Bearer leaks & unvalidated JSON, and validates AT Pro keys", () => {
+  const bad = auditApiTrustCodeBrowser(
+    'process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";\nconst r = await fetch("https://partner.io/v1", { headers: { Authorization: "Bearer x" } });\nconst d = await r.json();'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "AT_TLS_VERIFICATION_DISABLED_UPSTREAM"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AT_UNBOUNDED_UPSTREAM_FETCH_NO_TIMEOUT"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AT_BEARER_KEY_LEAKED_ON_302_REDIRECT"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AT_UPSTREAM_JSON_TRUSTED_WITHOUT_SCHEMA"));
+
+  const good = auditApiTrustCodeBrowser(bad.hardenedApiTrust);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const atKey = generateLicenseKey("AT", "apitrustguard-order-1");
+  assert.equal(validateLicenseKeyFormat(atKey), true);
+  assert.equal(isApiTrustGuardPro(atKey), true);
+  assert.equal(isApiTrustGuardPro(""), false);
 });

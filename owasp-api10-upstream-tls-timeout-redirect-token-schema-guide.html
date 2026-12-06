@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OWASP API10:2023 Upstream TLS, AbortSignal Timeout, Redirect-Token &amp; Schema Guide (2026) — ApiTrustGuard</title>
+  <meta name="description" content="Eliminate OWASP API10:2023 Unsafe Consumption of APIs: enforce X.509 TLS verification, set 5s AbortSignal deadlines, block 302 redirect Authorization leaks &amp; validate upstream JSON with Zod.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/owasp-api10-upstream-tls-timeout-redirect-token-schema-guide.html">
+  <meta property="og:title" content="OWASP API10 Upstream TLS, Timeout, Redirect-Token & Schema Guide">
+  <meta property="og:description" content="Audit third-party API integrations 100% locally in RAM.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/owasp-api10-upstream-tls-timeout-redirect-token-schema-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ApiTrustGuard & OWASP API10 Upstream TLS, Timeout, Schema & Redirect-Token Studio",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/owasp-api10-upstream-tls-timeout-redirect-token-schema-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Stopping OWASP API10:2023 Unsafe Upstream API Consumption, 302 Bearer Leaks & Cascading Timeout Outages",
+        "url": "https://youthmy11-ai.github.io/owasp-api10-upstream-tls-timeout-redirect-token-schema-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why should authenticated outbound fetch() calls set redirect: 'error'?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By default, fetch() follows HTTP 301/302/307/308 redirects. If an upstream URL redirects or suffers an open redirect, custom API key headers or Authorization tokens can be forwarded or exposed unless redirect: 'error' is set."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>ApiTrustGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="apitrustguard.html">Open ApiTrustGuard Web →</a>
+        <a href="downloads/ApiTrustGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">LANDMARK GUIDE #90 · OWASP API10:2023 · 48-ENGINE SARIF V3.0</span>
+      <h1 style="margin-top:10px;">Preventing OWASP API10 Upstream MITM, Socket Starvation, 302 Token Leaks &amp; Poisoned Payloads</h1>
+      <p class="fs-lead">Keep X.509 TLS verification active, enforce `AbortSignal.timeout(5_000)` on every external call, set `redirect: "error"` on authenticated requests, and parse upstream JSON through `.strict()` contracts.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Upstream-Trust Guardrails Enforced by ApiTrustGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Strict X.509 TLS Enforcement</strong>: Blocks `rejectUnauthorized: false`, `verify=False` &amp; `NODE_TLS_REJECT_UNAUTHORIZED='0'`.</li>
+          <li><strong>Bounded Socket Deadlines</strong>: Requires `AbortSignal.timeout()` / `timeout=` to prevent worker pool starvation.</li>
+          <li><strong>Authenticated Redirect Blocking</strong>: Requires `redirect: 'error'` when sending `Authorization` or `x-api-key` headers.</li>
+          <li><strong>Zero-Trust Upstream Schema Parsing</strong>: Validates `await res.json()` via Zod/Pydantic before DB writes.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="apitrustguard.html" class="fs-btn fs-btn-primary">Audit Upstream Clients in Browser →</a>
+          <a href="downloads/ApiTrustGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
