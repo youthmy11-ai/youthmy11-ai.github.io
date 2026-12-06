@@ -236,6 +236,10 @@ import {
   parseCronExpression,
   simulateNextCronRuns,
 } from "../assets/cronpulse.js";
+import {
+  diffApiContractsBrowser,
+  isSpecDiffPro,
+} from "../assets/specdiff.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
   const sampleTx = {
@@ -1281,6 +1285,8 @@ test("llms.txt, llms-full.txt, robots.txt, sitemap.xml and all HTML pages carry 
     { file: "desktop-studios.html", url: "https://youthmy11-ai.github.io/desktop-studios.html", category: "DeveloperApplication" },
     { file: "cronpulse.html", url: "https://youthmy11-ai.github.io/cronpulse.html", category: "DeveloperApplication" },
     { file: "cron-expression-systemd-timer-github-actions-generator-guide.html", url: "https://youthmy11-ai.github.io/cron-expression-systemd-timer-github-actions-generator-guide.html", category: "DeveloperApplication" },
+    { file: "specdiff.html", url: "https://youthmy11-ai.github.io/specdiff.html", category: "DeveloperApplication" },
+    { file: "openapi-breaking-change-diff-api-versioning-guide.html", url: "https://youthmy11-ai.github.io/openapi-breaking-change-diff-api-versioning-guide.html", category: "DeveloperApplication" },
   ];
 
   for (const page of toolPages) {
@@ -3689,6 +3695,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     "csv-json-to-sql-schema-sqlite-converter-guide.html",
     "sanitize-chrome-har-file-remove-cookies-tokens-guide.html",
     "cron-expression-systemd-timer-github-actions-generator-guide.html",
+    "openapi-breaking-change-diff-api-versioning-guide.html",
   ];
   for (const guideFile of expectedNineGuides) {
     assert.ok(
@@ -3697,7 +3704,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 16, "index.html #technical-guides must display exactly 16 guide cards");
+  assert.equal(railCards.length, 17, "index.html #technical-guides must display exactly 17 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -4424,4 +4431,24 @@ test("CronPulse Web App #20 simulates UTC runs, flags POSIX OR-traps & :00 spike
   assert.equal(validateLicenseKeyFormat(cpKey), true);
   assert.equal(isCronPulsePro(cpKey), true);
   assert.equal(isCronPulsePro(""), false);
+});
+
+test("SpecDiff Web App #21 detects OpenAPI & JSON breaking changes, computes MAJOR/MINOR/PATCH SemVer, and validates SD Pro keys", () => {
+  const majorDiff = diffApiContractsBrowser(
+    { id: "1", amount: 1500, legacy: true },
+    { id: "1", amount: "1500", currency: "USD" }
+  );
+  assert.equal(majorDiff.recommendedSemver, "MAJOR");
+  assert.equal(majorDiff.isBackwardCompatible, false);
+  assert.equal(majorDiff.breakingChanges.length, 2);
+  assert.equal(majorDiff.additiveChanges.length, 1);
+
+  const minorDiff = diffApiContractsBrowser({ id: "1" }, { id: "1", tier: "pro" });
+  assert.equal(minorDiff.recommendedSemver, "MINOR");
+  assert.equal(minorDiff.isBackwardCompatible, true);
+
+  const sdKey = generateLicenseKey("SD", "specdiff-order-1");
+  assert.equal(validateLicenseKeyFormat(sdKey), true);
+  assert.equal(isSpecDiffPro(sdKey), true);
+  assert.equal(isSpecDiffPro(""), false);
 });

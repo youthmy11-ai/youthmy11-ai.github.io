@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAPI 3.x Breaking-Change Checklist &amp; API SemVer Versioning Guide (2026) — SpecDiff</title>
+  <meta name="description" content="Prevent mobile app crashes and broken SDK clients. Complete OpenAPI 3.0/3.1 breaking-change checklist covering required fields, response removals, and SemVer.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/openapi-breaking-change-diff-api-versioning-guide.html">
+  <meta property="og:title" content="OpenAPI 3.x Breaking-Change Checklist & API SemVer Guide">
+  <meta property="og:description" content="Diff OpenAPI specs & JSON payloads locally before shipping breaking API changes.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/openapi-breaking-change-diff-api-versioning-guide.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SpecDiff & OpenAPI Breaking-Change Auditor Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/openapi-breaking-change-diff-api-versioning-guide.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Detecting Asymmetric Request vs Response Breaking Changes in OpenAPI 3.x Contracts",
+        "url": "https://youthmy11-ai.github.io/openapi-breaking-change-diff-api-versioning-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is adding a field non-breaking in a response, yet potentially breaking in a request?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By Postel's Law, adding a new optional response property is MINOR-compatible because existing clients ignore unknown keys, whereas adding a new required requestBody property breaks every deployed mobile app and webhook caller immediately (MAJOR)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does changing an integer JSON field like amount_cents: 1500 to \"1500\" require a MAJOR version?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Strictly typed decoders in Swift (Codable), Kotlin (kotlinx.serialization), Rust (serde), and Go fail to deserialize when a JSON number becomes a string."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>SpecDiff Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="specdiff.html">Open SpecDiff Web →</a>
+        <a href="downloads/SpecDiff-Studio-v1.0.0.zip">Desktop CI Gate ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">API GOVERNANCE PLAYBOOK · ZERO BROKEN CLIENTS</span>
+      <h1 style="margin-top:10px;">Catching OpenAPI &amp; JSON Breaking Changes Offline Before Merge</h1>
+      <p class="fs-lead">Diff candidate schemas against production baselines locally without uploading internal API definitions to third-party cloud tools.</p>
+
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>Asymmetric API Evolution Rules</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Requests (Contravariant)</strong>: Making an optional field <code>required</code> or narrowing an input <code>enum</code> is <strong>BREAKING (`MAJOR`)</strong>.</li>
+          <li><strong>Responses (Covariant)</strong>: Deleting a field or changing <code>number -&gt; string</code> is <strong>BREAKING (`MAJOR`)</strong>; adding a new field is <strong>ADDITIVE (`MINOR`)</strong>.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="specdiff.html" class="fs-btn fs-btn-primary">Audit API Diff in Browser →</a>
+          <a href="downloads/SpecDiff-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 50-Service Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

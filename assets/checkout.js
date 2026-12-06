@@ -51,11 +51,11 @@ export const PRODUCTS = Object.freeze({
     priceUsd: 19,
     billing: "Lifetime License",
     tagline:
-      "Automated 9:16/16:9/1:1 batch short-form video creator with SHA-256 deduplication & beat-milestone audio trimming.",
-    launchUrl: "downloads/AutoShorts-Studio-v1.1.0.zip",
+      "Desktop GUI & CLI v1.2.0 for 9:16/16:9/1:1 batch videos, SHA-256 deduplication, beat audio slicing & 1080x1920 Safe-Zone .ASS/.SRT captions.",
+    launchUrl: "downloads/AutoShorts-Studio-v1.2.0.zip",
     repoUrl: "https://github.com/youthmy11-ai/autoshorts-studio",
     deliveryHint:
-      "Instant self-serve unlock: download AutoShorts Studio v1.1.0 ZIP and paste your FS-PRO key into the Pro License tab (zero wait).",
+      "Instant self-serve unlock: download AutoShorts Studio v1.2.0 ZIP and paste your FS-PRO key into the Pro License tab (zero wait).",
   },
   WL: {
     sku: "WL",
@@ -189,25 +189,37 @@ export const PRODUCTS = Object.freeze({
     deliveryHint:
       "Unlocks 200-job CSV fleet collision auditor & 20-run horizon simulator immediately.",
   },
+  SD: {
+    sku: "SD",
+    name: "SpecDiff & OpenAPI Contract Auditor Pro",
+    priceUsd: 15,
+    billing: "Lifetime License",
+    tagline:
+      "Offline OpenAPI 3.x & JSON payload breaking-change detector, SemVer MAJOR/MINOR/PATCH advisor & 50-service gate.",
+    launchUrl: "specdiff.html",
+    repoUrl: "https://youthmy11-ai.github.io/specdiff.html",
+    deliveryHint:
+      "Unlocks 50-microservice batch contract diffing & Markdown PR Release Notes immediately.",
+  },
   BUNDLE: {
     sku: "BUNDLE",
     name: "All-Access Creator & Freelancer Bundle",
     priceUsd: 35,
-    compareAtUsd: 199,
-    savingsUsd: 164,
+    compareAtUsd: 214,
+    savingsUsd: 179,
     billing: "Lifetime All-Access",
     tagline:
-      "Unlocks ALL 13 Pro Licenses + 20 Web Apps ($199 combined value): AutoShorts, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse & CryptoBill Pro.",
+      "Unlocks ALL 14 Pro Licenses + 21 Web Apps ($214 combined value): AutoShorts v1.2, WebLead v1.2, PlayLaunch, PromptVault, SnapPress, DocuClean, SchemaSEO, HookReplay, QrCampaign, DataVault, HarShield, CronPulse, SpecDiff & CryptoBill Pro.",
     launchUrl: "desktop-studios.html",
     repoUrl: "https://github.com/youthmy11-ai",
     deliveryHint:
-      "Instantly unlocks every ForgeSuite Web Pro app AND all 12 Desktop/MV3 Pro Suites ($199 combined value)!",
+      "Instantly unlocks every ForgeSuite Web Pro app AND all 13 Desktop/MV3 Pro Suites ($214 combined value)!",
   },
 });
 
-const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "BUNDLE"]);
+const VALID_TIERS = new Set(["CB", "AS", "WL", "PL", "PV", "SP", "DC", "SS", "HR", "QC", "DV", "HS", "CP", "SD", "BUNDLE"]);
 const LICENSE_KEY_REGEX =
-  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
+  /^FS-PRO-(CB|AS|WL|PL|PV|SP|DC|SS|HR|QC|DV|HS|CP|SD|BUNDLE)-([A-Z0-9]{8})(?:-([A-Z0-9]{4}))?$/;
 const STORAGE_LICENSES_KEY = "forgesuite_licenses_v1";
 const STORAGE_CB_PRO_KEY = "cryptobill_pro_license_v1";
 

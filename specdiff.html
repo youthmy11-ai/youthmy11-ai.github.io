@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpecDiff OpenAPI &amp; JSON Breaking-Change Auditor — Offline SemVer &amp; PR Changelog Builder</title>
+  <meta name="description" content="Diff old vs new OpenAPI 3.x specs or JSON API responses 100% locally. Catch breaking schema changes, get MAJOR/MINOR/PATCH SemVer advice, and export PR notes.">
+  <link rel="canonical" href="https://youthmy11-ai.github.io/specdiff.html">
+  <meta property="og:title" content="SpecDiff OpenAPI & JSON Breaking-Change Auditor">
+  <meta property="og:description" content="Catch deleted API endpoints, new required fields & broken response types offline before merging PRs.">
+  <meta property="og:url" content="https://youthmy11-ai.github.io/specdiff.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SpecDiff & OpenAPI Breaking-Change Auditor Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/specdiff.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>SpecDiff</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All Tools</a>
+        <a href="openapi-breaking-change-diff-api-versioning-guide.html">API Versioning Guide</a>
+        <a href="desktop-studios.html">Desktop Hub</a>
+        <a href="downloads/SpecDiff-Studio-v1.0.0.zip">Desktop ZIP ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head">
+        <div>
+          <span class="fs-badge fs-badge-success">WEB APP #21 · OPENAPI 3.X + JSON PAYLOAD CONTRACT GATE</span>
+          <h1>SpecDiff &amp; OpenAPI Breaking-Change Studio</h1>
+          <p>Compare baseline vs candidate OpenAPI 3.0/3.1 specs or raw JSON payloads locally to flag breaking contract mutations, compute SemVer bumps (<code>MAJOR / MINOR / PATCH</code>), and generate PR changelogs.</p>
+        </div>
+        <a href="downloads/SpecDiff-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">50-Service Desktop Gate (Free ZIP) ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Baseline Contract (<code>v1</code> Old OpenAPI / JSON)</h3>
+          <textarea id="sdOld" class="fs-input" rows="9" style="font-family:monospace;margin-top:8px;">{
+  "id": "ord_2026",
+  "amount_cents": 1500,
+  "customer_email": "buyer@acme.io"
+}</textarea>
+        </div>
+        <div class="cb-panel">
+          <h3>2. Candidate Contract (<code>v2</code> New OpenAPI / JSON)</h3>
+          <textarea id="sdNew" class="fs-input" rows="9" style="font-family:monospace;margin-top:8px;">{
+  "id": "ord_2026",
+  "amount_cents": "1500",
+  "currency": "USD"
+}</textarea>
+        </div>
+      </div>
+
+      <div class="cb-panel" style="margin-top:18px;">
+        <div class="cb-panel-head">
+          <div>
+            <h3>3. Backward-Compatibility Verdict &amp; PR Markdown</h3>
+            <span id="sdBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+          </div>
+          <div class="fs-card-actions">
+            <button type="button" id="sdRunBtn" class="fs-btn fs-btn-primary">Audit Contract Diff</button>
+            <button type="button" id="sdCopyBtn" class="fs-btn fs-btn-secondary">Copy PR Changelog</button>
+          </div>
+        </div>
+        <pre id="sdOut" style="background:#0b1222;padding:14px;border-radius:10px;overflow:auto;margin-top:12px;font-size:13px;"></pre>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { diffApiContractsBrowser } from "./assets/specdiff.js";
+
+    const oldEl = document.getElementById("sdOld");
+    const newEl = document.getElementById("sdNew");
+    const badgeEl = document.getElementById("sdBadge");
+    const outEl = document.getElementById("sdOut");
+
+    function run() {
+      try {
+        const res = diffApiContractsBrowser(oldEl.value, newEl.value);
+        badgeEl.textContent = `SEMVER: ${res.recommendedSemver} · COMPATIBILITY: ${res.compatibilityScore}/100 (${res.breakingChanges.length} BREAKING)`;
+        outEl.textContent = res.markdownReport;
+      } catch (err) {
+        badgeEl.textContent = `JSON PARSE ERROR · ${err.message || err}`;
+      }
+    }
+
+    document.getElementById("sdRunBtn").addEventListener("click", run);
+    document.getElementById("sdCopyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(outEl.textContent);
+      badgeEl.textContent = "COPIED PR CHANGELOG TO CLIPBOARD!";
+    });
+    run();
+  </script>
+</body>
+</html>
