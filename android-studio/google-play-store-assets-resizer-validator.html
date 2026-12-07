@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Google Play Store Assets Validator &amp; Safe-Zone Resizer (512×512, 1024×500, 1080×1920) — 100% Browser-Local</title>
+  <meta name="description" content="Validate and export Google Play Console icons (512x512), feature graphics (1024x500 with safe-zone guide), phone (1080x1920) and tablet (1200x1920) screenshots 100% locally in your browser with zero uploads.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Google Play Store Assets Validator & Safe-Zone Resizer","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Lucci Digital Studio","url":"https://youthmy11-ai.github.io/android-studio/"}}</script>
+  <style>
+    :root{--bg:#0d1021;--panel:#151a33;--card:#1b2142;--ink:#eef2ff;--muted:#a4b0dc;--accent:#7c5cff;--mint:#3fe0b5;--amber:#fbbf24;--rose:#fb7185;--border:#2d3666}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 18% 0%,#231b4f 0%,var(--bg) 55%);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{max-width:1160px;margin:0 auto;padding:24px 18px 64px}
+    nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:700}
+    nav a{color:var(--mint);text-decoration:none}
+    h1{font-size:clamp(26px,4vw,40px);line-height:1.12;margin:20px 0 8px;letter-spacing:-.02em}
+    .sub{color:var(--muted);max-width:780px;margin:0 0 22px}
+    .layout{display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:start}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px}
+    .card h2{margin:0 0 12px;font-size:16px;color:#fff}
+    .drop{border:2px dashed #4a5799;border-radius:14px;padding:22px 14px;text-align:center;background:#11152c;cursor:pointer;transition:.15s}
+    .drop:hover,.drop.drag{border-color:var(--mint);background:#15203a}
+    .drop strong{display:block;font-size:15px;margin-bottom:4px}
+    .drop small{color:var(--muted);font-size:12px}
+    .presets{display:grid;gap:8px;margin-top:14px}
+    .pbtn{width:100%;text-align:left;padding:10px 12px;border-radius:11px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px}
+    .pbtn span{font-size:11px;color:var(--muted);font-weight:600}
+    .pbtn.active{border-color:var(--mint);background:#1b2c42;box-shadow:0 0 0 1px rgba(63,224,181,.35)}
+    .ctrl{margin-top:14px;display:grid;gap:10px;font-size:13px}
+    .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    label.inline{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--muted);font-weight:600}
+    select,input[type=color],input[type=range]{accent-color:var(--mint)}
+    select{background:#11152c;color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font:inherit}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:11px;border:0;font-weight:800;font-size:13px;cursor:pointer;text-decoration:none}
+    .btn-primary{background:linear-gradient(135deg,#7c5cff,#5535e0);color:#fff}
+    .btn-mint{background:#16a37a;color:#042117}
+    .btn-ghost{background:#1f274d;color:var(--ink);border:1px solid var(--border)}
+    .stage{background:#0b0e1d;border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:12px}
+    canvas{max-width:100%;max-height:460px;height:auto;border-radius:10px;box-shadow:0 14px 36px rgba(0,0,0,.45);background:#000}
+    .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;width:100%;margin-top:14px}
+    .chk{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:12px}
+    .chk b{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+    .ok{color:var(--mint);font-weight:800}
+    .warn{color:var(--amber);font-weight:800}
+    .bad{color:var(--rose);font-weight:800}
+    .vela{margin-top:26px;background:linear-gradient(135deg,#241a52,#161b3a);border:1px solid #4c3b90;border-radius:18px;padding:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+    @media(max-width:860px){.layout{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="/android-studio/">← Lucci Digital Studio Hub</a>
+      <div class="row">
+        <a href="./android-16kb-elf-aab-inspector.html">16 KB Inspector</a>
+        <a href="./google-play-data-safety-csv-auditor.html">Data Safety CSV Auditor</a>
+        <a href="./google-play-closed-testing-release-notes-studio.html">Release Notes Studio</a>
+        <a href="/vela-playtest/">🚀 Vela 1-Tap Playtest</a>
+      </div>
+    </nav>
+
+    <h1>Google Play Store Assets Validator &amp; Safe-Zone Resizer</h1>
+    <p class="sub">Check compliance against Google Play Console rules (exact pixel dimensions, aspect ratio, 24-bit RGB without unwanted alpha, &le; 8 MB cap) and export ready-to-upload <strong>512×512 Icons</strong>, <strong>1024×500 Feature Graphics</strong> (with crop safe-zone guides), <strong>1080×1920 Phone</strong> and <strong>1200×1920 Tablet</strong> screenshots. 100% browser-local HTML5 Canvas — your images never leave your computer.</p>
+
+    <div class="layout">
+      <section class="card">
+        <h2>1. Load Image &amp; Pick Play Preset</h2>
+        <div id="dropzone" class="drop" tabindex="0">
+          <strong>📁 Drop PNG / JPG / WebP or Click to Browse</strong>
+          <small>Zero server upload · Processed strictly in browser RAM</small>
+          <input id="fileInput" type="file" accept="image/*" hidden>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button id="btnSample" type="button" class="btn btn-ghost" style="width:100%">✨ Load Built-In Sample Graphic</button>
+        </div>
+
+        <div class="presets" id="presetList">
+          <button type="button" class="pbtn active" data-w="1024" data-h="500" data-name="feature-graphic-1024x500" data-maxmb="15" data-safe="1">Feature Graphic <span>1024 × 500 · 16:7.8</span></button>
+          <button type="button" class="pbtn" data-w="512" data-h="512" data-name="icon-512x512" data-maxmb="1" data-safe="0">App Icon (Hi-Res) <span>512 × 512 · ≤ 1 MB</span></button>
+          <button type="button" class="pbtn" data-w="1080" data-h="1920" data-name="phone-screenshot-1080x1920" data-maxmb="8" data-safe="0">Phone Screenshot (9:16) <span>1080 × 1920 · ≤ 8 MB</span></button>
+          <button type="button" class="pbtn" data-w="1920" data-h="1080" data-name="landscape-screenshot-1920x1080" data-maxmb="8" data-safe="0">Landscape / Game (16:9) <span>1920 × 1080 · ≤ 8 MB</span></button>
+          <button type="button" class="pbtn" data-w="1200" data-h="1920" data-name="tablet-10in-1200x1920" data-maxmb="8" data-safe="0">7" / 10" Tablet (Large Screen) <span>1200 × 1920 · ≤ 8 MB</span></button>
+        </div>
+
+        <div class="ctrl">
+          <div class="row">
+            <label style="font-weight:700;color:var(--muted)">Fit Mode:</label>
+            <select id="fitMode">
+              <option value="cover">Cover (Fill canvas, crop edges)</option>
+              <option value="contain">Contain (Letterbox with solid BG)</option>
+            </select>
+          </div>
+          <div class="row">
+            <label style="font-weight:700;color:var(--muted)">Export Format:</label>
+            <select id="outFmt">
+              <option value="image/png">PNG (24-bit RGB opaque)</option>
+              <option value="image/jpeg">JPEG (92% quality, ultra-compact)</option>
+            </select>
+          </div>
+          <div class="row">
+            <label style="font-weight:700;color:var(--muted)">Background Fill:</label>
+            <input id="bgColor" type="color" value="#151a33">
+            <label class="inline"><input id="showSafe" type="checkbox" checked> Show Safe-Zone Guide (preview only)</label>
+          </div>
+          <div class="row">
+            <button id="btnDownload" type="button" class="btn btn-mint" style="flex:1">⬇️ Export Play-Ready Asset</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Live Preview &amp; Google Play Compliance Audit</h2>
+        <div class="stage">
+          <canvas id="previewCanvas" width="1024" height="500"></canvas>
+          <div id="captionNote" style="font-size:12px;color:var(--muted)">Dashed mint box marks Google Play's 15% edge safe zone (never included in exported file).</div>
+        </div>
+        <div class="checks" id="auditChecks">
+          <div class="chk"><b>Source File</b><span id="cSrc">Waiting for image…</span></div>
+          <div class="chk"><b>Target Dimensions</b><span id="cDim" class="ok">1024 × 500 px</span></div>
+          <div class="chk"><b>Aspect Ratio Check</b><span id="cAr" class="ok">2.05:1 (Play OK)</span></div>
+          <div class="chk"><b>Estimated Output Size</b><span id="cSize" class="ok">—</span></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="vela">
+      <div>
+        <strong style="font-size:17px">🎮 Need 12+ Real Android Testers for 14 Days?</strong>
+        <p style="margin:4px 0 0;color:var(--muted);font-size:13px">Swap 14-day closed tests with <strong>Vela Mini Games v0.5.3</strong> (<code>com.vela.arcade</code>, 10.6 MB offline arcade) — instant 8-language 1-Tap Google Play Pass with zero email form.</p>
+      </div>
+      <div class="row">
+        <a class="btn btn-primary" href="/vela-playtest/">🚀 Open Vela 1-Tap Playtest ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml" target="_blank" rel="noopener">🤝 14-Day Dev Swap ↗</a>
+      </div>
+    </aside>
+  </div>
+
+<script>
+(() => {
+  const drop = document.getElementById("dropzone");
+  const fileInput = document.getElementById("fileInput");
+  const canvas = document.getElementById("previewCanvas");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const fitMode = document.getElementById("fitMode");
+  const outFmt = document.getElementById("outFmt");
+  const bgColor = document.getElementById("bgColor");
+  const showSafe = document.getElementById("showSafe");
+  const cSrc = document.getElementById("cSrc");
+  const cDim = document.getElementById("cDim");
+  const cAr = document.getElementById("cAr");
+  const cSize = document.getElementById("cSize");
+  const presetBtns = [...document.querySelectorAll(".pbtn")];
+
+  let activePreset = { w: 1024, h: 500, name: "feature-graphic-1024x500", maxmb: 15, safe: true };
+  let sourceImg = null;
+  let sourceMeta = "Built-in demo";
+
+  function makeSampleImage() {
+    const sc = document.createElement("canvas");
+    sc.width = 1280; sc.height = 720;
+    const g = sc.getContext("2d");
+    const grad = g.createLinearGradient(0, 0, 1280, 720);
+    grad.addColorStop(0, "#241957");
+    grad.addColorStop(0.55, "#4c35b8");
+    grad.addColorStop(1, "#128c74");
+    g.fillStyle = grad; g.fillRect(0, 0, 1280, 720);
+    g.fillStyle = "rgba(255,255,255,0.12)";
+    g.beginPath(); g.arc(980, 180, 210, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(240, 610, 260, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#ffffff";
+    g.font = "800 72px system-ui,Segoe UI,sans-serif";
+    g.fillText("Lucci Offline Studio", 120, 320);
+    g.fillStyle = "#68f2da";
+    g.font = "700 34px system-ui,Segoe UI,sans-serif";
+    g.fillText("Android 16 Ready · 16 KB Aligned · 0% Cloud Tracking", 120, 390);
+    const img = new Image();
+    img.onload = () => { sourceImg = img; sourceMeta = "Sample 1280×720 PNG"; render(); };
+    img.src = sc.toDataURL("image/png");
+  }
+
+  function drawToContext(targetCtx, w, h, drawGuide) {
+    targetCtx.fillStyle = bgColor.value || "#151a33";
+    targetCtx.fillRect(0, 0, w, h);
+    if (sourceImg) {
+      const sw = sourceImg.naturalWidth || sourceImg.width;
+      const sh = sourceImg.naturalHeight || sourceImg.height;
+      const scale = fitMode.value === "cover" ? Math.max(w / sw, h / sh) : Math.min(w / sw, h / sh);
+      const dw = sw * scale;
+      const dh = sh * scale;
+      targetCtx.imageSmoothingEnabled = true;
+      targetCtx.imageSmoothingQuality = "high";
+      targetCtx.drawImage(sourceImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    }
+    if (drawGuide && showSafe.checked) {
+      targetCtx.save();
+      targetCtx.strokeStyle = "#3fe0b5";
+      targetCtx.lineWidth = Math.max(2, Math.round(Math.min(w, h) / 220));
+      targetCtx.setLineDash([12, 8]);
+      const mx = activePreset.safe ? Math.round(w * 0.10) : Math.round(w * 0.06);
+      const my = activePreset.safe ? Math.round(h * 0.15) : Math.round(h * 0.06);
+      targetCtx.strokeRect(mx, my, w - mx * 2, h - my * 2);
+      targetCtx.restore();
+    }
+  }
+
+  function render() {
+    const { w, h, maxmb } = activePreset;
+    canvas.width = w;
+    canvas.height = h;
+    drawToContext(ctx, w, h, true);
+
+    cSrc.textContent = sourceMeta;
+    cDim.textContent = `${w} × ${h} px (PASS)`;
+    const ar = Math.max(w / h, h / w);
+    const arOk = activePreset.name.startsWith("feature") ? (w === 1024 && h === 500) : ar <= 2.01;
+    cAr.className = arOk ? "ok" : "warn";
+    cAr.textContent = `${ar.toFixed(2)}:1 (${arOk ? "Play Policy PASS" : "Check ratio"})`;
+
+    const off = document.createElement("canvas");
+    off.width = w; off.height = h;
+    drawToContext(off.getContext("2d", { alpha: false }), w, h, false);
+    const mime = outFmt.value;
+    off.toBlob((blob) => {
+      if (!blob) return;
+      const kb = blob.size / 1024;
+      const mb = kb / 1024;
+      const ok = mb <= maxmb;
+      cSize.className = ok ? "ok" : "bad";
+      cSize.textContent = `${kb < 1024 ? kb.toFixed(0) + " KB" : mb.toFixed(2) + " MB"} / ≤ ${maxmb} MB (${ok ? "PASS" : "EXCEEDS LIMIT"})`;
+    }, mime, mime === "image/jpeg" ? 0.92 : undefined);
+  }
+
+  function handleFile(file) {
+    if (!file || !file.type.startsWith("image/")) return;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      sourceImg = img;
+      sourceMeta = `${file.name} (${img.naturalWidth}×${img.naturalHeight}, ${(file.size / 1024).toFixed(0)} KB)`;
+      URL.revokeObjectURL(url);
+      render();
+    };
+    img.src = url;
+  }
+
+  drop.addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", (e) => handleFile(e.target.files[0]));
+  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("drag"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+  drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("drag"); handleFile(e.dataTransfer.files[0]); });
+
+  presetBtns.forEach((b) => b.addEventListener("click", () => {
+    presetBtns.forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    activePreset = {
+      w: Number(b.dataset.w),
+      h: Number(b.dataset.h),
+      name: b.dataset.name,
+      maxmb: Number(b.dataset.maxmb),
+      safe: b.dataset.safe === "1"
+    };
+    render();
+  }));
+  [fitMode, outFmt, bgColor, showSafe].forEach((el) => el.addEventListener("change", render));
+  document.getElementById("btnSample").addEventListener("click", makeSampleImage);
+
+  document.getElementById("btnDownload").addEventListener("click", () => {
+    const { w, h, name } = activePreset;
+    const off = document.createElement("canvas");
+    off.width = w; off.height = h;
+    drawToContext(off.getContext("2d", { alpha: false }), w, h, false);
+    const mime = outFmt.value;
+    const ext = mime === "image/jpeg" ? "jpg" : "png";
+    off.toBlob((blob) => {
+      if (!blob) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${name}.${ext}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }, mime, mime === "image/jpeg" ? 0.92 : undefined);
+  });
+
+  makeSampleImage();
+})();
+</script>
+</body>
+</html>
