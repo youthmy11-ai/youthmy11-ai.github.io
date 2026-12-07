@@ -62,9 +62,10 @@
     <nav class="topnav">
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <a href="/android-studio/">← Android Studio Hub</a>
+        <a href="/android-studio/android-16kb-elf-aab-inspector.html">🔬 16 KB AAB Inspector</a>
+        <a href="/android-studio/google-play-closed-testing-release-notes-studio.html">📝 Release Notes Studio</a>
+        <a href="/android-studio/google-play-production-access-questionnaire-studio.html">📋 Production Questionnaire</a>
         <a href="/android-studio/tester-retention-board.html">14-Day Cohort Board</a>
-        <a href="/android-studio/production-access-composer.html">Production Composer</a>
-        <a href="/android-studio/merry-glimpollen-arcade.html">60fps Web Lab</a>
       </div>
       <a class="cta" href="/vela-playtest/">1-Tap Vela Closed Testing →</a>
     </nav>
@@ -73,9 +74,9 @@
       <div style="font-size:0.78rem;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">
         ⭐ Featured Verified 14-Day Mutual-Swap Anchor (#1)
       </div>
-      <h1 style="font-size:clamp(1.35rem,2.6vw,1.95rem);margin-bottom:8px;">🎮 Vela Mini Games (`com.vela.arcade`) — Instant 1-Tap Mutual Swap</h1>
+      <h1 style="font-size:clamp(1.35rem,2.6vw,1.95rem);margin-bottom:8px;">🎮 Vela Mini Games v0.5.3 (<code>com.vela.arcade</code>) — Instant 1-Tap Mutual Swap</h1>
       <p style="color:var(--text);font-size:0.93rem;margin-bottom:14px;max-width:860px;">
-        Zero Google Group friction! Grab a pre-filled <strong>1-Tap Google Play Promo Code</strong> (`play.google.com/redeem?code=...`), play 3 offline 60fps mini-games (*Rhythm Ring*, *Bloom Grid*, *Star Drift*), and open a Mutual Swap Issue on GitHub — our studio tests every partner's app back across all <strong>14 consecutive days</strong>!
+        Zero Google Group friction! Grab a pre-filled <strong>1-Tap Google Play Promo Code</strong> (<code>play.google.com/redeem?code=...</code> + native Android <code>intent://</code> fallback), play 3 offline 60fps mini-games (<em>Rhythm Ring</em>, <em>Bloom Grid</em>, <em>Star Drift</em> — now with offline <strong>Daily Play Streak</strong> &amp; <code>NEW BEST!</code> badge), and open a Mutual Swap Issue on GitHub — our studio tests every partner's app back across all <strong>14 consecutive days</strong>!
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <a class="btn btn-green" href="/vela-playtest/">🚀 Claim 1-Tap Promo Pass</a>
@@ -125,8 +126,8 @@
       const androidUrl = `https://play.google.com/store/apps/details?id=${encodeURIComponent(pkg)}`;
       const webOptIn = `https://play.google.com/apps/testing/${encodeURIComponent(pkg)}`;
       const redeemLine = promo
-        ? `- **1-Tap Free Promo Redeem:** https://play.google.com/redeem?code=${encodeURIComponent(promo)}\n`
-        : '';
+        ? `- **1-Tap Free Promo Redeem:** https://play.google.com/redeem?code=${encodeURIComponent(promo)}\n- **Android Intent (Bypass Telegram/FB In-App Browser):** \`intent://play.google.com/redeem?code=${encodeURIComponent(promo)}#Intent;scheme=https;package=com.android.vending;end\`\n`
+        : `- **Android Play Store Intent (Bypass In-App Browser):** \`intent://play.google.com/apps/testing/${encodeURIComponent(pkg)}#Intent;scheme=https;package=com.android.vending;end\`\n`;
       const groupLine = grp ? `1. **Join Google Group:** ${grp}\n` : '';
 
       document.getElementById('out-md').value =
