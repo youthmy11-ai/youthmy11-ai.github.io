@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play Data Safety CSV Builder &amp; AndroidManifest.xml Auditor (100% Local) | Lucci Digital Studio</title>
+  <meta name="description" content="Audit AndroidManifest.xml locally in your browser for AD_ID removal, AdMob test IDs, restricted Play permissions, and Android 16 Large Screen orientation locks, then export a Play Console Data Safety Bulk-Import CSV. Zero uploads.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Google Play Data Safety CSV Builder & AndroidManifest Auditor","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://youthmy11-ai.github.io/android-studio/google-play-data-safety-csv-auditor.html"}</script>
+  <style>
+    :root { --bg:#0b1020; --panel:#121a33; --border:#24325e; --ink:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --mint:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:1100px; margin:0 auto; padding:24px 18px 64px; }
+    .nav { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; font-size:13px; font-weight:700; }
+    .nav a { color:var(--accent); text-decoration:none; padding:6px 12px; border-radius:8px; background:rgba(56,189,248,0.1); }
+    h1 { margin:0 0 8px; font-size:clamp(24px,3.6vw,36px); letter-spacing:-0.02em; }
+    .lead { color:var(--muted); margin:0 0 20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; }
+    textarea { width:100%; min-height:240px; border-radius:12px; border:1px solid #334887; background:#090e1c; color:#e2e8f0; font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; padding:12px; resize:vertical; }
+    .btns { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+    button { border:0; border-radius:10px; padding:9px 14px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+    .btn-primary { background:var(--accent); color:#051324; }
+    .btn-mint { background:rgba(34,197,94,.2); color:#86efac; border:1px solid rgba(34,197,94,.45); }
+    .btn-ghost { background:#1e294d; color:#e2e8f0; border:1px solid #334887; }
+    .finding { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:10px; background:#0a0f1f; border:1px solid #22305c; margin-bottom:8px; font-size:13px; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:800; white-space:nowrap; }
+    .p-ok { background:rgba(34,197,94,.18); color:#86efac; }
+    .p-warn { background:rgba(245,158,11,.2); color:#fde68a; }
+    .p-bad { background:rgba(239,68,68,.2); color:#fca5a5; }
+    .p-info { background:rgba(56,189,248,.18); color:#7dd3fc; }
+    pre { margin:0; background:#090e1c; border:1px solid #22305c; border-radius:12px; padding:14px; overflow:auto; font:12.5px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; color:#cbd5e1; }
+    .cta-box { background:linear-gradient(135deg,#1d1442,#0f294a); border:1px solid #6366f1; border-radius:16px; padding:20px; margin-top:22px; }
+    .cta-box a { display:inline-block; margin-top:10px; margin-right:10px; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:800; font-size:13px; }
+    code { color:#93c5fd; }
+    label.chk { display:flex; align-items:center; gap:8px; font-size:13px; color:#cbd5e1; margin-top:6px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="./index.html">← Lucci Studio Hub</a>
+      <a href="./android-16kb-elf-aab-inspector.html">📦 16 KB ELF Inspector</a>
+      <a href="./google-play-closed-testing-release-notes-studio.html">📝 Release Notes Studio</a>
+      <a href="./google-play-production-access-questionnaire-studio.html">📋 Production Questionnaire</a>
+      <a href="https://youthmy11-ai.github.io/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+    </nav>
+
+    <h1>Google Play Data Safety CSV Builder &amp; AndroidManifest.xml Auditor</h1>
+    <p class="lead">Paste or drop your <code>AndroidManifest.xml</code> to catch <strong><code>AD_ID</code> mismatches</strong>, <strong>AdMob test IDs</strong>, <strong>restricted Play permissions</strong>, and <strong>Android 16 Large Screen orientation locks</strong>—then export a ready-to-import <strong>Google Play Data Safety CSV</strong>. Runs 100% locally in browser memory.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:17px;">1. Input <code>AndroidManifest.xml</code></h2>
+        <div class="btns">
+          <button type="button" class="btn-ghost" id="btnZeroNet">Preset: Zero-Network Offline App</button>
+          <button type="button" class="btn-ghost" id="btnAdIdRemoved">Preset: AD_ID Removed</button>
+          <button type="button" class="btn-ghost" id="btnAdMob">Preset: AdMob + UMP Game</button>
+          <button type="button" class="btn-primary" id="btnPickFile">📂 Load .xml File</button>
+          <input type="file" id="fileInput" accept=".xml,text/xml" style="display:none;">
+        </div>
+        <textarea id="manifestInput" spellcheck="false" placeholder="Paste your AndroidManifest.xml here..."></textarea>
+        <div style="margin-top:10px;">
+          <label class="chk"><input type="checkbox" id="chkAccount"> App requires or offers user account creation (login / signup)</label>
+          <label class="chk"><input type="checkbox" id="chkAnalytics"> App sends crash / diagnostics telemetry to a server (Firebase / Sentry)</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 10px;font-size:17px;">2. Policy &amp; Manifest Audit</h2>
+        <div id="findingsBox"></div>
+
+        <h2 style="margin:18px 0 8px;font-size:17px;">3. Play Console Data Safety Bulk-Import CSV</h2>
+        <pre id="csvPreview"></pre>
+        <div class="btns">
+          <button type="button" class="btn-mint" id="btnCopyCsv">📋 Copy CSV</button>
+          <button type="button" class="btn-primary" id="btnDownloadCsv">⬇️ Download data_safety_play_console_import.csv</button>
+        </div>
+        <div id="copyMsg" style="font-size:12px;color:#86efac;min-height:18px;"></div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h2 style="margin:0 0 6px;font-size:19px;">🤝 Need 12 Real Android Testers for 14 Days?</h2>
+      <p style="margin:0;color:#cbd5e1;font-size:14px;">We built this tool while preparing our 11 offline Android apps for Google Play. Currently running Closed Testing for <strong>Vela Mini Games v0.5.3</strong> (<code>com.vela.arcade</code>, 10.6 MB offline 3-in-1 arcade). Opt in with 1 tap (zero email form) and drop your app link for a genuine 14-day mutual swap!</p>
+      <a href="https://youthmy11-ai.github.io/vela-playtest/" style="background:#38bdf8;color:#051324;">🚀 Claim Vela 1-Tap Play Pass</a>
+      <a href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml" style="background:#1e294d;color:#e2e8f0;border:1px solid #475569;">🔁 Post Your App for 14-Day Swap</a>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      zeroNet: `<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n    <!-- Zero INTERNET permission, zero third-party SDKs -->\n    <application\n        android:allowBackup="true"\n        android:label="Daylarder Pantry">\n        <activity android:name=".MainActivity" android:exported="true">\n            <intent-filter>\n                <action android:name="android.intent.action.MAIN" />\n                <category android:name="android.intent.category.LAUNCHER" />\n            </intent-filter>\n        </activity>\n    </application>\n</manifest>`,
+      adIdRemoved: `<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.android.com/apk/res/android"\n    xmlns:tools="http://schemas.android.com/tools">\n    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />\n    <application android:label="Lucci PaperKit">\n        <activity android:name=".MainActivity" android:exported="true" />\n    </application>\n</manifest>`,
+      adMob: `<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <application android:label="Daily Tiles (Ô Vui)">\n        <activity android:name=".PuzzleActivity" android:exported="true" />\n        <meta-data\n            android:name="com.google.android.gms.ads.APPLICATION_ID"\n            android:value="ca-app-pub-3940256099942544~3347511713" />\n    </application>\n</manifest>`
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const RESTRICTED = [
+      "MANAGE_EXTERNAL_STORAGE", "QUERY_ALL_PACKAGES", "REQUEST_INSTALL_PACKAGES",
+      "READ_SMS", "RECEIVE_SMS", "READ_CALL_LOG", "ACCESS_BACKGROUND_LOCATION", "SYSTEM_ALERT_WINDOW"
+    ];
+
+    function runAudit() {
+      const xml = $("manifestInput").value || "";
+      const hasInternet = /android\.permission\.INTERNET/.test(xml);
+      const hasAdIdRemove = /com\.google\.android\.gms\.permission\.AD_ID[^>]*tools:node=["']remove["']/.test(xml) ||
+                            /tools:node=["']remove["'][^>]*com\.google\.android\.gms\.permission\.AD_ID/.test(xml);
+      const hasAdIdExplicit = /com\.google\.android\.gms\.permission\.AD_ID/.test(xml) && !hasAdIdRemove;
+      const admobMatch = xml.match(/com\.google\.android\.gms\.ads\.APPLICATION_ID[\s\S]*?android:value=["']([^"']+)["']/);
+      const admobId = admobMatch ? admobMatch[1] : "";
+      const isTestAdMob = admobId.includes("3940256099942544");
+      const portraitLocks = xml.match(/android:screenOrientation=["'](portrait|reversePortrait|sensorPortrait|landscape)["']/g) || [];
+      const nonResizable = /android:resizeableActivity=["']false["']/.test(xml);
+      const restrictedFound = RESTRICTED.filter((p) => xml.includes(p));
+
+      const hasAds = Boolean(admobId) || hasAdIdExplicit;
+      const hasAccount = $("chkAccount").checked;
+      const hasAnalytics = $("chkAnalytics").checked;
+      const collectsData = hasAds || hasAccount || hasAnalytics;
+
+      const items = [];
+      items.push({
+        label: "Network Permission (INTERNET)",
+        badge: hasInternet ? ["p-info", "USES INTERNET"] : ["p-ok", "0% NETWORK OFFLINE"],
+        detail: hasInternet ? "App declares INTERNET; ensure all traffic uses HTTPS TLS." : "Strictly offline app with zero network permissions."
+      });
+      items.push({
+        label: "Advertising ID (AD_ID) Declaration",
+        badge: hasAdIdRemove ? ["p-ok", "REMOVED (tools:node)"] : (hasAds ? ["p-warn", "DECLARE YES IN PLAY CONSOLE"] : ["p-ok", "NOT USED"]),
+        detail: hasAdIdRemove
+          ? "AD_ID explicitly stripped via tools:node=\"remove\" — declare 'No' on Play Console Advertising ID form."
+          : (hasAds ? "Google Mobile Ads SDK active — declare 'Yes (Advertising / Marketing)' on Play Console AD_ID form." : "No AD_ID or Ads SDK detected in manifest.")
+      });
+      if (admobId) {
+        items.push({
+          label: "AdMob APPLICATION_ID Meta-Data",
+          badge: isTestAdMob ? ["p-warn", "GOOGLE TEST ID"] : ["p-ok", "PRODUCTION ID"],
+          detail: isTestAdMob
+            ? `Detected official Google Test App ID (${admobId}) — safe for Closed Testing; switch to production ID only before public Production rollout.`
+            : `Production AdMob App ID (${admobId}) detected; verify matching app-ads.txt on your developer website.`
+        });
+      }
+      items.push({
+        label: "Android 16 Large Screen / Orientation",
+        badge: (portraitLocks.length || nonResizable) ? ["p-warn", `${portraitLocks.length + (nonResizable ? 1 : 0)} RESTRICTION(S)`] : ["p-ok", "LARGE SCREEN READY"],
+        detail: (portraitLocks.length || nonResizable)
+          ? `Found ${[...portraitLocks, nonResizable ? 'resizeableActivity="false"' : ''].filter(Boolean).join(", ")} — remove portrait locks for non-game apps targeting API 36.`
+          : "No fixed screenOrientation or non-resizable activity restrictions found."
+      });
+      items.push({
+        label: "Restricted Google Play Permissions",
+        badge: restrictedFound.length ? ["p-bad", `${restrictedFound.length} HIGH-RISK`] : ["p-ok", "CLEAN (0 FOUND)"],
+        detail: restrictedFound.length
+          ? `Requires Play Console Declaration Form & review video: ${restrictedFound.join(", ")}.`
+          : "No high-risk restricted permissions (SMS, Call Log, MANAGE_EXTERNAL_STORAGE, QUERY_ALL_PACKAGES)."
+      });
+
+      $("findingsBox").innerHTML = items.map((it) => `
+        <div class="finding">
+          <div><strong>${it.label}</strong><div style="color:#94a3b8;margin-top:2px;">${it.detail}</div></div>
+          <span class="pill ${it.badge[0]}">${it.badge[1]}</span>
+        </div>
+      `).join("");
+
+      const rows = ["Question ID,Response ID,Response Value"];
+      if (!collectsData) {
+        rows.push("PSL_DATA_COLLECTION_COLLECTS_PERSONAL_DATA,,FALSE");
+        rows.push("PSL_DATA_COLLECTION_ENCRYPTED_IN_TRANSIT,,FALSE");
+        rows.push("PSL_DATA_COLLECTION_USER_REQUEST_DELETE,,FALSE");
+        rows.push("PSL_DATA_COLLECTION_ACCOUNT_CREATION,,FALSE");
+      } else {
+        rows.push("PSL_DATA_COLLECTION_COLLECTS_PERSONAL_DATA,,TRUE");
+        rows.push("PSL_DATA_COLLECTION_ENCRYPTED_IN_TRANSIT,,TRUE");
+        rows.push(`PSL_DATA_COLLECTION_USER_REQUEST_DELETE,,${hasAccount ? "TRUE" : "FALSE"}`);
+        rows.push(`PSL_DATA_COLLECTION_ACCOUNT_CREATION,,${hasAccount ? "TRUE" : "FALSE"}`);
+        if (hasAds) {
+          rows.push("PSL_DATA_TYPES_LOCATION_APPROX,,TRUE");
+          rows.push("PSL_DATA_TYPES_APP_ACTIVITY_INTERACTIONS,,TRUE");
+          rows.push("PSL_DATA_TYPES_APP_INFO_DIAGNOSTICS,,TRUE");
+          rows.push("PSL_DATA_TYPES_DEVICE_ID,,TRUE");
+        } else if (hasAnalytics) {
+          rows.push("PSL_DATA_TYPES_APP_INFO_DIAGNOSTICS,,TRUE");
+        }
+        if (hasAccount) {
+          rows.push("PSL_DATA_TYPES_PERSONAL_EMAIL,,TRUE");
+        }
+      }
+      $("csvPreview").textContent = rows.join("\n");
+    }
+
+    $("btnZeroNet").onclick = () => { $("manifestInput").value = PRESETS.zeroNet; $("chkAccount").checked = false; $("chkAnalytics").checked = false; runAudit(); };
+    $("btnAdIdRemoved").onclick = () => { $("manifestInput").value = PRESETS.adIdRemoved; $("chkAccount").checked = false; $("chkAnalytics").checked = false; runAudit(); };
+    $("btnAdMob").onclick = () => { $("manifestInput").value = PRESETS.adMob; $("chkAccount").checked = false; $("chkAnalytics").checked = false; runAudit(); };
+    $("btnPickFile").onclick = () => $("fileInput").click();
+    $("fileInput").onchange = async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      $("manifestInput").value = await f.text();
+      runAudit();
+    };
+    $("manifestInput").oninput = runAudit;
+    $("chkAccount").onchange = runAudit;
+    $("chkAnalytics").onchange = runAudit;
+
+    $("btnCopyCsv").onclick = async () => {
+      await navigator.clipboard.writeText($("csvPreview").textContent);
+      $("copyMsg").textContent = "✅ Copied Google Play Data Safety CSV to clipboard!";
+      setTimeout(() => { $("copyMsg").textContent = ""; }, 2600);
+    };
+    $("btnDownloadCsv").onclick = () => {
+      const blob = new Blob([$("csvPreview").textContent + "\n"], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "data_safety_play_console_import.csv";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+
+    $("manifestInput").value = PRESETS.adIdRemoved;
+    runAudit();
+  </script>
+</body>
+</html>
