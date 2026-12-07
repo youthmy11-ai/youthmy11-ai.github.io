@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Databricks &amp; Spark Security Guide: Unity Catalog, DBFS Init-Script Takeovers &amp; DBU FinOps | ForgeSuite</title>
+  <meta name="description" content="Landmark 125th Technical SEO Guide: hardening Databricks Lakehouse &amp; Apache Spark clusters against dbutils.fs.mount() secret leaks, dbfs:/databricks/init privilege escalation, spark.sql() injection, and runaway DBU/GPU bills." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/databricks-unity-catalog-dbfs-init-script-spark-sqli-guide.html" />
+  <meta property="og:title" content="Databricks &amp; Spark Security Guide: Unity Catalog, DBFS Init Scripts &amp; FinOps" />
+  <meta property="og:description" content="Landmark 125th Technical SEO Guide for enterprise Databricks Lakehouse &amp; PySpark teams." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/databricks-unity-catalog-dbfs-init-script-spark-sqli-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Databricks & Spark Security Guide: Unity Catalog, DBFS Init-Script Takeovers & DBU FinOps",
+        "url": "https://youthmy11-ai.github.io/databricks-unity-catalog-dbfs-init-script-spark-sqli-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why are dbfs:/databricks/init scripts and dbutils.fs.mount() deprecated in Databricks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DBFS root is shared across all workspace users without fine-grained ACLs, allowing any notebook writer to tamper with dbfs:/ init scripts executed as root on cluster boot or read mounted S3/ADLS credentials. Unity Catalog Volumes and External Locations enforce strict RBAC."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>DatabricksGuard Guide (#125!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="databricksguard.html">Open DatabricksGuard Web →</a>
+        <a href="downloads/DatabricksGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">LANDMARK 125TH TECHNICAL SEO GUIDE! · DATABRICKS UNITY CATALOG &amp; SPARK FINOPS</span>
+      <h1 style="margin-top:10px;">Hardening Databricks Lakehouses: Unity Catalog Volumes, `:param` `spark.sql` &amp; Cluster Policies</h1>
+      <p class="fs-lead">Retire `/mnt/*` DBFS mounts for Unity Catalog External Locations, move init scripts into `/Volumes/...`, parameterize `spark.sql()` with `args={...}`, and cap `autotermination_minutes <= 30` with `USER_ISOLATION`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Lakehouse SecOps &amp; FinOps Guardrails Enforced by DatabricksGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Zero DBFS Mounts &amp; Passthrough</strong>: Blocks `dbutils.fs.mount()` and legacy credential passthrough.</li>
+          <li><strong>Unity Catalog Volume Init Scripts</strong>: Rejects `dbfs:/databricks/init` root-escalation paths.</li>
+          <li><strong>Parameterized PySpark SQL</strong>: Flags `spark.sql(f"...")` missing `:param` `args=` bindings.</li>
+          <li><strong>DBU &amp; GPU FinOps Caps</strong>: Enforces `autotermination_minutes` and `USER_ISOLATION` access modes.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="databricksguard.html" class="fs-btn fs-btn-primary">Audit Databricks Code in Browser →</a>
+          <a href="downloads/DatabricksGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebAssembly &amp; WASI Sandbox Guide: Wasmtime Fuel Caps, Linear Memory Limits &amp; Capability Isolation | ForgeSuite</title>
+  <meta name="description" content="Production WebAssembly, WASI, Wasmtime &amp; Fermyon Spin security guide: blocking host-root preopened_dir('/') escapes, wildcard outbound SSRF, infinite-loop CPU freezes without consume_fuel, and 4GB memory.grow OOMs." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/webassembly-wasi-wasmtime-spin-fuel-memory-sandbox-guide.html" />
+  <meta property="og:title" content="WebAssembly &amp; WASI Sandbox Guide: Fuel Caps, Memory Limits &amp; Capability Isolation" />
+  <meta property="og:description" content="Capability-based security playbook for multi-tenant Wasm plugin hosts and serverless edge runtimes." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/webassembly-wasi-wasmtime-spin-fuel-memory-sandbox-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "WebAssembly & WASI Sandbox Guide: Wasmtime Fuel Caps, Linear Memory Limits & Capability Isolation",
+        "url": "https://youthmy11-ai.github.io/webassembly-wasi-wasmtime-spin-fuel-memory-sandbox-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does WebAssembly prevent infinite CPU loops or 4GB memory exhaustion by default?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. While WebAssembly enforces memory-safe control-flow integrity, an untrusted .wasm guest can still execute loop {} indefinitely or call memory.grow up to 4GB unless the host explicitly configures consume_fuel(true) / epoch_interruption(true) and StoreLimitsBuilder::memory_size."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>WasmGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="wasmguard.html">Open WasmGuard Web →</a>
+        <a href="downloads/WasmGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">WEBASSEMBLY &amp; WASI CAPABILITY SECOPS · WASMTIME, EXTISM &amp; FERMYON SPIN</span>
+      <h1 style="margin-top:10px;">Hardening Multi-Tenant Wasm Hosts: `consume_fuel`, `StoreLimits` &amp; Scoped WASI Capabilities</h1>
+      <p class="fs-lead">Never pass `--dir=/` or `inherit_network()` to untrusted `.wasm` plugins—enforce `consume_fuel(true)` + `epoch_interruption(true)`, cap linear memory via `StoreLimitsBuilder`, and allowlist exact HTTPS outbound origins.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Capability Sandbox Guardrails Enforced by WasmGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Zero Host-Root Mounts</strong>: Blocks `--dir=/` and `preopened_dir("/", ...)` filesystem escapes.</li>
+          <li><strong>Explicit Outbound Allowlists</strong>: Rejects `inherit_network()` and `allowed_outbound_hosts = ["*://*:*"]`.</li>
+          <li><strong>Deterministic CPU Fuel Caps</strong>: Requires `consume_fuel(true)` or `epoch_interruption(true)`.</li>
+          <li><strong>Bounded Linear Memory</strong>: Enforces `StoreLimitsBuilder::memory_size` / `maximum` page caps.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="wasmguard.html" class="fs-btn fs-btn-primary">Audit Wasm Sandbox in Browser →</a>
+          <a href="downloads/WasmGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

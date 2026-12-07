@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kong &amp; APISIX Gateway Hardening Guide: Admin API :8001, Serverless Lua RCE &amp; Upstream mTLS | ForgeSuite</title>
+  <meta name="description" content="Landmark 130th Web App companion guide: hardening Kong &amp; Apache APISIX API Gateways against exposed 0.0.0.0:8001 Admin APIs, CVE-2020-13945 default keys, pre-function Lua os.execute RCE, and unauthenticated routes." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/kong-apisix-admin-api-pre-function-lua-rce-auth-guide.html" />
+  <meta property="og:title" content="Kong &amp; APISIX Gateway Hardening Guide: Admin API :8001, Lua RCE &amp; Upstream mTLS" />
+  <meta property="og:description" content="Zero-trust API Gateway security checklist for Kong decK &amp; Apache APISIX clusters." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/kong-apisix-admin-api-pre-function-lua-rce-auth-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Kong & APISIX Gateway Hardening Guide: Admin API :8001, Serverless Lua RCE & Upstream mTLS",
+        "url": "https://youthmy11-ai.github.io/kong-apisix-admin-api-pre-function-lua-rce-auth-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do attackers achieve Remote Code Execution via exposed Kong :8001 or APISIX default admin keys?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When Kong's Admin API (8001) is reachable or APISIX ships with its default edd1c9f034335f136f87ad84b625c8f1 key (CVE-2020-13945), an attacker can dynamically register a pre-function or serverless-pre-function Lua plugin executing os.execute() inside every gateway worker."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>KongGuard Guide (#130 Web!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="kongguard.html">Open KongGuard Web →</a>
+        <a href="downloads/KongGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">LANDMARK 130TH BROWSER WEB APP! · KONG, APISIX &amp; ENVOY GATEWAY SECOPS</span>
+      <h1 style="margin-top:10px;">Hardening Kong &amp; APISIX Gateways: Loopback Admin APIs, Zero Serverless Lua RCE &amp; Redis Rate-Limiting</h1>
+      <p class="fs-lead">Lock `admin_listen` to `127.0.0.1:8444 ssl`, rotate APISIX admin keys, remove `pre-function` Lua shell hooks, attach `openid-connect` + Redis `rate-limiting` on every service, and enforce `tls_verify: true`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 API Gateway Guardrails Enforced by KongGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Zero Public Admin Plane</strong>: Blocks `0.0.0.0:8001` and APISIX default `edd1c9f034...` admin keys.</li>
+          <li><strong>Zero Lua Shell Injection</strong>: Flags `pre-function`/`post-function` `os.execute` &amp; `io.popen` calls.</li>
+          <li><strong>Mandatory Auth &amp; Rate-Limiting</strong>: Requires OIDC/JWT auth paired with `rate-limiting` plugins.</li>
+          <li><strong>Verified East-West TLS</strong>: Rejects `tls_verify: false` / `ssl_verify: false` on upstreams.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="kongguard.html" class="fs-btn fs-btn-primary">Audit Gateway Config in Browser →</a>
+          <a href="downloads/KongGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

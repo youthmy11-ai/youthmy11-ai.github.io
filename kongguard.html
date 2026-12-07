@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KongGuard — Offline Kong, APISIX &amp; Envoy API Gateway Admin :8001, Lua RCE &amp; Auth Auditor | ForgeSuite</title>
+  <meta name="description" content="Landmark 130th Browser Web App! Free 100% offline Kong, Apache APISIX &amp; Envoy API Gateway security auditor. Block public 0.0.0.0:8001 Admin APIs, APISIX default admin keys, pre-function Lua os.execute RCE &amp; unauthenticated routes in browser RAM." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/kongguard.html" />
+  <meta property="og:title" content="KongGuard — Landmark 130th Web App! Offline Kong &amp; APISIX Gateway Studio" />
+  <meta property="og:description" content="Audit Kong decK kong.yaml, kong.conf &amp; APISIX config.yaml offline in local RAM." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/kongguard.html" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KongGuard & Kong / APISIX / Envoy API Gateway Security Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/kongguard.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>KongGuard (#130 Web App!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All 131 Web Apps</a>
+        <a href="kong-apisix-admin-api-pre-function-lua-rce-auth-guide.html">API Gateway Guide</a>
+        <a href="downloads/KongGuard-Studio-v1.0.0.zip">Desktop CLI/GUI ZIP ↓</a>
+        <a href="index.html#pricing">Unlock Pro ($15 / $35 Bundle)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+        <div>
+          <span class="fs-badge fs-badge-success">LANDMARK 130TH BROWSER WEB APP! · PRO SUITE #123 · KONG &amp; APISIX API GATEWAY STUDIO</span>
+          <h1>KongGuard &amp; API Gateway Security Studio</h1>
+          <p>Paste declarative <code>kong.yaml</code>, <code>kong.conf</code> &amp; APISIX configs in local RAM to block exposed <code>0.0.0.0:8001</code> Admin APIs, APISIX default admin keys, <code>pre-function</code> Lua <code>os.execute</code> RCE &amp; unauthenticated routes.</p>
+        </div>
+        <a href="downloads/KongGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste Kong / APISIX Gateway Config</h3>
+          <textarea id="apInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;"># admin_listen = 0.0.0.0:8001
+# key: edd1c9f034335f136f87ad84b625c8f1
+_format_version: "3.0"
+services:
+  - name: payments-upstream
+    url: https://payments-internal.acme.svc:8443
+    tls_verify: false
+    routes:
+      - name: public-payments
+        paths: ["/v1/payments"]
+plugins:
+  - name: pre-function
+    config:
+      access: ["os.execute(kong.request.get_header('X-Debug-Cmd'))"]</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Gateway Audit &amp; Zero-Trust decK Blueprint</h3>
+              <span id="apBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="apRunBtn" class="fs-btn fs-btn-primary">Audit Gateway Config</button>
+              <button type="button" id="apCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="apOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditKongCodeBrowser } from "./assets/kongguard.js";
+
+    const inEl = document.getElementById("apInput");
+    const badgeEl = document.getElementById("apBadge");
+    const outEl = document.getElementById("apOut");
+    let latest = null;
+
+    function run() {
+      latest = auditKongCodeBrowser(inEl.value);
+      badgeEl.textContent = `SCORE ${latest.score}/100 (${latest.grade}) · ${latest.findings.length} FINDINGS`;
+      badgeEl.className = latest.score >= 85 ? "fs-badge fs-badge-success" : "fs-badge fs-badge-warn";
+      outEl.textContent = JSON.stringify(latest.findings, null, 2) + "\n\n" + latest.safeBlueprint;
+    }
+
+    document.getElementById("apRunBtn").addEventListener("click", run);
+    document.getElementById("apCopyBtn").addEventListener("click", () => {
+      if (latest) navigator.clipboard?.writeText(latest.safeBlueprint);
+    });
+    run();
+  </script>
+</body>
+</html>

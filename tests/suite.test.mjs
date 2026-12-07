@@ -678,6 +678,22 @@ import {
   auditAzureIacBrowser,
   isAzureGuardPro,
 } from "../assets/azureguard.js";
+import {
+  auditDatabricksCodeBrowser,
+  isDatabricksGuardPro,
+} from "../assets/databricksguard.js";
+import {
+  auditWasmCodeBrowser,
+  isWasmGuardPro,
+} from "../assets/wasmguard.js";
+import {
+  auditKongCodeBrowser,
+  isKongGuardPro,
+} from "../assets/kongguard.js";
+import {
+  auditOracleCodeBrowser,
+  isOracleGuardPro,
+} from "../assets/oracleguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -4359,7 +4375,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 124, "index.html #technical-guides must display exactly 124 guide cards");
+  assert.equal(railCards.length, 128, "index.html #technical-guides must display exactly 128 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5666,9 +5682,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 120);
-  assert.equal(roi.standaloneUsd, 1804);
-  assert.equal(roi.instantBundleSavingsUsd, 1769);
+  assert.equal(roi.suites, 124);
+  assert.equal(roi.standaloneUsd, 1864);
+  assert.equal(roi.instantBundleSavingsUsd, 1829);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -7286,4 +7302,84 @@ test("AzureGuard Web App #127 (HISTORIC 120TH COMMERCIAL PRO SUITE!, 82-Engine S
   assert.equal(validateLicenseKeyFormat(azKey), true);
   assert.equal(isAzureGuardPro(azKey), true);
   assert.equal(isAzureGuardPro(""), false);
+});
+
+test("DatabricksGuard Web App #128 (Landmark 125th Technical SEO Guide!) blocks legacy dbutils.fs.mount() keys, shared dbfs:/databricks/init takeovers, spark.sql(f'...') SQLi & autotermination_minutes: 0 DBU burn, and validates DB Pro keys", () => {
+  const bad = auditDatabricksCodeBrowser(
+    '# {"autotermination_minutes": 0, "init_scripts": [{"dbfs": {"destination": "dbfs:/databricks/init/x.sh"}}]}\ndbutils.fs.mount(source="s3a://b", mount_point="/mnt/r")\nspark.sql(f"SELECT * FROM t WHERE x = \'{u}\'")'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "DB_DBFS_ROOT_MOUNT_OR_LEGACY_CREDENTIAL_PASSTHROUGH"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DB_LEGACY_GLOBAL_OR_DBFS_INIT_SCRIPT_TAKEOVER"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DB_SPARK_SQL_FSTRING_INTERPOLATION_INJECTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DB_CLUSTER_NO_AUTOTERMINATION_OR_DATA_SECURITY_NONE"));
+
+  const good = auditDatabricksCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const dbKey = generateLicenseKey("DB", "databricksguard-order-1");
+  assert.equal(validateLicenseKeyFormat(dbKey), true);
+  assert.equal(isDatabricksGuardPro(dbKey), true);
+  assert.equal(isDatabricksGuardPro(""), false);
+});
+
+test("WasmGuard Web App #129 blocks preopened_dir('/') host escapes, inherit_network() / wildcard outbound SSRF, missing fuel/epoch CPU bounds & 4GB memory.grow OOMs, and validates WA Pro keys", () => {
+  const bad = auditWasmCodeBrowser(
+    '// allowed_outbound_hosts = ["*://*:*"]\nlet c = Config::new();\nlet w = WasiCtxBuilder::new().preopened_dir("/", "/").inherit_network().build();'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "WA_WASI_PREOPENED_HOST_ROOT_FILESYSTEM_ESCAPE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "WA_WILDCARD_OUTBOUND_HOSTS_OR_INHERIT_NETWORK_SSRF"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "WA_MISSING_FUEL_OR_EPOCH_CPU_EXECUTION_BOUND"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "WA_UNBOUNDED_WASM_LINEAR_MEMORY_GROW_OOM"));
+
+  const good = auditWasmCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const waKey = generateLicenseKey("WA", "wasmguard-order-1");
+  assert.equal(validateLicenseKeyFormat(waKey), true);
+  assert.equal(isWasmGuardPro(waKey), true);
+  assert.equal(isWasmGuardPro(""), false);
+});
+
+test("KongGuard Landmark 130th Browser Web App! (#130) blocks exposed 0.0.0.0:8001 Admin APIs, APISIX default admin keys, pre-function Lua os.execute RCE & unauthenticated routes, and validates AP Pro keys", () => {
+  const bad = auditKongCodeBrowser(
+    '# admin_listen = 0.0.0.0:8001\nservices:\n  - name: s\n    tls_verify: false\nplugins:\n  - name: pre-function\n    config:\n      access: ["os.execute(x)"]'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "AP_PUBLIC_KONG_8001_ADMIN_OR_APISIX_DEFAULT_ADMIN_KEY"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AP_SERVERLESS_LUA_PRE_FUNCTION_OS_EXECUTE_RCE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AP_GATEWAY_SERVICE_MISSING_AUTH_AND_RATE_LIMIT_PLUGINS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AP_UPSTREAM_TLS_VERIFICATION_DISABLED"));
+
+  const good = auditKongCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const apKey = generateLicenseKey("AP", "kongguard-order-1");
+  assert.equal(validateLicenseKeyFormat(apKey), true);
+  assert.equal(isKongGuardPro(apKey), true);
+  assert.equal(isKongGuardPro(""), false);
+});
+
+test("OracleGuard Web App #131 (HISTORIC WAVE 120!!, 124 Pro Suites, 86-Engine SARIF v4.1 & Crossing $1,800 Savings -> $1,864 Bundle / Save $1,829) blocks AUTHID DEFINER EXECUTE IMMEDIATE || SQLi escalation, GRANT DBA sprawl, wildcard UTL_HTTP ACLs & unlimited logins, and validates OR Pro keys", () => {
+  const bad = auditOracleCodeBrowser(
+    "GRANT DBA TO app;\nALTER PROFILE DEFAULT LIMIT FAILED_LOGIN_ATTEMPTS UNLIMITED;\nBEGIN DBMS_NETWORK_ACL_ADMIN.APPEND_HOST_ACE(host => '*'); END;\n/\nCREATE OR REPLACE PROCEDURE p(x VARCHAR2) AS BEGIN EXECUTE IMMEDIATE 'SELECT ' || x; END;\n/"
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "OR_AUTHID_DEFINER_EXECUTE_IMMEDIATE_SQLI_ESCALATION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "OR_EXCESSIVE_DBA_OR_ANY_SYSTEM_PRIVILEGE_GRANT"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "OR_WILDCARD_NETWORK_ACL_OR_PUBLIC_UTL_HTTP_SSRF"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "OR_FAILED_LOGIN_ATTEMPTS_UNLIMITED_BRUTE_FORCE"));
+
+  const good = auditOracleCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const orKey = generateLicenseKey("OR", "oracleguard-order-1");
+  assert.equal(validateLicenseKeyFormat(orKey), true);
+  assert.equal(isOracleGuardPro(orKey), true);
+  assert.equal(isOracleGuardPro(""), false);
 });
