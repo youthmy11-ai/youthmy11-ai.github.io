@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline Image Compressor &amp; Exact Aspect-Ratio Cropper (Lucci PhotoKit Web Demo) | Lucci Digital Studio</title>
+  <meta name="description" content="100% offline browser image compressor and exact aspect-ratio cropper (1:1, 4:5, 16:9, 9:16 Play Store screenshot, 1024x500 Feature Graphic). Zero server uploads.">
+  <style>
+    :root { --bg:#0b1020; --panel:#121a33; --border:#24325e; --ink:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:1060px; margin:0 auto; padding:24px 18px 64px; }
+    .nav { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; font-size:13px; font-weight:700; }
+    .nav a { color:var(--accent); text-decoration:none; padding:6px 12px; border-radius:8px; background:rgba(56,189,248,0.1); }
+    h1 { margin:0 0 8px; font-size:clamp(24px,3.6vw,36px); letter-spacing:-0.02em; }
+    .lead { color:var(--muted); margin:0 0 22px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+    @media(max-width:860px){ .grid { grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:18px; }
+    label { display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); margin:12px 0 6px; }
+    select, input[type=range] { width:100%; background:#0a0f1f; color:var(--ink); border:1px solid #2b3c70; border-radius:10px; padding:9px 12px; font:inherit; font-size:14px; }
+    .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    button { border:0; border-radius:10px; padding:10px 15px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+    .btn-primary { background:var(--accent); color:#051324; }
+    .btn-ok { background:var(--ok); color:#052419; }
+    .btn-ghost { background:#1e294d; color:#e2e8f0; border:1px solid #334887; }
+    canvas { display:block; width:100%; height:auto; background:#080c18; border:1px solid #22305c; border-radius:12px; }
+    .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+    .kpi { background:#0a0f1f; border:1px solid #22305c; border-radius:10px; padding:10px 12px; }
+    .kpi .k { font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700; }
+    .kpi .v { font-size:18px; font-weight:800; margin-top:2px; }
+    .cta-box { background:linear-gradient(135deg,#1d1442,#0f294a); border:1px solid #6366f1; border-radius:16px; padding:20px; margin-top:16px; }
+    .cta-box a { display:inline-block; margin-top:10px; margin-right:10px; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:800; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="./index.html">← Lucci Studio Hub</a>
+      <a href="./apps/photokit.html">📷 Lucci PhotoKit App</a>
+      <a href="./paperkit-pixel-burn-redaction-lab.html">🔥 PaperKit Pixel-Burn Lab</a>
+      <a href="./android-16kb-elf-aab-inspector.html">🔬 16 KB AAB Inspector</a>
+      <a href="https://youthmy11-ai.github.io/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+    </nav>
+
+    <h1>Offline Image Compressor &amp; Aspect-Ratio Cropper</h1>
+    <p class="lead">Center-crop and compress photos to exact social, e-commerce, and Google Play Store dimensions (<code>512×512</code> Icon, <code>1024×500</code> Feature Graphic, <code>1080×1920</code> Screenshot, <code>1:1</code>, <code>4:5</code>, <code>16:9</code>). Runs <strong>100% offline in your browser</strong>—zero files uploaded.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:18px;">1. Source Photo &amp; Target Preset</h2>
+        <div class="btns" style="margin-top:8px;">
+          <label class="btn-primary" style="padding:10px 15px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:800;">
+            📂 Choose Local Image <input type="file" id="filePick" accept="image/*" style="display:none;">
+          </label>
+          <button class="btn-ghost" id="btnSample">🖼️ Load Sample Product Card</button>
+        </div>
+
+        <label for="preset">Output Aspect Ratio / Play Store Preset</label>
+        <select id="preset">
+          <option value="1024x500">Google Play Feature Graphic (1024×500)</option>
+          <option value="512x512">Google Play App Icon (512×512 · 1:1)</option>
+          <option value="1080x1920">Android Phone Screenshot (1080×1920 · 9:16)</option>
+          <option value="1080x1080">Square Product Listing (1080×1080 · 1:1)</option>
+          <option value="1080x1350">Portrait Storefront (1080×1350 · 4:5)</option>
+          <option value="1280x720">Widescreen Banner (1280×720 · 16:9)</option>
+        </select>
+
+        <label for="fmt">Export Format</label>
+        <select id="fmt">
+          <option value="image/webp">WebP (Smallest Web Size)</option>
+          <option value="image/jpeg">JPEG (Universal Compatibility)</option>
+          <option value="image/png">PNG (Lossless Play Console Graphics)</option>
+        </select>
+
+        <label for="qual">Compression Quality: <span id="qualVal">84%</span></label>
+        <input type="range" id="qual" min="40" max="100" value="84">
+
+        <div class="btns">
+          <button class="btn-ok" id="btnDownload">⬇️ Download Cropped &amp; Compressed File</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:18px;">2. Real-Time Cropped Preview &amp; Byte Budget</h2>
+        <canvas id="outCanvas" width="1024" height="500"></canvas>
+        <div class="stats">
+          <div class="kpi"><div class="k">Output Dimensions</div><div class="v" id="dimStat">1024 × 500</div></div>
+          <div class="kpi"><div class="k">Estimated Output Size</div><div class="v" id="sizeStat" style="color:#22c55e;">—</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h2 style="margin:0 0 6px;font-size:20px;">🎮 Companion Offline Android Suite — Lucci PhotoKit &amp; Vela Mini Games</h2>
+      <p style="margin:0;color:#cbd5e1;font-size:14px;"><strong>Lucci PhotoKit</strong> (<code>com.shopshot.studio</code>, 4.3 MB) brings this fast zero-upload compression workflow natively to Android 8–16. Meanwhile, help our flagship <strong>Vela Mini Games v0.5.3</strong> (<code>com.vela.arcade</code>) reach 12+ closed testers for 14 days via our 1-tap Google Play pass!</p>
+      <a style="background:#7c3aed;color:#fff;" href="https://youthmy11-ai.github.io/vela-playtest/">🚀 Claim 1-Tap Vela Pass ↗</a>
+      <a style="background:#0ea5e9;color:#051324;" href="./apps/photokit.html">📷 View Lucci PhotoKit Android App ↗</a>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("outCanvas");
+    const ctx = canvas.getContext("2d");
+    const presetEl = document.getElementById("preset");
+    const fmtEl = document.getElementById("fmt");
+    const qualEl = document.getElementById("qual");
+    const qualVal = document.getElementById("qualVal");
+    const dimStat = document.getElementById("dimStat");
+    const sizeStat = document.getElementById("sizeStat");
+
+    let srcCanvas = document.createElement("canvas");
+    srcCanvas.width = 1200; srcCanvas.height = 900;
+    let currentSource = srcCanvas;
+
+    function buildSampleSource() {
+      const s = srcCanvas.getContext("2d");
+      const grad = s.createLinearGradient(0, 0, 1200, 900);
+      grad.addColorStop(0, "#1e1b4b");
+      grad.addColorStop(0.5, "#312e81");
+      grad.addColorStop(1, "#0f766e");
+      s.fillStyle = grad;
+      s.fillRect(0, 0, 1200, 900);
+      s.fillStyle = "rgba(255,255,255,0.12)";
+      s.beginPath(); s.arc(920, 220, 210, 0, Math.PI * 2); s.fill();
+      s.fillStyle = "#f8fafc";
+      s.font = "800 58px system-ui,sans-serif";
+      s.fillText("LUCCI PHOTOKIT", 96, 390);
+      s.fillStyle = "#67e8f9";
+      s.font = "700 32px system-ui,sans-serif";
+      s.fillText("100% Offline Aspect-Ratio Crop & Smart Compression", 96, 455);
+      s.fillStyle = "#cbd5e1";
+      s.font = "600 24px system-ui,sans-serif";
+      s.fillText("Zero cloud uploads · Exact Google Play & Storefront presets", 96, 515);
+      currentSource = srcCanvas;
+      render();
+    }
+
+    function render() {
+      const [tw, th] = presetEl.value.split("x").map(Number);
+      canvas.width = tw;
+      canvas.height = th;
+      const sw = currentSource.width;
+      const sh = currentSource.height;
+      const scale = Math.max(tw / sw, th / sh);
+      const dw = sw * scale;
+      const dh = sh * scale;
+      ctx.fillStyle = "#080c18";
+      ctx.fillRect(0, 0, tw, th);
+      ctx.drawImage(currentSource, (tw - dw) / 2, (th - dh) / 2, dw, dh);
+      dimStat.textContent = `${tw} × ${th}`;
+      const mime = fmtEl.value;
+      const q = Number(qualEl.value) / 100;
+      qualVal.textContent = `${qualEl.value}%`;
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        sizeStat.textContent = blob.size >= 1024 * 1024
+          ? `${(blob.size / (1024 * 1024)).toFixed(2)} MB`
+          : `${(blob.size / 1024).toFixed(1)} KB`;
+      }, mime, q);
+    }
+
+    presetEl.onchange = render;
+    fmtEl.onchange = render;
+    qualEl.oninput = render;
+    document.getElementById("btnSample").onclick = buildSampleSource;
+    document.getElementById("filePick").onchange = (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => { currentSource = img; render(); };
+      img.src = URL.createObjectURL(f);
+    };
+    document.getElementById("btnDownload").onclick = () => {
+      const mime = fmtEl.value;
+      const ext = mime.split("/")[1];
+      const q = Number(qualEl.value) / 100;
+      const a = document.createElement("a");
+      a.download = `photokit-${presetEl.value}.${ext}`;
+      a.href = canvas.toDataURL(mime, q);
+      a.click();
+    };
+
+    buildSampleSource();
+  </script>
+</body>
+</html>
