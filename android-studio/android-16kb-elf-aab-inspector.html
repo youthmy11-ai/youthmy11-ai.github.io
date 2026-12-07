@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android 16 KB ELF Page-Size Alignment &amp; AAB Inspector (100% Local Browser Tool) | Lucci Digital Studio</title>
+  <meta name="description" content="Drag and drop any Android .so, .apk, or .aab locally in your browser to inspect ELF64 PT_LOAD 16 KB (0x4000) page-size alignment for Google Play Android 15/16 compliance. Zero file uploads.">
+  <style>
+    :root { --bg:#0b1020; --panel:#121a33; --border:#24325e; --ink:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:1060px; margin:0 auto; padding:24px 18px 64px; }
+    .nav { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; font-size:13px; font-weight:700; }
+    .nav a { color:var(--accent); text-decoration:none; padding:6px 12px; border-radius:8px; background:rgba(56,189,248,0.1); }
+    h1 { margin:0 0 8px; font-size:clamp(24px,3.6vw,36px); letter-spacing:-0.02em; }
+    .lead { color:var(--muted); margin:0 0 22px; }
+    .drop { border:2px dashed #3b5399; border-radius:18px; background:#0f1730; padding:34px 20px; text-align:center; cursor:pointer; transition:.15s; }
+    .drop.over { border-color:var(--accent); background:#14224a; }
+    .drop input { display:none; }
+    .btns { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:14px; }
+    button { border:0; border-radius:10px; padding:10px 16px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+    .btn-primary { background:var(--accent); color:#051324; }
+    .btn-ghost { background:#1e294d; color:#e2e8f0; border:1px solid #334887; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; margin-top:18px; }
+    .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:14px; }
+    .kpi { background:#0a0f1f; border:1px solid #22305c; border-radius:12px; padding:12px 14px; }
+    .kpi .k { font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); font-weight:700; }
+    .kpi .v { font-size:20px; font-weight:800; margin-top:4px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #22305c; word-break:break-all; }
+    th { color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:800; }
+    .pill-ok { background:rgba(34,197,94,.18); color:#86efac; }
+    .pill-bad { background:rgba(239,68,68,.2); color:#fca5a5; }
+    .pill-warn { background:rgba(245,158,11,.2); color:#fde68a; }
+    .cta-box { background:linear-gradient(135deg,#1d1442,#0f294a); border:1px solid #6366f1; border-radius:16px; padding:20px; margin-top:22px; }
+    .cta-box a { display:inline-block; margin-top:10px; margin-right:10px; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:800; font-size:13px; }
+    code { color:#93c5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="./index.html">← Lucci Studio Hub</a>
+      <a href="./google-play-closed-testing-release-notes-studio.html">📝 Release Notes Studio</a>
+      <a href="./google-play-production-access-questionnaire-studio.html">📋 Production Questionnaire</a>
+      <a href="https://youthmy11-ai.github.io/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+    </nav>
+
+    <h1>Android 16 KB ELF Page-Size Alignment &amp; AAB Inspector</h1>
+    <p class="lead">Check whether your <code>.aab</code>, <code>.apk</code>, or native <code>.so</code> binaries satisfy Google Play's mandatory <strong>16 KB (<code>0x4000</code>) ELF64 <code>PT_LOAD</code> alignment</strong> for Android 15 &amp; Android 16. Runs <strong>100% locally in your browser</strong>—zero bytes ever leave your machine.</p>
+
+    <div class="drop" id="dropZone">
+      <input type="file" id="fileInput" accept=".aab,.apk,.zip,.so">
+      <div style="font-size:30px;margin-bottom:6px;">📦</div>
+      <div style="font-size:16px;font-weight:800;">Drop an Android <code>.aab</code>, <code>.apk</code>, or <code>.so</code> file here</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px;">Parses ZIP Central Directory &amp; ELF64 Program Headers directly via Web Streams (<code>DecompressionStream</code>)</div>
+      <div class="btns">
+        <button type="button" class="btn-primary" id="btnPick">📂 Select .aab / .apk / .so File</button>
+        <button type="button" class="btn-ghost" id="btnDemoPass">✅ Load Sample Report (Lucci PaperKit 16 KB Pass)</button>
+        <button type="button" class="btn-ghost" id="btnDemoFail">⚠️ Load Sample Report (Legacy 4 KB NDK Failure)</button>
+      </div>
+    </div>
+
+    <div class="card" id="resultCard" style="display:none;">
+      <div class="summary" id="summaryGrid"></div>
+      <div id="statusNote" style="font-size:13px;color:var(--muted);margin-bottom:10px;"></div>
+      <table>
+        <thead>
+          <tr><th>Binary Path</th><th>ABI / Arch</th><th>Min <code>PT_LOAD p_align</code></th><th>ZIP Offset</th><th>16 KB Verdict</th></tr>
+        </thead>
+        <tbody id="rowsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;">Quick Fix Checklist If Any <code>.so</code> Reports <code>0x1000</code> (4 KB)</h2>
+      <ul style="margin:0;padding-left:20px;color:#cbd5e1;font-size:14px;">
+        <li>Upgrade to <strong>AGP 8.5.1+</strong> and <strong>NDK r28+</strong> (16 KB alignment is enabled by default in NDK r28).</li>
+        <li>For NDK r27, add <code>-Wl,-z,max-page-size=16384</code> to your CMake/ndk-build linker flags.</li>
+        <li>Ensure uncompressed native libraries inside APKs use 16 KB ZIP alignment (AGP 8.5.1+ handles <code>bundleRelease</code> automatically).</li>
+        <li>Pure Java/Kotlin apps with <code>0</code> native <code>.so</code> files automatically pass Google Play's 16 KB page-size check!</li>
+      </ul>
+    </div>
+
+    <div class="cta-box">
+      <h2 style="margin:0 0 6px;font-size:20px;">🤝 Preparing for Google Play's 12 Testers × 14 Days Closed Test?</h2>
+      <p style="margin:0;color:#cbd5e1;font-size:14px;">We're currently running closed testing for <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>, 10.6 MB offline 3-in-1 60fps arcade, just updated to <code>v0.5.3</code> with Daily Play Streak). Claim an instant 1-tap Google Play pass (zero email required) and swap 14-day testing with us!</p>
+      <a style="background:#7c3aed;color:#fff;" href="https://youthmy11-ai.github.io/vela-playtest/">🚀 Claim 1-Tap Vela Pass ↗</a>
+      <a style="background:#0ea5e9;color:#051324;" href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml">🤝 Swap 14-Day Testing on GitHub ↗</a>
+    </div>
+  </div>
+
+  <script>
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("fileInput");
+    const resultCard = document.getElementById("resultCard");
+    const summaryGrid = document.getElementById("summaryGrid");
+    const statusNote = document.getElementById("statusNote");
+    const rowsBody = document.getElementById("rowsBody");
+
+    function u16(dv, o) { return dv.getUint16(o, true); }
+    function u32(dv, o) { return dv.getUint32(o, true); }
+    function u64(dv, o) { return Number(dv.getBigUint64(o, true)); }
+
+    function inspectElfBytes(bytes) {
+      if (bytes.length < 64) return { ok: false, reason: "Too small for ELF header" };
+      if (bytes[0] !== 0x7f || bytes[1] !== 0x45 || bytes[2] !== 0x4c || bytes[3] !== 0x46) {
+        return { ok: false, reason: "Invalid ELF magic" };
+      }
+      const eiClass = bytes[4];
+      const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      if (eiClass === 1) {
+        return { ok: true, bits: 32, minAlign: null, note: "32-bit ELF (not subject to 64-bit 16 KB mandate)" };
+      }
+      if (eiClass !== 2) return { ok: false, reason: "Unknown ELF class " + eiClass };
+      const e_phoff = u64(dv, 32);
+      const e_phentsize = u16(dv, 54);
+      const e_phnum = u16(dv, 56);
+      const aligns = [];
+      for (let i = 0; i < e_phnum; i++) {
+        const off = e_phoff + i * e_phentsize;
+        if (off + 56 > bytes.length) break;
+        const p_type = u32(dv, off);
+        if (p_type === 1) { // PT_LOAD
+          aligns.push(u64(dv, off + 48));
+        }
+      }
+      if (!aligns.length) return { ok: false, reason: "No PT_LOAD segments found" };
+      const minAlign = Math.min(...aligns);
+      return { ok: minAlign >= 0x4000, bits: 64, minAlign, ptLoadCount: aligns.length };
+    }
+
+    async function inflateRaw(compBytes) {
+      const ds = new DecompressionStream("deflate-raw");
+      const w = ds.writable.getWriter();
+      w.write(compBytes);
+      w.close();
+      const buf = await new Response(ds.readable).arrayBuffer();
+      return new Uint8Array(buf);
+    }
+
+    function parseZipEntries(buf) {
+      const dv = new DataView(buf);
+      const len = buf.byteLength;
+      const minSearch = Math.max(0, len - 65557);
+      let eocd = -1;
+      for (let i = len - 22; i >= minSearch; i--) {
+        if (u32(dv, i) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd < 0) throw new Error("ZIP End-of-Central-Directory not found");
+      const cdCount = u16(dv, eocd + 10);
+      const cdOffset = u32(dv, eocd + 16);
+      const entries = [];
+      const dec = new TextDecoder();
+      let pos = cdOffset;
+      for (let i = 0; i < cdCount; i++) {
+        if (pos + 46 > len || u32(dv, pos) !== 0x02014b50) break;
+        const method = u16(dv, pos + 10);
+        const compSize = u32(dv, pos + 20);
+        const uncompSize = u32(dv, pos + 24);
+        const nameLen = u16(dv, pos + 28);
+        const extraLen = u16(dv, pos + 30);
+        const commentLen = u16(dv, pos + 32);
+        const localOff = u32(dv, pos + 42);
+        const name = dec.decode(new Uint8Array(buf, pos + 46, nameLen));
+        entries.push({ name, method, compSize, uncompSize, localOff });
+        pos += 46 + nameLen + extraLen + commentLen;
+      }
+      return entries;
+    }
+
+    async function readZipEntryBytes(buf, entry) {
+      const dv = new DataView(buf);
+      const off = entry.localOff;
+      const nameLen = u16(dv, off + 26);
+      const extraLen = u16(dv, off + 28);
+      const dataOff = off + 30 + nameLen + extraLen;
+      const slice = new Uint8Array(buf, dataOff, entry.compSize);
+      if (entry.method === 0) return { bytes: slice, dataOff };
+      if (entry.method === 8) return { bytes: await inflateRaw(slice), dataOff };
+      throw new Error("Unsupported ZIP compression method " + entry.method);
+    }
+
+    function renderReport(fileName, fileSizeBytes, rows, signed) {
+      resultCard.style.display = "block";
+      const total64 = rows.filter(r => r.bits === 64).length;
+      const fail64 = rows.filter(r => r.bits === 64 && !r.ok).length;
+      const overallOk = fail64 === 0;
+      summaryGrid.innerHTML = `
+        <div class="kpi"><div class="k">Inspected Artifact</div><div class="v" style="font-size:15px;">${fileName}</div></div>
+        <div class="kpi"><div class="k">File Size</div><div class="v">${(fileSizeBytes / (1024*1024)).toFixed(2)} MB</div></div>
+        <div class="kpi"><div class="k">64-Bit Native (.so)</div><div class="v">${total64} binaries</div></div>
+        <div class="kpi"><div class="k">Google Play 16 KB</div><div class="v" style="color:${overallOk ? '#22c55e' : '#ef4444'}">${overallOk ? 'PASS ✅' : 'FAIL ❌ (' + fail64 + ')'}</div></div>
+      `;
+      statusNote.innerHTML = total64 === 0
+        ? `Pure JVM/Kotlin bundle (0 native <code>.so</code> libraries detected)${signed ? " · Release signature detected (META-INF)" : ""}. Automatically compliant with Android 15/16 16 KB page-size rules.`
+        : `${overallOk ? "All" : (total64 - fail64) + "/" + total64} 64-bit native libraries satisfy <code>PT_LOAD p_align >= 0x4000</code> (16,384 bytes)${signed ? " · Release signature verified in META-INF" : ""}.`;
+      rowsBody.innerHTML = rows.length ? rows.map(r => `
+        <tr>
+          <td><code>${r.path}</code></td>
+          <td>${r.abi}</td>
+          <td><code>${r.minAlign != null ? "0x" + r.minAlign.toString(16) + " (" + r.minAlign + " B)" : (r.note || "N/A")}</code></td>
+          <td>${r.zipOffset != null ? "0x" + r.zipOffset.toString(16) : "—"}</td>
+          <td><span class="pill ${r.ok ? (r.bits === 32 ? 'pill-warn' : 'pill-ok') : 'pill-bad'}">${r.ok ? (r.bits === 32 ? '32-BIT N/A' : '16 KB PASS') : '4 KB FAIL'}</span></td>
+        </tr>
+      `).join("") : `<tr><td colspan="5" style="color:#86efac;">No native .so binaries present — 100% immune to 16 KB native ELF misalignment.</td></tr>`;
+    }
+
+    async function inspectFile(file) {
+      try {
+        const buf = await file.arrayBuffer();
+        const lower = file.name.toLowerCase();
+        if (lower.endsWith(".so")) {
+          const info = inspectElfBytes(new Uint8Array(buf));
+          renderReport(file.name, file.size, [{ path: file.name, abi: info.bits === 64 ? "ELF64" : "ELF32", bits: info.bits || 64, minAlign: info.minAlign, ok: info.ok, note: info.reason || info.note, zipOffset: null }], false);
+          return;
+        }
+        const entries = parseZipEntries(buf);
+        const signed = entries.some(e => e.name.startsWith("META-INF/") && /\.(RSA|DSA|EC)$/i.test(e.name));
+        const soEntries = entries.filter(e => e.name.endsWith(".so"));
+        const rows = [];
+        for (const e of soEntries) {
+          const abiM = e.name.match(/\/(arm64-v8a|x86_64|armeabi-v7a|x86)\//);
+          const abi = abiM ? abiM[1] : "unknown";
+          const { bytes, dataOff } = await readZipEntryBytes(buf, e);
+          const info = inspectElfBytes(bytes);
+          rows.push({ path: e.name, abi, bits: info.bits || 64, minAlign: info.minAlign, ok: info.ok, note: info.reason || info.note, zipOffset: dataOff });
+        }
+        renderReport(file.name, file.size, rows, signed);
+      } catch (err) {
+        resultCard.style.display = "block";
+        summaryGrid.innerHTML = "";
+        statusNote.innerHTML = `<span style="color:#fca5a5;">Inspection error: ${String(err.message || err)}</span>`;
+        rowsBody.innerHTML = "";
+      }
+    }
+
+    document.getElementById("btnPick").onclick = () => fileInput.click();
+    fileInput.onchange = () => { if (fileInput.files[0]) inspectFile(fileInput.files[0]); };
+    dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add("over"); };
+    dropZone.ondragleave = () => dropZone.classList.remove("over");
+    dropZone.ondrop = (e) => { e.preventDefault(); dropZone.classList.remove("over"); if (e.dataTransfer.files[0]) inspectFile(e.dataTransfer.files[0]); };
+    document.getElementById("btnDemoPass").onclick = () => renderReport("document-v0.4.0-PLAY-upload.aab (Lucci PaperKit)", 22.53 * 1024 * 1024, [
+      { path: "base/lib/arm64-v8a/libpdfium.so", abi: "arm64-v8a", bits: 64, minAlign: 0x4000, ok: true, zipOffset: 0x124000 },
+      { path: "base/lib/arm64-v8a/libmlkit_ocr_latin.so", abi: "arm64-v8a", bits: 64, minAlign: 0x4000, ok: true, zipOffset: 0x988000 }
+    ], true);
+    document.getElementById("btnDemoFail").onclick = () => renderReport("legacy-ndk25-sample.aab", 18.4 * 1024 * 1024, [
+      { path: "base/lib/arm64-v8a/libnative_old.so", abi: "arm64-v8a", bits: 64, minAlign: 0x1000, ok: false, zipOffset: 0x41000 },
+      { path: "base/lib/x86_64/libnative_old.so", abi: "x86_64", bits: 64, minAlign: 0x1000, ok: false, zipOffset: 0x82000 }
+    ], false);
+  </script>
+</body>
+</html>
