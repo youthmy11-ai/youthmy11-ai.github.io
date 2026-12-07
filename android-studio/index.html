@@ -47,6 +47,11 @@
     .card-links a { color:var(--mint); text-decoration:none; }
     .swap-banner { background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:28px; margin-bottom:52px; display:grid; grid-template-columns:1.3fr .7fr; gap:24px; align-items:center; }
     footer { border-top:1px solid var(--border); padding:26px 0 42px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+    .tools-drawer { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:14px 20px; margin:0 0 28px; }
+    .tools-drawer summary { cursor:pointer; font-weight:700; font-size:14px; color:var(--mint); list-style:none; display:flex; align-items:center; justify-content:space-between; }
+    .tools-drawer-links { display:flex; flex-wrap:wrap; gap:10px 14px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border); font-size:13px; }
+    .tools-drawer-links a { color:var(--muted); text-decoration:none; }
+    .tools-drawer-links a:hover { color:#fff; }
     @media (max-width:820px) { .hero, .swap-banner { grid-template-columns:1fr; } }
   </style>
 </head>
@@ -58,6 +63,47 @@
         <div>Lucci Digital Studio<span>Android Games &amp; Offline Tools</span></div>
       </a>
       <nav class="nav">
+        <a href="/vela-playtest/" style="color:var(--mint)">🎮 Vela Closed Beta</a>
+        <a href="./vela-14day-partner-wall.html">🤝 14-Day Dev Swap</a>
+        <a href="./android-16kb-elf-aab-inspector.html">🔬 16 KB Inspector</a>
+        <a href="./google-play-data-safety-csv-auditor.html">🛡️ Data Safety CSV</a>
+        <a href="./google-play-store-assets-resizer-validator.html">🖼️ Assets Validator</a>
+        <a href="#catalog">📦 Apps</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">● 11/11 Android 16 Flagships Signed &amp; 16 KB Verified · Vela v0.5.3 Closed Beta</span>
+        <h1>Crafted for offline speed, zero bloat &amp; tactile play.</h1>
+        <p>Lucci Digital Studio builds lightweight native Android games and privacy-first local utilities—no forced sign-ups, no cloud lock-in, and full 16 KB page-size support for modern Android devices.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/vela-playtest/">🎮 Join Vela Mini Games Playtest (Free 1-Tap Code)</a>
+          <a class="btn btn-mint" href="./vela-rhythm-bloom-star-60fps.html">⭕ Play Vela 60fps Demo</a>
+          <a class="btn btn-mint" href="./arcade-hall.html">🕹️ Play Arcade Hall</a>
+          <a class="btn btn-mint" href="./cli-1000-interactive-explorer.html">🧰 1,000+ CLI Explorer</a>
+          <a class="btn btn-mint" href="./utility-lab.html">🛠️ Try Utility Lab</a>
+          <a class="btn btn-ghost" href="https://github.com/youthmy11-ai/vela-playtest/issues/new">🤝 Indie Dev Feedback / Bug Report</a>
+        </div>
+      </div>
+      <aside class="spotlight">
+        <span class="status st-live">12+ Volunteers Needed · 14-Day Playtest</span>
+        <h2>Help Launch Vela Mini Games</h2>
+        <p style="color:var(--muted);font-size:14px;margin:0">Three crisp offline arcade games in a <strong>10.6 MB</strong> native Android 16 build (<strong>v0.5.3</strong> with Daily Play Streak): <strong>Rhythm Ring</strong>, <strong>Bloom Grid</strong>, and <strong>Star Drift</strong>.</p>
+        <ul>
+          <li>9-language 1-tap Google Play invite pass + Android Intent escape hatch (zero email required)</li>
+          <li>Playable browser mini-arcade preview before installing</li>
+          <li>100% free, offline gameplay, zero in-app purchases</li>
+        </ul>
+        <a class="btn btn-primary" style="width:100%" href="/vela-playtest/">Get Instant Google Play Invite →</a>
+      </aside>
+    </section>
+
+    <details class="tools-drawer">
+      <summary><span>🧰 All 140+ Free Zero-Upload Android 16 Tools, Labs &amp; 60fps Browser Arenas</span><span>Expand ▾</span></summary>
+      <div class="tools-drawer-links">
+
         <a href="/vela-playtest/">Vela Closed Beta</a>
         <a href="#catalog">675 Apps &amp; Games</a>
         <a href="./dev-tools.html">Open-Source CLI Suite</a>
@@ -204,35 +250,9 @@
         <a href="./tidal-demo.html">Tidal Demo</a>
         <a href="/privacy/">Privacy &amp; Support</a>
         <a href="https://github.com/youthmy11-ai/vela-playtest/issues">Feedback &amp; Dev Hub</a>
-      </nav>
-    </header>
-
-    <section class="hero">
-      <div>
-        <span class="pill">● Active Google Play Closed Testing · Android 8.0+</span>
-        <h1>Crafted for offline speed, zero bloat &amp; tactile play.</h1>
-        <p>Lucci Digital Studio builds lightweight native Android games and privacy-first local utilities—no forced sign-ups, no cloud lock-in, and full 16 KB page-size support for modern Android devices.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="/vela-playtest/">🎮 Join Vela Mini Games Playtest (Free 1-Tap Code)</a>
-          <a class="btn btn-mint" href="./vela-rhythm-bloom-star-60fps.html">⭕ Play Vela 60fps Demo</a>
-          <a class="btn btn-mint" href="./arcade-hall.html">🕹️ Play Arcade Hall</a>
-          <a class="btn btn-mint" href="./cli-1000-interactive-explorer.html">🧰 1,000+ CLI Explorer</a>
-          <a class="btn btn-mint" href="./utility-lab.html">🛠️ Try Utility Lab</a>
-          <a class="btn btn-ghost" href="https://github.com/youthmy11-ai/vela-playtest/issues/new">🤝 Indie Dev Feedback / Bug Report</a>
-        </div>
+      
       </div>
-      <aside class="spotlight">
-        <span class="status st-live">12+ Volunteers Needed · 14-Day Playtest</span>
-        <h2>Help Launch Vela Mini Games</h2>
-        <p style="color:var(--muted);font-size:14px;margin:0">Three crisp offline arcade games in an 8.8 MB native download: <strong>Rhythm Ring</strong>, <strong>Bloom Grid</strong>, and <strong>Star Drift</strong>.</p>
-        <ul>
-          <li>Instant 1-tap Google Play invite code redemption (no email required)</li>
-          <li>Playable browser mini-arcade preview before installing</li>
-          <li>100% free, offline gameplay, zero in-app purchases</li>
-        </ul>
-        <a class="btn btn-primary" style="width:100%" href="/vela-playtest/">Get Instant Google Play Invite →</a>
-      </aside>
-    </section>
+    </details>
 
     <div class="section-title" id="catalog">
       <div>
@@ -264,7 +284,7 @@
 
       <article class="card" id="knotpop">
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Puzzle Game</span><span class="status st-ready">Release Candidate v0.3.0</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Puzzle Game</span><span class="status st-ready">Android 16 Signed v0.3.1</span></div>
           <h3>KnotPop Game</h3>
           <p>Drag colorful charms across pins to untangle overlapping ribbons with deterministic state recovery across sessions.</p>
         </div>
@@ -276,7 +296,7 @@
 
       <article class="card" id="prism">
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Logic Puzzle · 86 Levels</span><span class="status st-ready">Release Candidate v0.3.0</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Logic Puzzle · 86 Levels</span><span class="status st-ready">Android 16 Signed v0.3.1</span></div>
           <h3>Prism Logic Games</h3>
           <p>Three brain-teasing visual puzzle packs: 16 Beam Garden mirror stages, 6 Pebble Run crystal mazes, and 64 Pulse Bloom boards.</p>
         </div>
@@ -288,7 +308,7 @@
 
       <article class="card" id="merry">
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Action &amp; Reflex · 6-in-1</span><span class="status st-ready">Release Candidate v0.3.0</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Action &amp; Reflex · 6-in-1</span><span class="status st-ready">Android 16 Signed v0.3.1</span></div>
           <h3>Merry Motion Games</h3>
           <p>Six offline arcade challenges: Stack Sprint, Pop Parade, 30-stage Marble Maze, Memory Flip, Paddle Rally, and 30-stage Target Toss.</p>
         </div>
@@ -313,7 +333,7 @@
 
       <article class="card" id="photokit">
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Photography Utility</span><span class="status st-ready">Release Candidate v0.3.0</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Photography Utility</span><span class="status st-ready">Android 16 Signed v0.3.1</span></div>
           <h3>Lucci PhotoKit</h3>
           <p>Batch resize, crop, and export clean JPEG/WebP product imagery offline while stripping source EXIF metadata automatically.</p>
         </div>
@@ -325,7 +345,7 @@
 
       <article class="card" id="jobpocket">
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Freelance &amp; Field Ledger</span><span class="status st-ready">Release Candidate v0.3.0</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Freelance &amp; Field Ledger</span><span class="status st-ready">Android 16 Signed v0.3.1</span></div>
           <h3>JobPocket</h3>
           <p>Track client jobs, income, expenses, and attached receipts in an ACID local SQLite database with CRC-verified portable ZIP backups.</p>
         </div>
