@@ -101,6 +101,46 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://youthmy11-ai.github.io/keycloakguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/keycloak-oidc-wildcard-redirect-uri-ropc-pkce-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/bigqueryguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/bigquery-iam-allauthenticatedusers-execute-immediate-sqli-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/flutterguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/flutter-dart-badcertificatecallback-sharedpreferences-obfuscate-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/azureguard.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://youthmy11-ai.github.io/azure-bicep-arm-storage-public-blob-owner-rbac-keyvault-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://youthmy11-ai.github.io/rabbitguard.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>

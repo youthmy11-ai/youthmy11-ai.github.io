@@ -662,6 +662,22 @@ import {
   auditMlflowCodeBrowser,
   isMlflowGuardPro,
 } from "../assets/mlflowguard.js";
+import {
+  auditKeycloakCodeBrowser,
+  isKeycloakGuardPro,
+} from "../assets/keycloakguard.js";
+import {
+  auditBigQueryCodeBrowser,
+  isBigQueryGuardPro,
+} from "../assets/bigqueryguard.js";
+import {
+  auditFlutterCodeBrowser,
+  isFlutterGuardPro,
+} from "../assets/flutterguard.js";
+import {
+  auditAzureIacBrowser,
+  isAzureGuardPro,
+} from "../assets/azureguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -4343,7 +4359,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 120, "index.html #technical-guides must display exactly 120 guide cards");
+  assert.equal(railCards.length, 124, "index.html #technical-guides must display exactly 124 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5650,9 +5666,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 116);
-  assert.equal(roi.standaloneUsd, 1744);
-  assert.equal(roi.instantBundleSavingsUsd, 1709);
+  assert.equal(roi.suites, 120);
+  assert.equal(roi.standaloneUsd, 1804);
+  assert.equal(roi.instantBundleSavingsUsd, 1769);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -7190,4 +7206,84 @@ test("MlflowGuard Web App #123 (Landmark 120th Technical SEO Guide!, 116 Pro Sui
   assert.equal(validateLicenseKeyFormat(mlKey), true);
   assert.equal(isMlflowGuardPro(mlKey), true);
   assert.equal(isMlflowGuardPro(""), false);
+});
+
+test("KeycloakGuard Web App #124 blocks wildcard redirectUris/webOrigins, ROPC directAccessGrantsEnabled MFA bypasses, disabled bruteForceProtected & fullScopeAllowed JWT bloat, and validates KC Pro keys", () => {
+  const bad = auditKeycloakCodeBrowser(
+    '{"sslRequired":"none","bruteForceProtected":false,"clients":[{"publicClient":true,"implicitFlowEnabled":true,"directAccessGrantsEnabled":true,"fullScopeAllowed":true,"redirectUris":["*"]}]}'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "KC_WILDCARD_REDIRECT_URI_OR_IMPLICIT_FLOW_ENABLED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "KC_DIRECT_ACCESS_ROPC_OR_PUBLIC_CLIENT_MISSING_PKCE_S256"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "KC_BRUTE_FORCE_PROTECTION_DISABLED_OR_SSL_NONE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "KC_FULL_SCOPE_ALLOWED_OVERPRIVILEGED_ACCESS_TOKEN"));
+
+  const good = auditKeycloakCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const kcKey = generateLicenseKey("KC", "keycloakguard-order-1");
+  assert.equal(validateLicenseKeyFormat(kcKey), true);
+  assert.equal(isKeycloakGuardPro(kcKey), true);
+  assert.equal(isKeycloakGuardPro(""), false);
+});
+
+test("BigQueryGuard Landmark 125th Browser Web App! (#125, Landmark 180th Node Test!) blocks allAuthenticatedUsers public datasets, EXECUTE IMMEDIATE || SQLi, missing require_partition_filter / maximum_bytes_billed & unmasked PII, and validates BQ Pro keys", () => {
+  const bad = auditBigQueryCodeBrowser(
+    '-- allAuthenticatedUsers\n-- client.query(sql)\nCREATE TABLE analytics.ev (ts TIMESTAMP, ssn STRING) PARTITION BY DATE(ts);\nEXECUTE IMMEDIATE "SELECT * FROM EXTERNAL_QUERY(\'p.u.pg\', \'SELECT 1\') WHERE t = \'" || arg || "\'";'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "BQ_ALL_AUTHENTICATED_USERS_PUBLIC_DATASET_EXPOSURE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "BQ_EXECUTE_IMMEDIATE_STRING_CONCAT_OR_FORMAT_SQLI"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "BQ_MISSING_PARTITION_FILTER_OR_MAX_BYTES_BILLED_CAP"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "BQ_EXTERNAL_QUERY_FEDERATION_OR_PII_WITHOUT_POLICY_TAGS"));
+
+  const good = auditBigQueryCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const bqKey = generateLicenseKey("BQ", "bigqueryguard-order-1");
+  assert.equal(validateLicenseKeyFormat(bqKey), true);
+  assert.equal(isBigQueryGuardPro(bqKey), true);
+  assert.equal(isBigQueryGuardPro(""), false);
+});
+
+test("FlutterGuard Web App #126 (Landmark 80th SARIF Engine!) blocks badCertificateCallback => true TLS MITM, SharedPreferences JWTs, unrestricted WebView JS bridges & unobfuscated builds, and validates FL Pro keys", () => {
+  const bad = auditFlutterCodeBrowser(
+    "// flutter build apk --release\nfinal c = HttpClient()..badCertificateCallback = (cert, host, port) => true;\nfinal prefs = await SharedPreferences.getInstance(); await prefs.setString('jwt_token', t);\nWebViewController()..setJavaScriptMode(JavaScriptMode.unrestricted)..addJavaScriptChannel('Bridge', onMessageReceived: (_) {});"
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "FL_BAD_CERTIFICATE_CALLBACK_ALWAYS_TRUE_MITM"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "FL_PLAINTEXT_TOKEN_IN_SHARED_PREFERENCES"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "FL_WEBVIEW_UNRESTRICTED_JS_CHANNEL_WITHOUT_ORIGIN_PIN"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "FL_RELEASE_BUILD_MISSING_DART_OBFUSCATE_SYMBOLS"));
+
+  const good = auditFlutterCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const flKey = generateLicenseKey("FL", "flutterguard-order-1");
+  assert.equal(validateLicenseKeyFormat(flKey), true);
+  assert.equal(isFlutterGuardPro(flKey), true);
+  assert.equal(isFlutterGuardPro(""), false);
+});
+
+test("AzureGuard Web App #127 (HISTORIC 120TH COMMERCIAL PRO SUITE!, 82-Engine SARIF v4.0 & Crossing $1,800 -> $1,804 Bundle / Save $1,769) blocks allowBlobPublicAccess:true, Owner GUIDs, open SSH/RDP NSGs & Key Vaults without Purge Protection, and validates AZ Pro keys", () => {
+  const bad = auditAzureIacBrowser(
+    "resource stg 'Microsoft.Storage/storageAccounts@2023-05-01' = { properties: { allowBlobPublicAccess: true } }\nresource r 'Microsoft.Authorization/roleAssignments@2022-04-01' = { properties: { roleDefinitionId: '8e3af657-a8ff-443c-a75c-2fe8c4bcb635' } }\nresource nsg 'Microsoft.Network/networkSecurityGroups@2023-09-01' = { properties: { securityRules: [{ properties: { access: 'Allow', sourceAddressPrefix: '*', destinationPortRange: '22' } }] } }\nresource kv 'Microsoft.KeyVault/vaults@2023-07-01' = { properties: { enableRbacAuthorization: false } }"
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "AZ_STORAGE_PUBLIC_BLOB_ACCESS_ENABLED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AZ_SUBSCRIPTION_WIDE_OWNER_OR_CONTRIBUTOR_ROLE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AZ_NSG_OPEN_SSH_OR_RDP_FROM_INTERNET"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AZ_KEYVAULT_MISSING_PURGE_PROTECTION_OR_RBAC"));
+
+  const good = auditAzureIacBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const azKey = generateLicenseKey("AZ", "azureguard-order-1");
+  assert.equal(validateLicenseKeyFormat(azKey), true);
+  assert.equal(isAzureGuardPro(azKey), true);
+  assert.equal(isAzureGuardPro(""), false);
 });

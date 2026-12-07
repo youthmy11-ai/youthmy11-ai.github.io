@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIS Microsoft Azure Bicep &amp; ARM Guide: Storage Public Blobs, Owner RBAC, NSGs &amp; Key Vault Purge Protection | ForgeSuite</title>
+  <meta name="description" content="CIS Microsoft Azure Foundations hardening guide for Bicep &amp; ARM: disabling allowBlobPublicAccess, scoping roleAssignments away from Owner/Contributor GUIDs, locking SSH/RDP NSGs behind Bastion, and enforcing Key Vault Purge Protection." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/azure-bicep-arm-storage-public-blob-owner-rbac-keyvault-guide.html" />
+  <meta property="og:title" content="CIS Azure Bicep &amp; ARM Guide: Storage Blobs, Least-Privilege RBAC, NSGs &amp; Key Vault" />
+  <meta property="og:description" content="Historic 120th Commercial Pro Suite cloud IaC playbook for Microsoft Azure engineering teams." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/azure-bicep-arm-storage-public-blob-owner-rbac-keyvault-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "CIS Microsoft Azure Bicep & ARM Guide: Storage Public Blobs, Owner RBAC, NSGs & Key Vault Purge Protection",
+        "url": "https://youthmy11-ai.github.io/azure-bicep-arm-storage-public-blob-owner-rbac-keyvault-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is enableSoftDelete: true insufficient without enablePurgeProtection: true on Azure Key Vault?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Soft delete alone still allows a compromised Contributor or ransomware operator with purge permissions to permanently destroy Customer-Managed Keys (CMKs) immediately, rendering encrypted Azure Storage and SQL data unrecoverable."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>AzureGuard Guide (#120 Pro Suite!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="azureguard.html">Open AzureGuard Web →</a>
+        <a href="downloads/AzureGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">HISTORIC 120TH COMMERCIAL PRO SUITE! · CIS MICROSOFT AZURE BICEP &amp; ARM PLAYBOOK</span>
+      <h1 style="margin-top:10px;">Hardening Azure Bicep &amp; ARM: Private Blobs, Data-Plane RBAC, Bastion NSGs &amp; Key Vault Purge Protection</h1>
+      <p class="fs-lead">Set `allowBlobPublicAccess: false` + `TLS1_2`, replace `Owner` (`8e3af657-...`) and `Contributor` (`b24988ac-...`) GUIDs with resource-scoped data roles, close public `*` SSH/RDP NSGs, and mandate `enablePurgeProtection: true` + `enableRbacAuthorization: true`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 CIS Azure Foundations Guardrails Enforced by AzureGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Private TLS 1.2 Storage Accounts</strong>: Blocks `allowBlobPublicAccess: true` and legacy `TLS1_0`/`TLS1_1`.</li>
+          <li><strong>Zero Subscription Owner / Contributor Sprawl</strong>: Flags privileged role-definition GUIDs in CI/CD `roleAssignments`.</li>
+          <li><strong>Zero Public Management Ports</strong>: Rejects NSG rules exposing `22`, `3389`, or `*` to `Internet` / `0.0.0.0/0`.</li>
+          <li><strong>Ransomware-Proof Key Vaults</strong>: Requires both `enablePurgeProtection: true` and `enableRbacAuthorization: true`.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="azureguard.html" class="fs-btn fs-btn-primary">Audit Azure Bicep in Browser →</a>
+          <a href="downloads/AzureGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

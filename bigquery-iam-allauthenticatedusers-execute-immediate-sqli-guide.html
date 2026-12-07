@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BigQuery Security &amp; FinOps Guide: allAuthenticatedUsers IAM, EXECUTE IMMEDIATE SQLi &amp; $6.25/TB Scan Caps | ForgeSuite</title>
+  <meta name="description" content="Google BigQuery security and FinOps guide: blocking allAuthenticatedUsers public datasets, EXECUTE IMMEDIATE string-concatenation SQLi, uncapped $6.25/TB full-table scans, and unmasked PII columns." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/bigquery-iam-allauthenticatedusers-execute-immediate-sqli-guide.html" />
+  <meta property="og:title" content="BigQuery Security &amp; FinOps Guide: IAM, EXECUTE IMMEDIATE SQLi &amp; Scan Caps" />
+  <meta property="og:description" content="Landmark 125th Web App companion guide for Google BigQuery data warehouses." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/bigquery-iam-allauthenticatedusers-execute-immediate-sqli-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "BigQuery Security & FinOps Guide: allAuthenticatedUsers IAM, EXECUTE IMMEDIATE SQLi & $6.25/TB Scan Caps",
+        "url": "https://youthmy11-ai.github.io/bigquery-iam-allauthenticatedusers-execute-immediate-sqli-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does special_group = allAuthenticatedUsers mean in Google BigQuery IAM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Contrary to a common misconception, allAuthenticatedUsers does NOT mean users inside your company's Google Workspace domain—it grants access to ANY person on Earth signed into a consumer Gmail or Google Cloud account."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>BigQueryGuard Guide (#125 Web App!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="bigqueryguard.html">Open BigQueryGuard Web →</a>
+        <a href="downloads/BigQueryGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">GOOGLE BIGQUERY SECOPS &amp; FINOPS · LANDMARK 125TH WEB APP PLAYBOOK</span>
+      <h1 style="margin-top:10px;">Hardening BigQuery Warehouses: Zero `allAuthenticatedUsers`, `USING @param` &amp; `maximum_bytes_billed`</h1>
+      <p class="fs-lead">Eliminate `allAuthenticatedUsers` global dataset leaks, parameterize `EXECUTE IMMEDIATE` with `USING`, mandate `require_partition_filter = true` + `maximum_bytes_billed` to prevent `$6.25/TB` billing shocks, and attach Data Catalog `policy_tags`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 BigQuery SecOps &amp; FinOps Guardrails Enforced by BigQueryGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Zero Global Dataset Exposure</strong>: Blocks `allAuthenticatedUsers` and `allUsers` IAM bindings.</li>
+          <li><strong>Parameterized Scripting</strong>: Flags `EXECUTE IMMEDIATE` queries concatenating `||` or `FORMAT()` without `USING`.</li>
+          <li><strong>$6.25/TB Scan Cost Guardrails</strong>: Requires `require_partition_filter = true` and `maximum_bytes_billed`.</li>
+          <li><strong>Column-Level PII Masking</strong>: Enforces Data Catalog `policy_tags` and Cloud KMS `kms_key_name` on PII tables.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="bigqueryguard.html" class="fs-btn fs-btn-primary">Audit BigQuery SQL in Browser →</a>
+          <a href="downloads/BigQueryGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
