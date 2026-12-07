@@ -710,6 +710,22 @@ import {
   auditGrafanaCodeBrowser,
   isGrafanaGuardPro,
 } from "../assets/grafanaguard.js";
+import {
+  auditOpaCodeBrowser,
+  isOpaGuardPro,
+} from "../assets/opaguard.js";
+import {
+  auditCiliumCodeBrowser,
+  isCiliumGuardPro,
+} from "../assets/ciliumguard.js";
+import {
+  auditZookeeperCodeBrowser,
+  isZookeeperGuardPro,
+} from "../assets/zookeeperguard.js";
+import {
+  auditTrivyCodeBrowser,
+  isTrivyGuardPro,
+} from "../assets/trivyguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -4391,7 +4407,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 132, "index.html #technical-guides must display exactly 132 guide cards");
+  assert.equal(railCards.length, 136, "index.html #technical-guides must display exactly 136 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5698,9 +5714,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 128);
-  assert.equal(roi.standaloneUsd, 1924);
-  assert.equal(roi.instantBundleSavingsUsd, 1889);
+  assert.equal(roi.suites, 132);
+  assert.equal(roi.standaloneUsd, 1984);
+  assert.equal(roi.instantBundleSavingsUsd, 1949);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -7478,4 +7494,84 @@ test("GrafanaGuard LANDMARK 135TH BROWSER WEB APP! (#135, 90-ENGINE SARIF v4.2, 
   assert.equal(validateLicenseKeyFormat(grKey), true);
   assert.equal(isGrafanaGuardPro(grKey), true);
   assert.equal(isGrafanaGuardPro(""), false);
+});
+
+test("OpaGuard Web App #136 (LANDMARK WAVE 125!) blocks default allow := true fail-open policies, unauthenticated 0.0.0.0:8181 servers, http.send() SSRF & Gatekeeper dryrun bypasses, and validates OP Pro keys", () => {
+  const bad = auditOpaCodeBrowser(
+    '# opa run --server --addr 0.0.0.0:8181\n# enforcementAction: dryrun\npackage authz\ndefault allow := true\nallow { r := http.send({"url": input.u, "tls_insecure_skip_verify": true}); r.status_code == 200 }'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "OP_REGO_DEFAULT_ALLOW_TRUE_FAIL_OPEN"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "OP_PUBLIC_8181_SERVER_MISSING_AUTHN"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "OP_HTTP_SEND_UNTRUSTED_INPUT_URL_OR_INSECURE_TLS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "OP_GATEKEEPER_ENFORCEMENT_DRYRUN_OR_WARN_BYPASS"));
+
+  const good = auditOpaCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const opKey = generateLicenseKey("OP", "opaguard-order-1");
+  assert.equal(validateLicenseKeyFormat(opKey), true);
+  assert.equal(isOpaGuardPro(opKey), true);
+  assert.equal(isOpaGuardPro(""), false);
+});
+
+test("CiliumGuard Web App #137 (LANDMARK 130TH COMMERCIAL PRO SUITE!) blocks toEntities:[world] egress, plaintext Hubble Relay, policyEnforcementMode:never & workload CAP_BPF escapes, and validates CL Pro keys", () => {
+  const bad = auditCiliumCodeBrowser(
+    'policyEnforcementMode: "never"\nhubble:\n  relay:\n    listenHost: 0.0.0.0\n  tls:\n    enabled: false\n---\napiVersion: cilium.io/v2\nkind: CiliumNetworkPolicy\nspec:\n  egress:\n    - toEntities:\n        - world\n---\ncapabilities:\n  add: ["CAP_BPF"]'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "CL_CILIUM_NETWORK_POLICY_WORLD_OR_0_0_0_0_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CL_HUBBLE_RELAY_0_0_0_0_OR_TLS_DISABLED_FLOW_LEAK"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CL_POLICY_ENFORCEMENT_MODE_NEVER_FIREWALL_DISABLED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "CL_WORKLOAD_CAP_BPF_OR_SYS_ADMIN_KERNEL_ESCAPE"));
+
+  const good = auditCiliumCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const clKey = generateLicenseKey("CL", "ciliumguard-order-1");
+  assert.equal(validateLicenseKeyFormat(clKey), true);
+  assert.equal(isCiliumGuardPro(clKey), true);
+  assert.equal(isCiliumGuardPro(""), false);
+});
+
+test("ZookeeperGuard Web App #138 (LANDMARK 135TH TECHNICAL SEO GUIDE!) blocks plaintext http://0.0.0.0:2379 etcd Secret dumps, world:anyone znode ACLs, 4lw.commands.whitelist=* recon & --auto-tls, and validates ZK Pro keys", () => {
+  const bad = auditZookeeperCodeBrowser(
+    "clientPort=2181\n4lw.commands.whitelist=*\n# world:anyone\n# http://0.0.0.0:2379 --client-cert-auth=false --auto-tls=true"
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "ZK_ETCD_HTTP_2379_OR_CLIENT_CERT_AUTH_DISABLED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "ZK_WORLD_ANYONE_OPEN_ACL_UNSAFE_ZNODE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "ZK_WILDCARD_4LW_COMMANDS_ENVI_DUMP_EXPOSED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "ZK_ETCD_AUTO_TLS_SELF_SIGNED_OR_PLAINTEXT_CLIENT_PORT"));
+
+  const good = auditZookeeperCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const zkKey = generateLicenseKey("ZK", "zookeeperguard-order-1");
+  assert.equal(validateLicenseKeyFormat(zkKey), true);
+  assert.equal(isZookeeperGuardPro(zkKey), true);
+  assert.equal(isZookeeperGuardPro(""), false);
+});
+
+test("TrivyGuard Web App #139 (94-ENGINE SARIF v4.3, 132 Pro Suites & Crossing $1,900 Savings -> $1,984 Bundle / Save $1,949) blocks exit-code:0 CRITICAL bypasses, permanent .trivyignore waivers, skip-db-update & missing layer secret scans, and validates TY Pro keys", () => {
+  const bad = auditTrivyCodeBrowser(
+    "exit-code: 0\nskip-db-update: true\nscanners:\n  - vuln\nCVE-2024-21626"
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "TY_EXIT_CODE_ZERO_NON_BLOCKING_CRITICAL_CVE_GATE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "TY_PERMANENT_TRIVYIGNORE_CVE_WITHOUT_EXPIRY_DATE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "TY_SKIP_DB_UPDATE_STALE_FEED_OR_BLIND_IGNORE_UNFIXED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "TY_SCANNERS_OMIT_CONTAINER_LAYER_SECRET_AND_MISCONFIG"));
+
+  const good = auditTrivyCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const tyKey = generateLicenseKey("TY", "trivyguard-order-1");
+  assert.equal(validateLicenseKeyFormat(tyKey), true);
+  assert.equal(isTrivyGuardPro(tyKey), true);
+  assert.equal(isTrivyGuardPro(""), false);
 });

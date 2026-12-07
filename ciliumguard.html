@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CiliumGuard — Offline Cilium eBPF NetworkPolicy world Egress, Hubble mTLS &amp; CAP_BPF Auditor | ForgeSuite</title>
+  <meta name="description" content="LANDMARK 130TH COMMERCIAL PRO SUITE! Free 100% offline Cilium eBPF, Hubble &amp; Kubernetes NetworkPolicy security auditor. Block toEntities: [world] C2 egress, plaintext Hubble Relay, policyEnforcementMode: never &amp; CAP_BPF pod escapes in browser RAM." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/ciliumguard.html" />
+  <meta property="og:title" content="CiliumGuard — Landmark 130th Pro Suite! Offline Cilium eBPF &amp; Hubble Security Studio" />
+  <meta property="og:description" content="Audit CiliumNetworkPolicy &amp; Cilium Helm values offline in local RAM." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/ciliumguard.html" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CiliumGuard & Cilium eBPF / Hubble Security Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/ciliumguard.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>CiliumGuard (#130 Pro!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All 139 Web Apps</a>
+        <a href="cilium-ebpf-networkpolicy-world-hubble-mtls-cap-bpf-guide.html">Cilium eBPF Guide</a>
+        <a href="downloads/CiliumGuard-Studio-v1.0.0.zip">Desktop CLI/GUI ZIP ↓</a>
+        <a href="index.html#pricing">Unlock Pro ($15 / $35 Bundle)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+        <div>
+          <span class="fs-badge fs-badge-success">WAVE 126 · LANDMARK 130TH PRO SUITE!! · WEB APP #137 · 94-ENGINE SARIF V4.3</span>
+          <h1>CiliumGuard &amp; Cilium eBPF / Hubble Studio</h1>
+          <p>Paste <code>CiliumNetworkPolicy</code> &amp; Cilium Helm <code>values.yaml</code> in local RAM to block <code>toEntities: [world]</code> C2 egress, plaintext Hubble Relay flows, <code>policyEnforcementMode: never</code> &amp; workload <code>CAP_BPF</code> kernel escapes.</p>
+        </div>
+        <a href="downloads/CiliumGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste CiliumNetworkPolicy / Cilium Helm values.yaml</h3>
+          <textarea id="clInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">policyEnforcementMode: "never"
+hubble:
+  relay:
+    listenHost: 0.0.0.0
+  tls:
+    enabled: false
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+spec:
+  egress:
+    - toEntities:
+        - world
+---
+capabilities:
+  add: ["CAP_BPF", "CAP_SYS_ADMIN"]</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. eBPF CNI Security Audit &amp; WireGuard + FQDN Blueprint</h3>
+              <span id="clBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="clRunBtn" class="fs-btn fs-btn-primary">Audit Cilium YAML</button>
+              <button type="button" id="clCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="clOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditCiliumCodeBrowser } from "./assets/ciliumguard.js";
+
+    const inEl = document.getElementById("clInput");
+    const badgeEl = document.getElementById("clBadge");
+    const outEl = document.getElementById("clOut");
+    let latest = null;
+
+    function run() {
+      latest = auditCiliumCodeBrowser(inEl.value);
+      badgeEl.textContent = `SCORE ${latest.score}/100 (${latest.grade}) · ${latest.findings.length} FINDINGS`;
+      badgeEl.className = latest.score >= 85 ? "fs-badge fs-badge-success" : "fs-badge fs-badge-warn";
+      outEl.textContent = JSON.stringify(latest.findings, null, 2) + "\n\n" + latest.safeBlueprint;
+    }
+
+    document.getElementById("clRunBtn").addEventListener("click", run);
+    document.getElementById("clCopyBtn").addEventListener("click", () => {
+      if (latest) navigator.clipboard?.writeText(latest.safeBlueprint);
+    });
+    run();
+  </script>
+</body>
+</html>

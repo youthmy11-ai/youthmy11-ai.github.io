@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZooKeeper &amp; CIS etcd Hardening Guide: SASL ACLs, Minimal 4lw, --client-cert-auth &amp; PKI mTLS | ForgeSuite</title>
+  <meta name="description" content="LANDMARK 135TH TECHNICAL SEO GUIDE! Apache ZooKeeper &amp; CIS Kubernetes etcd hardening playbook: locking etcd :2379 behind --client-cert-auth=true, replacing world:anyone znode ACLs with SASL/mTLS, restricting 4lw commands, and banning --auto-tls." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/zookeeper-etcd-world-anyone-acl-4lw-client-cert-mtls-guide.html" />
+  <meta property="og:title" content="ZooKeeper &amp; CIS etcd Hardening Guide: SASL ACLs, Minimal 4lw &amp; --client-cert-auth" />
+  <meta property="og:description" content="Landmark 135th technical SEO playbook for Kubernetes control planes, Kafka, Solr &amp; ClickKeeper." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/zookeeper-etcd-world-anyone-acl-4lw-client-cert-mtls-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "ZooKeeper & CIS etcd Hardening Guide: SASL ACLs, Minimal 4lw, --client-cert-auth & PKI mTLS",
+        "url": "https://youthmy11-ai.github.io/zookeeper-etcd-world-anyone-acl-4lw-client-cert-mtls-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does unauthenticated etcd :2379 access grant instant Kubernetes cluster-admin?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "etcd stores every Kubernetes Secret, ServiceAccount token, and RBAC ClusterRoleBinding. Any pod or host able to query http://0.0.0.0:2379 without --client-cert-auth=true can dump kube-system tokens and take over the cluster."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>ZookeeperGuard Guide (#135 Landmark!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="zookeeperguard.html">Open ZookeeperGuard Web →</a>
+        <a href="downloads/ZookeeperGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">LANDMARK 135TH TECHNICAL SEO GUIDE!! · ZOOKEEPER &amp; CIS ETCD PLAYBOOK</span>
+      <h1 style="margin-top:10px;">Hardening ZooKeeper &amp; etcd: `--client-cert-auth`, SASL Znode ACLs &amp; Locked `4lw`</h1>
+      <p class="fs-lead">Enforce `https://127.0.0.1:2379` + `--client-cert-auth=true` on etcd, replace `world:anyone` znodes with `SASLAuthenticationProvider`, restrict `4lw.commands.whitelist=ruok,srvr`, and disable `--auto-tls`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Coordination Guardrails Enforced by ZookeeperGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Mutual-TLS etcd Store</strong>: Blocks `http://0.0.0.0:2379` and `--client-cert-auth=false` Secret dumps.</li>
+          <li><strong>Authenticated Znode ACLs</strong>: Rejects `world:anyone` and `OPEN_ACL_UNSAFE` znode permissions.</li>
+          <li><strong>Minimal 4-Letter Words</strong>: Flags `4lw.commands.whitelist=*` (`envi` / `dump` / `wchp` leaks).</li>
+          <li><strong>PKI-Signed Transport</strong>: Bans `--auto-tls` ephemeral certs and plaintext `clientPort=2181`.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="zookeeperguard.html" class="fs-btn fs-btn-primary">Audit ZooKeeper &amp; etcd in Browser →</a>
+          <a href="downloads/ZookeeperGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cilium eBPF &amp; Hubble Hardening Guide: toFQDNs Egress, Hubble mTLS, WireGuard &amp; CAP_BPF Isolation | ForgeSuite</title>
+  <meta name="description" content="Wave 126 (Landmark 130th Commercial Pro Suite!) Cilium eBPF &amp; Hubble security playbook: replacing world/0.0.0.0 egress with DNS-aware toFQDNs, enabling Hubble Relay mTLS, enforcing policyEnforcementMode: always, and blocking CAP_BPF on app pods." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/cilium-ebpf-networkpolicy-world-hubble-mtls-cap-bpf-guide.html" />
+  <meta property="og:title" content="Cilium eBPF &amp; Hubble Hardening Guide: toFQDNs Egress, Hubble mTLS &amp; WireGuard" />
+  <meta property="og:description" content="Kubernetes CNI &amp; eBPF security playbook for Cilium, Hubble &amp; Tetragon." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/cilium-ebpf-networkpolicy-world-hubble-mtls-cap-bpf-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Cilium eBPF & Hubble Hardening Guide: toFQDNs Egress, Hubble mTLS, WireGuard & CAP_BPF Isolation",
+        "url": "https://youthmy11-ai.github.io/cilium-ebpf-networkpolicy-world-hubble-mtls-cap-bpf-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why should CiliumNetworkPolicy use toFQDNs instead of toEntities: [world]?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Granting toEntities: [world] allows compromised pods to open outbound reverse shells or exfiltrate secrets to any public IP on the internet. Scoping egress via toFQDNs and port 443 limits outbound connections to exact approved APIs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>CiliumGuard Guide (#130 Pro!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="ciliumguard.html">Open CiliumGuard Web →</a>
+        <a href="downloads/CiliumGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">WAVE 126 · LANDMARK 130TH PRO SUITE!! · CILIUM EBPF &amp; HUBBLE PLAYBOOK</span>
+      <h1 style="margin-top:10px;">Hardening Cilium eBPF: `toFQDNs` Egress, Hubble mTLS, WireGuard &amp; Zero Workload `CAP_BPF`</h1>
+      <p class="fs-lead">Replace `toEntities: [world]` with `toFQDNs` + `:443`, enable `hubble.tls.enabled: true` on `127.0.0.1`, enforce `policyEnforcementMode: always` with WireGuard encryption, and ban `CAP_BPF` on workload pods.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 eBPF CNI Guardrails Enforced by CiliumGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Zero `world` Egress Bypasses</strong>: Blocks `toEntities: [world]` and `0.0.0.0/0` CIDR rules.</li>
+          <li><strong>Encrypted Hubble Telemetry</strong>: Rejects `0.0.0.0` Hubble Relay binds and `tls.enabled: false`.</li>
+          <li><strong>Active Policy Enforcement</strong>: Flags `policyEnforcementMode: never` disabled firewalling.</li>
+          <li><strong>Kernel eBPF Containment</strong>: Blocks `CAP_BPF` and `CAP_SYS_ADMIN` on application containers.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="ciliumguard.html" class="fs-btn fs-btn-primary">Audit Cilium YAML in Browser →</a>
+          <a href="downloads/CiliumGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrivyGuard — Offline Trivy &amp; Grype CVE exit-code Gate, Expiring .trivyignore &amp; Secret Auditor | ForgeSuite</title>
+  <meta name="description" content="WAVE 128 · 94-ENGINE SARIF V4.3! Free 100% offline Trivy &amp; Grype container CVE gate and .trivyignore governance auditor. Block exit-code: 0 CRITICAL bypasses, permanent .trivyignore CVE waivers without exp: dates, --skip-db-update &amp; missing layer secret scans in browser RAM." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/trivyguard.html" />
+  <meta property="og:title" content="TrivyGuard — 94-Engine SARIF v4.3! Offline Container CVE Gate &amp; .trivyignore Studio" />
+  <meta property="og:description" content="Audit trivy.yaml, .trivyignore &amp; container CI gates offline in local RAM." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/trivyguard.html" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TrivyGuard & Container CVE Policy / .trivyignore Governance Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/trivyguard.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>TrivyGuard (94-Engine!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All 139 Web Apps</a>
+        <a href="trivy-grype-container-cve-exit-code-trivyignore-secret-guide.html">Container CVE Guide</a>
+        <a href="downloads/TrivyGuard-Studio-v1.0.0.zip">Desktop CLI/GUI ZIP ↓</a>
+        <a href="index.html#pricing">Unlock Pro ($15 / $35 Bundle)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+        <div>
+          <span class="fs-badge fs-badge-success">WAVE 128 · WEB APP #139 · 132 PRO SUITES · 94-ENGINE SARIF V4.3 · $1,984 BUNDLE</span>
+          <h1>TrivyGuard &amp; Container CVE Gate Studio</h1>
+          <p>Paste <code>trivy.yaml</code>, <code>.trivyignore</code> &amp; Grype CI configs in local RAM to block <code>exit-code: 0</code> CRITICAL bypasses, permanent <code>CVE-*</code> waivers missing <code>exp:YYYY-MM-DD</code>, <code>skip-db-update</code> &amp; missing layer <code>secret</code> scans.</p>
+        </div>
+        <a href="downloads/TrivyGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste trivy.yaml / .trivyignore</h3>
+          <textarea id="tyInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">exit-code: 0
+skip-db-update: true
+scanners:
+  - vuln
+# .trivyignore — permanent suppression without exp:YYYY-MM-DD!
+CVE-2024-21626</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Container CVE Governance Audit &amp; Blocking Blueprint</h3>
+              <span id="tyBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="tyRunBtn" class="fs-btn fs-btn-primary">Audit Trivy / Grype</button>
+              <button type="button" id="tyCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="tyOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditTrivyCodeBrowser } from "./assets/trivyguard.js";
+
+    const inEl = document.getElementById("tyInput");
+    const badgeEl = document.getElementById("tyBadge");
+    const outEl = document.getElementById("tyOut");
+    let latest = null;
+
+    function run() {
+      latest = auditTrivyCodeBrowser(inEl.value);
+      badgeEl.textContent = `SCORE ${latest.score}/100 (${latest.grade}) · ${latest.findings.length} FINDINGS`;
+      badgeEl.className = latest.score >= 85 ? "fs-badge fs-badge-success" : "fs-badge fs-badge-warn";
+      outEl.textContent = JSON.stringify(latest.findings, null, 2) + "\n\n" + latest.safeBlueprint;
+    }
+
+    document.getElementById("tyRunBtn").addEventListener("click", run);
+    document.getElementById("tyCopyBtn").addEventListener("click", () => {
+      if (latest) navigator.clipboard?.writeText(latest.safeBlueprint);
+    });
+    run();
+  </script>
+</body>
+</html>

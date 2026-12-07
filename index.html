@@ -364,9 +364,9 @@
             <a href="cryptobill.html" class="fs-btn fs-btn-primary fs-btn-lg">Try CryptoBill Forge Free →</a>
             <a href="mcp.html" class="fs-btn fs-btn-secondary fs-btn-lg">Zero-Install MCP Server (v1.6.0) →</a>
             <button type="button" class="fs-btn fs-btn-secondary fs-btn-lg" data-checkout-sku="BUNDLE">
-              Get All-Access Bundle ($35 · Save $1,889)
+              Get All-Access Bundle ($35 · Save $1,949)
             </button>
-            <a href="desktop-studios.html" class="fs-btn fs-btn-ghost fs-btn-lg">127 Desktop ZIPs &amp; GIF Demos →</a>
+            <a href="desktop-studios.html" class="fs-btn fs-btn-ghost fs-btn-lg">131 Desktop ZIPs &amp; GIF Demos →</a>
           </div>
           <div class="fs-kpi-strip">
             <span><strong>15 Offerings + 8 Agents</strong> (Web · MCP · A2A)</span>
@@ -405,7 +405,7 @@
             <div class="fs-mini-row">
               <div>
                 <strong>All-Access Creator Bundle</strong>
-                <span>All 128 Pro Suites · Save $1,889</span>
+                <span>All 132 Pro Suites · Save $1,949</span>
               </div>
               <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">$35</button>
             </div>
@@ -4224,13 +4224,121 @@
               <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="GR">Buy Pro ($15)</button>
             </div>
           </article>
+
+          <!-- 141. OpaGuard & OPA / Rego / Gatekeeper Fail-Open / :8181 Auth / http.send SSRF Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-success">LANDMARK WAVE 125! · WEB APP #136</span>
+                <span class="fs-badge fs-badge-muted">OPA · REGO V1 · GATEKEEPER</span>
+              </div>
+              <h3>OpaGuard Policy-as-Code Studio</h3>
+              <p class="fs-card-desc">
+                Audit <code>.rego</code> policies &amp; Gatekeeper Constraints offline to block fail-open <code>default allow := true</code> rules, unauthenticated <code>0.0.0.0:8181</code> servers, <code>http.send()</code> SSRF &amp; <code>dryrun</code> bypasses.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Rego Lite · Pro 100-File Repo ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Enforces fail-closed <code>default allow := false</code></li>
+                <li>Locks <code>:8181</code> auth &amp; <code>http.send()</code> allowlists</li>
+                <li>100-file OPA &amp; Gatekeeper scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="opaguard.html" class="fs-btn fs-btn-primary">Open OpaGuard Web (Wave 125!) →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="OP">Buy Pro ($15)</button>
+            </div>
+          </article>
+
+          <!-- 142. CiliumGuard & Cilium eBPF NetworkPolicy / Hubble mTLS / CAP_BPF Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-success">LANDMARK 130TH PRO SUITE!! · WAVE 126</span>
+                <span class="fs-badge fs-badge-muted">CILIUM EBPF · HUBBLE · MTLS</span>
+              </div>
+              <h3>CiliumGuard eBPF &amp; Hubble Studio</h3>
+              <p class="fs-card-desc">
+                Audit <code>CiliumNetworkPolicy</code> &amp; Cilium Helm YAML offline to block <code>toEntities: [world]</code> C2 egress, plaintext Hubble Relay flows, <code>policyEnforcementMode: never</code> &amp; workload <code>CAP_BPF</code> escapes.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Policy Lite · Pro 100-File CNI ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Replaces <code>world</code> egress with <code>toFQDNs</code> + <code>:443</code></li>
+                <li>Enforces Hubble mTLS &amp; WireGuard encryption</li>
+                <li>100-file Cilium eBPF scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="ciliumguard.html" class="fs-btn fs-btn-primary">Open CiliumGuard Web (#130 Pro!) →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="CL">Buy Pro ($15)</button>
+            </div>
+          </article>
+
+          <!-- 143. ZookeeperGuard & ZooKeeper / CIS etcd :2181/:2379 ACL / 4lw / mTLS Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-success">LANDMARK 135TH GUIDE!! · WAVE 127</span>
+                <span class="fs-badge fs-badge-muted">ZOOKEEPER · CIS ETCD · MTLS</span>
+              </div>
+              <h3>ZookeeperGuard &amp; etcd Studio</h3>
+              <p class="fs-card-desc">
+                Audit <code>zoo.cfg</code>, znode ACLs &amp; Kubernetes <code>etcd</code> flags offline to block plaintext <code>http://0.0.0.0:2379</code> Secret dumps, <code>world:anyone</code> ACLs, <code>4lw.commands.whitelist=*</code> &amp; <code>--auto-tls</code>.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Config Lite · Pro 100-File Cluster ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Locks <code>etcd :2379</code> behind <code>--client-cert-auth</code></li>
+                <li>Replaces <code>world:anyone</code> with SASL/x509 ACLs</li>
+                <li>100-file coordination scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="zookeeperguard.html" class="fs-btn fs-btn-primary">Open ZookeeperGuard Web (#135 Guide!) →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="ZK">Buy Pro ($15)</button>
+            </div>
+          </article>
+
+          <!-- 144. TrivyGuard & Trivy / Grype Container CVE Gate / .trivyignore Expiry / Secret Studio -->
+          <article class="fs-card">
+            <div>
+              <div class="fs-card-top">
+                <span class="fs-badge fs-badge-success">WAVE 128 · 94-ENGINE SARIF V4.3!!</span>
+                <span class="fs-badge fs-badge-muted">TRIVY · GRYPE · CVE GATE</span>
+              </div>
+              <h3>TrivyGuard Container CVE Studio</h3>
+              <p class="fs-card-desc">
+                Audit <code>trivy.yaml</code>, <code>.trivyignore</code> &amp; Grype CI configs offline to block <code>exit-code: 0</code> CRITICAL bypasses, permanent CVE waivers without <code>exp:YYYY-MM-DD</code>, <code>skip-db-update</code> &amp; missing layer <code>secret</code> scans.
+              </p>
+              <div class="fs-price-row">
+                <span class="fs-price-main">$15</span>
+                <span class="fs-price-term">Free Web &amp; Single-Config Lite · Pro 100-File CI ($15)</span>
+              </div>
+              <ul class="fs-feature-list">
+                <li>Enforces <code>exit-code: 1</code> &amp; expiring <code>.trivyignore</code></li>
+                <li>Requires image layer <code>secret</code> &amp; <code>misconfig</code> scans</li>
+                <li>100-file container CVE governance scanner in Pro</li>
+              </ul>
+            </div>
+            <div class="fs-card-actions">
+              <a href="trivyguard.html" class="fs-btn fs-btn-primary">Open TrivyGuard Web (94-Engine!) →</a>
+              <button type="button" class="fs-btn fs-btn-secondary" data-checkout-sku="TY">Buy Pro ($15)</button>
+            </div>
+          </article>
         </div>
 
         <!-- TECHNICAL SECURITY, CREATOR MEDIA & STARTUP LAUNCH GUIDES -->
         <div class="cb-panel" id="technical-guides" style="margin-top:26px;">
           <div class="cb-panel-head">
             <div>
-              <span class="fs-badge fs-badge-success">132 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
+              <span class="fs-badge fs-badge-success">136 TECHNICAL DEEP-DIVE GUIDES &amp; 1-CLICK LAUNCHERS</span>
               <h3 style="margin-top:6px;">Creator Media, Security Forensics &amp; Startup Launch Playbooks</h3>
             </div>
             <a href="mcp.html" class="fs-btn fs-btn-sm fs-btn-secondary">Automate via MCP v1.6.0 →</a>
@@ -4899,6 +5007,26 @@
               <strong style="display:block;margin-top:8px;">Grafana SSO Least-Privilege, Loopback TSDB &amp; Signed Plugin Guide (#135!) →</strong>
               <small class="inv-muted">Block anonymous Admin &amp; Prometheus TSDB wipes.</small>
             </a>
+            <a href="opa-rego-default-allow-http-send-ssrf-gatekeeper-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-success">OPAGUARD · LANDMARK WAVE 125! · REGO &amp; GATEKEEPER</span>
+              <strong style="display:block;margin-top:8px;">OPA Fail-Closed default allow, :8181 Auth &amp; Gatekeeper deny Guide (Wave 125!) →</strong>
+              <small class="inv-muted">Stop <code>default allow := true</code> &amp; <code>http.send</code> SSRF.</small>
+            </a>
+            <a href="cilium-ebpf-networkpolicy-world-hubble-mtls-cap-bpf-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-success">CILIUMGUARD · LANDMARK 130TH PRO SUITE!! · EBPF</span>
+              <strong style="display:block;margin-top:8px;">Cilium eBPF toFQDNs Egress, Hubble mTLS &amp; CAP_BPF Guide (#130 Pro!) →</strong>
+              <small class="inv-muted">Replace <code>world</code> egress &amp; encrypt Hubble Relay.</small>
+            </a>
+            <a href="zookeeper-etcd-world-anyone-acl-4lw-client-cert-mtls-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-success">ZOOKEEPERGUARD · LANDMARK 135TH TECHNICAL SEO GUIDE!!</span>
+              <strong style="display:block;margin-top:8px;">ZooKeeper SASL ACLs, Minimal 4lw &amp; CIS etcd :2379 mTLS Guide (#135!) →</strong>
+              <small class="inv-muted">Lock <code>etcd :2379</code> &amp; remove <code>world:anyone</code>.</small>
+            </a>
+            <a href="trivy-grype-container-cve-exit-code-trivyignore-secret-guide.html" class="fs-rail-box" style="display:block;text-decoration:none;">
+              <span class="fs-badge fs-badge-success">TRIVYGUARD · WAVE 128 &amp; 94-ENGINE SARIF V4.3!!</span>
+              <strong style="display:block;margin-top:8px;">Trivy &amp; Grype Blocking exit-code: 1, Expiring .trivyignore &amp; Secret Guide →</strong>
+              <small class="inv-muted">Enforce <code>exp:YYYY-MM-DD</code> &amp; layer secret scans.</small>
+            </a>
           </div>
         </div>
       </div>
@@ -5170,20 +5298,20 @@
             <h2>Free / Community vs Pro Lifetime Editions</h2>
             <p>Start free with zero credit card required. Upgrade any tool once for permanent Pro capability.</p>
           </div>
-          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 128 Pro Suites for $35</button>
+          <button type="button" class="fs-btn fs-btn-primary" data-checkout-sku="BUNDLE">Unlock All 132 Pro Suites for $35</button>
         </div>
 
         <div class="cb-panel" id="bundleRoiCalculator" style="margin-bottom:20px;padding:16px 18px;">
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
             <div>
               <span class="fs-badge fs-badge-warn">INTERACTIVE STACK &amp; SAAS ROI CALCULATOR</span>
-              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 128 Pro Suites for $35 once:</strong>
+              <strong style="display:block;margin-top:6px;">Any 3 tools = $45 standalone — Unlock ALL 132 Pro Suites for $35 once:</strong>
             </div>
-            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $1,889) →</button>
+            <button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Claim $35 All-Access (Save $1,949) →</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;">
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> Splunk SIEM, Oracle, WASI, Keycloak &amp; MFA (52 Suites · $780)</label>
-            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> Grafana, Envoy/Istio, Azure, Databricks &amp; K8s (38 Suites · $570)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="secops" checked> OPA/Rego, Trivy, Splunk SIEM, Oracle &amp; MFA (54 Suites · $810)</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="cloud_sre" checked> Cilium eBPF, etcd/ZK, Grafana, Envoy &amp; K8s (40 Suites · $600)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="api_qa"> dbt, Kong/APISIX, BigQuery, Flutter &amp; Playwright (30 Suites · $450)</label>
             <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" data-roi-pack="creator_growth"> Shorts, Leads, WCAG, SEO &amp; Billing (8 Suites · $124)</label>
           </div>
@@ -6099,10 +6227,38 @@
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="GR">Checkout</button></td>
               </tr>
               <tr>
-                <td><strong>All-Access Bundle (LANDMARK WAVE 124!! · 90-Engine SARIF v4.2 · 128 Pro Suites · 135 Web Apps · 132 Guides)</strong></td>
-                <td>Access all 135 Free Web Apps &amp; 128 MIT Community ZIPs</td>
-                <td>All 128 Pro Licenses unlocked under one master lifetime key (Save $1,889)</td>
-                <td><strong>$35</strong> <span class="fs-price-compare">$1,924</span></td>
+                <td><strong>OpaGuard &amp; OPA / Rego / Gatekeeper Fail-Open, :8181 Auth &amp; http.send Studio (v1.0.0 · Wave 125!)</strong></td>
+                <td>Single .rego / Gatekeeper default allow, :8181 &amp; http.send check</td>
+                <td>100-file OPA &amp; Gatekeeper scanner &amp; fail-closed Rego v1 blueprints</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="OP">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>CiliumGuard &amp; Cilium eBPF NetworkPolicy, Hubble mTLS &amp; CAP_BPF Studio (v1.0.0 · #130 Pro!)</strong></td>
+                <td>Single CiliumNetworkPolicy world egress, Hubble &amp; CAP_BPF check</td>
+                <td>100-file Cilium CNI scanner &amp; WireGuard + toFQDNs blueprints</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="CL">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>ZookeeperGuard &amp; ZooKeeper / CIS etcd :2181/:2379 ACL, 4lw &amp; mTLS Studio (v1.0.0 · #135 Guide!)</strong></td>
+                <td>Single zoo.cfg / etcd :2379, world:anyone &amp; 4lw check</td>
+                <td>100-file coordination scanner &amp; SASL + PKI mTLS blueprints</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="ZK">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>TrivyGuard &amp; Trivy / Grype Container CVE Gate, .trivyignore Expiry &amp; Secret Studio (v1.0.0 · 94-Engine!)</strong></td>
+                <td>Single trivy.yaml / .trivyignore exit-code &amp; waiver check</td>
+                <td>100-file container CVE scanner &amp; expiring waiver + secret blueprints</td>
+                <td><strong>$15</strong></td>
+                <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="TY">Checkout</button></td>
+              </tr>
+              <tr>
+                <td><strong>All-Access Bundle (WAVE 128!! · 94-Engine SARIF v4.3 · 132 Pro Suites · 139 Web Apps · 136 Guides)</strong></td>
+                <td>Access all 139 Free Web Apps &amp; 132 MIT Community ZIPs</td>
+                <td>All 132 Pro Licenses unlocked under one master lifetime key (Save $1,949)</td>
+                <td><strong>$35</strong> <span class="fs-price-compare">$1,984</span></td>
                 <td><button type="button" class="fs-btn fs-btn-sm fs-btn-primary" data-checkout-sku="BUNDLE">Get Bundle</button></td>
               </tr>
             </tbody>
@@ -6275,7 +6431,11 @@
                     <option value="DK">DbtGuard dbt Core / Cloud Security &amp; FinOps Studio Pro ($15)</option>
                     <option value="EX">EnvoyGuard Envoy Proxy / Istio Service Mesh Studio Pro ($15)</option>
                     <option value="GR">GrafanaGuard Grafana / Prometheus Observability Studio Pro ($15)</option>
-                    <option value="BUNDLE">All-Access Bundle ($35 · Save $1,889)</option>
+                    <option value="OP">OpaGuard OPA / Rego / Gatekeeper Security Studio Pro ($15)</option>
+                    <option value="CL">CiliumGuard Cilium eBPF / Hubble Security Studio Pro ($15)</option>
+                    <option value="ZK">ZookeeperGuard ZooKeeper / CIS etcd Security Studio Pro ($15)</option>
+                    <option value="TY">TrivyGuard Container CVE Gate &amp; .trivyignore Studio Pro ($15)</option>
+                    <option value="BUNDLE">All-Access Bundle ($35 · Save $1,949)</option>
                   </select>
                 </label>
                 <label class="fs-field">
