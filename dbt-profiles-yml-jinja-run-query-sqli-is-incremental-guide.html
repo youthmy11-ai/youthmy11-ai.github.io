@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dbt Core &amp; Cloud Hardening Guide: env_var() Profiles, Jinja SQLi &amp; is_incremental() FinOps | ForgeSuite</title>
+  <meta name="description" content="LANDMARK 130TH TECHNICAL SEO GUIDE! Enterprise dbt Core &amp; dbt Cloud hardening playbook: eliminating plaintext profiles.yml secrets, validating var() inside run_query &amp; post_hook, enforcing is_incremental() partition filters, and setting on_schema_change = fail." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/dbt-profiles-yml-jinja-run-query-sqli-is-incremental-guide.html" />
+  <meta property="og:title" content="dbt Core &amp; Cloud Hardening Guide: env_var(), Jinja SQLi &amp; is_incremental() FinOps" />
+  <meta property="og:description" content="Landmark 130th technical SEO playbook for Snowflake, BigQuery, Databricks &amp; Redshift analytics teams." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/dbt-profiles-yml-jinja-run-query-sqli-is-incremental-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "dbt Core & Cloud Hardening Guide: env_var() Profiles, Jinja SQLi & is_incremental() FinOps",
+        "url": "https://youthmy11-ai.github.io/dbt-profiles-yml-jinja-run-query-sqli-is-incremental-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What happens when a dbt incremental model omits {% if is_incremental() %}?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Without an {% if is_incremental() %} WHERE predicate, dbt executes a full upstream table scan on every scheduled run while still performing an expensive MERGE into the target table, multiplying Snowflake/BigQuery warehouse compute bills."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>DbtGuard Guide (#130 Landmark!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="dbtguard.html">Open DbtGuard Web →</a>
+        <a href="downloads/DbtGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">LANDMARK 130TH TECHNICAL SEO GUIDE!! · DBT CORE &amp; CLOUD FINOPS PLAYBOOK</span>
+      <h1 style="margin-top:10px;">Hardening dbt Models: `env_var()`, Allowlisted `var()` Macros &amp; `is_incremental()` Guards</h1>
+      <p class="fs-lead">Inject warehouse credentials strictly via `{{ env_var('...') }}` or OIDC, validate `var()` identifiers before `run_query()` / `post_hook`, gate incremental models with `{% if is_incremental() %}`, and enforce `on_schema_change = 'fail'`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Analytics Engineering Guardrails Enforced by DbtGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Zero Plaintext `profiles.yml` Secrets</strong>: Flags hardcoded warehouse passwords and tokens.</li>
+          <li><strong>Jinja Macro SQLi Prevention</strong>: Blocks raw `var()` string concatenation inside `run_query()` and `post_hook`.</li>
+          <li><strong>Warehouse Compute FinOps</strong>: Requires `is_incremental()` partition filters on `materialized='incremental'` models.</li>
+          <li><strong>Schema Integrity Contracts</strong>: Enforces `unique_key` and `on_schema_change = 'fail'` on audit marts.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="dbtguard.html" class="fs-btn fs-btn-primary">Audit dbt Models in Browser →</a>
+          <a href="downloads/DbtGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SplunkGuard — Offline Splunk SPL runshellscript RCE, SEDCMD PII Masking &amp; SVC FinOps Auditor | ForgeSuite</title>
+  <meta name="description" content="LANDMARK 125TH COMMERCIAL PRO SUITE! Free 100% offline Splunk SPL &amp; SIEM security and SVC FinOps auditor. Block | runshellscript command injection, index=* / earliest=0 petabyte scans, unmasked Bearer JWTs in props.conf &amp; join max=0 Search Head OOMs in browser RAM." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/splunkguard.html" />
+  <meta property="og:title" content="SplunkGuard — Landmark 125th Pro Suite! Offline Splunk SPL &amp; SIEM Studio" />
+  <meta property="og:description" content="Audit Splunk savedsearches.conf, props.conf &amp; SPL detection queries offline in local RAM." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/splunkguard.html" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SplunkGuard & Splunk SPL / SIEM Security & FinOps Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/splunkguard.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>SplunkGuard (#125 Pro!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All 135 Web Apps</a>
+        <a href="splunk-spl-runshellscript-rce-sedcmd-tstats-finops-guide.html">Splunk SIEM Guide</a>
+        <a href="downloads/SplunkGuard-Studio-v1.0.0.zip">Desktop CLI/GUI ZIP ↓</a>
+        <a href="index.html#pricing">Unlock Pro ($15 / $35 Bundle)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+        <div>
+          <span class="fs-badge fs-badge-success">WAVE 121 · LANDMARK 125TH PRO SUITE! · WEB APP #132 · 90-ENGINE SARIF V4.2</span>
+          <h1>SplunkGuard &amp; Splunk SPL / SIEM Studio</h1>
+          <p>Paste Splunk SPL alerts, <code>savedsearches.conf</code> &amp; <code>props.conf</code> in local RAM to block <code>| runshellscript</code> OS command injection, <code>index=*</code> / <code>earliest=0</code> petabyte SVC scans, unmasked Bearer tokens &amp; <code>| join max=0</code> OOMs.</p>
+        </div>
+        <a href="downloads/SplunkGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste Splunk SPL / props.conf / savedsearches.conf</h3>
+          <textarea id="snInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;"># [prod_api_logs] — missing SEDCMD redaction!
+index=* earliest=0 "Authorization: Bearer"
+| join type=left max=0 user_id [ search index=hr_records ]
+| runshellscript "notify_incident.sh" "$result.src_ip$"</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. SIEM Security &amp; SVC FinOps Audit</h3>
+              <span id="snBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="snRunBtn" class="fs-btn fs-btn-primary">Audit Splunk SPL</button>
+              <button type="button" id="snCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="snOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditSplunkCodeBrowser } from "./assets/splunkguard.js";
+
+    const inEl = document.getElementById("snInput");
+    const badgeEl = document.getElementById("snBadge");
+    const outEl = document.getElementById("snOut");
+    let latest = null;
+
+    function run() {
+      latest = auditSplunkCodeBrowser(inEl.value);
+      badgeEl.textContent = `SCORE ${latest.score}/100 (${latest.grade}) · ${latest.findings.length} FINDINGS`;
+      badgeEl.className = latest.score >= 85 ? "fs-badge fs-badge-success" : "fs-badge fs-badge-warn";
+      outEl.textContent = JSON.stringify(latest.findings, null, 2) + "\n\n" + latest.safeBlueprint;
+    }
+
+    document.getElementById("snRunBtn").addEventListener("click", run);
+    document.getElementById("snCopyBtn").addEventListener("click", () => {
+      if (latest) navigator.clipboard?.writeText(latest.safeBlueprint);
+    });
+    run();
+  </script>
+</body>
+</html>

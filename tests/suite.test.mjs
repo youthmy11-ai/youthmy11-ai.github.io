@@ -694,6 +694,22 @@ import {
   auditOracleCodeBrowser,
   isOracleGuardPro,
 } from "../assets/oracleguard.js";
+import {
+  auditSplunkCodeBrowser,
+  isSplunkGuardPro,
+} from "../assets/splunkguard.js";
+import {
+  auditDbtCodeBrowser,
+  isDbtGuardPro,
+} from "../assets/dbtguard.js";
+import {
+  auditEnvoyCodeBrowser,
+  isEnvoyGuardPro,
+} from "../assets/envoyguard.js";
+import {
+  auditGrafanaCodeBrowser,
+  isGrafanaGuardPro,
+} from "../assets/grafanaguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -4375,7 +4391,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 128, "index.html #technical-guides must display exactly 128 guide cards");
+  assert.equal(railCards.length, 132, "index.html #technical-guides must display exactly 132 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5682,9 +5698,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 124);
-  assert.equal(roi.standaloneUsd, 1864);
-  assert.equal(roi.instantBundleSavingsUsd, 1829);
+  assert.equal(roi.suites, 128);
+  assert.equal(roi.standaloneUsd, 1924);
+  assert.equal(roi.instantBundleSavingsUsd, 1889);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -7382,4 +7398,84 @@ test("OracleGuard Web App #131 (HISTORIC WAVE 120!!, 124 Pro Suites, 86-Engine S
   assert.equal(validateLicenseKeyFormat(orKey), true);
   assert.equal(isOracleGuardPro(orKey), true);
   assert.equal(isOracleGuardPro(""), false);
+});
+
+test("SplunkGuard Web App #132 (LANDMARK 125TH COMMERCIAL PRO SUITE!) blocks | runshellscript RCE, index=* / earliest=0 petabyte SVC scans, unmasked Bearer JWTs & join max=0 Search Head OOMs, and validates SN Pro keys", () => {
+  const bad = auditSplunkCodeBrowser(
+    'index=* earliest=0 "Authorization: Bearer"\n| join max=0 u [ search index=hr ]\n| runshellscript "run.sh" "$result.ip$"'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "SN_SPL_RUNSHELLSCRIPT_COMMAND_INJECTION_RCE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SN_WILDCARD_INDEX_OR_ALL_TIME_EARLIEST_ZERO_SCAN"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SN_CLEARTEXT_BEARER_OR_SECRET_INGESTED_WITHOUT_SEDCMD"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "SN_UNBOUNDED_JOIN_MAX0_OR_TRANSACTION_SEARCH_HEAD_OOM"));
+
+  const good = auditSplunkCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const snKey = generateLicenseKey("SN", "splunkguard-order-1");
+  assert.equal(validateLicenseKeyFormat(snKey), true);
+  assert.equal(isSplunkGuardPro(snKey), true);
+  assert.equal(isSplunkGuardPro(""), false);
+});
+
+test("DbtGuard Web App #133 (LANDMARK 130TH TECHNICAL SEO GUIDE!) blocks plaintext profiles.yml secrets, run_query / post_hook Jinja var() SQLi, missing is_incremental() full scans & schema drift, and validates DK Pro keys", () => {
+  const bad = auditDbtCodeBrowser(
+    "# password: \"PlaintextWarehousePassword123!\"\n{{ config(materialized='incremental', post_hook=\"GRANT SELECT ON {{ this }} TO {{ var('r') }}\") }}\n{% set q = run_query(\"DELETE FROM t WHERE x='\" ~ var('x') ~ \"'\") %}\nSELECT 1"
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "DK_PROFILES_YML_PLAINTEXT_WAREHOUSE_CREDENTIAL"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DK_RUN_QUERY_OR_HOOK_JINJA_VAR_SQL_INJECTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DK_INCREMENTAL_MODEL_MISSING_IS_INCREMENTAL_FILTER"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "DK_INCREMENTAL_MISSING_UNIQUE_KEY_OR_SCHEMA_CHANGE_GUARD"));
+
+  const good = auditDbtCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const dkKey = generateLicenseKey("DK", "dbtguard-order-1");
+  assert.equal(validateLicenseKeyFormat(dkKey), true);
+  assert.equal(isDbtGuardPro(dkKey), true);
+  assert.equal(isDbtGuardPro(""), false);
+});
+
+test("EnvoyGuard Web App #134 blocks 0.0.0.0:9901 admin exposure, ext_authz failure_mode_allow bypasses, use_remote_address: false XFF spoofing & PERMISSIVE Istio mTLS, and validates EX Pro keys", () => {
+  const bad = auditEnvoyCodeBrowser(
+    "admin:\n  address:\n    socket_address:\n      address: 0.0.0.0\n      port_value: 9901\nuse_remote_address: false\nfailure_mode_allow: true\n---\napiVersion: security.istio.io/v1\nkind: PeerAuthentication\nspec:\n  mtls:\n    mode: PERMISSIVE"
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "EX_ENVOY_ADMIN_9901_BOUND_TO_0_0_0_0"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "EX_EXT_AUTHZ_FAILURE_MODE_ALLOW_AUTH_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "EX_USE_REMOTE_ADDRESS_FALSE_XFF_IP_SPOOFING"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "EX_ISTIO_PEER_AUTHENTICATION_PERMISSIVE_OR_DISABLED"));
+
+  const good = auditEnvoyCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const exKey = generateLicenseKey("EX", "envoyguard-order-1");
+  assert.equal(validateLicenseKeyFormat(exKey), true);
+  assert.equal(isEnvoyGuardPro(exKey), true);
+  assert.equal(isEnvoyGuardPro(""), false);
+});
+
+test("GrafanaGuard LANDMARK 135TH BROWSER WEB APP! (#135, 90-ENGINE SARIF v4.2, 190TH NODE TEST & Crossing $1,900 -> $1,924 Bundle / Save $1,889) blocks [auth.anonymous] Admin bypasses, 0.0.0.0:9090 --web.enable-admin-api TSDB wipes, unsigned Go plugins & disable_sanitize_html XSS, and validates GR Pro keys", () => {
+  const bad = auditGrafanaCodeBrowser(
+    "[auth.anonymous]\nenabled = true\norg_role = Admin\n[plugins]\nallow_loading_unsigned_plugins = custom-exec\n[panels]\ndisable_sanitize_html = true\n# 0.0.0.0:9090 --web.enable-admin-api"
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "GR_ANONYMOUS_ADMIN_OR_EDITOR_AUTH_BYPASS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "GR_PROMETHEUS_ADMIN_API_0_0_0_0_TSDB_WIPE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "GR_ALLOW_LOADING_UNSIGNED_PLUGINS_BACKEND_RCE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "GR_DISABLE_SANITIZE_HTML_XSS_OR_JSONDATA_SECRET"));
+
+  const good = auditGrafanaCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const grKey = generateLicenseKey("GR", "grafanaguard-order-1");
+  assert.equal(validateLicenseKeyFormat(grKey), true);
+  assert.equal(isGrafanaGuardPro(grKey), true);
+  assert.equal(isGrafanaGuardPro(""), false);
 });

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grafana &amp; Prometheus Hardening Guide: SSO Viewer, Loopback TSDB, Signed Plugins &amp; secureJsonData | ForgeSuite</title>
+  <meta name="description" content="Wave 124 (90-Engine SARIF v4.2!) Grafana &amp; Prometheus observability hardening playbook: disabling anonymous Admin/Editor roles, locking Prometheus --web.enable-admin-api to mTLS loopback, blocking unsigned backend plugins, and encrypting secrets in secureJsonData." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/grafana-prometheus-anonymous-admin-tsdb-wipe-unsigned-plugin-guide.html" />
+  <meta property="og:title" content="Grafana &amp; Prometheus Hardening Guide: SSO Least Privilege, TSDB Lock &amp; Signed Plugins" />
+  <meta property="og:description" content="Observability &amp; SRE security playbook for Grafana, Prometheus, Mimir &amp; Loki." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/grafana-prometheus-anonymous-admin-tsdb-wipe-unsigned-plugin-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Grafana & Prometheus Hardening Guide: SSO Viewer, Loopback TSDB, Signed Plugins & secureJsonData",
+        "url": "https://youthmy11-ai.github.io/grafana-prometheus-anonymous-admin-tsdb-wipe-unsigned-plugin-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is anonymous Admin or Editor access in Grafana equivalent to database access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Grafana Admin and Editor roles can query every connected Postgres, Snowflake, BigQuery, Elasticsearch, and Prometheus datasource via /api/ds/query, allowing unauthenticated attackers to dump production data."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>GrafanaGuard Guide (#132 · 90-Engine!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="grafanaguard.html">Open GrafanaGuard Web →</a>
+        <a href="downloads/GrafanaGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">WAVE 124 · LANDMARK 135TH WEB APP &amp; 90-ENGINE SARIF V4.2!! · OBSERVABILITY PLAYBOOK</span>
+      <h1 style="margin-top:10px;">Hardening Grafana &amp; Prometheus: Zero Anonymous Admin, Loopback TSDB &amp; Signed Plugins</h1>
+      <p class="fs-lead">Disable `[auth.anonymous]`, remove Prometheus `--web.enable-admin-api` on `0.0.0.0:9090`, ban `allow_loading_unsigned_plugins`, keep `disable_sanitize_html = false`, and store secrets inside `secureJsonData:`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Observability Guardrails Enforced by GrafanaGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Zero Anonymous Datasource Querying</strong>: Blocks `[auth.anonymous]` `org_role = Admin / Editor`.</li>
+          <li><strong>Protected Prometheus TSDB</strong>: Rejects `--web.enable-admin-api` / `--web.enable-lifecycle` on `0.0.0.0:9090`.</li>
+          <li><strong>Signed Plugin Verification</strong>: Flags `allow_loading_unsigned_plugins` Go binary execution.</li>
+          <li><strong>XSS &amp; Secret Hygiene</strong>: Enforces `disable_sanitize_html = false` and `secureJsonData:` encryption.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="grafanaguard.html" class="fs-btn fs-btn-primary">Audit Grafana &amp; Prometheus in Browser →</a>
+          <a href="downloads/GrafanaGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

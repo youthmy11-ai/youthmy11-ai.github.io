@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Splunk SIEM Hardening Guide: runshellscript RCE, SEDCMD Masking &amp; tstats SVC FinOps | ForgeSuite</title>
+  <meta name="description" content="Wave 121 Splunk Enterprise &amp; Splunk Cloud SIEM hardening playbook: replacing deprecated runshellscript alerts, redacting Bearer JWTs at index-time via props.conf SEDCMD, eliminating index=* earliest=0 SVC exhaustion, and converting join max=0 into streaming stats." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/splunk-spl-runshellscript-rce-sedcmd-tstats-finops-guide.html" />
+  <meta property="og:title" content="Splunk SIEM Hardening Guide: runshellscript RCE, SEDCMD Masking &amp; tstats FinOps" />
+  <meta property="og:description" content="SOC &amp; SIEM engineering playbook for Splunk Enterprise, Splunk Cloud &amp; Heavy Forwarders." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/splunk-spl-runshellscript-rce-sedcmd-tstats-finops-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Splunk SIEM Hardening Guide: runshellscript RCE, SEDCMD Masking & tstats SVC FinOps",
+        "url": "https://youthmy11-ai.github.io/splunk-spl-runshellscript-rce-sedcmd-tstats-finops-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why can Splunk runshellscript alerts lead to Search Head command injection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Deprecated runshellscript alert actions expand attacker-controlled event fields such as $result.src_ip$ or $result.user_agent$ into OS shell arguments on the Search Head. Migrating to parameterized modular webhook actions eliminates shell interpolation."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>SplunkGuard Guide (#129)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="splunkguard.html">Open SplunkGuard Web →</a>
+        <a href="downloads/SplunkGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">WAVE 121 · LANDMARK 125TH PRO SUITE · SPLUNK SIEM &amp; SVC FINOPS PLAYBOOK</span>
+      <h1 style="margin-top:10px;">Hardening Splunk SPL &amp; SIEM: Zero `runshellscript`, `SEDCMD` Redaction &amp; Bounded `tstats`</h1>
+      <p class="fs-lead">Retire `| runshellscript` alerts, mask Bearer JWTs before indexing via Heavy Forwarder `SEDCMD-`, ban `index=*` / `earliest=0` scheduled searches, and replace `| join max=0` with `| stats` or `| tstats`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Splunk SIEM Guardrails Enforced by SplunkGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Zero Shell Alert RCE</strong>: Blocks `| runshellscript` and `| script python` token command injection.</li>
+          <li><strong>Bounded Index &amp; SVC FinOps</strong>: Rejects `index=*` and `earliest=0` all-time bucket scans.</li>
+          <li><strong>Index-Time Secret Masking</strong>: Enforces `props.conf` `SEDCMD-` redaction on `Authorization: Bearer` headers.</li>
+          <li><strong>Streaming Aggregation Only</strong>: Flags `| join max=0` and unbounded `| transaction` Search Head OOMs.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="splunkguard.html" class="fs-btn fs-btn-primary">Audit Splunk SPL in Browser →</a>
+          <a href="downloads/SplunkGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
