@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline Contractor Job Profit, Deposit &amp; Margin Ledger (JobPocket Web Demo) | Lucci Digital Studio</title>
+  <meta name="description" content="100% offline browser job ledger for contractors, technicians, and freelancers: calculate integer-cents net profit, margin percentage, deposits, remaining client balance, and export CSV locally.">
+  <style>
+    :root { --bg:#0b1020; --panel:#121a33; --border:#24325e; --ink:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:1060px; margin:0 auto; padding:24px 18px 64px; }
+    .nav { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; font-size:13px; font-weight:700; }
+    .nav a { color:var(--accent); text-decoration:none; padding:6px 12px; border-radius:8px; background:rgba(56,189,248,0.1); }
+    h1 { margin:0 0 8px; font-size:clamp(24px,3.6vw,36px); letter-spacing:-0.02em; }
+    .lead { color:var(--muted); margin:0 0 22px; }
+    .grid { display:grid; grid-template-columns:.95fr 1.05fr; gap:18px; align-items:start; }
+    @media(max-width:860px){ .grid { grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:18px; }
+    label { display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); margin:10px 0 5px; }
+    input { width:100%; background:#0a0f1f; color:var(--ink); border:1px solid #2b3c70; border-radius:10px; padding:9px 12px; font:inherit; font-size:14px; }
+    .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    button { border:0; border-radius:10px; padding:10px 15px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+    .btn-primary { background:var(--accent); color:#051324; }
+    .btn-ok { background:var(--ok); color:#052419; }
+    .btn-ghost { background:#1e294d; color:#e2e8f0; border:1px solid #334887; }
+    .kpis { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px; }
+    .kpi { background:#0a0f1f; border:1px solid #22305c; border-radius:12px; padding:12px; }
+    .kpi .k { font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700; }
+    .kpi .v { font-size:20px; font-weight:800; margin-top:2px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid #22305c; }
+    th { color:var(--accent); font-size:11px; text-transform:uppercase; }
+    .cta-box { background:linear-gradient(135deg,#1d1442,#0f294a); border:1px solid #6366f1; border-radius:16px; padding:20px; margin-top:16px; }
+    .cta-box a { display:inline-block; margin-top:10px; margin-right:10px; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:800; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="./index.html">← Lucci Studio Hub</a>
+      <a href="./apps/jobpocket.html">💼 JobPocket Android App</a>
+      <a href="./photokit-offline-image-compressor-cropper.html">📷 PhotoKit Cropper</a>
+      <a href="./paperkit-pixel-burn-redaction-lab.html">🔥 PaperKit Lab</a>
+      <a href="https://youthmy11-ai.github.io/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+    </nav>
+
+    <h1>Offline Contractor Job Profit &amp; Balance Ledger</h1>
+    <p class="lead">Track quoted prices, material costs, deposits, remaining client balances, and exact integer-cents net margins right in your browser (saved locally in <code>localStorage</code> with 1-click CSV export—zero accounts, zero cloud servers).</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:18px;">1. Add Client Job Entry</h2>
+        <label for="jName">Client / Job Title</label>
+        <input id="jName" value="AC Unit Repair — Apt 402">
+        <label for="jQuote">Quoted Total ($)</label>
+        <input id="jQuote" type="number" step="0.01" value="320.00">
+        <label for="jMat">Materials &amp; Parts Cost ($)</label>
+        <input id="jMat" type="number" step="0.01" value="95.50">
+        <label for="jDep">Deposit Received ($)</label>
+        <input id="jDep" type="number" step="0.01" value="120.00">
+        <div class="btns">
+          <button class="btn-ok" id="btnAdd">➕ Add to Local Ledger</button>
+          <button class="btn-primary" id="btnCsv">⬇️ Export CSV Backup</button>
+          <button class="btn-ghost" id="btnReset">↺ Load Sample Jobs</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 10px;font-size:18px;">2. Exact Integer-Cents Summary</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="k">Total Quoted</div><div class="v" id="kQuote">$0.00</div></div>
+          <div class="kpi"><div class="k">Net Profit</div><div class="v" id="kProfit" style="color:#22c55e;">$0.00</div></div>
+          <div class="kpi"><div class="k">Remaining Balance Due</div><div class="v" id="kDue" style="color:#f59e0b;">$0.00</div></div>
+          <div class="kpi"><div class="k">Average Net Margin</div><div class="v" id="kMargin">0%</div></div>
+        </div>
+        <table>
+          <thead><tr><th>Job</th><th>Quote</th><th>Cost</th><th>Net Profit</th><th>Due</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h2 style="margin:0 0 6px;font-size:20px;">💼 Native Android Companion — JobPocket &amp; Vela Mini Games</h2>
+      <p style="margin:0;color:#cbd5e1;font-size:14px;"><strong>JobPocket</strong> (<code>com.jobpocket.app</code>, 4.3 MB, 50 automated SQLite checks) brings full receipt photo attachments and CRC-verified ZIP backups offline on Android 8–16. Meanwhile, help our flagship <strong>Vela Mini Games v0.5.3</strong> (<code>com.vela.arcade</code>) reach 12+ testers × 14 days via our 1-tap Google Play pass!</p>
+      <a style="background:#7c3aed;color:#fff;" href="https://youthmy11-ai.github.io/vela-playtest/">🚀 Claim 1-Tap Vela Pass ↗</a>
+      <a style="background:#0ea5e9;color:#051324;" href="./apps/jobpocket.html">💼 View JobPocket Android App ↗</a>
+    </div>
+  </div>
+
+  <script>
+    const KEY = "lucci_jobpocket_demo_v1";
+    const SAMPLES = [
+      { name: "Kitchen Plumbing Valve Swap", quoteCents: 24000, matCents: 6200, depCents: 10000 },
+      { name: "Office Wi-Fi Mesh Wiring", quoteCents: 48000, matCents: 18500, depCents: 24000 },
+      { name: "Garage Door Sensor Alignment", quoteCents: 15000, matCents: 2500, depCents: 15000 },
+    ];
+    let jobs = [];
+    try { jobs = JSON.parse(localStorage.getItem(KEY) || "null") || SAMPLES.slice(); } catch { jobs = SAMPLES.slice(); }
+
+    const fmt = (c) => "$" + (c / 100).toFixed(2);
+    function saveAndRender() {
+      try { localStorage.setItem(KEY, JSON.stringify(jobs)); } catch {}
+      let sumQ = 0, sumM = 0, sumD = 0;
+      const rows = jobs.map(j => {
+        const profit = j.quoteCents - j.matCents;
+        const due = Math.max(0, j.quoteCents - j.depCents);
+        sumQ += j.quoteCents; sumM += j.matCents; sumD += due;
+        return `<tr><td>${j.name.replace(/</g,"&lt;")}</td><td>${fmt(j.quoteCents)}</td><td>${fmt(j.matCents)}</td><td style="color:#86efac;font-weight:700">${fmt(profit)}</td><td style="color:#fde68a">${fmt(due)}</td></tr>`;
+      });
+      const net = sumQ - sumM;
+      document.getElementById("kQuote").textContent = fmt(sumQ);
+      document.getElementById("kProfit").textContent = fmt(net);
+      document.getElementById("kDue").textContent = fmt(sumD);
+      document.getElementById("kMargin").textContent = sumQ > 0 ? ((net / sumQ) * 100).toFixed(1) + "%" : "0%";
+      document.getElementById("tbody").innerHTML = rows.join("");
+    }
+
+    document.getElementById("btnAdd").onclick = () => {
+      const name = document.getElementById("jName").value.trim() || "Client Job";
+      const quoteCents = Math.round(Number(document.getElementById("jQuote").value || 0) * 100);
+      const matCents = Math.round(Number(document.getElementById("jMat").value || 0) * 100);
+      const depCents = Math.round(Number(document.getElementById("jDep").value || 0) * 100);
+      jobs.unshift({ name, quoteCents, matCents, depCents });
+      saveAndRender();
+    };
+    document.getElementById("btnReset").onclick = () => { jobs = SAMPLES.slice(); saveAndRender(); };
+    document.getElementById("btnCsv").onclick = () => {
+      const lines = ["Job,QuoteUSD,CostUSD,DepositUSD,NetProfitUSD,BalanceDueUSD"];
+      for (const j of jobs) {
+        const p = j.quoteCents - j.matCents;
+        const d = Math.max(0, j.quoteCents - j.depCents);
+        lines.push(`"${j.name.replace(/"/g,'""')}",${(j.quoteCents/100).toFixed(2)},${(j.matCents/100).toFixed(2)},${(j.depCents/100).toFixed(2)},${(p/100).toFixed(2)},${(d/100).toFixed(2)}`);
+      }
+      const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.download = "jobpocket-ledger-export.csv";
+      a.href = URL.createObjectURL(blob);
+      a.click();
+    };
+
+    saveAndRender();
+  </script>
+</body>
+</html>
