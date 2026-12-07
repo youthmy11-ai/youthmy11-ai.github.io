@@ -63,8 +63,10 @@
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <a href="/android-studio/">← Android Studio Hub</a>
         <a href="/android-studio/android-16kb-elf-aab-inspector.html">🔬 16 KB AAB Inspector</a>
-        <a href="/android-studio/google-play-closed-testing-release-notes-studio.html">📝 Release Notes Studio</a>
-        <a href="/android-studio/google-play-production-access-questionnaire-studio.html">📋 Production Questionnaire</a>
+        <a href="/android-studio/google-play-data-safety-csv-auditor.html">🛡️ Data Safety CSV</a>
+        <a href="/android-studio/google-play-store-assets-resizer-validator.html">🖼️ Play Assets Resizer</a>
+        <a href="/android-studio/google-play-closed-testing-release-notes-studio.html">📝 Release Notes</a>
+        <a href="/android-studio/google-play-production-access-questionnaire-studio.html">📋 Production Q&amp;A</a>
         <a href="/android-studio/tester-retention-board.html">14-Day Cohort Board</a>
       </div>
       <a class="cta" href="/vela-playtest/">1-Tap Vela Closed Testing →</a>
@@ -76,7 +78,7 @@
       </div>
       <h1 style="font-size:clamp(1.35rem,2.6vw,1.95rem);margin-bottom:8px;">🎮 Vela Mini Games v0.5.3 (<code>com.vela.arcade</code>) — Instant 1-Tap Mutual Swap</h1>
       <p style="color:var(--text);font-size:0.93rem;margin-bottom:14px;max-width:860px;">
-        Zero Google Group friction! Grab a pre-filled <strong>1-Tap Google Play Promo Code</strong> (<code>play.google.com/redeem?code=...</code> + native Android <code>intent://</code> fallback), play 3 offline 60fps mini-games (<em>Rhythm Ring</em>, <em>Bloom Grid</em>, <em>Star Drift</em> — now with offline <strong>Daily Play Streak</strong> &amp; <code>NEW BEST!</code> badge), and open a Mutual Swap Issue on GitHub — our studio tests every partner's app back across all <strong>14 consecutive days</strong>!
+        Zero Google Group friction! Grab a pre-filled <strong>9-Language 1-Tap Google Play Promo Code</strong> (<code>EN|VI|RU|PT|ES|FR|AR|ID|TR</code> · <code>play.google.com/redeem?code=...</code> + native Android <code>intent://</code> fallback), play 3 offline 60fps mini-games (<em>Rhythm Ring</em>, <em>Bloom Grid</em>, <em>Star Drift</em> — 10.6 MB, with offline <strong>Daily Play Streak</strong> &amp; <code>NEW BEST!</code> badge), and open a Mutual Swap Issue on GitHub — our studio tests every partner's app back across all <strong>14 consecutive days</strong>!
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <a class="btn btn-green" href="/vela-playtest/">🚀 Claim 1-Tap Promo Pass</a>
@@ -103,6 +105,17 @@
 
         <label for="promo-code">Optional Sample Promo Code (Generates 1-Tap `play.google.com/redeem?code=` Deep-Link!)</label>
         <input id="promo-code" type="text" placeholder="e.g. ABCD1234EFGH5678JKLMN" oninput="buildCard()" />
+
+        <label for="post-lang">Target Community Language (Telegram / Reddit / Dev.to)</label>
+        <select id="post-lang" onchange="buildCard()" style="width:100%;background:#081020;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:0.88rem;">
+          <option value="en">English (Global — r/AndroidClosedTesting / Telegram)</option>
+          <option value="ru">Русский (Russian — @testers_google / @testers_google_play_group)</option>
+          <option value="tr">Türkçe (Turkish — Kapalı Test Yardımlaşma)</option>
+          <option value="ar">العربية (Arabic — Google Play Closed Test AR)</option>
+          <option value="pt">Português (Brasil — Testadores Google Play)</option>
+          <option value="es">Español (Pruebas Cerradas 14 Días)</option>
+          <option value="fr">Français (Testeurs Android France)</option>
+        </select>
       </section>
 
       <aside class="card">
@@ -122,22 +135,26 @@
       const pkg = document.getElementById('pkg-id').value.trim() || 'com.example.app';
       const grp = document.getElementById('group-url').value.trim();
       const promo = document.getElementById('promo-code').value.trim();
+      const lang = (document.getElementById('post-lang') || { value: 'en' }).value;
 
       const androidUrl = `https://play.google.com/store/apps/details?id=${encodeURIComponent(pkg)}`;
       const webOptIn = `https://play.google.com/apps/testing/${encodeURIComponent(pkg)}`;
       const redeemLine = promo
         ? `- **1-Tap Free Promo Redeem:** https://play.google.com/redeem?code=${encodeURIComponent(promo)}\n- **Android Intent (Bypass Telegram/FB In-App Browser):** \`intent://play.google.com/redeem?code=${encodeURIComponent(promo)}#Intent;scheme=https;package=com.android.vending;end\`\n`
         : `- **Android Play Store Intent (Bypass In-App Browser):** \`intent://play.google.com/apps/testing/${encodeURIComponent(pkg)}#Intent;scheme=https;package=com.android.vending;end\`\n`;
-      const groupLine = grp ? `1. **Join Google Group:** ${grp}\n` : '';
+      const groupLine = grp ? `1. **Google Group:** ${grp}\n` : '';
 
-      document.getElementById('out-md').value =
-        `### [Test for Test] ${title} (\`${pkg}\`) — Will test your app back for all 14 consecutive days!\n\n` +
-        `Hi fellow Android devs! I'm looking for 12–16 reliable testers to keep **${title}** installed for 14 days.\n\n` +
-        groupLine +
-        `- **Web Opt-In Link:** ${webOptIn}\n` +
-        `- **Google Play Store Link:** ${androidUrl}\n` +
-        redeemLine +
-        `\nDrop a screenshot or your Google Group + Play link in the comments and I will install & test yours daily for 14 days (tracked on https://youthmy11-ai.github.io/android-studio/tester-retention-board.html)!`;
+      const templates = {
+        en: `### [Test for Test] ${title} (\`${pkg}\`) — Will test your app back for all 14 consecutive days!\n\nHi fellow Android devs! I'm looking for 12–16 reliable testers to keep **${title}** installed for 14 days.\n\n${groupLine}- **Web Opt-In Link:** ${webOptIn}\n- **Google Play Store Link:** ${androidUrl}\n${redeemLine}\nDrop your Google Group + Play link in the comments and I will install & test yours daily for 14 days!`,
+        ru: `Всем привет! 👋 Ищу взаимных тестировщиков на **14 дней** для **${title}** (\`${pkg}\`)!\n\n${groupLine}• Ссылка Opt-In: ${webOptIn}\n• Google Play: ${androidUrl}\n${redeemLine}\nКидайте ссылку на вашу Google Group + Play Test в ответ — взаимно вступлю и буду открывать все 14+ дней! 🤝`,
+        tr: `Selam geliştiriciler! 👋 **${title}** (\`${pkg}\`) için 14 günlük karşılıklı kapalı test (Test for Test) yapalım!\n\n${groupLine}• Kapalı Test Opt-In: ${webOptIn}\n• Google Play: ${androidUrl}\n${redeemLine}\nGoogle Grubu + Play Test linkinizi yorumda paylaşın, uygulamanızı yükleyip 14+ gün aktif tutayım! 🤝`,
+        ar: `مرحباً يا مطورين! 👋 أبحث عن 12 مختبراً حقيقياً لتبادل الاختبار المغلق لمدة 14 يوماً لتطبيق **${title}** (\`${pkg}\`)!\n\n${groupLine}• رابط الانضمام Opt-In: ${webOptIn}\n• متجر Google Play: ${androidUrl}\n${redeemLine}\nأرسل رابط Google Group + Play Test الخاص بتطبيقك وسأثبته وأفتحه طوال 14+ يوماً! 🤝`,
+        pt: `Olá devs! 👋 Troca de teste fechado por **14 dias** para **${title}** (\`${pkg}\`)!\n\n${groupLine}• Link Opt-In Web: ${webOptIn}\n• Google Play: ${androidUrl}\n${redeemLine}\nDeixe seu Google Group + link de teste nos comentários que eu testo o seu app por todos os 14+ dias! 🤝`,
+        es: `¡Hola devs! 👋 Intercambio de pruebas cerradas por **14 días** para **${title}** (\`${pkg}\`)!\n\n${groupLine}• Enlace Opt-In Web: ${webOptIn}\n• Google Play: ${androidUrl}\n${redeemLine}\n¡Deja tu Google Group + enlace de prueba y mantendré tu app activa los 14+ días! 🤝`,
+        fr: `Bonjour les devs ! 👋 Échange de test fermé sur **14 jours** pour **${title}** (\`${pkg}\`) !\n\n${groupLine}• Lien Opt-In Web : ${webOptIn}\n• Google Play : ${androidUrl}\n${redeemLine}\nRépondez avec votre Google Group + lien Play Test et je garderai votre app active pendant 14+ jours ! 🤝`
+      };
+
+      document.getElementById('out-md').value = templates[lang] || templates.en;
     }
 
     function copyMd() {
