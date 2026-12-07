@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VertexGuard — Offline AWS Bedrock &amp; Google Vertex AI Guardrails, CMEK &amp; FinOps Auditor | ForgeSuite</title>
+  <meta name="description" content="HISTORIC WAVE 130! Free 100% offline AWS Bedrock &amp; Google Vertex AI security and GPU FinOps auditor. Block BLOCK_NONE safety bypasses, missing Bedrock guardrailIdentifier PII filters, unencrypted invocation logs &amp; idle GPU replicas in browser RAM." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/vertexguard.html" />
+  <meta property="og:title" content="VertexGuard — Historic Wave 130! Offline AWS Bedrock &amp; Vertex AI Security Studio" />
+  <meta property="og:description" content="Audit AWS Bedrock &amp; Google Vertex AI SDK calls &amp; Terraform configs offline in local RAM." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/vertexguard.html" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VertexGuard & AWS Bedrock / Vertex AI Security & FinOps Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser, Windows, macOS, Linux",
+    "url": "https://youthmy11-ai.github.io/vertexguard.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>VertexGuard (Wave 130!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← All 143 Web Apps</a>
+        <a href="aws-bedrock-google-vertex-ai-guardrails-cmek-finops-guide.html">Bedrock &amp; Vertex Guide</a>
+        <a href="downloads/VertexGuard-Studio-v1.0.0.zip">Desktop CLI/GUI ZIP ↓</a>
+        <a href="index.html#pricing">Unlock Pro ($15 / $35 Bundle)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container">
+      <div class="fs-section-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+        <div>
+          <span class="fs-badge fs-badge-success">HISTORIC WAVE 130!! · WEB APP #141 · 98-ENGINE SARIF V4.4</span>
+          <h1>VertexGuard &amp; AWS Bedrock / Vertex AI Studio</h1>
+          <p>Paste Vertex AI &amp; AWS Bedrock SDK/Terraform code in local RAM to block <code>BLOCK_NONE</code> safety bypasses, missing <code>guardrailIdentifier</code> PII filters, unencrypted invocation logs &amp; idle GPU replicas.</p>
+        </div>
+        <a href="downloads/VertexGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">100-File Desktop CLI/GUI ↓</a>
+      </div>
+
+      <div class="cb-grid-2" style="gap:16px;">
+        <div class="cb-panel">
+          <h3>1. Paste Bedrock / Vertex AI SDK or Terraform</h3>
+          <textarea id="vxInput" class="fs-input" rows="12" style="font-family:monospace;margin-top:8px;">safety_settings = [{"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"}]
+resp = bedrock_runtime.converse(modelId="anthropic.claude-3-5-sonnet", messages=msgs)
+# put_model_invocation_logging_configuration(loggingConfig={"textDataDeliveryEnabled": True})
+# google_vertex_ai_endpoint: network = "" (public), min_replica_count = 8</textarea>
+        </div>
+        <div class="cb-panel">
+          <div class="cb-panel-head">
+            <div>
+              <h3>2. Enterprise GenAI Audit &amp; Guardrail + CMEK Blueprint</h3>
+              <span id="vxBadge" class="fs-badge fs-badge-warn" style="margin-top:6px;display:inline-block;">READY</span>
+            </div>
+            <div class="fs-card-actions">
+              <button type="button" id="vxRunBtn" class="fs-btn fs-btn-primary">Audit Bedrock / Vertex</button>
+              <button type="button" id="vxCopyBtn" class="fs-btn fs-btn-secondary">Copy Safe Blueprint</button>
+            </div>
+          </div>
+          <pre id="vxOut" style="background:#0b1222;padding:12px;border-radius:10px;overflow:auto;margin-top:10px;font-size:12.5px;max-height:285px;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auditVertexCodeBrowser } from "./assets/vertexguard.js";
+
+    const inEl = document.getElementById("vxInput");
+    const badgeEl = document.getElementById("vxBadge");
+    const outEl = document.getElementById("vxOut");
+    let latest = null;
+
+    function run() {
+      latest = auditVertexCodeBrowser(inEl.value);
+      badgeEl.textContent = `SCORE ${latest.score}/100 (${latest.grade}) · ${latest.findings.length} FINDINGS`;
+      badgeEl.className = latest.score >= 85 ? "fs-badge fs-badge-success" : "fs-badge fs-badge-warn";
+      outEl.textContent = JSON.stringify(latest.findings, null, 2) + "\n\n" + latest.safeBlueprint;
+    }
+
+    document.getElementById("vxRunBtn").addEventListener("click", run);
+    document.getElementById("vxCopyBtn").addEventListener("click", () => {
+      if (latest) navigator.clipboard?.writeText(latest.safeBlueprint);
+    });
+    run();
+  </script>
+</body>
+</html>

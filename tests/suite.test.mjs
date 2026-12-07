@@ -726,6 +726,22 @@ import {
   auditTrivyCodeBrowser,
   isTrivyGuardPro,
 } from "../assets/trivyguard.js";
+import {
+  auditArgoWorkflowCodeBrowser,
+  isArgoWorkflowGuardPro,
+} from "../assets/argoworkflowguard.js";
+import {
+  auditVertexCodeBrowser,
+  isVertexGuardPro,
+} from "../assets/vertexguard.js";
+import {
+  auditMysqlCodeBrowser,
+  isMysqlGuardPro,
+} from "../assets/mysqlguard.js";
+import {
+  auditSystemdCodeBrowser,
+  isSystemdGuardPro,
+} from "../assets/systemdguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -4407,7 +4423,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 136, "index.html #technical-guides must display exactly 136 guide cards");
+  assert.equal(railCards.length, 140, "index.html #technical-guides must display exactly 140 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5714,9 +5730,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 132);
-  assert.equal(roi.standaloneUsd, 1984);
-  assert.equal(roi.instantBundleSavingsUsd, 1949);
+  assert.equal(roi.suites, 136);
+  assert.equal(roi.standaloneUsd, 2044);
+  assert.equal(roi.instantBundleSavingsUsd, 2009);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -7574,4 +7590,84 @@ test("TrivyGuard Web App #139 (94-ENGINE SARIF v4.3, 132 Pro Suites & Crossing $
   assert.equal(validateLicenseKeyFormat(tyKey), true);
   assert.equal(isTrivyGuardPro(tyKey), true);
   assert.equal(isTrivyGuardPro(""), false);
+});
+
+test("ArgoWorkflowGuard HISTORIC 140TH BROWSER WEB APP! (#140) blocks {{workflow.parameters.*}} sh -c RCE, privileged docker:dind escapes, argo-admin SAs & HTTP artifacts, and validates AR Pro keys", () => {
+  const bad = auditArgoWorkflowCodeBrowser(
+    'apiVersion: argoproj.io/v1alpha1\nkind: Workflow\nspec:\n  serviceAccountName: argo-admin\n  automountServiceAccountToken: true\n  artifactRepositoryRef:\n    insecure: true\n  templates:\n    - container:\n        image: docker:dind\n        securityContext:\n          privileged: true\n        command: [sh, -c]\n        args: ["echo {{workflow.parameters.b}}"]'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "AR_WORKFLOW_PARAMETER_SHELL_COMMAND_INJECTION"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AR_PRIVILEGED_DIND_OR_DOCKER_SOCK_NODE_ESCAPE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AR_OVERPRIVILEGED_SA_OR_AUTOMOUNT_TOKEN_EXPOSED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "AR_ARTIFACT_REPOSITORY_PLAINTEXT_INSECURE_S3"));
+
+  const good = auditArgoWorkflowCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const arKey = generateLicenseKey("AR", "argoworkflowguard-order-1");
+  assert.equal(validateLicenseKeyFormat(arKey), true);
+  assert.equal(isArgoWorkflowGuardPro(arKey), true);
+  assert.equal(isArgoWorkflowGuardPro(""), false);
+});
+
+test("VertexGuard Web App #141 (HISTORIC WAVE 130!) blocks BLOCK_NONE safety bypasses, missing Bedrock guardrailIdentifier PII filters, unencrypted invocation logs & idle GPU replicas, and validates VX Pro keys", () => {
+  const bad = auditVertexCodeBrowser(
+    'safety_settings = [{"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"}]\nbedrock_runtime.converse(modelId="m", messages=[])\n# textDataDeliveryEnabled: True\n# min_replica_count = 8'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "VX_VERTEX_SAFETY_THRESHOLD_BLOCK_NONE_OR_OFF"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "VX_BEDROCK_INVOKE_MISSING_GUARDRAIL_IDENTIFIER"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "VX_MODEL_INVOCATION_LOGGING_RAW_PII_WITHOUT_CMEK"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "VX_PUBLIC_VERTEX_ENDPOINT_OR_OVERPROVISIONED_GPU_REPLICAS"));
+
+  const good = auditVertexCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const vxKey = generateLicenseKey("VX", "vertexguard-order-1");
+  assert.equal(validateLicenseKeyFormat(vxKey), true);
+  assert.equal(isVertexGuardPro(vxKey), true);
+  assert.equal(isVertexGuardPro(""), false);
+});
+
+test("MysqlGuard Web App #142 (LANDMARK 135TH COMMERCIAL PRO SUITE!) blocks local_infile = ON file theft, empty secure_file_priv INTO OUTFILE webshells, 'root'@'%' grants & cleartext 0.0.0.0 binds, and validates MX Pro keys", () => {
+  const bad = auditMysqlCodeBrowser(
+    "[mysqld]\nbind-address = 0.0.0.0\nlocal_infile = ON\nsecure_file_priv = \"\"\nCREATE USER 'root'@'%';"
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "MX_LOCAL_INFILE_ENABLED_ARBITRARY_CLIENT_FILE_READ"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "MX_SECURE_FILE_PRIV_EMPTY_UNRESTRICTED_INTO_OUTFILE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "MX_ROOT_AT_PERCENT_OR_GRANT_ALL_ON_STAR_STAR"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "MX_PUBLIC_0_0_0_0_BIND_MISSING_REQUIRE_SECURE_TRANSPORT"));
+
+  const good = auditMysqlCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const mxKey = generateLicenseKey("MX", "mysqlguard-order-1");
+  assert.equal(validateLicenseKeyFormat(mxKey), true);
+  assert.equal(isMysqlGuardPro(mxKey), true);
+  assert.equal(isMysqlGuardPro(""), false);
+});
+
+test("SystemdGuard Web App #143 (HISTORIC 140TH SEO GUIDE, 98-ENGINE SARIF v4.4 & HISTORIC $2,000+ BUNDLE -> $2,044 Value / Save $2,009!!) blocks User=root daemons, CAP_SYS_ADMIN escapes, missing ProtectSystem=strict & inline Environment= secrets, and validates WD Pro keys", () => {
+  const bad = auditSystemdCodeBrowser(
+    '[Service]\nUser=root\nAmbientCapabilities=CAP_SYS_ADMIN\nEnvironment="API_SECRET_TOKEN=EXAMPLE_123"\nExecStart=/bin/app'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "WD_SYSTEMD_SERVICE_RUNS_AS_ROOT_USER"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "WD_DANGEROUS_CAP_SYS_ADMIN_OR_NET_RAW_GRANTED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "WD_MISSING_PROTECT_SYSTEM_STRICT_AND_NO_NEW_PRIVILEGES"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "WD_INLINE_ENVIRONMENT_SECRET_EXPOSED_VIA_DBUS_SHOW"));
+
+  const good = auditSystemdCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const wdKey = generateLicenseKey("WD", "systemdguard-order-1");
+  assert.equal(validateLicenseKeyFormat(wdKey), true);
+  assert.equal(isSystemdGuardPro(wdKey), true);
+  assert.equal(isSystemdGuardPro(""), false);
 });

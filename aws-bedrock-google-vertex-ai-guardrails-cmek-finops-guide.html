@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Bedrock &amp; Vertex AI Hardening Guide: Guardrail Identifiers, KMS CMEK &amp; Private PSC Endpoints | ForgeSuite</title>
+  <meta name="description" content="Historic Wave 130 enterprise GenAI security &amp; FinOps playbook: attaching Bedrock guardrailConfig PII shields, enforcing Vertex BLOCK_LOW_AND_ABOVE safety thresholds, encrypting invocation logs with KMS CMEK, and right-sizing GPU replicas." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/aws-bedrock-google-vertex-ai-guardrails-cmek-finops-guide.html" />
+  <meta property="og:title" content="AWS Bedrock &amp; Vertex AI Hardening Guide: Guardrails, CMEK &amp; GPU FinOps" />
+  <meta property="og:description" content="Historic Wave 130 AI security &amp; FinOps guide for AWS Bedrock, Google Vertex AI &amp; Claude/Gemini deployments." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/aws-bedrock-google-vertex-ai-guardrails-cmek-finops-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "AWS Bedrock & Vertex AI Hardening Guide: Guardrail Identifiers, KMS CMEK & Private PSC Endpoints",
+        "url": "https://youthmy11-ai.github.io/aws-bedrock-google-vertex-ai-guardrails-cmek-finops-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why must AWS Bedrock converse calls attach an explicit guardrailConfig?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Creating a Bedrock Guardrail in the AWS Console has zero effect unless every runtime invoke_model or converse API call explicitly passes guardrailConfig with guardrailIdentifier and guardrailVersion."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>VertexGuard Guide (Wave 130!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="vertexguard.html">Open VertexGuard Web →</a>
+        <a href="downloads/VertexGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">HISTORIC WAVE 130!! · AWS BEDROCK &amp; GOOGLE VERTEX AI PLAYBOOK</span>
+      <h1 style="margin-top:10px;">Hardening Bedrock &amp; Vertex AI: Runtime `guardrailConfig`, `BLOCK_LOW_AND_ABOVE` &amp; KMS CMEK</h1>
+      <p class="fs-lead">Pass `guardrailConfig` on every `bedrock_runtime` call, ban `BLOCK_NONE` in Vertex AI `SafetySetting`, encrypt invocation logs with KMS CMEK, and deploy Private Service Connect endpoints with `min_replica_count = 1`.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Enterprise GenAI Guardrails Enforced by VertexGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Active Safety Thresholds</strong>: Blocks Vertex AI `BLOCK_NONE` / `OFF` filter disables.</li>
+          <li><strong>Runtime Bedrock Guardrails</strong>: Flags `bedrock_runtime` calls missing `guardrailIdentifier`.</li>
+          <li><strong>CMEK-Encrypted Audit Logs</strong>: Rejects `textDataDeliveryEnabled` raw prompt logs without `kmsKeyId`.</li>
+          <li><strong>Private VPC &amp; GPU FinOps</strong>: Catches public endpoints and overprovisioned idle `min_replica_count`.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="vertexguard.html" class="fs-btn fs-btn-primary">Audit Bedrock &amp; Vertex in Browser →</a>
+          <a href="downloads/VertexGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
