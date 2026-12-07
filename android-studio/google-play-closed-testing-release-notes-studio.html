@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Play Closed Testing Release Notes Studio (&lt;500 Chars EN/VI/RU/ES/PT) | Lucci Digital Studio</title>
+  <meta name="description" content="Free offline tool to draft compliant Google Play Console What's New release notes under 500 characters for 14-day closed testing updates and Production submissions.">
+  <style>
+    :root { --bg:#0b1020; --panel:#121a33; --border:#24325e; --ink:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:1060px; margin:0 auto; padding:24px 18px 64px; }
+    .nav { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:22px; font-size:13px; font-weight:700; }
+    .nav a { color:var(--accent); text-decoration:none; padding:6px 12px; border-radius:8px; background:rgba(56,189,248,0.1); }
+    h1 { margin:0 0 8px; font-size:clamp(24px,3.6vw,36px); letter-spacing:-0.02em; }
+    .lead { color:var(--muted); margin:0 0 22px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    @media(max-width:860px){ .grid { grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:18px; }
+    label { display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); margin:12px 0 6px; }
+    input, textarea, select { width:100%; background:#0a0f1f; color:var(--ink); border:1px solid #2b3c70; border-radius:10px; padding:10px 12px; font:inherit; font-size:14px; }
+    textarea { min-height:110px; resize:vertical; }
+    .meter { display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:12px; font-weight:700; }
+    .bar { height:6px; background:#1e293b; border-radius:99px; overflow:hidden; margin-top:6px; }
+    .bar > div { height:100%; background:var(--ok); transition:width .15s; }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    button { border:0; border-radius:10px; padding:10px 15px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+    .btn-primary { background:var(--accent); color:#051324; }
+    .btn-ghost { background:#1e294d; color:#e2e8f0; border:1px solid #334887; }
+    pre { background:#080c18; border:1px solid #22305c; border-radius:12px; padding:14px; white-space:pre-wrap; font-size:13px; color:#e2e8f0; margin:10px 0 0; }
+    .cta-box { background:linear-gradient(135deg,#1d1442,#0f294a); border:1px solid #6366f1; border-radius:16px; padding:20px; margin-top:22px; }
+    .cta-box a { display:inline-block; margin-top:10px; margin-right:10px; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:800; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="./index.html">← Lucci Studio Hub</a>
+      <a href="./google-play-production-access-questionnaire-studio.html">📋 Production Questionnaire Studio</a>
+      <a href="./play-preflight-bench.html">🧪 Play Preflight Bench</a>
+      <a href="https://youthmy11-ai.github.io/vela-playtest/">🎮 Vela 1-Tap Playtest</a>
+    </nav>
+
+    <h1>Google Play Closed Testing Release Notes Studio</h1>
+    <p class="lead">Draft crisp, reviewer-friendly <code>&lt;en-US&gt;</code> &amp; <code>&lt;vi-VN&gt;</code> Google Play Console <strong>What's New</strong> XML release notes (strictly under Google's 500-character limit) to prove genuine iterative updates during your 14-day closed test.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:18px;">1. Build &amp; Tester Iteration Inputs</h2>
+        <label for="appName">App Name &amp; Version</label>
+        <input id="appName" value="Vela Mini Games v0.5.3 (versionCode 9)">
+        <label for="uxFix">Key UX / Gameplay Improvement (From Tester Feedback)</label>
+        <input id="uxFix" value="Added offline Daily Play Streak &amp; session counter on Home screen plus celebratory NEW BEST! banner">
+        <label for="perfFix">Technical / Stability Polish</label>
+        <input id="perfFix" value="Refined tactile haptic feedback in Star Drift and verified 16 KB page-size alignment on Android 15–16">
+        <label for="nextNote">Tester Call-to-Action</label>
+        <input id="nextNote" value="Thank you closed testers—keep sharing device &amp; layout notes via Play private feedback!">
+        <div class="btns">
+          <button class="btn-primary" id="btnGen">⚡ Generate Play Console XML</button>
+          <button class="btn-ghost" id="btnCopyEn">📋 Copy en-US Only</button>
+          <button class="btn-ghost" id="btnCopyXml">📋 Copy Full Play XML</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:18px;">2. Live 500-Character Compliance Check</h2>
+        <label for="outEn">en-US Release Notes (Paste Directly Into Play Console)</label>
+        <textarea id="outEn"></textarea>
+        <div class="meter">
+          <span id="enStatus">Checking...</span>
+          <span id="enCount">0 / 500</span>
+        </div>
+        <div class="bar"><div id="enBar" style="width:0%"></div></div>
+
+        <label for="outXml">Multi-Language Play Console XML Block</label>
+        <pre id="outXml"></pre>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h2 style="margin:0 0 6px;font-size:20px;">🤝 Need Reliable 14-Day Closed Testers on Google Play?</h2>
+      <p style="margin:0;color:#cbd5e1;font-size:14px;">We're actively testing <strong>Vela Mini Games</strong> (<code>com.vela.arcade</code>, 8.8 MB offline 3-in-1 arcade bundle, 16 KB aligned). Grab an instant zero-email 1-Tap Play Store pass (with native Android Intent deep-link) and drop your app on our mutual 14-day swap tracker!</p>
+      <a href="https://youthmy11-ai.github.io/vela-playtest/" style="background:#7c3aed;color:#fff;">🚀 Claim 1-Tap Vela Pass</a>
+      <a href="https://github.com/youthmy11-ai/vela-playtest/issues/new?template=mutual_14day_swap.yml" style="background:#0ea5e9;color:#051324;">🤝 Open 1-Click 14-Day Swap</a>
+      <a href="https://youthmy11-ai.github.io/privacy/vela/" style="background:#1e293b;color:#e2e8f0;">🔒 Privacy Policy</a>
+    </div>
+  </div>
+
+  <script>
+    const appName = document.getElementById("appName");
+    const uxFix = document.getElementById("uxFix");
+    const perfFix = document.getElementById("perfFix");
+    const nextNote = document.getElementById("nextNote");
+    const outEn = document.getElementById("outEn");
+    const outXml = document.getElementById("outXml");
+    const enCount = document.getElementById("enCount");
+    const enStatus = document.getElementById("enStatus");
+    const enBar = document.getElementById("enBar");
+
+    function updateMeter() {
+      const len = outEn.value.length;
+      enCount.textContent = len + " / 500";
+      const pct = Math.min(100, Math.round((len / 500) * 100));
+      enBar.style.width = pct + "%";
+      if (len === 0) {
+        enStatus.textContent = "Empty";
+        enBar.style.background = "var(--warn)";
+      } else if (len <= 500) {
+        enStatus.textContent = "✓ Google Play Ready (" + (500 - len) + " chars left)";
+        enBar.style.background = "var(--ok)";
+      } else {
+        enStatus.textContent = "⚠ Exceeds 500-char limit by " + (len - 500);
+        enBar.style.background = "var(--bad)";
+      }
+      const vi = [
+        "Cập nhật " + appName.value.trim() + ":",
+        "• Cải tiến UX từ phản hồi thử nghiệm: " + uxFix.value.trim(),
+        "• Tối ưu ổn định & Android 15/16 (16 KB): " + perfFix.value.trim(),
+        "• Cảm ơn các tester đã đồng hành suốt 14 ngày thử nghiệm kín!"
+      ].join("\n").slice(0, 495);
+      outXml.textContent = "<en-US>\n" + outEn.value.trim() + "\n</en-US>\n\n<vi-VN>\n" + vi + "\n</vi-VN>";
+    }
+
+    function generate() {
+      const lines = [
+        appName.value.trim() + " — Closed Testing Update:",
+        "• " + uxFix.value.trim(),
+        "• " + perfFix.value.trim(),
+        "• " + nextNote.value.trim()
+      ];
+      outEn.value = lines.join("\n");
+      updateMeter();
+    }
+
+    document.getElementById("btnGen").addEventListener("click", generate);
+    outEn.addEventListener("input", updateMeter);
+    document.getElementById("btnCopyEn").addEventListener("click", () => navigator.clipboard.writeText(outEn.value));
+    document.getElementById("btnCopyXml").addEventListener("click", () => navigator.clipboard.writeText(outXml.textContent));
+    generate();
+  </script>
+</body>
+</html>
