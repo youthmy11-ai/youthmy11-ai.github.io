@@ -393,8 +393,8 @@ function initProductCatalogFilter() {
 }
 
 export const ROI_WORKFLOW_PACKS = Object.freeze({
-  secops: { suites: 55, standaloneUsd: 825, annualSaasReplacedUsd: 12720 },
-  cloud_sre: { suites: 42, standaloneUsd: 630, annualSaasReplacedUsd: 9840 },
+  secops: { suites: 57, standaloneUsd: 855, annualSaasReplacedUsd: 13200 },
+  cloud_sre: { suites: 44, standaloneUsd: 660, annualSaasReplacedUsd: 10320 },
   api_qa: { suites: 31, standaloneUsd: 465, annualSaasReplacedUsd: 7200 },
   creator_growth: { suites: 8, standaloneUsd: 124, annualSaasReplacedUsd: 1380 },
 });
@@ -436,7 +436,7 @@ function initBundleRoiCalculator() {
     if (outEl) {
       outEl.textContent =
         res.suites > 0
-          ? `Selected ${res.suites} Pro Suites ($${res.standaloneUsd} standalone · replaces ~$${res.annualSaasReplacedUsd.toLocaleString()}/yr in SaaS) → Pay $35 once for ALL 136 Pro Suites (Save $${res.instantBundleSavingsUsd} immediately, or $2,009 vs full $2,044 catalog)!`
+          ? `Selected ${res.suites} Pro Suites ($${res.standaloneUsd} standalone · replaces ~$${res.annualSaasReplacedUsd.toLocaleString()}/yr in SaaS) → Pay $35 once for ALL 140 Pro Suites (Save $${res.instantBundleSavingsUsd} immediately, or $2,069 vs full $2,104 catalog)!`
           : "Select 1 or more engineering/creator tracks above to compare standalone vs $35 All-Access Bundle.";
     }
   };

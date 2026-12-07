@@ -742,6 +742,22 @@ import {
   auditSystemdCodeBrowser,
   isSystemdGuardPro,
 } from "../assets/systemdguard.js";
+import {
+  auditFalcoCodeBrowser,
+  isFalcoGuardPro,
+} from "../assets/falcoguard.js";
+import {
+  auditHarborCodeBrowser,
+  isHarborGuardPro,
+} from "../assets/harborguard.js";
+import {
+  auditMemcachedCodeBrowser,
+  isMemcachedGuardPro,
+} from "../assets/memcachedguard.js";
+import {
+  auditConsulCodeBrowser,
+  isConsulGuardPro,
+} from "../assets/consulguard.js";
 import { computeBundleRoiSummary, matchesProductFilter } from "../assets/store.js";
 
 test("verifySolanaUsdcTx and verifySolanaUsdcTxOnChain validate SPL USDC transfers and issue keys", async () => {
@@ -4423,7 +4439,7 @@ test("index.html #technical-guides lists all 6 task-intent technical guides and 
     );
   }
   const railCards = [...guidesHtml.matchAll(/class="fs-rail-box"/g)];
-  assert.equal(railCards.length, 140, "index.html #technical-guides must display exactly 140 guide cards");
+  assert.equal(railCards.length, 144, "index.html #technical-guides must display exactly 144 guide cards");
 
   verifyInternalRelativeHtmlLinks(repoRoot, "index.html", indexHtml);
   verifyInternalRelativeHtmlLinks(repoRoot, "srtlab.html", srtHtml);
@@ -5730,9 +5746,9 @@ test("CurlTest Web App #43 compiles Copy-as-cURL into secret-safe Playwright, Gr
 
 test("Interactive #bundleRoiCalculator computes standalone vs $35 All-Access Bundle & annual SaaS savings accurately", () => {
   const roi = computeBundleRoiSummary(["secops", "cloud_sre", "api_qa", "creator_growth"]);
-  assert.equal(roi.suites, 136);
-  assert.equal(roi.standaloneUsd, 2044);
-  assert.equal(roi.instantBundleSavingsUsd, 2009);
+  assert.equal(roi.suites, 140);
+  assert.equal(roi.standaloneUsd, 2104);
+  assert.equal(roi.instantBundleSavingsUsd, 2069);
   assert.equal(roi.recommendBundle, true);
 });
 
@@ -7670,4 +7686,82 @@ test("SystemdGuard Web App #143 (HISTORIC 140TH SEO GUIDE, 98-ENGINE SARIF v4.4 
   assert.equal(validateLicenseKeyFormat(wdKey), true);
   assert.equal(isSystemdGuardPro(wdKey), true);
   assert.equal(isSystemdGuardPro(""), false);
+});
+
+test("FalcoGuard Web App #144 (99th SARIF Engine!) blocks syscall_event_drops: ignore blindspots, disabled container shell rules, 0.0.0.0:5060 gRPC & HTTP webhook tokens, and validates OS Pro keys", () => {
+  const bad = auditFalcoCodeBrowser(
+    'syscall_event_drops:\n  actions:\n    - ignore\ngrpc:\n  enabled: true\n  bind_address: "0.0.0.0:5060"\nhttp_output:\n  enabled: true\n  url: "http://siem:8080/f?api_token=EXAMPLE_1"\n- rule: Terminal shell in container\n  enabled: false'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "OS_FALCO_DROP_SYSCALL_EVENT_DROPS_IGNORED"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "OS_FALCO_RULE_ENABLED_FALSE_CRITICAL_SHELL_ESCAPE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "OS_FALCO_GRPC_OUTPUT_UNIX_OR_MTLS_MISSING"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "OS_FALCO_HTTP_WEBHOOK_PLAINTEXT_OR_INLINE_TOKEN"));
+
+  const good = auditFalcoCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const osKey = generateLicenseKey("OS", "falcoguard-order-1");
+  assert.equal(validateLicenseKeyFormat(osKey), true);
+  assert.equal(isFalcoGuardPro(osKey), true);
+  assert.equal(isFalcoGuardPro(""), false);
+});
+
+test("HarborGuard LANDMARK 145TH BROWSER WEB APP! (#145, HISTORIC 100TH OASIS SARIF ENGINE!! & HISTORIC 200TH STOREFRONT NODE TEST!!) blocks public:true pulls, MUTABLE tags, disabled Cosign trust, Harbor12345 defaults & duration:-1 robot tokens, and validates HB Pro keys", () => {
+  const bad = auditHarborCodeBrowser(
+    'http:\n  port: 80\nharbor_admin_password: Harbor12345\nproject_metadata:\n  public: "true"\n  enable_content_trust_cosign: "false"\nimage_tag_mutability = "MUTABLE"\nrobot_account:\n  duration: -1\n  resource: "*"'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "HB_REGISTRY_PUBLIC_ANONYMOUS_PULL_OR_MUTABLE_TAGS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "HB_MISSING_COSIGN_CONTENT_TRUST_AND_VULN_PREVENT_PULL"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "HB_HARBOR_DEFAULT_ADMIN_PASSWORD_OR_HTTP_CORE"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "HB_UNEXPIRING_ROBOT_ACCOUNT_WILDCARD_PUSH"));
+
+  const good = auditHarborCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const hbKey = generateLicenseKey("HB", "harborguard-order-1");
+  assert.equal(validateLicenseKeyFormat(hbKey), true);
+  assert.equal(isHarborGuardPro(hbKey), true);
+  assert.equal(isHarborGuardPro(""), false);
+});
+
+test("MemcachedGuard Web App #146 (101st SARIF Engine & 201st Node Test!) blocks -U 11211 UDP amplification, -l 0.0.0.0 exposure, missing -S SASL, cleartext TCP & flush_all stampedes, and validates MC Pro keys", () => {
+  const bad = auditMemcachedCodeBrowser("-p 11211\n-U 11211\n-l 0.0.0.0\n-m 4096");
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "MC_MEMCACHED_UDP_11211_AMPLIFICATION_OR_ANY_BIND"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "MC_MISSING_SASL_AUTHENTICATION_ENFORCEMENT"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "MC_UNENCRYPTED_CACHE_TRAFFIC_MISSING_TLS_SSL"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "MC_DANGEROUS_FLUSH_ALL_AND_DEBUG_STATS_ENABLED"));
+
+  const good = auditMemcachedCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const mcKey = generateLicenseKey("MC", "memcachedguard-order-1");
+  assert.equal(validateLicenseKeyFormat(mcKey), true);
+  assert.equal(isMemcachedGuardPro(mcKey), true);
+  assert.equal(isMemcachedGuardPro(""), false);
+});
+
+test("ConsulGuard Web App #147 (HISTORIC 140TH COMMERCIAL PRO SUITE, 102-ENGINE SARIF v4.5, 700 COVER PNGS & $2,104 BUNDLE / SAVE $2,069!!) blocks acl.default_policy=allow, Nomad raw_exec / Consul script RCE, missing RPC mTLS & inline UUID tokens, and validates HX Pro keys", () => {
+  const bad = auditConsulCodeBrowser(
+    'client_addr = "0.0.0.0"\nenable_script_checks = true\nverify_incoming = false\nacl {\n  enabled = true\n  default_policy = "allow"\n  tokens {\n    initial_management = "00000000-1111-2222-3333-444455556666"\n  }\n}\ntask "t" { driver = "raw_exec" }'
+  );
+  assert.equal(bad.grade, "F");
+  assert.ok(bad.findings.some((f) => f.ruleId === "HX_CONSUL_NOMAD_ACL_DEFAULT_POLICY_ALLOW"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "HX_NOMAD_RAW_EXEC_DRIVER_OR_CONSUL_SCRIPT_CHECKS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "HX_MISSING_GOSSIP_ENCRYPT_AND_VERIFY_MTLS"));
+  assert.ok(bad.findings.some((f) => f.ruleId === "HX_INLINE_ACL_MASTER_TOKEN_IN_HCL_CONFIG"));
+
+  const good = auditConsulCodeBrowser(bad.safeBlueprint);
+  assert.equal(good.score, 100);
+  assert.equal(good.grade, "A+");
+
+  const hxKey = generateLicenseKey("HX", "consulguard-order-1");
+  assert.equal(validateLicenseKeyFormat(hxKey), true);
+  assert.equal(isConsulGuardPro(hxKey), true);
+  assert.equal(isConsulGuardPro(""), false);
 });

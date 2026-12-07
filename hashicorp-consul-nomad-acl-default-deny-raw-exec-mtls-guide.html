@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HashiCorp Consul &amp; Nomad Hardening Guide: ACL Default-Deny, Disabling raw_exec &amp; RPC mTLS | ForgeSuite</title>
+  <meta name="description" content="HISTORIC 140TH PRO SUITE &amp; 102-ENGINE SARIF V4.5 PLAYBOOK! Hardening HashiCorp Consul &amp; Nomad clusters: enforcing acl.default_policy = deny, blocking Nomad raw_exec &amp; Consul script-check RCE, and enabling RPC mTLS + Serf gossip encryption." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/hashicorp-consul-nomad-acl-default-deny-raw-exec-mtls-guide.html" />
+  <meta property="og:title" content="HashiCorp Consul &amp; Nomad Hardening Guide: ACL Deny, raw_exec &amp; mTLS" />
+  <meta property="og:description" content="Production cluster security playbook for HashiCorp Consul &amp; Nomad." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/hashicorp-consul-nomad-acl-default-deny-raw-exec-mtls-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "HashiCorp Consul & Nomad Hardening Guide: ACL Default-Deny, Disabling raw_exec & RPC mTLS",
+        "url": "https://youthmy11-ai.github.io/hashicorp-consul-nomad-acl-default-deny-raw-exec-mtls-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do attackers pivot from an exposed Consul or Nomad HTTP API to root host RCE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When acl.default_policy is allow (or ACLs are disabled), any caller reaching :8500 or :4646 can register a Consul script health check or submit a Nomad raw_exec job that executes arbitrary commands directly as root on every cluster node."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>ConsulGuard Guide (#140 Pro · 102-Engine!!)</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="consulguard.html">Open ConsulGuard Web →</a>
+        <a href="downloads/ConsulGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">HISTORIC 140TH COMMERCIAL PRO SUITE!! · 102-ENGINE SARIF V4.5 · CONSUL &amp; NOMAD PLAYBOOK</span>
+      <h1 style="margin-top:10px;">Hardening HashiCorp Consul &amp; Nomad: `default_policy = "deny"`, Zero `raw_exec` &amp; RPC mTLS</h1>
+      <p class="fs-lead">Enforce `acl { enabled = true, default_policy = "deny" }`, disable Consul `enable_script_checks` &amp; Nomad `raw_exec`, require `verify_incoming` / `verify_outgoing` RPC mTLS, and bootstrap tokens outside Git.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 Cluster Control-Plane Guardrails Enforced by ConsulGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Fail-Closed Cluster ACLs</strong>: Blocks `default_policy = "allow"` and `acl.enabled = false`.</li>
+          <li><strong>No Unisolated Host Execution</strong>: Rejects Nomad `driver = "raw_exec"` and Consul `enable_script_checks = true`.</li>
+          <li><strong>Mandatory RPC mTLS &amp; Loopback</strong>: Flags `client_addr = "0.0.0.0"` and disabled TLS verification.</li>
+          <li><strong>Vault-Backed ACL Tokens</strong>: Catches hardcoded UUID `initial_management` / `master` tokens in `.hcl`.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="consulguard.html" class="fs-btn fs-btn-primary">Audit Consul/Nomad HCL in Browser →</a>
+          <a href="downloads/ConsulGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

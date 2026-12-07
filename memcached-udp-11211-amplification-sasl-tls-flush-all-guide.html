@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memcached Hardening Guide: Disabling UDP 11211 Amplification, Binary SASL, TLS &amp; disable_flush_all | ForgeSuite</title>
+  <meta name="description" content="Memcached production security playbook: blocking 51,000x UDP reflection (-U 0), locking -l 127.0.0.1, enforcing binary SASL (-S) and TLS (-Z), and disabling flush_all cache stampedes." />
+  <link rel="canonical" href="https://youthmy11-ai.github.io/memcached-udp-11211-amplification-sasl-tls-flush-all-guide.html" />
+  <meta property="og:title" content="Memcached Hardening Guide: -U 0 UDP Lock, SASL, TLS &amp; disable_flush_all" />
+  <meta property="og:description" content="Stop lru_crawler metadump session leaks and 51,000x UDP amplification." />
+  <meta property="og:url" content="https://youthmy11-ai.github.io/memcached-udp-11211-amplification-sasl-tls-flush-all-guide.html" />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Memcached Hardening Guide: Disabling UDP 11211 Amplification, Binary SASL, TLS & disable_flush_all",
+        "url": "https://youthmy11-ai.github.io/memcached-udp-11211-amplification-sasl-tls-flush-all-guide.html",
+        "datePublished": "2026-12-07",
+        "author": { "@type": "Organization", "name": "ForgeSuite Security Engineering" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can an unauthenticated attacker dump all keys from an exposed Memcached instance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Without binary SASL (-S), any client reaching TCP 11211 via VPC exposure or SSRF can run lru_crawler metadump all followed by get commands to extract every session cookie and cached payload."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="fs-header">
+    <div class="fs-container fs-nav">
+      <a href="index.html" class="fs-brand">
+        <span class="fs-brand-mark">FS</span>
+        <span>ForgeSuite <strong>MemcachedGuard Guide</strong></span>
+      </a>
+      <nav class="fs-nav-links">
+        <a href="index.html">← Suite Hub</a>
+        <a href="memcachedguard.html">Open MemcachedGuard Web →</a>
+        <a href="downloads/MemcachedGuard-Studio-v1.0.0.zip">Desktop 100-File ZIP ↓</a>
+        <a href="index.html#pricing">Pro ($15 / $35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fs-section">
+    <div class="fs-container" style="max-width:920px;">
+      <span class="fs-badge fs-badge-success">WAVE 135 · 101ST SARIF ENGINE · MEMCACHED SECURITY PLAYBOOK</span>
+      <h1 style="margin-top:10px;">Hardening Memcached: `-U 0` UDP Lock, Binary SASL `-S`, `-Z` TLS &amp; `disable_flush_all`</h1>
+      <p class="fs-lead">Disable UDP port 11211 (`-U 0`), bind private loopback/VPC IPs, enforce binary SASL (`-S`) + TLS (`-Z`), and pass `-o disable_flush_all` to prevent SSRF cache-stampede outages.</p>
+      <div class="cb-panel" style="margin-top:20px;">
+        <h2>4 In-Memory Cache Guardrails Enforced by MemcachedGuard</h2>
+        <ul class="fs-feature-list">
+          <li><strong>Zero UDP Amplification</strong>: Blocks `-U 11211` and `-l 0.0.0.0` exposure.</li>
+          <li><strong>Mandatory Binary SASL</strong>: Flags missing `-S` (`--enable-sasl`) authentication.</li>
+          <li><strong>Encrypted Cache Transit</strong>: Requires `-Z` (`ssl_chain_cert` / `ssl_key`) TLS.</li>
+          <li><strong>Cache-Stampede Protection</strong>: Enforces `-o disable_flush_all`.</li>
+        </ul>
+        <div class="fs-card-actions" style="margin-top:14px;">
+          <a href="memcachedguard.html" class="fs-btn fs-btn-primary">Audit memcached.conf in Browser →</a>
+          <a href="downloads/MemcachedGuard-Studio-v1.0.0.zip" class="fs-btn fs-btn-secondary">Download 100-File Desktop CLI/GUI ↓</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
