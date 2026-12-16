@@ -93,7 +93,7 @@
         <div class="row2">
           <div class="field">
             <label for="builds-shipped">Closed-Test Releases Shipped During 14 Days</label>
-            <input id="builds-shipped" type="number" min="1" max="100" value="3">
+            <input id="builds-shipped" type="number" min="1" max="100" value="4">
           </div>
           <div class="field">
             <label for="recruit-ease">How easy was recruiting testers?</label>
@@ -110,32 +110,32 @@
           <label>Recruitment Channels Used (click to toggle)</label>
           <div class="chips" id="channels">
             <span class="chip on">r/AndroidClosedTesting &amp; r/TestersCommunity</span>
-            <span class="chip on">GitHub Playtest Portal &amp; Issue Tracker</span>
+            <span class="chip on">Telegram Global Android Closed-Testing Supergroups</span>
+            <span class="chip on">GitHub 9-Language 1-Tap Playtest Portal &amp; Issue Tracker</span>
             <span class="chip on">Dev.to &amp; Indie Android Developer Communities</span>
             <span class="chip">Google Groups Opt-In List</span>
-            <span class="chip">Discord Indie Dev Channels</span>
             <span class="chip">Friends &amp; Real Physical Devices</span>
           </div>
         </div>
 
         <div class="field">
           <label for="audience">Target Audience &amp; Core Value Proposition</label>
-          <textarea id="audience">Casual Android players seeking lightweight, zero-account, 100% offline 60fps mini-games (Rhythm Ring, Bloom Grid, and Star Drift) under 9 MB that run smoothly on Android 8.0 through Android 16 devices.</textarea>
+          <textarea id="audience">Casual Android players on phones, foldables, and tablets seeking lightweight, zero-account, 100% offline 60fps arcade mini-games (Rhythm Ring, Bloom Grid, and Star Drift) in a ~10.6 MB native package running smoothly across Android 8.0 through Android 16 (API 36).</textarea>
         </div>
 
         <div class="field">
           <label for="feedback">Specific Tester Feedback Collected</label>
-          <textarea id="feedback">Testers on mid-range Samsung Galaxy A-series, Pixel 7a, and Xiaomi devices reported: (1) touch hitboxes felt tight on 20:9 tall screens during Rhythm Ring bursts, (2) back-gesture exit accidentally closed an active game session, and (3) users requested clearer contrast on Bloom Grid combo badges.</textarea>
+          <textarea id="feedback">Real closed testers across Brazil, CIS, Europe, and Asia reported three actionable items: (1) Bloom Grid felt strategic while Rhythm Ring and Star Drift needed deeper arcade combo progression and power-ups, (2) some testers hit Google Play's "App not available" screen when opening the opt-in URL inside in-app browsers before redeeming their promo pass, and (3) tablet/foldable testers requested unlocked landscape resizability for Android 16 large screens.</textarea>
         </div>
 
         <div class="field">
           <label for="changes">Concrete Code &amp; Build Changes Made Based on Feedback</label>
-          <textarea id="changes">Across 3 closed-track releases (v0.5.0 → v0.5.2), we expanded touch targets to >=48dp with edge-to-edge WindowInsets padding, added a confirmation guard for Predictive Back gestures mid-match, increased WCAG contrast ratios above 4.5:1, verified 16 KB ELF page alignment, and resolved 0 ANRs / 99.8% crash-free sessions in Play Vitals.</textarea>
+          <textarea id="changes">Across 4 closed-track releases (v0.5.1 → v0.5.4, versionCode 7 → 10), we: (1) upgraded Rhythm Ring with a golden Bullseye precision zone, 2x Overdrive Fever, ascending pitch audio, and 12-streak shield recovery, (2) upgraded Star Drift with up to 4x Star Chain multipliers, shooting Comets, a 5s Magnet field, Aegis Shield hazard protection, near-miss Graze (+15) bonuses, and zero-latency ACTION_DOWN touch tracking, (3) added offline Daily Play Streak &amp; NEW BEST badges (v0.5.3), (4) unlocked Android 16 large-screen/landscape centering without orientation locks, and (5) simplified our 9-language 1-Tap Play Pass with Android Play Store Intent links.</textarea>
         </div>
 
         <div class="field">
           <label for="readiness">Production Readiness Criteria Met</label>
-          <textarea id="readiness">Maintained 18+ continuous testers over 16 days (buffer above the 12-tester requirement), verified Play Console Pre-Launch Report across multiple API levels with zero fatal crashes, validated live HTTPS Privacy Policy &amp; Data Safety declarations, and achieved stable retention across repeated multi-day play sessions.</textarea>
+          <textarea id="readiness">Maintained active opted-in testers across 14+ consecutive days with buffer above the 12-tester minimum, passed 100% deterministic host JUnit game-engine &amp; ad-break policy tests, verified Android 16 (API 36) 16 KB ELF64 alignment and resizability, validated live HTTPS Privacy Policy (including Children's Privacy 13+) &amp; Data Safety CSV declarations, and confirmed stable 60fps crash-free sessions.</textarea>
         </div>
       </section>
 
@@ -305,9 +305,9 @@
       $("pkg-id").value = "com.vela.arcade";
       $("tester-count").value = 18;
       $("days-run").value = 16;
-      $("builds-shipped").value = 3;
+      $("builds-shipped").value = 4;
       render();
-      showToast("Loaded Vela Closed-Test Example!");
+      showToast("Loaded Vela v0.5.4 Closed-Test Evidence!");
     });
 
     render();
