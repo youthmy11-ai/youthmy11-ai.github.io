@@ -83,7 +83,7 @@
         <div class="row2">
           <div class="field">
             <label for="tester-count">Opted-In Testers (Min 12, Recommend 18+)</label>
-            <input id="tester-count" type="number" min="1" max="5000" value="18">
+            <input id="tester-count" type="number" min="1" max="5000" value="24">
           </div>
           <div class="field">
             <label for="days-run">Consecutive Closed-Test Days</label>
@@ -93,7 +93,7 @@
         <div class="row2">
           <div class="field">
             <label for="builds-shipped">Closed-Test Releases Shipped During 14 Days</label>
-            <input id="builds-shipped" type="number" min="1" max="100" value="4">
+            <input id="builds-shipped" type="number" min="1" max="100" value="6">
           </div>
           <div class="field">
             <label for="recruit-ease">How easy was recruiting testers?</label>
@@ -125,12 +125,12 @@
 
         <div class="field">
           <label for="feedback">Specific Tester Feedback Collected</label>
-          <textarea id="feedback">Real physical-device testers across Italy, Bahrain, MENA, Brazil, CIS, Ghana, and India reported three actionable items: (1) Bloom Grid felt strategic while Rhythm Ring and Star Drift needed deeper arcade combo progression and power-ups, (2) promo-code testers hit Google Play's "App not available" screen if routed to apps/testing/ before redeeming on Android instead of tapping Install directly inside Google Play's Redeem Code sheet, and (3) punch-hole camera, split-screen, and tablet/foldable testers requested unlocked Android 16 edge-to-edge safe insets and Material You themed launcher icons.</textarea>
+          <textarea id="feedback">Real physical-device testers across Germany, Italy, France, Lithuania, South Korea (Galaxy S21), Bahrain, MENA, Brazil, CIS, Ghana, and India reported four actionable items: (1) Bloom Grid felt strategic while Rhythm Ring and Star Drift needed deeper arcade combo progression and power-ups, (2) a Lithuanian tester suggested evolving Rhythm Ring's hit tones into a true musical melody progression rather than single pitch steps, (3) promo-code testers hit Google Play's "App not available" screen if routed to apps/testing/ before redeeming on Android instead of tapping Install directly inside Google Play's Redeem Code sheet, and (4) punch-hole camera, split-screen, and tablet/foldable testers requested unlocked Android 16 edge-to-edge safe insets and Material You themed launcher icons.</textarea>
         </div>
 
         <div class="field">
           <label for="changes">Concrete Code &amp; Build Changes Made Based on Feedback</label>
-          <textarea id="changes">Across 5 closed-track builds (v0.5.1 → v0.5.5, versionCode 7 → 11), we: (1) upgraded Rhythm Ring with a golden Bullseye precision zone, 2x Overdrive Fever, ascending pitch audio, and 12-streak shield recovery, (2) upgraded Star Drift with up to 4x Star Chain multipliers, shooting Comets, a 5s Magnet field, Aegis Shield hazard protection, near-miss Graze (+15) bonuses, and zero-latency ACTION_DOWN touch tracking, (3) added offline Daily Play Streak &amp; NEW BEST badges (v0.5.3), (4) unlocked Android 16 (API 36) large-screen resizability, WindowInsets + DisplayCutout punch-hole safe-stage padding, and Adaptive + Monochrome Material You icons (v0.5.4–v0.5.5), and (5) streamlined our 9-language 1-Tap Play Pass directly into Google Play's Android Redeem → Install dialog.</textarea>
+          <textarea id="changes">Across 6 closed-track builds (v0.5.1 → v0.5.6, versionCode 7 → 12), we: (1) upgraded Rhythm Ring with a golden Bullseye precision zone, 2x Overdrive Fever, and 12-streak shield recovery (v0.5.4), plus a 16-step C-major Pentatonic Starlight Melody &amp; layered fifth/third chord harmony engine with live HUD note badges (♪ C5–C6) directly implementing tester audio feedback (v0.5.6), (2) upgraded Star Drift with up to 4x Star Chain multipliers, shooting Comets, a 5s Magnet field, Aegis Shield hazard protection, near-miss Graze (+15) bonuses, and zero-latency ACTION_DOWN touch tracking, (3) added offline Daily Play Streak &amp; NEW BEST badges (v0.5.3), (4) unlocked Android 16 (API 36) large-screen resizability, WindowInsets + DisplayCutout punch-hole safe-stage padding, and Adaptive + Monochrome Material You icons (v0.5.4–v0.5.5), and (5) streamlined our 9-language 1-Tap Play Pass directly into Google Play's Android Redeem → Install dialog.</textarea>
         </div>
 
         <div class="field">
@@ -304,11 +304,11 @@
     $("preset-vela").addEventListener("click", () => {
       $("app-name").value = "Vela Mini Games";
       $("pkg-id").value = "com.vela.arcade";
-      $("tester-count").value = 18;
+      $("tester-count").value = 24;
       $("days-run").value = 16;
-      $("builds-shipped").value = 4;
+      $("builds-shipped").value = 6;
       render();
-      showToast("Loaded Vela v0.5.4 Closed-Test Evidence!");
+      showToast("Loaded Vela v0.5.6 Closed-Test Evidence (24 Testers)!");
     });
 
     render();
