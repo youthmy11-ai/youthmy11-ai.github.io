@@ -49,7 +49,7 @@
       </a>
       <nav class="nav">
         <a href="/vela-playtest/">🎮 Vela 1-Tap Beta</a>
-        <a href="./portfolio-1000-explorer.html">🔍 300+ Apps Explorer</a>
+        <a href="./android-16kb-elf-aab-inspector.html">🔬 16 KB ELF Inspector</a>
         <a href="./mutual-swap-directory.html">🤝 Swap Builder</a>
         <a href="./play-tester-feedback-generator.html">🧪 QA Composer</a>
         <a href="./tester-retention-board.html">📊 14-Day Board</a>
@@ -103,10 +103,17 @@
       </div>
     </section>
 
-    <section class="box" style="margin-bottom:28px">
-      <h2 style="margin:0 0 10px;font-size:19px">🤝 Live December 2026 Mutual Swap Queue (Global Indie Devs)</h2>
-      <p style="margin:0 0 14px;color:var(--muted);font-size:13.5px">Fellow Android developers actively exchanging 14-day closed testing with <strong>Vela Mini Games v0.5.4</strong> (<code>com.vela.arcade</code>):</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px">
+    <section class="box" style="margin-bottom:28px" id="partner-honor-wall">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px">
+        <h2 style="margin:0;font-size:19px">🤝 Live Mutual 14-Day Swap Roster (<span id="partner-live-count">225+</span> Opted-In Apps)</h2>
+        <a class="btn btn-primary" href="/vela-playtest/">📲 Haven't Installed Vela Back Yet? Claim 1-Tap Google Play Pass →</a>
+      </div>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">Type your app name or package ID below to verify your active 14-day status with <strong>Vela Mini Games v0.5.4</strong> (<code>com.vela.arcade</code>):</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px">
+        <input id="partner-filter" placeholder="🔍 Search your app name or package ID (e.g. Drala, Tenzo, Rotshore, com.studio.app)..." style="flex:1;min-width:240px">
+        <span id="partner-filter-status" style="font-size:13px;font-weight:700;color:var(--mint)"></span>
+      </div>
+      <div id="partner-cards-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px">
         <div class="step-card" style="padding:14px">
           <strong>Global · Installed Vela (GitHub #1)</strong>
           <div style="font-weight:800;margin-bottom:4px">Zakavyka Puzzle (<code>TestSwap</code>)</div>
@@ -1628,17 +1635,61 @@
           <a class="btn btn-ghost" style="padding:6px 11px;font-size:12px" href="https://groups.google.com/g/zelta-zole-testers/c/xzLeEDXIbUk" target="_blank" rel="noopener">Thread ↗</a>
           <a class="btn btn-ghost" style="padding:6px 11px;font-size:12px" href="https://play.google.com/apps/testing/com.laurisdesign.zeltazole" target="_blank" rel="noopener">Opt-In ↗</a>
         </div>
+        <div class="step-card" style="padding:14px">
+          <strong>Google Group Thread · Opt-In ✓</strong>
+          <div style="font-weight:800;margin-bottom:4px">Catat Cuan - Catat Duit (<code>id.bilal.catatcuan</code>)</div>
+          <a class="btn btn-ghost" style="padding:6px 11px;font-size:12px" href="https://groups.google.com/g/catat-cuan-testers/c/c8FZ8Pc_X6A" target="_blank" rel="noopener">Thread ↗</a>
+          <a class="btn btn-ghost" style="padding:6px 11px;font-size:12px" href="https://play.google.com/apps/testing/id.bilal.catatcuan" target="_blank" rel="noopener">Opt-In ↗</a>
+        </div>
+        <div class="step-card" style="padding:14px">
+          <strong>Google Play Opt-In Confirmed ✓</strong>
+          <div style="font-weight:800;margin-bottom:4px">DoorWin &amp; Окна и двери (<code>co.median.android.mbnakkd</code>)</div>
+          <a class="btn btn-ghost" style="padding:6px 11px;font-size:12px" href="https://groups.google.com/g/doorwin-testers" target="_blank" rel="noopener">Group ↗</a>
+          <a class="btn btn-ghost" style="padding:6px 11px;font-size:12px" href="https://play.google.com/apps/testing/co.median.android.mbnakkd" target="_blank" rel="noopener">Opt-In ↗</a>
+        </div>
+        <div class="step-card" style="padding:14px">
+          <strong>Google Play Opt-In Confirmed ✓</strong>
+          <div style="font-weight:800;margin-bottom:4px">Lynce (<code>com.piccoding.lynce</code>)</div>
+          <a class="btn btn-ghost" style="padding:6px 11px;font-size:12px" href="https://groups.google.com/g/lynce-community" target="_blank" rel="noopener">Group ↗</a>
+          <a class="btn btn-ghost" style="padding:6px 11px;font-size:12px" href="https://play.google.com/apps/testing/com.piccoding.lynce" target="_blank" rel="noopener">Opt-In ↗</a>
+        </div>
       </div>
     </section>
 
     <footer>
       <div>© 2026 Lucci Digital Studio · <a href="/app-ads.txt">app-ads.txt</a> · <a href="/privacy/">Privacy Hub</a></div>
-      <div><a href="/vela-playtest/">Vela Closed Beta</a> · <a href="./portfolio-1000-explorer.html">Portfolio Explorer</a> · <a href="/android-studio/">Studio Home</a></div>
+      <div><a href="/vela-playtest/">Vela Closed Beta</a> · <a href="./android-16kb-elf-aab-inspector.html">16 KB ELF Inspector</a> · <a href="/android-studio/">Studio Home</a></div>
     </footer>
   </div>
 
   <script>
   (() => {
+    const grid = document.getElementById("partner-cards-grid");
+    const fIn = document.getElementById("partner-filter");
+    const fSt = document.getElementById("partner-filter-status");
+    const cntEl = document.getElementById("partner-live-count");
+    if (grid) {
+      const cards = Array.from(grid.querySelectorAll(".step-card"));
+      if (cntEl && cards.length) cntEl.textContent = String(cards.length);
+      const filterCards = () => {
+        const q = (fIn?.value || "").trim().toLowerCase();
+        let shown = 0;
+        for (const c of cards) {
+          const ok = !q || (c.innerText || "").toLowerCase().includes(q);
+          c.style.display = ok ? "" : "none";
+          if (ok) shown++;
+        }
+        if (fSt) {
+          fSt.textContent = q
+            ? (shown > 0 ? `✅ Verified! ${shown} matching app(s) active on our 14-day roster` : "Not listed yet — DM @good6581 or reply to our email!")
+            : `Showing all ${cards.length} active 14-day partner apps`;
+        }
+      };
+      const urlPkg = new URLSearchParams(location.search).get("pkg") || "";
+      if (urlPkg && fIn) fIn.value = urlPkg;
+      fIn?.addEventListener("input", filterCards);
+      filterCards();
+    }
     const hEl = document.getElementById("p-handle");
     const aEl = document.getElementById("p-app");
     const gEl = document.getElementById("p-group");
