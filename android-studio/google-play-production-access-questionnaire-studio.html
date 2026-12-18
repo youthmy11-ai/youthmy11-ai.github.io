@@ -83,7 +83,7 @@
         <div class="row2">
           <div class="field">
             <label for="tester-count">Opted-In Testers (Min 12, Recommend 18+)</label>
-            <input id="tester-count" type="number" min="1" max="5000" value="51">
+            <input id="tester-count" type="number" min="1" max="5000" value="53">
           </div>
           <div class="field">
             <label for="days-run">Consecutive Closed-Test Days</label>
@@ -339,11 +339,11 @@
     $("preset-vela").addEventListener("click", () => {
       $("app-name").value = "Vela Mini Games";
       $("pkg-id").value = "com.vela.arcade";
-      $("tester-count").value = 51;
+      $("tester-count").value = 53;
       $("days-run").value = 16;
       $("builds-shipped").value = 6;
       render();
-      showToast("Loaded Vela v0.5.6 Closed-Test Evidence (51 Verified Testers)!");
+      showToast("Loaded Vela v0.5.6 Closed-Test Evidence (53 Verified Testers)!");
     });
 
     render();
